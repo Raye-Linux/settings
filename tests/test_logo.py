@@ -27,3 +27,17 @@ def test_the_pictures_are_the_new_logo():
         px = [p for p in im.resize((32, 32)).getdata() if p[3] > 200]
         assert px, rel
         assert sum(1 for r, g, b, a in px if b > r + 60) > len(px) * 0.2, rel
+
+
+def test_the_pc_pictures_and_the_start_glyph_show_the_new_logo():
+    """About's PC picture and Personalization's Start glyph still drew the
+    eye (an almond made of two Q curves with a round pupil)."""
+    apps = ROOT / "data" / "icons" / "hicolor" / "scalable" / "apps"
+    for name in ("desktop", "laptop", "tablet", "all-in-one"):
+        text = (apps / f"org.raye.settings-chassis-{name}.svg").read_text()
+        assert " Q" not in text, name
+        assert 'fill="url(#logo)"' in text, name
+        assert 'stop-color="#3747fb"' in text and 'stop-color="#9513f7"' in text, name
+    start = (apps / "org.raye.settings-start.svg").read_text()
+    assert " Q" not in start
+    assert start.count("<path") == 2
