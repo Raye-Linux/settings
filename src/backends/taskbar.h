@@ -65,6 +65,8 @@ struct Panel {
     int screen = 0;
     QString hiding;
     QString location;
+    // the panel's thickness in pixels (0 when the shell did not say)
+    int height = 0;
     // a taskbar raye-taskbar-sync made for another screen ([Raye] Role=secondary)
     bool secondary = false;
     // left to right, in the panel's own order (its AppletOrder)
@@ -125,6 +127,8 @@ QJsonArray searchOps(const State &state, const QString &mode);
 QJsonArray taskViewOps(const State &state, bool on, const QString &desktopUrl);
 QJsonArray alignmentOps(const State &state, const QString &mode);
 QJsonArray autoHideOps(const State &state, bool on);
+//   { op: "height", panel, value }
+QJsonArray heightOps(const State &state, int pixels);
 QJsonArray showDesktopCornerOps(const State &state, bool on);
 QJsonArray combineOps(const State &state, const QString &mode);
 QJsonArray systemIconOps(const State &state, const QString &id, bool on);
@@ -173,7 +177,12 @@ class TaskbarSettings : public QObject
     Q_PROPERTY(bool taskView READ taskView WRITE setTaskView NOTIFY changed)
     Q_PROPERTY(QString alignment READ alignment WRITE setAlignment NOTIFY changed)
     // the Windows 10 style keeps Raye's taskbar on the left
-    Q_PROPERTY(bool alignmentFixed READ alignmentFixed NOTIFY changed)
+    // icon size and bar height in pixels, and whether they (and the
+    // alignment and auto-hide) can be set: on the Raye taskbar, or on Hyprland
+    Q_PROPERTY(int iconSize READ iconSize WRITE setIconSize NOTIFY changed)
+    Q_PROPERTY(int barHeight READ barHeight WRITE setBarHeight NOTIFY changed)
+    Q_PROPERTY(bool layoutAvailable READ layoutAvailable NOTIFY changed)
+    Q_PROPERTY(bool hyprland READ hyprland NOTIFY changed)
     Q_PROPERTY(bool autoHide READ autoHide WRITE setAutoHide NOTIFY changed)
     Q_PROPERTY(bool showDesktopCorner READ showDesktopCorner WRITE setShowDesktopCorner NOTIFY changed)
     Q_PROPERTY(QString combine READ combine WRITE setCombine NOTIFY changed)
@@ -213,7 +222,14 @@ public:
     void setTaskView(bool on);
     QString alignment() const;
     void setAlignment(const QString &mode);
-    bool alignmentFixed() const;
+    int iconSize() const;
+    void setIconSize(int pixels);
+    int barHeight() const;
+    void setBarHeight(int pixels);
+    bool layoutAvailable() const;
+    // whether the shell is Raye's own on Hyprland (no Plasma panel to ask)
+    bool hyprland() const { return m_hyprland; }
+    void setHyprland(bool on) { m_hyprland = on; Q_EMIT changed(); }
     bool autoHide() const;
     void setAutoHide(bool on);
     bool showDesktopCorner() const;
@@ -281,6 +297,7 @@ private:
     // id -> name, icon of the apps with a tray icon now
     QMap<QString, QPair<QString, QString>> m_apps;
     QString m_syncProgram;
+    bool m_hyprland = false;
     bool m_ready = false;
     bool m_reached = false;
     bool m_running = false;

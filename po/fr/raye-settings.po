@@ -3947,6 +3947,20 @@ msgstr "Alignement de la barre des tâches, badges, masquage automatique et plus
 msgid "Taskbar alignment"
 msgstr "Alignement de la barre des tâches"
 
+msgctxt "@info"
+msgid "Icons on the left or in the centre, in either desktop style"
+msgstr "Icônes à gauche ou au centre, dans l'un ou l'autre style de bureau"
+
+msgid "Taskbar icon size"
+msgstr "Taille des icônes de la barre des tâches"
+
+msgid "Taskbar height"
+msgstr "Hauteur de la barre des tâches"
+
+msgctxt "@info"
+msgid "%1 px"
+msgstr "%1 px"
+
 msgctxt "@item taskbar alignment"
 msgid "Center"
 msgstr "Centre"
@@ -3954,10 +3968,6 @@ msgstr "Centre"
 msgctxt "@item taskbar alignment"
 msgid "Left"
 msgstr "Gauche"
-
-msgctxt "@info"
-msgid "Always on the left in the Windows 10 style"
-msgstr "Toujours à gauche avec le style Windows 10"
 
 msgctxt "@option:check"
 msgid "Automatically hide the taskbar"

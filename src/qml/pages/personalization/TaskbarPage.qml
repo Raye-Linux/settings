@@ -24,7 +24,7 @@ PageScaffold {
         function onAnchorRequested(anchor) {
             if (["search", "task-view", "widgets"].indexOf(anchor) >= 0)
                 items.expanded = true
-            else if (["taskbar-alignment", "auto-hide", "badges", "flashing", "all-displays",
+            else if (["taskbar-alignment", "icon-size", "bar-height", "auto-hide", "badges", "flashing", "all-displays",
                       "multi-display-apps", "show-desktop-corner", "combine"].indexOf(anchor) >= 0)
                 behaviours.expanded = true
         }
@@ -157,8 +157,8 @@ PageScaffold {
         ExpanderRow {
             searchId: "taskbar-alignment"
             title: i18n("Taskbar alignment")
-            description: taskbar.alignmentFixed ? i18nc("@info", "Always on the left in the Windows 10 style") : ""
-            enabled: taskbar.available && !taskbar.alignmentFixed
+            description: i18nc("@info", "Icons on the left or in the centre, in either desktop style")
+            enabled: taskbar.layoutAvailable
             ComboBox {
                 objectName: "alignmentChoice"
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
@@ -170,9 +170,45 @@ PageScaffold {
             }
         }
         ExpanderRow {
+            searchId: "icon-size"
+            title: i18n("Taskbar icon size")
+            description: i18nc("@info", "%1 px", taskbar.iconSize)
+            enabled: taskbar.rayeTasks || taskbar.hyprland
+            Slider {
+                objectName: "iconSizeSlider"
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                width: Theme.sliderWidth
+                from: 16
+                to: 40
+                stepSize: 2
+                snapMode: Slider.SnapAlways
+                value: taskbar.iconSize
+                Accessible.name: i18n("Taskbar icon size")
+                onMoved: taskbar.iconSize = Math.round(value)
+            }
+        }
+        ExpanderRow {
+            searchId: "bar-height"
+            title: i18n("Taskbar height")
+            description: i18nc("@info", "%1 px", taskbar.barHeight)
+            enabled: taskbar.rayeTasks || taskbar.hyprland
+            Slider {
+                objectName: "barHeightSlider"
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                width: Theme.sliderWidth
+                from: 40
+                to: 72
+                stepSize: 2
+                snapMode: Slider.SnapAlways
+                value: taskbar.barHeight
+                Accessible.name: i18n("Taskbar height")
+                onMoved: taskbar.barHeight = Math.round(value)
+            }
+        }
+        ExpanderRow {
             searchId: "auto-hide"
             title: i18nc("@option:check", "Automatically hide the taskbar")
-            enabled: taskbar.available
+            enabled: taskbar.layoutAvailable
             NotificationsCheckBox {
                 text: i18nc("@option:check", "Automatically hide the taskbar")
                 contentItem: Item {}

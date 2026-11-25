@@ -36,6 +36,8 @@ function wrapPanel(p) {
                 return p.widgets.map(function(w) { return w.id; }).join(";");
             return fallback;
         },
+        get height() { return p.height === undefined ? 44 : p.height; },
+        set height(value) { p.height = value; },
         get hiding() { return p.hiding; },
         set hiding(value) { p.hiding = value; },
         widgets: function() { return p.widgets.map(function(w) { return wrapWidget(p, w); }); },
