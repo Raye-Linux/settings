@@ -1,3 +1,18 @@
+raye-settings (1.0~rc1) resolute; urgency=medium
+
+  * Gaming > Windows programs lists every Windows space, Store programs
+    included, with name, icon and size.
+  * Settings > Personalization > Taskbar: new sliders for icon size and
+    taskbar height; alignment is no longer locked in the Windows 10 style;
+    the options work on Hyprland too.
+  * Double-clicking a WireGuard .conf file now opens Settings with the Add
+    VPN window ready; just press Save.
+  * Info Center now opens Raye's About page, and its System Monitor opens
+    Task Manager.
+  * Updated logo and account picture.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
+
 raye-settings (1.0~beta2.1) resolute; urgency=medium
 
   * Gaming > Game Mode lists only what is installed: Windows programs whose
