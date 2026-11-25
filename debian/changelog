@@ -10,6 +10,7 @@ raye-settings (1.0~rc2) resolute; urgency=medium
     can't show the effect.
   * The PC picture in About and the Start icon in Personalization show the
     new Raye logo.
+  * Drivers says that Raye uses its own kernel, signed for Secure Boot.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 19:30:00 +0000
 
