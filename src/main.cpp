@@ -10,6 +10,7 @@
 #include "router.h"
 #include "systeminfo.h"
 #include "updatestatus.h"
+#include "vpnimportrequest.h"
 #include "wallethandoff.h"
 #include "windowsimport.h"
 
@@ -112,6 +113,10 @@ int checkQml()
 // id, or a settings: address from another app.
 QString wantedPage(const QCommandLineParser &parser)
 {
+    // a WireGuard file to add: the VPN page, which opens its Add dialog
+    const QString vpnFile = parser.value(QStringLiteral("import-vpn"));
+    if (!vpnFile.isEmpty() && VpnImportRequest::instance()->request(vpnFile))
+        return QStringLiteral("network/vpn");
     const QString page = parser.value(QStringLiteral("page"));
     return page.isEmpty() ? parser.positionalArguments().value(0) : page;
 }
@@ -238,6 +243,7 @@ int main(int argc, char *argv[])
     QCommandLineParser parser;
     about.setupCommandLine(&parser);
     parser.addOption({QStringLiteral("page"), i18n("Settings page to open"), i18n("page")});
+    parser.addOption({QStringLiteral("import-vpn"), i18n("Add the VPN from this configuration file"), i18n("file")});
     parser.addPositionalArgument(QStringLiteral("page"),
                                  i18n("Settings page to open, as a page name or a settings: address"));
     // for the people building pages: one page alone in a window, as it
@@ -305,6 +311,8 @@ int main(int argc, char *argv[])
                          about.setupCommandLine(&again);
                          again.addOption({QStringLiteral("page"), i18n("Settings page to open"),
                                           i18n("page")});
+                         again.addOption({QStringLiteral("import-vpn"), i18n("Add the VPN from this configuration file"),
+                                          i18n("file")});
                          again.addPositionalArgument(QStringLiteral("page"), i18n("Settings page to open"));
                          again.parse(arguments);
                          const QString page = wantedPage(again);

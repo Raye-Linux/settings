@@ -29,6 +29,17 @@ ContentDialog {
         name.text = ""
         provider.currentIndex = 0
     }
+    // A file asked for from outside (a .conf opened in Files): the kind
+    // and the name are settled from it, the person only presses Save.
+    function openWith(path) {
+        error = ""
+        provider.currentIndex = Math.max(0, provider.indexOfValue("wireguard"))
+        file = "file://" + encodeURI(path)
+        const base = path.split("/").pop().replace(/\.[^.]*$/, "")
+        name.text = base.substring(0, 64)
+        _again = true
+        open()
+    }
     onAccepted: vpns.importFile(provider.currentValue, file.toString(), name.text)
 
     Connections {

@@ -117,6 +117,19 @@ PageScaffold {
         vpns: vpnList
     }
 
+    // a .conf opened from Files (or raye-settings --import-vpn): the Add
+    // dialog opens with that file chosen
+    function takeRequest() {
+        const path = VpnImportRequest.take()
+        if (path !== "")
+            addDialog.openWith(path)
+    }
+    Component.onCompleted: takeRequest()
+    Connections {
+        target: VpnImportRequest
+        function onPendingChanged() { page.takeRequest() }
+    }
+
     ContentDialog {
         id: removeDialog
         title: i18nc("@title:window", "Remove this VPN connection?")

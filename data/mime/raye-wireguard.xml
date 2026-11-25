@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- A WireGuard file is a .conf like many others: only its first
+     section tells it apart, so it is found by its content and no
+     other .conf changes meaning. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-wireguard-config">
+    <comment>WireGuard configuration</comment>
+    <comment xml:lang="fr">Configuration WireGuard</comment>
+    <sub-class-of type="text/plain"/>
+    <icon name="network-vpn"/>
+    <magic priority="60">
+      <match type="string" value="[Interface]" offset="0:512"/>
+    </magic>
+  </mime-type>
+</mime-info>

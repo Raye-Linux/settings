@@ -161,6 +161,8 @@ foreach(extra recovery:raye-recovery fontpreview:raye-fontpreview btagent:raye-b
 endforeach()
 
 install(FILES data/layout.json DESTINATION ${KDE_INSTALL_DATADIR}/raye-settings)
+# a WireGuard .conf is its own kind of file, and opens the Add VPN dialog
+install(FILES data/mime/raye-wireguard.xml DESTINATION ${KDE_INSTALL_DATADIR}/mime/packages)
 file(GLOB RAYE_DESKTOP_FILES CONFIGURE_DEPENDS data/*.desktop)
 install(FILES ${RAYE_DESKTOP_FILES} DESTINATION ${KDE_INSTALL_APPDIR})
 # Meta+I: the global shortcuts daemon reads the default keys of an app

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Add VPN
+Name[fr]=Ajouter un VPN
+Comment=Add the WireGuard VPN described by this file
+Comment[fr]=Ajouter le VPN WireGuard décrit par ce fichier
+Exec=raye-settings --import-vpn %f
+Icon=network-vpn
+Categories=Qt;KDE;Settings;
+MimeType=application/x-wireguard-config;
+NoDisplay=true
+StartupNotify=true

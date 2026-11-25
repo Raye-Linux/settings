@@ -86,6 +86,7 @@ public:
                "printf 'raye|' >> \"$RAYE_TEST_LOG\"\n");
         script(QStringLiteral("kcmshell6.kde"), "printf 'kcmshell|' >> \"$RAYE_TEST_LOG\"\n");
         script(QStringLiteral("systemsettings.kde"), "printf 'systemsettings|' >> \"$RAYE_TEST_LOG\"\n");
+        script(QStringLiteral("bin/raye-taskmanager"), "printf 'taskmanager|' >> \"$RAYE_TEST_LOG\"\n");
     }
 
     bool ready() const
@@ -696,10 +697,18 @@ private Q_SLOTS:
         QCOMPARE(relays.run(settings, {QStringLiteral("--args"), QStringLiteral("x"), QStringLiteral("kcm_kwinrules")}),
                  QStringLiteral("kcmshell|--args|x|kcm_kwinrules|"));
         QCOMPARE(relays.run(settings, {QStringLiteral("--list")}), QStringLiteral("systemsettings|--list|"));
-        // kinfocenter is a link to systemsettings: KDE's Info Center opens
-        QCOMPARE(relays.run(settings, {}, {}, QStringLiteral("kinfocenter")), QStringLiteral("systemsettings|"));
-        QCOMPARE(relays.run(settings, {QStringLiteral("kcm_memory")}, {}, QStringLiteral("kinfocenter")),
-                 QStringLiteral("systemsettings|kcm_memory|"));
+        // kinfocenter is a link to systemsettings: Info Center is Raye's
+        // About page, and its System Monitor is Raye's Task Manager
+        const QString about = QStringLiteral("raye|--page|system/about|");
+        QCOMPARE(relays.run(settings, {}, {}, QStringLiteral("kinfocenter")), about);
+        QCOMPARE(relays.run(settings, {}, {}, QStringLiteral("kinfocenter")).contains(QLatin1String("systemsettings")), false);
+        QCOMPARE(relays.run(settings, {QStringLiteral("kcm_ksysguard")}, {}, QStringLiteral("kinfocenter")),
+                 QStringLiteral("taskmanager|"));
+        QCOMPARE(relays.run(settings, {QStringLiteral("kcm_systemmonitor")}, {}, QStringLiteral("kinfocenter")),
+                 QStringLiteral("taskmanager|"));
+        // a page Raye has no answer for still opens KDE's Info Center
+        QCOMPARE(relays.run(settings, {QStringLiteral("kcm_opengl")}, {}, QStringLiteral("kinfocenter")),
+                 QStringLiteral("systemsettings|kcm_opengl|"));
     }
 
     // today's window is handed the module that was asked for by name,

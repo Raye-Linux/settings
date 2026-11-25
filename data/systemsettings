@@ -15,13 +15,26 @@ if [ "$RAYE_SETTINGS_KCMSHELL" = pass-through ]; then
 fi
 
 # kinfocenter is a link to systemsettings, and KDE's program becomes Info
-# Center by that name: start it under the name it was called by, or the
-# link lands in this relay and Info Center never opens.
+# Center by that name. Info Center with no page is Raye's About page, and
+# its System Monitor is Raye's Task Manager: KDE's Info Center, with its
+# own monitor and look, only opens for a page Raye has no answer for.
 if [ "${0##*/}" = kinfocenter ] || [ "$RAYE_SETTINGS_AS" = kinfocenter ]; then
-    if [ -x "$real" ]; then
-        RAYE_SETTINGS_KCMSHELL=pass-through exec python3 -c \
-            'import os, sys; os.execv(sys.argv[1], ["kinfocenter"] + sys.argv[2:])' "$real" "$@"
-    fi
+    for arg in "$@"; do
+        case $arg in
+        -*) ;;
+        *)
+            case $arg in
+            *ksysguard*|*systemmonitor*|*sysmon*) exec raye-taskmanager ;;
+            esac
+            if ! raye-settings --knows "$arg"; then
+                if [ -x "$real" ]; then
+                    RAYE_SETTINGS_KCMSHELL=pass-through exec python3 -c \
+                        'import os, sys; os.execv(sys.argv[1], ["kinfocenter"] + sys.argv[2:])' "$real" "$@"
+                fi
+            fi
+            exec raye-settings --page "$arg" ;;
+        esac
+    done
     exec raye-settings --page system/about
 fi
 
