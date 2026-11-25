@@ -4,6 +4,11 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QHash>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QUrl>
 #include <QProcess>
 #include <QRegularExpression>
 #include <QStandardPaths>
@@ -102,6 +107,7 @@ void SystemInfo::refresh()
     lspci.start(QStringLiteral("lspci"), {QStringLiteral("-mm")});
     lspci.waitForFinished(5000);
     m_gpus = parseGpus(QString::fromUtf8(lspci.readAllStandardOutput()));
+    loadWindowsSpaces();
     Q_EMIT changed();
 }
 
@@ -135,6 +141,74 @@ QStringList SystemInfo::windowsApps() const
     return QDir(windowsRoot()).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
 }
 
+QVariantList SystemInfo::windowsSpacesFrom(const QStringList &spaces, const QByteArray &listJson)
+{
+    struct Known {
+        QStringList names;
+        qint64 size = -1;
+        QString icon;
+    };
+    QHash<QString, Known> known;
+    const QJsonArray list = QJsonDocument::fromJson(listJson).array();
+    for (const QJsonValue &value : list) {
+        const QJsonObject o = value.toObject();
+        const QString space = o.value(QStringLiteral("space")).toString();
+        const QString name = o.value(QStringLiteral("name")).toString();
+        if (space.isEmpty() || name.isEmpty())
+            continue;
+        Known &k = known[space];
+        if (!k.names.contains(name))
+            k.names << name;
+        const QJsonValue size = o.value(QStringLiteral("size"));
+        if (size.isDouble() && size.toDouble() >= 0)
+            k.size = qMax<qint64>(k.size, 0) + static_cast<qint64>(size.toDouble());
+        const QString icon = o.value(QStringLiteral("icon")).toString();
+        if (k.icon.isEmpty() && QDir::isAbsolutePath(icon))
+            k.icon = icon;
+    }
+    QVariantList out;
+    for (const QString &space : spaces) {
+        const Known k = known.value(space);
+        QVariantMap row;
+        row.insert(QStringLiteral("space"), space);
+        row.insert(QStringLiteral("name"), k.names.isEmpty() ? space : k.names.join(QStringLiteral(", ")));
+        row.insert(QStringLiteral("size"), k.size);
+        row.insert(QStringLiteral("iconSource"), k.icon.isEmpty() ? QUrl() : QUrl::fromLocalFile(k.icon));
+        row.insert(QStringLiteral("programs"), int(k.names.size()));
+        out << row;
+    }
+    return out;
+}
+
+void SystemInfo::loadWindowsSpaces()
+{
+    // the folders at once, then what the tool knows about them
+    m_windowsSpaces = windowsSpacesFrom(windowsApps(), {});
+    Q_EMIT changed();
+    if (m_windowsLister || m_windowsSpaces.isEmpty())
+        return;
+    const QString tool = QStandardPaths::findExecutable(QStringLiteral("raye-windows"));
+    if (tool.isEmpty())
+        return;
+    m_windowsLister = new QProcess(this);
+    connect(m_windowsLister, &QProcess::finished, this, [this](int code, QProcess::ExitStatus status) {
+        QProcess *p = m_windowsLister;
+        m_windowsLister = nullptr;
+        if (status == QProcess::NormalExit && code == 0) {
+            m_windowsSpaces = windowsSpacesFrom(windowsApps(), p->readAllStandardOutput());
+            Q_EMIT changed();
+        }
+        p->deleteLater();
+    });
+    connect(m_windowsLister, &QProcess::errorOccurred, this, [this](QProcess::ProcessError e) {
+        if (e == QProcess::FailedToStart && m_windowsLister) {
+            m_windowsLister->deleteLater();
+            m_windowsLister = nullptr;
+        }
+    });
+    m_windowsLister->start(tool, {QStringLiteral("list"), QStringLiteral("--json")});
+}
+
 void SystemInfo::lookForDrivers()
 {
     // the boot-time run happens once; this one looks again, and the sudo
@@ -149,6 +223,7 @@ bool SystemInfo::forgetWindowsApp(const QString &name)
     if (name.isEmpty() || name.contains(QLatin1Char('/')) || name.startsWith(QLatin1Char('.')))
         return false;
     const bool ok = QDir(windowsRoot() + QLatin1Char('/') + name).removeRecursively();
+    loadWindowsSpaces();
     Q_EMIT changed();
     return ok;
 }

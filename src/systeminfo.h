@@ -5,6 +5,9 @@
 
 #include <QObject>
 #include <QStringList>
+#include <QVariantList>
+
+class QProcess;
 
 class SystemInfo : public QObject
 {
@@ -18,6 +21,9 @@ class SystemInfo : public QObject
     Q_PROPERTY(bool gamemode READ gamemode NOTIFY changed)
     Q_PROPERTY(bool mangohud READ mangohud WRITE setMangohud NOTIFY changed)
     Q_PROPERTY(QStringList windowsApps READ windowsApps NOTIFY changed)
+    // every Windows space (what the Store and a double-click on a .exe both
+    // make), each {space, name, size, iconSource, programs}
+    Q_PROPERTY(QVariantList windowsSpaces READ windowsSpaces NOTIFY changed)
     // running, enrolled (restart to use it), pending (key waits for the
     // blue screen), off, unavailable
     Q_PROPERTY(QString rayeKernel READ rayeKernel NOTIFY changed)
@@ -37,15 +43,22 @@ public:
     bool mangohud() const;
     void setMangohud(bool on);
     QStringList windowsApps() const;
+    QVariantList windowsSpaces() const { return m_windowsSpaces; }
     QString rayeKernel() const { return m_rayeKernel; }
     QString enrollCode() const { return m_enrollCode; }
     bool kernelBusy() const { return m_kernelBusy; }
 
     Q_INVOKABLE void refresh();
+    // read the Windows spaces again (the Store may have added one)
+    Q_INVOKABLE void loadWindowsSpaces();
     Q_INVOKABLE void lookForDrivers();
     Q_INVOKABLE bool forgetWindowsApp(const QString &name);
     Q_INVOKABLE void enableRayeKernel();
     Q_INVOKABLE void disableRayeKernel();
+
+    // the spaces as the page lists them: every folder of `spaces`, named,
+    // sized and drawn from `raye-windows list --json` where it knows them
+    static QVariantList windowsSpacesFrom(const QStringList &spaces, const QByteArray &listJson);
 
     // the parsing, public for the tests
     static int parseSecureBoot(const QByteArray &efivar);
@@ -76,4 +89,6 @@ private:
     QString m_rayeKernel = QStringLiteral("unavailable");
     QString m_enrollCode;
     bool m_kernelBusy = false;
+    QVariantList m_windowsSpaces;
+    QProcess *m_windowsLister = nullptr;
 };

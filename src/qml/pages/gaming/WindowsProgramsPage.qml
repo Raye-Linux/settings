@@ -12,8 +12,12 @@ PageScaffold {
              { text: i18nc("@title settings page", "Windows programs") }]
 
     readonly property var sys: typeof system !== "undefined" ? system : null
-    readonly property var programs: sys ? sys.windowsApps : []
+    // every space, the Store's and the double-clicked ones alike, named
+    readonly property var programs: sys ? sys.windowsSpaces : []
+    // a program the Store put there after this window opened
+    Component.onCompleted: if (sys) sys.loadWindowsSpaces()
     property string removing: ""
+    property string removingName: ""
 
     EmptyState {
         objectName: "noPrograms"
@@ -37,15 +41,19 @@ PageScaffold {
     Repeater {
         model: page.programs
         delegate: ButtonCard {
-            required property string modelData
+            required property var modelData
             Layout.fillWidth: true
             iconName: "org.raye.settings-windows-programs"
             iconFallback: "application-x-ms-dos-executable"
-            title: modelData
-            description: i18nc("@info", "Windows program")
+            iconSource: modelData.iconSource
+            title: modelData.name
+            description: modelData.size >= 0
+                ? i18nc("@info %1 is a size such as 1.2 GB", "Windows program · %1", Qt.locale().formattedDataSize(modelData.size, 1, Locale.DataSizeTraditionalFormat))
+                : i18nc("@info", "Windows program")
             buttonText: i18nc("@action:button", "Remove")
             onButtonClicked: {
-                page.removing = modelData
+                page.removing = modelData.space
+                page.removingName = modelData.name
                 confirm.open()
             }
         }
@@ -71,7 +79,7 @@ PageScaffold {
 
     ContentDialog {
         id: confirm
-        title: i18nc("@title:window %1 is a program", "Remove %1?", page.removing)
+        title: i18nc("@title:window %1 is a program", "Remove %1?", page.removingName)
         text: i18n("This deletes the program and its settings. Files you saved in your own folders stay.")
         primaryText: i18nc("@action:button", "Remove")
         onAccepted: failure.open = !page.sys.forgetWindowsApp(page.removing)

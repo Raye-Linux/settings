@@ -53,6 +53,31 @@ private Q_SLOTS:
     }
 
     // what makes Device security say "Action recommended"
+    // programs the Store put in their own spaces are listed, by name, with their size and icon
+    void windowsSpacesAreListedWithTheirPrograms()
+    {
+        const QByteArray json = R"([
+            {"space": "fl-studio", "key": "k1", "name": "FL Studio", "size": 1000, "icon": "/home/a/icon.png"},
+            {"space": "affinity", "key": "k2", "name": "Affinity Photo", "size": 500},
+            {"space": "affinity", "key": "k3", "name": "Affinity Designer", "size": 250},
+            {"space": "gone", "key": "k4", "name": "Not here", "size": 5}])";
+        const QVariantList rows = SystemInfo::windowsSpacesFrom({QStringLiteral("affinity"), QStringLiteral("fl-studio"), QStringLiteral("plain")}, json);
+        QCOMPARE(rows.size(), 3);
+        const QVariantMap affinity = rows.at(0).toMap();
+        QCOMPARE(affinity.value(QStringLiteral("name")).toString(), QStringLiteral("Affinity Photo, Affinity Designer"));
+        QCOMPARE(affinity.value(QStringLiteral("size")).toLongLong(), 750);
+        QCOMPARE(affinity.value(QStringLiteral("programs")).toInt(), 2);
+        const QVariantMap fl = rows.at(1).toMap();
+        QCOMPARE(fl.value(QStringLiteral("name")).toString(), QStringLiteral("FL Studio"));
+        QCOMPARE(fl.value(QStringLiteral("iconSource")).toUrl(), QUrl::fromLocalFile(QStringLiteral("/home/a/icon.png")));
+        // a space the tool does not know yet is still listed, by its folder name
+        const QVariantMap plain = rows.at(2).toMap();
+        QCOMPARE(plain.value(QStringLiteral("name")).toString(), QStringLiteral("plain"));
+        QCOMPARE(plain.value(QStringLiteral("size")).toLongLong(), -1);
+        // nothing from the tool: every folder is still there
+        QCOMPARE(SystemInfo::windowsSpacesFrom({QStringLiteral("a")}, {}).size(), 1);
+    }
+
     void actionsNeeded()
     {
         QCOMPARE(SystemInfo::actionsNeeded(1, QStringLiteral("ok"), false, 1), QStringList());
