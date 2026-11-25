@@ -4,10 +4,14 @@
 #include "vpnimportrequest.h"
 
 #include <QFile>
+#include <QQmlComponent>
+#include <QQmlEngine>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QUrl>
+
+#include <type_traits>
 
 class TestVpnImport : public QObject
 {
@@ -42,7 +46,7 @@ private Q_SLOTS:
         QFile f(path);
         QVERIFY(f.open(QIODevice::WriteOnly));
         f.close();
-        VpnImportRequest request;
+        VpnImportRequest &request = *VpnImportRequest::instance();
         QSignalSpy changed(&request, &VpnImportRequest::pendingChanged);
         QVERIFY(!request.request(dir.filePath(QStringLiteral("nope.conf"))));
         QCOMPARE(changed.count(), 0);
@@ -51,6 +55,27 @@ private Q_SLOTS:
         QCOMPARE(changed.count(), 1);
         QCOMPARE(request.take(), path);
         QVERIFY(request.take().isEmpty());
+    }
+
+    // The page reads `VpnImportRequest` in QML: it must be the very object
+    // the window filled from --import-vpn. Qt made a second one with the
+    // default constructor, so the Add dialog never opened.
+    void thePageSeesTheRequestOfTheWindow()
+    {
+        static_assert(!std::is_default_constructible_v<VpnImportRequest>);
+        QTemporaryDir dir;
+        const QString path = dir.filePath(QStringLiteral("office.conf"));
+        QFile f(path);
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.close();
+        QVERIFY(VpnImportRequest::instance()->request(path));
+        QQmlEngine engine;
+        QQmlComponent component(&engine);
+        component.setData("import QtQml\nimport org.raye.settings\nQtObject { property string seen: VpnImportRequest.take() }\n", QUrl());
+        QScopedPointer<QObject> object(component.create());
+        QVERIFY2(object, qPrintable(component.errorString()));
+        QCOMPARE(object->property("seen").toString(), path);
+        QVERIFY(VpnImportRequest::instance()->pending().isEmpty());
     }
 };
 

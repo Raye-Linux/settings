@@ -21,8 +21,9 @@ class VpnImportRequest : public QObject
     Q_PROPERTY(QString pending READ pending NOTIFY pendingChanged)
 
 public:
-    explicit VpnImportRequest(QObject *parent = nullptr);
-    // the one shared by the window and the page
+    // the one shared by the window and the page. There is no public
+    // constructor: with one, Qt builds the QML singleton itself, and the
+    // page never saw the file the window was asked to add.
     static VpnImportRequest *instance();
     static VpnImportRequest *create(QQmlEngine *, QJSEngine *);
 
@@ -40,5 +41,6 @@ Q_SIGNALS:
     void pendingChanged();
 
 private:
+    explicit VpnImportRequest(QObject *parent = nullptr);
     QString m_pending;
 };
