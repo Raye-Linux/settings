@@ -11220,3 +11220,23 @@ msgstr ""
 msgctxt "@label password field"
 msgid "Your password"
 msgstr "Votre mot de passe"
+
+msgctxt "@title"
+msgid "Open my Hyprland settings"
+msgstr "Ouvrir mes réglages Hyprland"
+
+msgctxt "@info"
+msgid "Your own file: change shortcuts, gaps, animations and screens. Raye never overwrites it, and you can go back to Raye's settings."
+msgstr "Votre propre fichier : changez raccourcis, écarts, animations et écrans. Raye ne l'écrase jamais, et vous pouvez revenir aux réglages de Raye."
+
+msgctxt "@title"
+msgid "Hyprland guide"
+msgstr "Guide Hyprland"
+
+msgctxt "@info"
+msgid "How to change everything in Hyprland on Raye, with examples to copy, and how to try other people's setups."
+msgstr "Comment tout changer dans Hyprland sur Raye, avec des exemples à copier, et comment essayer les réglages des autres."
+
+msgctxt "@action:button"
+msgid "Read"
+msgstr "Lire"

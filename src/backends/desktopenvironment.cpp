@@ -572,6 +572,17 @@ bool DesktopEnvironment::removeHyprland()
     return true;
 }
 
+QStringList DesktopEnvironment::openHyprlandSettingsCommand()
+{
+    return {QStringLiteral("raye-hyprland-config"), QStringLiteral("open")};
+}
+
+void DesktopEnvironment::openHyprlandSettings()
+{
+    const QStringList command = openHyprlandSettingsCommand();
+    QProcess::startDetached(command.first(), command.mid(1));
+}
+
 void DesktopEnvironment::signOut()
 {
     const QStringList command = signOutCommand(m_current, m_sessionId);

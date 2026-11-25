@@ -354,6 +354,14 @@ private Q_SLOTS:
         QVERIFY(d->plasmaInstalled());
     }
 
+    void myHyprlandSettingsOpenThroughTheConfigTool()
+    {
+        // the button runs raye-hyprland-config open, which makes the file
+        // if it is not there and opens it; the guide opens in the handbook
+        QCOMPARE(DesktopEnvironment::openHyprlandSettingsCommand(),
+                 (QStringList{QStringLiteral("raye-hyprland-config"), QStringLiteral("open")}));
+    }
+
     void signingOutFollowsTheDesktop()
     {
         QCOMPARE(DesktopEnvironment::signOutCommand(QStringLiteral("plasma"), QStringLiteral("2")).first(),
@@ -600,6 +608,9 @@ private Q_SLOTS:
         QVERIFY(hyprland->property("stateText").toString().startsWith(QLatin1String("Not installed")));
         QVERIFY(!named(root, QStringLiteral("switchPanel"))->isVisible());
         QVERIFY(!named(root, QStringLiteral("removeHyprland"))->isVisible());
+        // no Hyprland on this PC: nothing to open or read about
+        QVERIFY(!named(root, QStringLiteral("hyprlandSettings"))->isVisible());
+        QVERIFY(!named(root, QStringLiteral("hyprlandGuide"))->isVisible());
 
         // picking Hyprland only shows, on the page, what a switch does
         QMetaObject::invokeMethod(hyprland, "click");
@@ -720,6 +731,8 @@ private Q_SLOTS:
         QQuickItem *hyprland = named(root, QStringLiteral("hyprlandCard"));
         QVERIFY(named(root, QStringLiteral("removeHyprland"))->isVisible());
         QVERIFY(named(root, QStringLiteral("removeHyprland"))->isEnabled());
+        QVERIFY(named(root, QStringLiteral("hyprlandSettings"))->isVisible());
+        QVERIFY(named(root, QStringLiteral("hyprlandGuide"))->isVisible());
         QMetaObject::invokeMethod(hyprland, "click");
         QTest::qWait(50);
         QCOMPARE(named(root, QStringLiteral("switchNowButton"))->property("text").toString(), QStringLiteral("Switch to Hyprland now"));

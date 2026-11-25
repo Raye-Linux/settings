@@ -129,6 +129,8 @@ public:
     Q_INVOKABLE void leave();
     Q_INVOKABLE bool removeHyprland();
     Q_INVOKABLE void signOut();
+    // the person's own Hyprland settings file, in their editor
+    Q_INVOKABLE void openHyprlandSettings();
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void refreshOpenApps();
 
@@ -138,6 +140,7 @@ public:
     static QString sessionFileOf(const QString &desktop);
     // how this desktop signs out: {program, arguments...}; "dbus:<service>
     // <path> <interface> <method>" for a D-Bus call
+    static QStringList openHyprlandSettingsCommand();
     static QStringList signOutCommand(const QString &desktop, const QString &sessionId);
     // XDG_SESSION_ID, or else the person's graphical session from logind
     // (an app started by systemd, as the switch's restore does, has none)

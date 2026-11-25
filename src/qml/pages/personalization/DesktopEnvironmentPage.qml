@@ -16,6 +16,12 @@ import org.raye.settings
 PageScaffold {
     id: page
 
+    // the handbook chapter on Hyprland, in the user's language
+    readonly property bool french: Qt.locale().name.startsWith("fr")
+    readonly property string guideUrl: french
+        ? "https://github.com/Raye-Linux/handbook/blob/main/fr/12-hyprland.md"
+        : "https://github.com/Raye-Linux/handbook/blob/main/en/12-hyprland.md"
+
     crumbs: [{ text: i18nc("@title settings category", "Personalization"), target: "personalization" },
              { text: i18nc("@title settings page", "Desktop environment") }]
 
@@ -417,6 +423,30 @@ PageScaffold {
     SectionHeader {
         visible: removeCard.visible
         text: i18nc("@title:group", "Related")
+    }
+
+    ButtonCard {
+        objectName: "hyprlandSettings"
+        Layout.fillWidth: true
+        visible: page.desktops.hyprlandInstalled
+        iconName: "document-edit"
+        title: i18nc("@title", "Open my Hyprland settings")
+        description: i18nc("@info", "Your own file: change shortcuts, gaps, animations and screens. Raye never overwrites it, and you can go back to Raye's settings.")
+        searchId: "hyprland-settings"
+        buttonText: i18nc("@action:button", "Open")
+        onButtonClicked: page.desktops.openHyprlandSettings()
+    }
+
+    ButtonCard {
+        objectName: "hyprlandGuide"
+        Layout.fillWidth: true
+        visible: page.desktops.hyprlandInstalled
+        iconName: "help-contents"
+        title: i18nc("@title", "Hyprland guide")
+        description: i18nc("@info", "How to change everything in Hyprland on Raye, with examples to copy, and how to try other people's setups.")
+        searchId: "hyprland-guide"
+        buttonText: i18nc("@action:button", "Read")
+        onButtonClicked: Qt.openUrlExternally(page.guideUrl)
     }
 
     ButtonCard {
