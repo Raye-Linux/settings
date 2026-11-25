@@ -1293,8 +1293,8 @@ msgstr "Noyau Raye"
 msgid "Working…"
 msgstr "En cours…"
 
-msgid "In use. The standard kernel stays installed as a fallback."
-msgstr "En cours d'utilisation. Le noyau standard reste installé en solution de secours."
+msgid "In use. Raye uses its own kernel, signed for Secure Boot."
+msgstr "En cours d'utilisation. Raye utilise son propre noyau, signé pour le démarrage sécurisé."
 
 msgid "Ready. Restart to start using it."
 msgstr "Prêt. Redémarrez pour commencer à l'utiliser."

@@ -137,7 +137,7 @@ PageScaffold {
             readonly property bool encrypted: page.system_ ? page.system_.encrypted : false
             title: i18n("Raye kernel")
             description: page.system_ && page.system_.kernelBusy ? i18n("Working…")
-                       : kernel === "running" ? i18n("In use. The standard kernel stays installed as a fallback.")
+                       : kernel === "running" ? i18n("In use. Raye uses its own kernel, signed for Secure Boot.")
                        : kernel === "enrolled" ? i18n("Ready. Restart to start using it.")
                        : kernel === "pending" ? i18n("Restart to finish. A blue screen asks to enroll the Raye key: press a key, choose Enroll MOK, Continue, Yes, then type the code below.")
                        : kernel === "trial" ? (encrypted
