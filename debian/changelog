@@ -10,6 +10,9 @@ raye-settings (1.0~rc1) resolute; urgency=medium
   * Info Center now opens Raye's About page, and its System Monitor opens
     Task Manager.
   * Updated logo and account picture.
+  * Added a "Wobbly windows" switch to Performance options. It is off by
+    default, turns off with animations and with Best performance, and is
+    grayed out outside KDE Plasma.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
 

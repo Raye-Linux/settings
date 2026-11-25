@@ -157,7 +157,7 @@ PageScaffold {
         ExpanderRow {
             searchId: "taskbar-alignment"
             title: i18n("Taskbar alignment")
-            description: i18nc("@info", "Icons on the left or in the centre, in either desktop style")
+            description: i18nc("@info", "Icons on the left or in the center, in either desktop style")
             enabled: taskbar.layoutAvailable
             ComboBox {
                 objectName: "alignmentChoice"

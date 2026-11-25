@@ -3948,7 +3948,7 @@ msgid "Taskbar alignment"
 msgstr "Alignement de la barre des tâches"
 
 msgctxt "@info"
-msgid "Icons on the left or in the centre, in either desktop style"
+msgid "Icons on the left or in the center, in either desktop style"
 msgstr "Icônes à gauche ou au centre, dans l'un ou l'autre style de bureau"
 
 msgid "Taskbar icon size"
