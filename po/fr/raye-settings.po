@@ -11256,3 +11256,11 @@ msgstr "Lire"
 msgctxt "@info"
 msgid "Available on KDE Plasma. Hyprland has its own settings: see Desktop environment."
 msgstr "Disponible sous KDE Plasma. Hyprland a ses propres réglages : voir Environnement de bureau."
+
+msgctxt "@info"
+msgid "On Hyprland, the taskbar follows the alignment, size, height and auto-hide settings below. Its other options are available on KDE Plasma."
+msgstr "Sous Hyprland, la barre des tâches suit l'alignement, la taille, la hauteur et le masquage automatique ci-dessous. Ses autres options sont disponibles sous KDE Plasma."
+
+msgctxt "@info"
+msgid "Your PC's graphics can't show this effect"
+msgstr "La carte graphique de votre PC ne peut pas afficher cet effet"
