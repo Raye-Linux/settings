@@ -1,3 +1,18 @@
+raye-settings (1.0~rc2) resolute; urgency=medium
+
+  * Double-clicking a WireGuard .conf file opens the Add VPN window with the
+    file already chosen.
+  * Settings > System > Storage opens at once even when a network share or
+    an automatic mount does not answer.
+  * Settings > Personalization > Taskbar on Hyprland shows the options its
+    taskbar follows, without the "can't reach the taskbar" warning.
+  * Wobbly windows is grayed out, with the reason, when your PC's graphics
+    can't show the effect.
+  * The PC picture in About and the Start icon in Personalization show the
+    new Raye logo.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 19:30:00 +0000
+
 raye-settings (1.0~rc1) resolute; urgency=medium
 
   * Gaming > Windows programs lists every Windows space, Store programs
