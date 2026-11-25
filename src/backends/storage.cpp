@@ -81,7 +81,9 @@ Sources Sources::forThisUser()
     return s;
 }
 
-bool isUserVolume(const Volume &volume)
+namespace
+{
+const QSet<QString> &userFileSystems()
 {
     static const QSet<QString> fileSystems{
         QStringLiteral("ext2"),  QStringLiteral("ext3"),     QStringLiteral("ext4"),  QStringLiteral("btrfs"),
@@ -89,9 +91,60 @@ bool isUserVolume(const Volume &volume)
         QStringLiteral("ntfs"),  QStringLiteral("ntfs3"),    QStringLiteral("fuseblk"), QStringLiteral("jfs"),
         QStringLiteral("reiserfs"), QStringLiteral("bcachefs"), QStringLiteral("hfsplus"), QStringLiteral("udf"),
     };
-    if (!fileSystems.contains(volume.fsType) || volume.total <= 0)
+    return fileSystems;
+}
+
+bool isDiskDevice(const QString &device)
+{
+    return device.startsWith(QLatin1String("/dev/")) && !device.startsWith(QLatin1String("/dev/loop"));
+}
+
+// mountinfo writes a space as \040 and so on
+QString unescapeMountField(const QByteArray &field)
+{
+    QByteArray out;
+    for (int i = 0; i < field.size(); ++i) {
+        if (field.at(i) == '\\' && i + 3 < field.size()) {
+            bool ok = false;
+            const int c = field.mid(i + 1, 3).toInt(&ok, 8);
+            if (ok) {
+                out.append(char(c));
+                i += 3;
+                continue;
+            }
+        }
+        out.append(field.at(i));
+    }
+    return QString::fromUtf8(out);
+}
+}
+
+QList<MountLine> diskMounts(const QByteArray &mountinfo)
+{
+    QList<MountLine> out;
+    const QList<QByteArray> lines = mountinfo.split('\n');
+    for (const QByteArray &line : lines) {
+        // id parent major:minor root mount-point options [tags] - type source super-options
+        const QList<QByteArray> f = line.split(' ');
+        const qsizetype dash = f.indexOf("-");
+        if (f.size() < 5 || dash < 5 || f.size() < dash + 3)
+            continue;
+        MountLine m;
+        m.mountPoint = QDir::cleanPath(unescapeMountField(f.at(4)));
+        m.fsType = QString::fromLatin1(f.at(dash + 1));
+        m.device = unescapeMountField(f.at(dash + 2));
+        if (!userFileSystems().contains(m.fsType) || !isDiskDevice(m.device))
+            continue;
+        out.append(m);
+    }
+    return out;
+}
+
+bool isUserVolume(const Volume &volume)
+{
+    if (!userFileSystems().contains(volume.fsType) || volume.total <= 0)
         return false;
-    if (!volume.device.startsWith(QLatin1String("/dev/")) || volume.device.startsWith(QLatin1String("/dev/loop")))
+    if (!isDiskDevice(volume.device))
         return false;
     const QString &m = volume.mountPoint;
     for (const char *hidden : {"/boot", "/efi", "/snap", "/var/snap", "/run", "/proc", "/sys"}) {
@@ -410,15 +463,21 @@ QList<Volume> Storage::currentVolumes() const
 {
     if (m_volumesSet)
         return m_volumes;
+    // QStorageInfo::mountedVolumes() asks every mount for its size, the
+    // network ones and the automount placeholders too: only the disks are
+    // asked here, and they answer at once.
     QList<Volume> volumes;
-    const auto mounted = QStorageInfo::mountedVolumes();
-    for (const QStorageInfo &info : mounted) {
-        if (!info.isValid() || !info.isReady())
+    QFile mountinfo(m_mountInfoPath);
+    const QByteArray text = mountinfo.open(QIODevice::ReadOnly) ? mountinfo.readAll() : QByteArray();
+    const QList<MountLine> mounts = diskMounts(text);
+    for (const MountLine &line : mounts) {
+        const QStorageInfo info(line.mountPoint);
+        if (!info.isValid() || !info.isReady() || info.rootPath() != line.mountPoint)
             continue;
         Volume v;
-        v.mountPoint = info.rootPath();
-        v.device = QString::fromLocal8Bit(info.device());
-        v.fsType = QString::fromLatin1(info.fileSystemType());
+        v.mountPoint = line.mountPoint;
+        v.device = line.device;
+        v.fsType = line.fsType;
         v.label = info.name();
         v.total = info.bytesTotal();
         v.available = info.bytesAvailable();

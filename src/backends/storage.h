@@ -91,6 +91,18 @@ struct Category {
 // The file systems a user keeps files on; the rest (memory, boot and
 // firmware partitions, app images, the live image) are left out.
 bool isUserVolume(const Volume &volume);
+// One line of /proc/self/mountinfo that may be a drive on the page.
+struct MountLine {
+    QString mountPoint;
+    QString device;
+    QString fsType;
+};
+// The disk file systems of mountinfo, read from its text only: an
+// automount placeholder (autofs) and a network share are never in it,
+// so nothing has to ask them anything. Asking an x-systemd.automount
+// share for its size mounts it, and a server that does not answer held
+// the page for the whole mount timeout.
+QList<MountLine> diskMounts(const QByteArray &mountinfo);
 // Volumes grouped by device, the system drive first.
 QList<Disk> groupDisks(const QList<Volume> &volumes);
 // The volume a path lives on: the longest mount point it is under.
@@ -204,6 +216,8 @@ public:
     void setPkexec(const QString &path) { m_pkexec = path; }
     void setSystemctl(const QString &path) { m_systemctl = path; }
     void setSysRoot(const QString &path) { m_sysRoot = path; }
+    // for tests: the mountinfo the drives are read from
+    void setMountInfoPath(const QString &path) { m_mountInfoPath = path; }
     void setCacheFile(const QString &path) { m_cacheFile = path; }
     void setConfigFile(const QString &path);
     // where the timer's drop-in goes (~/.config/systemd/user)
@@ -259,6 +273,7 @@ private:
     QString m_pkexec = QStringLiteral("pkexec");
     QString m_systemctl = QStringLiteral("systemctl");
     QString m_sysRoot = QStringLiteral("/");
+    QString m_mountInfoPath = QStringLiteral("/proc/self/mountinfo");
     QString m_cacheFile;
     QString m_configFile;
 

@@ -115,6 +115,53 @@ private Q_SLOTS:
         QVERIFY(!isUserVolume(volume(QStringLiteral("/empty"), QStringLiteral("/dev/sdd1"), QStringLiteral("ext4"), 0, 0)));
     }
 
+    // Paramètres > Storage stayed a minute without a window when a share
+    // in fstab with x-systemd.automount did not answer: asking its size
+    // mounts it. Only the disks of mountinfo are ever asked.
+    void diskMountsLeaveSharesAndAutomountsAlone()
+    {
+        const QByteArray text =
+            "22 1 259:2 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n"
+            "23 22 259:1 / /boot/efi rw - vfat /dev/nvme0n1p1 rw\n"
+            "40 22 0:44 / /mnt/nas rw,relatime shared:20 - autofs systemd-1 rw,fd=50,pgrp=1,timeout=0,minproto=5,maxproto=5,direct\n"
+            "41 22 0:45 / /mnt/share rw - cifs //192.0.2.1/share rw\n"
+            "42 22 0:46 / /mnt/nfs rw - nfs4 192.0.2.2:/srv rw\n"
+            "43 22 0:47 / /tmp rw - tmpfs tmpfs rw\n"
+            "44 22 8:17 / /media/alex/My\\040Key rw - exfat /dev/sdb1 rw\n"
+            "45 22 7:3 / /snap/core/1 ro - squashfs /dev/loop3 ro\n";
+        const QList<MountLine> mounts = diskMounts(text);
+        QStringList points;
+        for (const MountLine &m : mounts)
+            points.append(m.mountPoint);
+        QCOMPARE(points, (QStringList{QStringLiteral("/"), QStringLiteral("/boot/efi"), QStringLiteral("/media/alex/My Key")}));
+        QCOMPARE(mounts.at(0).device, QStringLiteral("/dev/nvme0n1p2"));
+        QCOMPARE(mounts.at(0).fsType, QStringLiteral("btrfs"));
+        QCOMPARE(mounts.at(2).device, QStringLiteral("/dev/sdb1"));
+        QVERIFY(diskMounts(QByteArray()).isEmpty());
+        QVERIFY(diskMounts("garbage line\n- -\n").isEmpty());
+    }
+
+    // The page reads its drives from mountinfo: a system with only shares
+    // and automounts has no drive to show, and says so at once.
+    void currentVolumesComeFromMountInfo()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString path = dir.filePath(QStringLiteral("mountinfo"));
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("40 22 0:44 / /mnt/nas rw - autofs systemd-1 rw,direct\n"
+                   "41 22 0:45 / /mnt/share rw - cifs //192.0.2.1/share rw\n");
+        file.close();
+        Storage storage;
+        storage.setMountInfoPath(path);
+        QElapsedTimer timer;
+        timer.start();
+        storage.refresh();
+        QVERIFY(timer.elapsed() < 1000);
+        QVERIFY(storage.property("disks").toList().isEmpty());
+    }
+
     void grouping()
     {
         const QList<Volume> volumes{
