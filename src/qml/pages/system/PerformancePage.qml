@@ -95,8 +95,9 @@ PageScaffold {
         Layout.fillWidth: true
         title: i18nc("@label", "Wobbly windows")
         // off the Plasma session KWin's effect does not exist
-        enabled: perf.wobblyAvailable && perf.animations
+        enabled: perf.wobblyAvailable && perf.wobblySupported && perf.animations
         description: !perf.wobblyAvailable ? i18nc("@info", "Available on KDE Plasma")
+                     : !perf.wobblySupported ? i18nc("@info", "Your PC's graphics can't show this effect")
                      : !perf.animations ? i18nc("@info", "Turn on animating controls and elements first")
                      : i18nc("@info", "Windows wobble like jelly when you drag them")
         searchId: "wobbly-windows"

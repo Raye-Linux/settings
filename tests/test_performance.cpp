@@ -235,6 +235,32 @@ private Q_SLOTS:
         QCOMPARE(entry(kwin, plugins, key), QStringLiteral("<unset>"));
     }
 
+    // KWin on the software renderer cannot load the effect: the switch
+    // stays off and cannot be turned on, with a sentence saying why
+    void wobblyNeedsGraphicsThatCanDrawIt()
+    {
+        const QString kwin = user(QStringLiteral("kwinrc"));
+        const QString key = QStringLiteral("wobblywindowsEnabled");
+        PerformanceSettings p;
+        p.setEffect(QStringLiteral("animations"), true);
+        QVERIFY(p.wobblySupported());
+        p.setWobblySupported(false);
+        QVERIFY(!p.wobblySupported());
+        p.setWobblyWindows(true);
+        QVERIFY(!p.wobblyWindows());
+        QCOMPARE(entry(kwin, QStringLiteral("Plugins"), key), QStringLiteral("<unset>"));
+        p.setWobblySupported(true);
+        p.setWobblyWindows(true);
+        QVERIFY(p.wobblyWindows());
+        p.setWobblyWindows(false);
+
+        QFile page(QStringLiteral(SOURCE_DIR "/src/qml/pages/system/PerformancePage.qml"));
+        QVERIFY(page.open(QIODevice::ReadOnly));
+        const QString text = QString::fromUtf8(page.readAll());
+        QVERIFY(text.contains(QLatin1String("perf.wobblyAvailable && perf.wobblySupported && perf.animations")));
+        QVERIFY(text.contains(QLatin1String("Your PC's graphics can't show this effect")));
+    }
+
     void wobblyNeedsPlasma()
     {
         QVERIFY(PerformanceSettings::isPlasmaSession(QStringLiteral("KDE")));

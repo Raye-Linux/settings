@@ -51,6 +51,9 @@ class PerformanceSettings : public QObject
     // wobbly windows: off by default, KDE Plasma only
     Q_PROPERTY(bool wobblyWindows READ wobblyWindows NOTIFY changed)
     Q_PROPERTY(bool wobblyAvailable READ wobblyAvailable CONSTANT)
+    // KWin can draw the effect: without a graphics card it can use (the
+    // software renderer) it says no, and the switch is grayed out
+    Q_PROPERTY(bool wobblySupported READ wobblySupported NOTIFY changed)
 
 public:
     explicit PerformanceSettings(QObject *parent = nullptr);
@@ -73,6 +76,9 @@ public:
 
     bool wobblyWindows() const;
     bool wobblyAvailable() const { return m_wobblyAvailable; }
+    bool wobblySupported() const { return m_wobblySupported; }
+    // KWin's answer (tests; the window asks KWin)
+    void setWobblySupported(bool supported);
     // on or off; the choice becomes Custom. Does nothing off Plasma.
     Q_INVOKABLE void setWobblyWindows(bool on);
     // KWin's effect exists only in the Plasma session
@@ -103,6 +109,7 @@ private:
     void write(const QString &id, bool on);
     void tell();
     void askCompositor();
+    void askWobblySupport();
     static qint64 memoryKiB();
 
     KSharedConfigPtr m_globals;
@@ -110,4 +117,5 @@ private:
     KSharedConfigPtr m_raye;
     bool m_lowEnd = false;
     bool m_wobblyAvailable = true;
+    bool m_wobblySupported = true;
 };

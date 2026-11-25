@@ -70,6 +70,16 @@ PerformanceSettings::PerformanceSettings(QObject *parent)
     m_lowEnd = isLowEnd(QString(), memoryKiB());
     m_wobblyAvailable = isPlasmaSession(qEnvironmentVariable("XDG_CURRENT_DESKTOP"));
     askCompositor();
+    if (m_wobblyAvailable)
+        askWobblySupport();
+}
+
+void PerformanceSettings::setWobblySupported(bool supported)
+{
+    if (m_wobblySupported == supported)
+        return;
+    m_wobblySupported = supported;
+    Q_EMIT changed();
 }
 
 void PerformanceSettings::reload()
@@ -152,12 +162,13 @@ bool PerformanceSettings::isPlasmaSession(const QString &currentDesktop)
 
 bool PerformanceSettings::wobblyWindows() const
 {
-    return m_wobblyAvailable && effect(QStringLiteral("animations")) && m_kwin->group(plugins).readEntry(wobblyKey, false);
+    return m_wobblyAvailable && m_wobblySupported && effect(QStringLiteral("animations"))
+        && m_kwin->group(plugins).readEntry(wobblyKey, false);
 }
 
 void PerformanceSettings::setWobblyWindows(bool on)
 {
-    if (!m_wobblyAvailable || wobblyWindows() == on)
+    if (!m_wobblyAvailable || (on && !m_wobblySupported) || wobblyWindows() == on)
         return;
     // with every animation off it would stay still, so the switch waits for them
     if (on && !effect(QStringLiteral("animations")))
@@ -283,6 +294,25 @@ void PerformanceSettings::askCompositor()
         w->deleteLater();
         if (!reply.isError())
             setLowEnd(isLowEnd(reply.value(), memoryKiB()));
+    });
+}
+
+// KWin says whether this PC's graphics can draw the effect
+void PerformanceSettings::askWobblySupport()
+{
+    QDBusConnection bus = QDBusConnection::sessionBus();
+    if (!bus.isConnected())
+        return;
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"),
+                                                       QStringLiteral("org.kde.kwin.Effects"), QStringLiteral("isEffectSupported"));
+    call << QStringLiteral("wobblywindows");
+    auto *watcher = new QDBusPendingCallWatcher(bus.asyncCall(call, 3000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *w) {
+        QDBusPendingReply<bool> reply = *w;
+        w->deleteLater();
+        // no KWin to ask: keep the switch as it is
+        if (!reply.isError())
+            setWobblySupported(reply.value());
     });
 }
 
