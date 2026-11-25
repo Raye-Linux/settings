@@ -1350,6 +1350,17 @@
                     "summary_fr": "Suspendre, heures de redémarrage, noyau",
                     "type": "qml",
                     "component": "pages/update/UpdateAdvancedPage.qml"
+                },
+                {
+                    "id": "update/insider",
+                    "icon": "org.raye.settings-update",
+                    "icon_fallback": "system-software-update",
+                    "name": "Raye Insider",
+                    "name_fr": "Raye Insider",
+                    "summary": "Get new features early: Public Beta, Beta, Dev",
+                    "summary_fr": "Les nouveautés en avance : bêta publique, bêta, dev",
+                    "type": "qml",
+                    "component": "pages/update/InsiderPage.qml"
                 }
             ]
         }

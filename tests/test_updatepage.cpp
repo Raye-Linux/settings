@@ -383,6 +383,25 @@ private Q_SLOTS:
         QVERIFY(!call(QStringLiteral("validActiveHours"), QStringLiteral("0, 19")).toBool());
         QVERIFY(!call(QStringLiteral("validActiveHours"), QStringLiteral("9, 9")).toBool());
     }
+
+    void insiderChannelsFollowTheAccount()
+    {
+        auto allowed = [this](const char *args) { return call(QStringLiteral("insiderAllowed"), QString::fromLatin1(args)).toBool(); };
+        auto lock = [this](const char *args) { return call(QStringLiteral("insiderLock"), QString::fromLatin1(args)).toString(); };
+        QVERIFY(allowed("'stable', false, []"));
+        QVERIFY(allowed("'public-beta', false, undefined"));
+        QVERIFY(!allowed("'beta', false, ['beta-tester']"));       // signed out: no account to vouch
+        QVERIFY(!allowed("'beta', true, []"));
+        QVERIFY(!allowed("'beta', true, undefined"));
+        QVERIFY(allowed("'beta', true, ['og-tester', 'beta-tester']"));
+        QVERIFY(!allowed("'dev', true, ['beta-tester']"));
+        QVERIFY(allowed("'dev', true, ['developer']"));
+        QVERIFY(allowed("'beta', true, ['developer']"));
+        QVERIFY(!allowed("'nightly', true, ['developer']"));
+        QCOMPARE(lock("'public-beta', false, []"), QString());
+        QCOMPARE(lock("'beta', false, []"), QStringLiteral("sign-in"));
+        QCOMPARE(lock("'dev', true, ['beta-tester']"), QStringLiteral("apply"));
+    }
 };
 
 QTEST_GUILESS_MAIN(TestUpdatePage)

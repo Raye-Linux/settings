@@ -8,6 +8,7 @@
 #include <QDateTime>
 #include <QFile>
 #include <QFileInfo>
+#include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -60,6 +61,7 @@ UpdateStatus::UpdateStatus(const QString &path, QObject *parent)
 {
     // the file is replaced on every write, so watch the folder too
     watchStateFolder();
+    reloadChannel();
     if (QFile::exists(path))
         m_watcher.addPath(path);
     m_watcher.addPath(QFileInfo(m_rebootRequiredPath).absolutePath());
@@ -124,6 +126,7 @@ void UpdateStatus::checkRebootRequired()
 
 void UpdateStatus::reload()
 {
+    reloadChannel();   // a check follows every change of channel
     QFile f(m_path);
     if (f.open(QIODevice::ReadOnly)) {
         const QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
@@ -455,4 +458,66 @@ void UpdateStatus::setActiveHours(int start, int end)
 void UpdateStatus::setAutoRestart(bool on)
 {
     runTool({QStringLiteral("auto-restart"), on ? QStringLiteral("on") : QStringLiteral("off")});
+}
+
+// Raye Insider (raye-update docs/insider.md): no file is Stable; the file
+// raye-update writes names one suite, and that suite is the channel.
+QString UpdateStatus::channelOfSource(const QByteArray &text)
+{
+    static const QHash<QString, QString> suites = {
+        {QStringLiteral("resolute-public-beta"), QStringLiteral("public-beta")},
+        {QStringLiteral("resolute-beta"), QStringLiteral("beta")},
+        {QStringLiteral("resolute-dev"), QStringLiteral("dev")},
+    };
+    for (const QByteArray &raw : text.split('\n')) {
+        const QString line = QString::fromUtf8(raw).trimmed();
+        if (line.startsWith(QLatin1Char('#')))
+            continue;
+        if (line.section(QLatin1Char(':'), 0, 0).trimmed().compare(QLatin1String("Suites"), Qt::CaseInsensitive) == 0)
+            return suites.value(line.section(QLatin1Char(':'), 1).trimmed(), QStringLiteral("unknown"));
+    }
+    return QStringLiteral("unknown");
+}
+
+void UpdateStatus::reloadChannel()
+{
+    QFile f(m_insiderPath);
+    const QString channel = f.open(QIODevice::ReadOnly) ? channelOfSource(f.readAll()) : QStringLiteral("stable");
+    if (channel != m_channel) {
+        m_channel = channel;
+        Q_EMIT channelChanged();
+    }
+}
+
+void UpdateStatus::setChannel(const QString &channel)
+{
+    static const QStringList known = {QStringLiteral("stable"), QStringLiteral("public-beta"),
+                                      QStringLiteral("beta"), QStringLiteral("dev")};
+    if (!known.contains(channel) || m_channelBusy || channel == m_channel)
+        return;
+    m_channelBusy = true;
+    Q_EMIT channelChanged();
+    auto *p = new QProcess(this);
+    p->setProgram(m_toolPath);
+    p->setArguments({QStringLiteral("channel"), QStringLiteral("set"), channel});
+    p->setProcessChannelMode(QProcess::ForwardedChannels);
+    auto done = [this, p](const QString &failure) {
+        p->deleteLater();
+        m_channelBusy = false;
+        reloadChannel();
+        Q_EMIT channelChanged();
+        if (!failure.isEmpty())
+            Q_EMIT channelFailed(failure);
+    };
+    connect(p, &QProcess::finished, this, [done](int code, QProcess::ExitStatus status) {
+        // pkexec: 126 the password was not given, 127 not allowed
+        done(status != QProcess::NormalExit ? QStringLiteral("failed")
+             : (code == 126 || code == 127) ? QStringLiteral("cancelled")
+             : code != 0 ? QStringLiteral("failed") : QString());
+    });
+    connect(p, &QProcess::errorOccurred, this, [done](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart)
+            done(QStringLiteral("failed"));
+    });
+    p->start();
 }
