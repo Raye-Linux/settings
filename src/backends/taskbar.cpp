@@ -97,6 +97,7 @@ TaskbarSettings::TaskbarSettings(QObject *parent)
     : TaskbarSettings(runInShell, describeApplet, parent)
 {
     m_syncProgram = QStringLiteral("/usr/libexec/raye-taskbar-sync");
+    m_hyprland = qEnvironmentVariableIsSet("HYPRLAND_INSTANCE_SIGNATURE");
     countScreens();
     if (auto *app = qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
         connect(app, &QGuiApplication::screenAdded, this, &TaskbarSettings::countScreens);
@@ -206,28 +207,33 @@ void TaskbarSettings::setTaskView(bool on)
     queue([on, url](const State &s) { return taskViewOps(s, on, url); });
 }
 
-bool TaskbarSettings::alignmentFixed() const
+// Raye's own taskbar (on Plasma, or the Hyprland shell) is set through
+// rayeshellrc; a stock Plasma panel through the panel itself
+bool TaskbarSettings::layoutAvailable() const
 {
-    return rayeTasks() && ShellLook::isWindows10(m_shellrc);
+    return m_hyprland || available();
 }
 
 QString TaskbarSettings::alignment() const
 {
-    if (alignmentFixed())
-        return QStringLiteral("left");
-    if (rayeTasks())
+    if (rayeTasks() || m_hyprland) {
+        const QString own = shellValue("AlignIcons", QStringLiteral("auto"));
+        if (own == QLatin1String("center") || own == QLatin1String("left"))
+            return own;
+        if (ShellLook::isWindows10(m_shellrc))
+            return QStringLiteral("left");
         return shellAlignment(shellValue("Alignment", QStringLiteral("center")));
+    }
     const Panel *p = mainPanel(m_state);
     return p ? TaskbarLogic::alignment(*p) : QStringLiteral("center");
 }
 
 void TaskbarSettings::setAlignment(const QString &mode)
 {
-    if (alignmentFixed())
-        return;
-    if (rayeTasks()) {
+    if (rayeTasks() || m_hyprland) {
+        // the choice holds whatever the look: it has its own key
         if (shellAlignment(mode) == mode && mode != alignment())
-            writeShell("Alignment", mode);
+            writeShell("AlignIcons", mode);
         return;
     }
     queue([mode](const State &s) { return alignmentOps(s, mode); });
@@ -235,13 +241,47 @@ void TaskbarSettings::setAlignment(const QString &mode)
 
 bool TaskbarSettings::autoHide() const
 {
+    if (m_hyprland)
+        return shellBool("AutoHide", false);
     const Panel *p = mainPanel(m_state);
     return p && TaskbarLogic::autoHide(*p);
 }
 
 void TaskbarSettings::setAutoHide(bool on)
 {
+    if (m_hyprland) {
+        if (on != autoHide())
+            writeShell("AutoHide", on);
+        return;
+    }
     queue([on](const State &s) { return autoHideOps(s, on); });
+}
+
+int TaskbarSettings::iconSize() const
+{
+    return qBound(16, m_shellrc->group(taskbarGroup).readEntry("IconSize", 24), 40);
+}
+
+void TaskbarSettings::setIconSize(int pixels)
+{
+    pixels = qBound(16, pixels, 40);
+    if (pixels != iconSize())
+        writeShell("IconSize", pixels);
+}
+
+int TaskbarSettings::barHeight() const
+{
+    return qBound(40, m_shellrc->group(taskbarGroup).readEntry("BarHeight", 48), 72);
+}
+
+void TaskbarSettings::setBarHeight(int pixels)
+{
+    pixels = qBound(40, pixels, 72);
+    if (pixels != barHeight())
+        writeShell("BarHeight", pixels);
+    // on Plasma the panel is the bar: it takes the same thickness
+    if (!m_hyprland && available())
+        queue([pixels](const State &s) { return heightOps(s, pixels); });
 }
 
 bool TaskbarSettings::showDesktopCorner() const

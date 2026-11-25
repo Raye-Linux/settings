@@ -520,7 +520,7 @@ private Q_SLOTS:
         const KConfigGroup g = KConfig(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig).group(QStringLiteral("Taskbar"));
         QCOMPARE(g.readEntry("Search"), QStringLiteral("iconlabel"));
         QCOMPARE(g.readEntry("TaskView"), QStringLiteral("false"));
-        QCOMPARE(g.readEntry("Alignment"), QStringLiteral("left"));
+        QCOMPARE(g.readEntry("AlignIcons"), QStringLiteral("left"));
         QCOMPARE(g.readEntry("Combine"), QStringLiteral("never"));
         QCOMPARE(g.readEntry("Badges"), QStringLiteral("false"));
         QCOMPARE(g.readEntry("Flashing"), QStringLiteral("false"));
@@ -567,6 +567,57 @@ private Q_SLOTS:
         KConfig(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig).group(QStringLiteral("Taskbar")).writeEntry("SmallButtons", "whenfull");
         taskbar.reload();
         QCOMPARE(taskbar.smallButtons(), QStringLiteral("full"));
+    }
+
+    // icon size and bar height: rayeshellrc keys the applets follow, kept in
+    // range; on Plasma the panel takes the same thickness
+    void iconSizeAndBarHeight()
+    {
+        FakeShell shell;
+        shell.store = R"({"panels": [{"id": 3, "screen": 0, "location": "bottom", "hiding": "none", "height": 44, "widgets": [
+            {"id": 5, "plugin": "org.raye.start", "general": {}, "root": {}},
+            {"id": 6, "plugin": "org.raye.taskbar", "general": {}, "root": {}},
+            {"id": 20, "plugin": "org.raye.clock", "general": {}, "root": {}}]}]})";
+        TaskbarSettings taskbar(shell.shell(), describe);
+        QCOMPARE(taskbar.iconSize(), 24);
+        QCOMPARE(taskbar.barHeight(), 48);
+        taskbar.setIconSize(32);
+        taskbar.setIconSize(500);
+        QCOMPARE(taskbar.iconSize(), 40);
+        taskbar.setBarHeight(56);
+        QCOMPARE(taskbar.barHeight(), 56);
+        KConfig rc(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+        const KConfigGroup g = rc.group(QStringLiteral("Taskbar"));
+        QCOMPARE(g.readEntry("IconSize"), QStringLiteral("40"));
+        QCOMPARE(g.readEntry("BarHeight"), QStringLiteral("56"));
+        QTRY_COMPARE(shell.panel(3).height, 56);
+        taskbar.setBarHeight(3);
+        QCOMPARE(taskbar.barHeight(), 40);
+        QTRY_COMPARE(shell.panel(3).height, 40);
+    }
+
+    // on Hyprland there is no Plasma panel: the same choices go to
+    // rayeshellrc alone, auto-hide included
+    void hyprlandWritesTheShellKeys()
+    {
+        FakeShell shell;
+        shell.reachable = false;
+        TaskbarSettings taskbar(shell.shell(), describe);
+        taskbar.setHyprland(true);
+        QVERIFY(!taskbar.available());
+        QVERIFY(taskbar.layoutAvailable());
+        taskbar.setAlignment(QStringLiteral("left"));
+        taskbar.setAutoHide(true);
+        taskbar.setBarHeight(60);
+        taskbar.setIconSize(28);
+        QCOMPARE(taskbar.alignment(), QStringLiteral("left"));
+        QVERIFY(taskbar.autoHide());
+        KConfig rc(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+        const KConfigGroup g = rc.group(QStringLiteral("Taskbar"));
+        QCOMPARE(g.readEntry("AlignIcons"), QStringLiteral("left"));
+        QCOMPARE(g.readEntry("AutoHide"), QStringLiteral("true"));
+        QCOMPARE(g.readEntry("BarHeight"), QStringLiteral("60"));
+        QCOMPARE(g.readEntry("IconSize"), QStringLiteral("28"));
     }
 
     // the stock taskbar keeps its panel changes and leaves rayeshellrc alone

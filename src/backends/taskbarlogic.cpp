@@ -159,6 +159,7 @@ State parseState(const QByteArray &json)
         panel.screen = p.value(QStringLiteral("screen")).toInt(0);
         panel.hiding = p.value(QStringLiteral("hiding")).toString();
         panel.location = p.value(QStringLiteral("location")).toString();
+        panel.height = p.value(QStringLiteral("height")).toInt(0);
         panel.secondary = p.value(QStringLiteral("role")).toString() == QLatin1String("secondary");
         for (const QJsonValue &wv : p.value(QStringLiteral("widgets")).toArray()) {
             const QJsonObject o = wv.toObject();
@@ -380,6 +381,19 @@ QJsonArray autoHideOps(const State &state, bool on)
     return ops;
 }
 
+QJsonArray heightOps(const State &state, int pixels)
+{
+    QJsonArray ops;
+    for (const Panel &panel : ownPanels(state)) {
+        if (panel.height == pixels)
+            continue;
+        ops.append(QJsonObject{{QStringLiteral("op"), QStringLiteral("height")},
+                               {QStringLiteral("panel"), panel.id},
+                               {QStringLiteral("value"), pixels}});
+    }
+    return ops;
+}
+
 QJsonArray showDesktopCornerOps(const State &state, bool on)
 {
     QJsonArray ops;
@@ -502,7 +516,7 @@ function rayeState() {
         p.currentConfigGroup = ["General"];
         var order = p.readConfig("AppletOrder", "");
         p.currentConfigGroup = [];
-        var panel = { id: p.id, screen: p.screen, hiding: p.hiding, location: p.location, role: String(role),
+        var panel = { id: p.id, screen: p.screen, hiding: p.hiding, location: p.location, height: p.height, role: String(role),
                       order: String(order), widgets: [] };
         var ws = p.widgets();
         for (var j = 0; j < ws.length; ++j) {
@@ -593,6 +607,10 @@ for (var i = 0; i < ops.length; ++i) {
         var hp = rayePanel(op.panel);
         if (hp)
             hp.hiding = op.value;
+    } else if (op.op == "height") {
+        var sp = rayePanel(op.panel);
+        if (sp)
+            sp.height = op.value;
     }
 }
 )js")

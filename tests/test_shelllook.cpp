@@ -256,25 +256,29 @@ private Q_SLOTS:
         QVERIFY(names.contains("Look"));
     }
 
-    // Windows 10 has no centred taskbar: the alignment key keeps the
-    // Windows 11 choice, the page shows left and does not change it
+    // The alignment is its own choice: with no choice the look decides
+    // (centre for Windows 11, left for Windows 10), and a choice holds for
+    // either look
     void taskbarAlignmentFollowsTheLook()
     {
         TaskbarSettings taskbar(rayeShell(), describe);
         QVERIFY(taskbar.available());
         QCOMPARE(taskbar.alignment(), QStringLiteral("center"));
-        QVERIFY(!taskbar.alignmentFixed());
 
         writeLook(QStringLiteral("windows10"));
-        QVERIFY(taskbar.alignmentFixed());
         QCOMPARE(taskbar.alignment(), QStringLiteral("left"));
-        taskbar.setAlignment(QStringLiteral("left"));
+        // centre under the Windows 10 look: written, and kept
         taskbar.setAlignment(QStringLiteral("center"));
+        QCOMPARE(written("Taskbar", "AlignIcons"), QStringLiteral("center"));
+        QCOMPARE(taskbar.alignment(), QStringLiteral("center"));
         QCOMPARE(written("Taskbar", "Alignment"), QStringLiteral("<absent>"));
 
         writeLook(QStringLiteral("windows11"));
-        QVERIFY(!taskbar.alignmentFixed());
         QCOMPARE(taskbar.alignment(), QStringLiteral("center"));
+        taskbar.setAlignment(QStringLiteral("left"));
+        QCOMPARE(taskbar.alignment(), QStringLiteral("left"));
+        writeLook(QStringLiteral("windows10"));
+        QCOMPARE(taskbar.alignment(), QStringLiteral("left"));
     }
 
     // the stock panel does not read the look, its alignment stays free
@@ -296,7 +300,6 @@ private Q_SLOTS:
             describe);
         QVERIFY(taskbar.available());
         QVERIFY(!taskbar.rayeTasks());
-        QVERIFY(!taskbar.alignmentFixed());
     }
 
     void personalizationPage()
@@ -353,20 +356,18 @@ private Q_SLOTS:
             QQuickItem *row = withProperty(view->rootObject(), "searchId", QStringLiteral("taskbar-alignment"));
             QVERIFY(row);
             QVERIFY(row->isEnabled());
-            QCOMPARE(row->property("description").toString(), QString());
 
+            // the row stays usable in the Windows 10 look, showing left
             writeLook(QStringLiteral("windows10"));
             taskbar->reload();
-            QTRY_VERIFY(!row->isEnabled());
-            QCOMPARE(row->property("description").toString(), QStringLiteral("Always on the left in the Windows 10 style"));
+            QVERIFY(row->isEnabled());
             QQuickItem *combo = withProperty(row, "objectName", QStringLiteral("alignmentChoice"));
             QVERIFY(combo);
-            QCOMPARE(combo->property("currentIndex").toInt(), 1);
+            QTRY_COMPARE(combo->property("currentIndex").toInt(), 1);
 
             writeLook(QStringLiteral("windows11"));
             taskbar->reload();
-            QTRY_VERIFY(row->isEnabled());
-            QCOMPARE(combo->property("currentIndex").toInt(), 0);
+            QTRY_COMPARE(combo->property("currentIndex").toInt(), 0);
         }
         qInstallMessageHandler(previous);
         QVERIFY2(qmlWarnings.isEmpty(), qPrintable(qmlWarnings.join(QLatin1Char('\n'))));
