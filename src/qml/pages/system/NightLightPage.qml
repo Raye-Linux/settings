@@ -14,6 +14,8 @@ PageScaffold {
              { text: i18nc("@title settings page", "Night light") }]
 
     NightLightSettings { id: night }
+    PlasmaOnlyNote {}
+
 
     // every quarter of an hour, for the "Turn on" and "Turn off" lists
     readonly property var times: {
@@ -27,6 +29,7 @@ PageScaffold {
     }
 
     ButtonCard {
+        enabled: !Router.onHyprland
         searchId: "night-light-now"
         title: night.enabled ? i18n("Night light is on") : i18n("Night light is off")
         description: night.enabled && night.scheduled
@@ -41,6 +44,7 @@ PageScaffold {
     }
 
     SliderCard {
+        enabled: !Router.onHyprland
         id: strength
         searchId: "strength"
         title: i18nc("@label how warm night light makes the screen", "Strength")
@@ -58,6 +62,7 @@ PageScaffold {
     }
 
     ToggleCard {
+        enabled: !Router.onHyprland
         searchId: "schedule"
         title: i18n("Schedule night light")
         iconName: "chronometer"
@@ -66,6 +71,7 @@ PageScaffold {
     }
 
     ComboCard {
+        enabled: !Router.onHyprland
         searchId: "schedule-kind"
         visible: night.scheduled
         title: i18n("When")
@@ -78,6 +84,7 @@ PageScaffold {
         onActivated: (index) => night.schedule = currentValue
     }
     ComboCard {
+        enabled: !Router.onHyprland
         searchId: "turn-on"
         visible: night.scheduled && night.schedule === "times"
         title: i18nc("@label a time", "Turn on")
@@ -89,6 +96,7 @@ PageScaffold {
         onActivated: (index) => night.turnOn = currentValue
     }
     ComboCard {
+        enabled: !Router.onHyprland
         searchId: "turn-off"
         visible: night.scheduled && night.schedule === "times"
         title: i18nc("@label a time", "Turn off")

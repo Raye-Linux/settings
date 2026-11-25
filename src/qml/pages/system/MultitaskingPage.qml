@@ -12,6 +12,8 @@ PageScaffold {
              { text: i18nc("@title settings page", "Multitasking") }]
 
     MultitaskingSettings { id: settings }
+    PlasmaOnlyNote {}
+
 
     // a search result on a row inside a closed expander opens it first
     Connections {
@@ -25,6 +27,7 @@ PageScaffold {
     }
 
     Expander {
+        enabled: !Router.onHyprland
         id: snap
         iconName: "org.raye.settings-multitasking"
         iconFallback: "preferences-system-windows-effect-presentwindows"
@@ -85,6 +88,7 @@ PageScaffold {
     }
 
     Expander {
+        enabled: !Router.onHyprland
         id: desktops
         iconName: "org.raye.settings-multitasking"
         iconFallback: "preferences-desktop-virtual"
@@ -126,6 +130,7 @@ PageScaffold {
     }
 
     ComboCard {
+        enabled: !Router.onHyprland
         iconName: "org.raye.settings-multitasking"
         iconFallback: "preferences-system-windows-effect-presentwindows"
         title: i18n("Alt+Tab")

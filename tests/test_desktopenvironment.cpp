@@ -11,6 +11,7 @@
 // test's own, the helper is a small script that writes down its calls and
 // packages "install" by dropping a session file there.
 #include "desktopenvironment.h"
+#include "router.h"
 #include "wallethandoff.h"
 
 #include <KConfig>
@@ -360,6 +361,28 @@ private Q_SLOTS:
         // if it is not there and opens it; the guide opens in the handbook
         QCOMPARE(DesktopEnvironment::openHyprlandSettingsCommand(),
                  (QStringList{QStringLiteral("raye-hyprland-config"), QStringLiteral("open")}));
+    }
+
+    void pagesThatOnlyDriveKWinKnowTheyAreOnHyprland()
+    {
+        // Night light and Multitasking write KWin's settings; on Hyprland
+        // they say "Available on KDE Plasma" and turn their controls off
+        qunsetenv("HYPRLAND_INSTANCE_SIGNATURE");
+        qputenv("XDG_CURRENT_DESKTOP", "KDE");
+        QVERIFY(!Router::isHyprlandSession());
+        qputenv("XDG_CURRENT_DESKTOP", "Hyprland");
+        QVERIFY(Router::isHyprlandSession());
+        qputenv("XDG_CURRENT_DESKTOP", "KDE");
+        qputenv("HYPRLAND_INSTANCE_SIGNATURE", "x");
+        QVERIFY(Router::isHyprlandSession());
+        qunsetenv("HYPRLAND_INSTANCE_SIGNATURE");
+        for (const char *page : {"NightLightPage", "MultitaskingPage"}) {
+            QFile file(QStringLiteral(SOURCE_DIR "/src/qml/pages/system/%1.qml").arg(QLatin1String(page)));
+            QVERIFY(file.open(QIODevice::ReadOnly));
+            const QString text = QString::fromUtf8(file.readAll());
+            QVERIFY2(text.contains(QLatin1String("PlasmaOnlyNote")), page);
+            QVERIFY2(text.contains(QLatin1String("enabled: !Router.onHyprland")), page);
+        }
     }
 
     void signingOutFollowsTheDesktop()

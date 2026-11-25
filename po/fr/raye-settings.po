@@ -11240,3 +11240,7 @@ msgstr "Comment tout changer dans Hyprland sur Raye, avec des exemples à copier
 msgctxt "@action:button"
 msgid "Read"
 msgstr "Lire"
+
+msgctxt "@info"
+msgid "Available on KDE Plasma. Hyprland has its own settings: see Desktop environment."
+msgstr "Disponible sous KDE Plasma. Hyprland a ses propres réglages : voir Environnement de bureau."

@@ -56,6 +56,8 @@ class Router : public QObject
     // the category the route belongs to, empty on the launch screen
     Q_PROPERTY(QString categoryId READ categoryId NOTIFY routeChanged)
     Q_PROPERTY(bool atHome READ atHome NOTIFY routeChanged)
+    // true in a Hyprland session: pages that only drive KWin say so and stop
+    Q_PROPERTY(bool onHyprland READ onHyprland CONSTANT)
     Q_PROPERTY(bool canGoBack READ canGoBack NOTIFY routeChanged)
     Q_PROPERTY(bool canGoForward READ canGoForward NOTIFY routeChanged)
 
@@ -78,6 +80,12 @@ public:
     QString route() const { return m_route; }
     QString anchor() const { return m_anchor; }
     QString categoryId() const;
+    bool onHyprland() const { return isHyprlandSession(); }
+    static bool isHyprlandSession()
+    {
+        return qEnvironmentVariable("XDG_CURRENT_DESKTOP").contains(QLatin1String("Hyprland"), Qt::CaseInsensitive)
+            || qEnvironmentVariableIsSet("HYPRLAND_INSTANCE_SIGNATURE");
+    }
     bool atHome() const { return m_route == QLatin1String("home"); }
     bool canGoBack() const { return m_position > 0; }
     bool canGoForward() const { return m_position + 1 < m_history.size(); }
