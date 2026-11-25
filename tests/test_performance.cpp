@@ -201,6 +201,48 @@ private Q_SLOTS:
     }
 
     // the window border's own value for "no shadow" reads as off too
+    void wobblyWindows()
+    {
+        const QString kwin = user(QStringLiteral("kwinrc"));
+        const QString plugins = QStringLiteral("Plugins");
+        const QString key = QStringLiteral("wobblywindowsEnabled");
+        PerformanceSettings p;
+        // off until asked for, and not part of "best appearance"
+        QVERIFY(p.wobblyAvailable());
+        QVERIFY(!p.wobblyWindows());
+        p.setMode(QStringLiteral("appearance"));
+        QVERIFY(!p.wobblyWindows());
+        QCOMPARE(entry(kwin, plugins, key), QStringLiteral("<unset>"));
+
+        p.setWobblyWindows(true);
+        QVERIFY(p.wobblyWindows());
+        QCOMPARE(entry(kwin, plugins, key), QStringLiteral("true"));
+        QCOMPARE(p.mode(), QStringLiteral("custom"));
+
+        // animations off cuts it, and it cannot be turned on meanwhile
+        p.setEffect(QStringLiteral("animations"), false);
+        QVERIFY(!p.wobblyWindows());
+        QCOMPARE(entry(kwin, plugins, key), QStringLiteral("<unset>"));
+        p.setWobblyWindows(true);
+        QCOMPARE(entry(kwin, plugins, key), QStringLiteral("<unset>"));
+
+        // "best performance" cuts it too
+        p.setEffect(QStringLiteral("animations"), true);
+        p.setWobblyWindows(true);
+        QVERIFY(p.wobblyWindows());
+        p.setMode(QStringLiteral("performance"));
+        QVERIFY(!p.wobblyWindows());
+        QCOMPARE(entry(kwin, plugins, key), QStringLiteral("<unset>"));
+    }
+
+    void wobblyNeedsPlasma()
+    {
+        QVERIFY(PerformanceSettings::isPlasmaSession(QStringLiteral("KDE")));
+        QVERIFY(PerformanceSettings::isPlasmaSession(QString()));
+        QVERIFY(!PerformanceSettings::isPlasmaSession(QStringLiteral("Hyprland")));
+        QVERIFY(!PerformanceSettings::isPlasmaSession(QStringLiteral("Raye:Hyprland")));
+    }
+
     void shadowsFromBorderSettings()
     {
         writeFile(user(QStringLiteral("rayerc")), "[Common]\nShadowSize=0\n");
@@ -324,7 +366,7 @@ private Q_SLOTS:
                 indexed << id.section(QLatin1Char('#'), 1);
             }
         }
-        QCOMPARE(indexed.size(), PerformanceSettings::effectIds.size() + 1);
+        QCOMPARE(indexed.size(), PerformanceSettings::effectIds.size() + 2);
         // the list shows the choice in the files, not its first line
         PerformanceSettings().setMode(QStringLiteral("performance"));
 

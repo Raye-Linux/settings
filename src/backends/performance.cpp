@@ -12,6 +12,18 @@
 namespace {
 
 const QString plugins = QStringLiteral("Plugins");
+const QString wobblyKey = QStringLiteral("wobblywindowsEnabled");
+
+// unlike the others this effect is off in KWin until asked for
+void writeWobbly(const KSharedConfigPtr &kwin, bool on)
+{
+    KConfigGroup g = kwin->group(plugins);
+    if (on)
+        g.writeEntry(wobblyKey, true, KConfig::Notify);
+    else
+        g.deleteEntry(wobblyKey, KConfig::Notify);
+    kwin->sync();
+}
 
 // the window manager effects behind each switch
 QStringList kwinEffects(const QString &id)
@@ -56,6 +68,7 @@ PerformanceSettings::PerformanceSettings(QObject *parent)
     , m_raye(KSharedConfig::openConfig(QStringLiteral("rayerc")))
 {
     m_lowEnd = isLowEnd(QString(), memoryKiB());
+    m_wobblyAvailable = isPlasmaSession(qEnvironmentVariable("XDG_CURRENT_DESKTOP"));
     askCompositor();
 }
 
@@ -104,6 +117,9 @@ void PerformanceSettings::write(const QString &id, bool on)
         KConfigGroup g = m_globals->group(QStringLiteral("KDE"));
         g.writeEntry("AnimationDurationFactor", on ? 1.0 : 0.0, KConfig::Notify);
         m_globals->sync();
+        // with no animations nothing may wobble
+        if (!on)
+            writeWobbly(m_kwin, false);
     } else if (id == QLatin1String("transparency")) {
         writeTransparency(on);
     } else if (id == QLatin1String("shadows")) {
@@ -129,6 +145,31 @@ void PerformanceSettings::writeTransparency(bool on)
     writePlugins(KSharedConfig::openConfig(QStringLiteral("kwinrc")), kwinEffects(QStringLiteral("transparency")), on);
 }
 
+bool PerformanceSettings::isPlasmaSession(const QString &currentDesktop)
+{
+    return !currentDesktop.split(QLatin1Char(':')).contains(QLatin1String("Hyprland"), Qt::CaseInsensitive);
+}
+
+bool PerformanceSettings::wobblyWindows() const
+{
+    return m_wobblyAvailable && effect(QStringLiteral("animations")) && m_kwin->group(plugins).readEntry(wobblyKey, false);
+}
+
+void PerformanceSettings::setWobblyWindows(bool on)
+{
+    if (!m_wobblyAvailable || wobblyWindows() == on)
+        return;
+    // with every animation off it would stay still, so the switch waits for them
+    if (on && !effect(QStringLiteral("animations")))
+        return;
+    writeWobbly(m_kwin, on);
+    KConfigGroup g = m_globals->group(QStringLiteral("Raye"));
+    g.writeEntry("VisualEffectsMode", QStringLiteral("custom"), KConfig::Notify);
+    m_globals->sync();
+    tell();
+    Q_EMIT changed();
+}
+
 void PerformanceSettings::setEffect(const QString &id, bool on)
 {
     if (!effectIds.contains(id) || effect(id) == on)
@@ -149,6 +190,9 @@ void PerformanceSettings::setMode(const QString &mode)
         return;
     if (mode != QLatin1String("custom")) {
         const bool on = mode == QLatin1String("appearance") || (mode == QLatin1String("auto") && !m_lowEnd);
+        // wobbly windows are never switched on for the user
+        if (!on)
+            writeWobbly(m_kwin, false);
         for (const QString &id : effectIds) {
             if (effect(id) != on)
                 write(id, on);

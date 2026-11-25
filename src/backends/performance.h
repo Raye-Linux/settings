@@ -15,6 +15,11 @@
 //   shadows        rayerc [Common] ShadowSize=ShadowNone (window borders
 //                  and the menus of the Raye style)
 //
+//   wobbly windows kwinrc [Plugins] wobblywindowsEnabled; the one effect that
+//                  is off until the user turns it on (not part of "best
+//                  appearance"), and off again with animations or in
+//                  "best performance". KDE Plasma only.
+//
 // "On" puts the system's own value back (the user's key is removed), so a
 // later Raye update can still tune it. The choice made is kept in
 // kdeglobals [Raye] VisualEffectsMode; what is shown is worked out from
@@ -43,6 +48,9 @@ class PerformanceSettings : public QObject
     Q_PROPERTY(bool desktops READ desktops NOTIFY changed)
     Q_PROPERTY(bool transparency READ transparency NOTIFY changed)
     Q_PROPERTY(bool shadows READ shadows NOTIFY changed)
+    // wobbly windows: off by default, KDE Plasma only
+    Q_PROPERTY(bool wobblyWindows READ wobblyWindows NOTIFY changed)
+    Q_PROPERTY(bool wobblyAvailable READ wobblyAvailable CONSTANT)
 
 public:
     explicit PerformanceSettings(QObject *parent = nullptr);
@@ -62,6 +70,13 @@ public:
     bool desktops() const { return effect(QStringLiteral("desktops")); }
     bool transparency() const { return effect(QStringLiteral("transparency")); }
     bool shadows() const { return effect(QStringLiteral("shadows")); }
+
+    bool wobblyWindows() const;
+    bool wobblyAvailable() const { return m_wobblyAvailable; }
+    // on or off; the choice becomes Custom. Does nothing off Plasma.
+    Q_INVOKABLE void setWobblyWindows(bool on);
+    // KWin's effect exists only in the Plasma session
+    static bool isPlasmaSession(const QString &currentDesktop);
 
     Q_INVOKABLE bool effect(const QString &id) const;
     // one effect on or off; the choice becomes Custom
@@ -94,4 +109,5 @@ private:
     KSharedConfigPtr m_kwin;
     KSharedConfigPtr m_raye;
     bool m_lowEnd = false;
+    bool m_wobblyAvailable = true;
 };

@@ -10196,6 +10196,18 @@ msgid "Fade or slide menus and flyouts into view"
 msgstr "Faire apparaître les menus et volets en fondu ou en glissant"
 
 msgctxt "@label"
+msgid "Wobbly windows"
+msgstr "Fenêtres gélatine"
+
+msgctxt "@info"
+msgid "Available on KDE Plasma"
+msgstr "Disponible sous KDE Plasma"
+
+msgctxt "@info"
+msgid "Windows wobble like jelly when you drag them"
+msgstr "Les fenêtres ondulent comme de la gélatine quand on les déplace"
+
+msgctxt "@label"
 msgid "Slide when switching desktops"
 msgstr "Glisser lors du changement de bureau"
 

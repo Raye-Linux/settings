@@ -90,6 +90,23 @@ PageScaffold {
         }
     }
 
+    ToggleCard {
+        objectName: "wobblyWindows"
+        Layout.fillWidth: true
+        title: i18nc("@label", "Wobbly windows")
+        // off the Plasma session KWin's effect does not exist
+        enabled: perf.wobblyAvailable && perf.animations
+        description: !perf.wobblyAvailable ? i18nc("@info", "Available on KDE Plasma")
+                     : !perf.animations ? i18nc("@info", "Turn on animating controls and elements first")
+                     : i18nc("@info", "Windows wobble like jelly when you drag them")
+        searchId: "wobbly-windows"
+        checked: perf.wobblyWindows
+        onToggled: {
+            perf.setWobblyWindows(checked)
+            checked = Qt.binding(() => perf.wobblyWindows)
+        }
+    }
+
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     NavCard {
         Layout.fillWidth: true
