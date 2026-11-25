@@ -731,6 +731,55 @@ private Q_SLOTS:
         QVERIFY2(qmlWarnings.isEmpty(), qPrintable(qmlWarnings.join(QLatin1Char('\n'))));
     }
 
+    // On Hyprland the page said "Raye can't reach the taskbar" and grayed
+    // out rows: there is no Plasma panel there. It shows the rows Raye's
+    // own taskbar follows and a note, and hides the Plasma-only ones.
+    void pageOnHyprland()
+    {
+        qputenv("HYPRLAND_INSTANCE_SIGNATURE", "test");
+        {
+            QQmlEngine engine;
+            engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+            QQuickView view(&engine, nullptr);
+            view.setResizeMode(QQuickView::SizeRootObjectToView);
+            view.resize(1120, 760);
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/TaskbarPage.qml")));
+            QCOMPARE(view.status(), QQuickView::Ready);
+            view.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&view));
+            QTest::qWait(500);
+            QObject *root = view.rootObject();
+            auto shown = [root](const char *name) {
+                QQuickItem *item = root->findChild<QQuickItem *>(QLatin1String(name));
+                return item && item->isVisible();
+            };
+            QVERIFY(root->findChild<QQuickItem *>(QStringLiteral("unreachableBar")));
+            QVERIFY(!shown("unreachableBar"));
+            QVERIFY(shown("hyprlandNote"));
+            QVERIFY(!shown("taskbarItems"));
+            QVERIFY(!shown("trayIcons"));
+            QVERIFY(!shown("otherTrayIcons"));
+        }
+        qunsetenv("HYPRLAND_INSTANCE_SIGNATURE");
+        {
+            // on Plasma nothing changes
+            QQmlEngine engine;
+            engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+            QQuickView view(&engine, nullptr);
+            view.setResizeMode(QQuickView::SizeRootObjectToView);
+            view.resize(1120, 760);
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/TaskbarPage.qml")));
+            QCOMPARE(view.status(), QQuickView::Ready);
+            view.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&view));
+            QObject *root = view.rootObject();
+            QQuickItem *note = root->findChild<QQuickItem *>(QStringLiteral("hyprlandNote"));
+            QVERIFY(note && !note->isVisible());
+            QQuickItem *items = root->findChild<QQuickItem *>(QStringLiteral("taskbarItems"));
+            QVERIFY(items && items->isVisible());
+        }
+    }
+
     // the button the task view applet starts is installed with Settings
     void taskViewEntry()
     {

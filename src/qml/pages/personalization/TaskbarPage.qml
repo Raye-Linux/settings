@@ -30,9 +30,20 @@ PageScaffold {
         }
     }
 
+    // On Hyprland there is no Plasma panel to reach: Raye's own taskbar
+    // there takes the alignment, size, height, auto-hide and display rows,
+    // and the rows only Plasma's taskbar has are not shown.
+    readonly property bool plasmaRows: !taskbar.hyprland
+
+    PlasmaOnlyNote {
+        objectName: "hyprlandNote"
+        text: i18nc("@info", "On Hyprland, the taskbar follows the alignment, size, height and auto-hide settings below. Its other options are available on KDE Plasma.")
+    }
+
     InfoBar {
+        objectName: "unreachableBar"
         Layout.fillWidth: true
-        visible: taskbar.ready && !taskbar.available
+        visible: taskbar.ready && !taskbar.available && !taskbar.hyprland
         severity: "warning"
         title: i18n("Taskbar")
         message: i18n("Raye can't reach the taskbar right now. Your changes will apply once it's back.")
@@ -41,6 +52,8 @@ PageScaffold {
 
     Expander {
         id: items
+        objectName: "taskbarItems"
+        visible: page.plasmaRows
         expanded: true
         searchId: "taskbar-items"
         iconName: "org.raye.settings-taskbar"
@@ -95,6 +108,8 @@ PageScaffold {
 
     Expander {
         id: trayIcons
+        objectName: "trayIcons"
+        visible: page.plasmaRows
         searchId: "system-tray-icons"
         iconName: "org.raye.settings-taskbar"
         iconFallback: "preferences-desktop"
@@ -119,6 +134,8 @@ PageScaffold {
 
     Expander {
         id: otherIcons
+        objectName: "otherTrayIcons"
+        visible: page.plasmaRows
         searchId: "other-tray-icons"
         iconName: "org.raye.settings-taskbar"
         iconFallback: "preferences-desktop"
@@ -218,6 +235,7 @@ PageScaffold {
         }
         ExpanderRow {
             searchId: "badges"
+            visible: page.plasmaRows
             title: i18nc("@option:check", "Show badges on taskbar apps")
             description: taskbar.rayeTasks ? "" : i18n("Needs the Raye taskbar. Apps that count unread items show the count.")
             enabled: taskbar.available && taskbar.rayeTasks
@@ -230,6 +248,7 @@ PageScaffold {
         }
         ExpanderRow {
             searchId: "flashing"
+            visible: page.plasmaRows
             title: i18nc("@option:check", "Show flashing on taskbar apps")
             description: taskbar.rayeTasks ? "" : i18n("Needs the Raye taskbar. An app that needs you lights up its button.")
             enabled: taskbar.available && taskbar.rayeTasks
@@ -269,6 +288,7 @@ PageScaffold {
         }
         ExpanderRow {
             searchId: "show-desktop-corner"
+            visible: page.plasmaRows
             title: i18nc("@option:check", "Select the far corner of the taskbar to show the desktop")
             enabled: taskbar.available
             NotificationsCheckBox {
@@ -280,6 +300,7 @@ PageScaffold {
         }
         ExpanderRow {
             searchId: "combine"
+            visible: page.plasmaRows
             title: i18n("Combine taskbar buttons and hide labels")
             enabled: taskbar.available
             ComboBox {
@@ -295,6 +316,7 @@ PageScaffold {
         }
         ExpanderRow {
             searchId: "small-buttons"
+            visible: page.plasmaRows
             title: i18n("Show smaller taskbar buttons")
             description: taskbar.rayeTasks ? "" : i18n("Needs the Raye taskbar.")
             enabled: taskbar.available && taskbar.rayeTasks
@@ -311,6 +333,7 @@ PageScaffold {
         }
         ExpanderRow {
             searchId: "recent-searches"
+            visible: page.plasmaRows
             title: i18nc("@option:check", "Show recent searches when I open search")
             description: taskbar.rayeStart ? "" : i18n("Needs the Raye Start menu.")
             enabled: taskbar.available && taskbar.rayeStart

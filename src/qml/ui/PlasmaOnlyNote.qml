@@ -8,6 +8,8 @@ import org.raye.settings
 Rectangle {
     id: note
 
+    property string text: i18nc("@info", "Available on KDE Plasma. Hyprland has its own settings: see Desktop environment.")
+
     Layout.fillWidth: true
     visible: Router.onHyprland
     implicitHeight: label.implicitHeight + 2 * Theme.s5
@@ -23,7 +25,7 @@ Rectangle {
         id: label
         anchors.fill: parent
         anchors.margins: Theme.s5
-        text: i18nc("@info", "Available on KDE Plasma. Hyprland has its own settings: see Desktop environment.")
+        text: note.text
         font: Theme.body
         color: Theme.textSecondary
         wrapMode: Text.WordWrap
