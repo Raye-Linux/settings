@@ -75,7 +75,10 @@ PageScaffold {
         description: i18nc("@info", "Printers on your network show up by themselves. Add one here by its address.")
         buttonText: i18nc("@action:button", "Add")
         enabled: printers.serviceRunning && !printers.busy
-        onButtonClicked: addDialog.open()
+        onButtonClicked: {
+            printers.search()
+            addDialog.open()
+        }
     }
 
     SectionHeader {
@@ -138,6 +141,46 @@ PageScaffold {
         }
     }
 
+    // --- Scanners ----------------------------------------------------------
+    SectionHeader {
+        text: i18nc("@title:group", "Scanners")
+    }
+
+    ButtonCard {
+        searchId: "scan-app"
+        iconName: "org.raye.scan"
+        iconFallback: "scanner"
+        title: i18nc("@title", "Scan")
+        description: i18nc("@info", "Scan a page or a whole document to a PDF or a picture.")
+        buttonText: i18nc("@action:button", "Open Scan")
+        onButtonClicked: printers.openScanApp("")
+    }
+
+    EmptyState {
+        Layout.fillWidth: true
+        visible: printers.scannersLoaded && printers.scanners.length === 0
+        iconName: "scanner"
+        title: i18nc("@title", "No scanners found")
+        message: i18nc("@info", "Turn your scanner on and connect it to your network or to a USB port, then look again.")
+        Button {
+            text: i18nc("@action:button", "Look again")
+            onClicked: printers.refreshScanners()
+        }
+    }
+
+    Repeater {
+        model: printers.scanners
+        delegate: ButtonCard {
+            required property var modelData
+            iconName: "org.raye.scan"
+            iconFallback: "scanner"
+            title: modelData.label
+            description: i18nc("@info a scanner", "Ready to scan")
+            buttonText: i18nc("@action:button", "Scan")
+            onButtonClicked: printers.openScanApp(modelData.device)
+        }
+    }
+
     ContentDialog {
         id: removeDialog
         title: i18nc("@title:window", "Remove this printer?")
@@ -150,11 +193,32 @@ PageScaffold {
         id: addDialog
         title: i18nc("@title:window", "Add a printer")
         primaryText: i18nc("@action:button", "Add")
-        primaryEnabled: printers.addressProblem(addressField.text) === "" && printers.nameProblem(nameField.text) === ""
+        primaryEnabled: addressField.text !== "" && printers.addressProblem(addressField.text) === "" && printers.nameProblem(nameField.text) === ""
         onAccepted: {
             printers.add(nameField.text, addressField.text)
             addressField.text = ""
             nameField.text = ""
+        }
+        Text {
+            Layout.fillWidth: true
+            text: printers.searching ? i18nc("@info", "Looking for printers…")
+                  : printers.found.length > 0 ? i18nc("@label", "Printers found")
+                  : i18nc("@info", "No new printer found. Check that it is on, or add it by its address below.")
+            wrapMode: Text.Wrap
+            font: Theme.body
+            color: Theme.text
+        }
+        Repeater {
+            model: printers.found
+            delegate: Button {
+                required property var modelData
+                Layout.fillWidth: true
+                text: modelData.model + (modelData.usb ? " (USB)" : "")
+                onClicked: {
+                    addressField.text = modelData.address
+                    nameField.text = modelData.suggestedName
+                }
+            }
         }
         Text {
             Layout.fillWidth: true

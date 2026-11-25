@@ -211,6 +211,60 @@ private Q_SLOTS:
         QCOMPARE(PrinterList::suggestName(QStringLiteral("ipp://bureau.local/ipp/print")), QStringLiteral("bureau"));
     }
 
+    void foundPrintersAreReadFromIppfind()
+    {
+        const QVariantList found = PrinterList::parseFound(QStringLiteral(
+            "HP Laser 4100|ipp://hp4100.local:631/ipp/print|HP LaserJet 4100\n"
+            "HP Laser 4100|ipps://hp4100.local:443/ipp/print|HP LaserJet 4100\n"
+            "Canon MG|ipp://localhost:60000/|Canon MG3600\n"
+            "Broken|file:///etc/passwd|x\n"
+            "garbage line\n"));
+        // the safer ipps wins over ipp for the same printer; the USB one is told apart
+        QCOMPARE(found.size(), 2);
+        const QVariantMap hp = found.at(0).toMap();
+        QCOMPARE(hp.value(QStringLiteral("address")).toString(), QStringLiteral("ipps://hp4100.local:443/ipp/print"));
+        QCOMPARE(hp.value(QStringLiteral("suggestedName")).toString(), QStringLiteral("hp4100"));
+        QVERIFY(!hp.value(QStringLiteral("usb")).toBool());
+        const QVariantMap usb = found.at(1).toMap();
+        QVERIFY(usb.value(QStringLiteral("usb")).toBool());
+        QCOMPARE(usb.value(QStringLiteral("suggestedName")).toString(), QStringLiteral("Canon-MG3600"));
+        QVERIFY(PrinterList::nameProblem(usb.value(QStringLiteral("suggestedName")).toString()).isEmpty());
+    }
+
+    void scannersAreReadFromScanimage()
+    {
+        const QVariantList scanners = PrinterList::parseScanners(QStringLiteral(
+            "device `airscan:e0:HP LaserJet MFP' is a eSCL HP LaserJet MFP ip=192.168.1.9\n"
+            "device `test:0' is a Noname frontend-tester virtual device\n"
+            "No scanners were identified.\n"));
+        QCOMPARE(scanners.size(), 2);
+        QCOMPARE(scanners.at(0).toMap().value(QStringLiteral("device")).toString(), QStringLiteral("airscan:e0:HP LaserJet MFP"));
+        QCOMPARE(scanners.at(1).toMap().value(QStringLiteral("label")).toString(), QStringLiteral("Noname frontend-tester virtual device"));
+        QVERIFY(PrinterList::parseScanners(QStringLiteral("\n")).isEmpty());
+    }
+
+    void searchAndScannerListGoThroughTheRightPrograms()
+    {
+        QTemporaryDir bin;
+        const QString log = bin.filePath(QStringLiteral("log"));
+        write(bin.filePath(QStringLiteral("lpstat")), "#!/bin/sh\necho 'scheduler is running'\n", true);
+        write(bin.filePath(QStringLiteral("ippfind")), QStringLiteral("#!/bin/sh\necho \"$*\" > '%1'\necho 'Bureau|ipp://bureau.local/ipp/print|Laser X'\n").arg(log).toUtf8(), true);
+        write(bin.filePath(QStringLiteral("scanimage")), "#!/bin/sh\necho \"device \\`test:0' is a Noname virtual\"\n", true);
+        qputenv("PATH", QByteArray(bin.path().toLocal8Bit() + ":" + m_path));
+        PrinterList printers({QStringLiteral("/bin/true")});
+        QTRY_VERIFY_WITH_TIMEOUT(printers.scannersLoaded(), 3000);
+        QCOMPARE(printers.scanners().size(), 1);
+        printers.search();
+        QVERIFY(printers.searching());
+        QTRY_VERIFY_WITH_TIMEOUT(!printers.searching(), 3000);
+        QCOMPARE(printers.found().size(), 1);
+        QFile logged(log);
+        QVERIFY(logged.open(QIODevice::ReadOnly));
+        const QString args = QString::fromUtf8(logged.readAll());
+        QVERIFY(args.contains(QLatin1String("_ipp._tcp")));
+        QVERIFY(args.contains(QLatin1String("{service_uri}")));
+    }
+
     void serviceOffIsNoticedAndCanBeTurnedOn()
     {
         QTemporaryDir bin;

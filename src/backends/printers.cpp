@@ -21,6 +21,106 @@ PrinterList::PrinterList(const QStringList &serviceHelper, QObject *parent)
     , m_helper(serviceHelper)
 {
     refresh();
+    refreshScanners();
+}
+
+QVariantList PrinterList::parseFound(const QString &output)
+{
+    // one entry a printer: the same printer answers on ipp and ipps, and
+    // under several names; the safer ipps wins
+    QVariantList found;
+    QStringList seen;
+    const QStringList lines = output.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    for (const QString &line : lines) {
+        const QStringList fields = line.split(QLatin1Char('|'));
+        if (fields.size() < 3)
+            continue;
+        const QString service = fields.at(0).trimmed();
+        const QString address = fields.at(1).trimmed();
+        if (!addressProblem(address).isEmpty())
+            continue;
+        const QUrl url(address);
+        QString model = fields.at(2).trimmed();
+        if (model.isEmpty())
+            model = service;
+        const bool usb = url.host() == QLatin1String("localhost") || url.host().startsWith(QLatin1String("127."));
+        const QString key = (usb ? QStringLiteral("usb:") + url.toString() : service.toLower());
+        int index = seen.indexOf(key);
+        if (index >= 0) {
+            if (url.scheme() == QLatin1String("ipps") && !found.at(index).toMap().value(QStringLiteral("address")).toString().startsWith(QLatin1String("ipps")))
+                found.removeAt(index), seen.removeAt(index);
+            else
+                continue;
+        }
+        QString name = suggestName(address);
+        if (usb || name.isEmpty())
+            name = model;
+        name.replace(QRegularExpression(QStringLiteral("[^A-Za-z0-9_-]+")), QStringLiteral("-"));
+        name.remove(QRegularExpression(QStringLiteral("^-+|-+$")));
+        if (name.isEmpty())
+            name = QStringLiteral("Printer");
+        seen << key;
+        found << QVariantMap{
+            {QStringLiteral("name"), service},
+            {QStringLiteral("address"), address},
+            {QStringLiteral("model"), model},
+            {QStringLiteral("usb"), usb},
+            {QStringLiteral("suggestedName"), name.left(127)},
+        };
+    }
+    return found;
+}
+
+QVariantList PrinterList::parseScanners(const QString &output)
+{
+    QVariantList scanners;
+    static const QRegularExpression line(QStringLiteral("^device `([^']+)' is a (.+)$"));
+    const QStringList lines = output.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    for (const QString &text : lines) {
+        const auto match = line.match(text.trimmed());
+        if (!match.hasMatch())
+            continue;
+        // a scanner shows twice when it answers over USB and over the
+        // network: the entries are kept, the person picks
+        scanners << QVariantMap{{QStringLiteral("device"), match.captured(1)}, {QStringLiteral("label"), match.captured(2).trimmed()}};
+    }
+    return scanners;
+}
+
+void PrinterList::search()
+{
+    if (m_searching)
+        return;
+    m_searching = true;
+    Q_EMIT foundChanged();
+    const QStringList arguments{QStringLiteral("-T"), QStringLiteral("3"), QStringLiteral("_ipp._tcp"), QStringLiteral("_ipps._tcp"),
+                                QStringLiteral("-x"), QStringLiteral("/usr/bin/printf"), QStringLiteral("%s|%s|%s\\n"),
+                                QStringLiteral("{service_name}"), QStringLiteral("{service_uri}"), QStringLiteral("{txt_ty}"), QStringLiteral(";")};
+    run(QStringLiteral("ippfind"), arguments, [this](int, const QString &output) {
+        m_found = parseFound(output);
+        m_searching = false;
+        Q_EMIT foundChanged();
+    });
+}
+
+void PrinterList::refreshScanners()
+{
+    run(QStringLiteral("scanimage"), {QStringLiteral("-L")}, [this](int, const QString &output) {
+        m_scanners = parseScanners(output);
+        m_scannersLoaded = true;
+        Q_EMIT scannersChanged();
+    });
+}
+
+void PrinterList::openScanApp(const QString &device)
+{
+    QStringList arguments;
+    if (!device.isEmpty())
+        arguments << QStringLiteral("--device") << device;
+    if (!QProcess::startDetached(QStringLiteral("raye-scan"), arguments)) {
+        m_error = i18nc("@info", "The Scan app could not be opened.");
+        Q_EMIT changed();
+    }
 }
 
 QVariantMap PrinterList::parseStates(const QString &output)

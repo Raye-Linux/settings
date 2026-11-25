@@ -210,6 +210,22 @@
             ]
         },
         {
+            "id": "devices/printers#scan-app",
+            "label": "Scan",
+            "label_fr": "Numériser",
+            "keywords": [
+                "scanner",
+                "scan a document",
+                "pdf",
+                "scan to pdf"
+            ],
+            "keywords_fr": [
+                "numériser un document",
+                "scanner",
+                "numérisation en pdf"
+            ]
+        },
+        {
             "id": "devices/phone#pc-name",
             "label": "Your phone sees this PC as",
             "label_fr": "Votre téléphone voit ce PC sous le nom",

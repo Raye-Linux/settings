@@ -121,6 +121,14 @@ PageScaffold {
         ExpanderRow {
             title: i18nc("@info", "Energy saver uses the Best power efficiency mode. Turning it off goes back to the mode you had.")
         }
+        ExpanderRow {
+            visible: page.laptop && powerSettings.energySaverAutoAvailable
+            title: powerSettings.energySaverAt >= 100
+                   ? i18nc("@info", "Unplug the PC and Energy saver turns on. Plug it in and your usual mode comes back. Devices that are not in use also rest while on battery.")
+                   : powerSettings.energySaverAt > 0
+                     ? i18nc("@info %1 is a battery level in percent", "Energy saver turns on by itself when the battery is down to %1%.", powerSettings.energySaverAt)
+                     : i18nc("@info", "Energy saver stays off until you turn it on.")
+        }
     }
 
     // --- Battery usage ---------------------------------------------------

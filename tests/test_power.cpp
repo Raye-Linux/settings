@@ -349,7 +349,8 @@ private Q_SLOTS:
     void energySaverSettings()
     {
         PowerSettings p(client(), m_dir.path(), nullptr);
-        QCOMPARE(p.energySaverAt(), 20);
+        // on battery by default: the laptop lasts longer without anyone opening Settings
+        QCOMPARE(p.energySaverAt(), 100);
         QVERIFY(p.energySaverDims());
         p.setEnergySaverAt(30);
         p.setEnergySaverDims(false);
