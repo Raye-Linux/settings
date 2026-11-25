@@ -32,7 +32,9 @@ strip_comments() {
 
 case $version in
     [0-9]*.[0-9]*' Beta'|[0-9]*.[0-9]*' Beta '[0-9]) ok "VERSION is a beta release: $version" ;;
-    *) fail "VERSION is '$version', expected something like '0.5 Beta'" ;;
+    *' '*|*[!0-9.]*) fail "VERSION is '$version', expected something like '0.5 Beta' or '1.0'" ;;
+    [0-9]*.[0-9]*) ok "VERSION is a stable release: $version" ;;
+    *) fail "VERSION is '$version', expected something like '0.5 Beta' or '1.0'" ;;
 esac
 
 # iso/VERSION decides the number; this repo only follows it. The image is
