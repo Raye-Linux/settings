@@ -596,6 +596,48 @@ private Q_SLOTS:
         QTRY_COMPARE(shell.panel(3).height, 40);
     }
 
+    // the taskbar moves to another screen edge: Plasma's panel and the key
+    // the shell's flyouts follow, on every panel of the user's
+    void positionMovesThePanel()
+    {
+        FakeShell shell;
+        shell.store = R"({"panels": [{"id": 3, "screen": 0, "location": "bottom", "hiding": "none", "height": 48, "widgets": [
+            {"id": 5, "plugin": "org.raye.start", "general": {}, "root": {}},
+            {"id": 6, "plugin": "org.raye.taskbar", "general": {}, "root": {}},
+            {"id": 20, "plugin": "org.raye.clock", "general": {}, "root": {}}]}]})";
+        TaskbarSettings taskbar(shell.shell(), describe);
+        QTRY_VERIFY(taskbar.ready());
+        // as shipped: the bottom, and nothing written
+        QCOMPARE(taskbar.position(), QStringLiteral("bottom"));
+        taskbar.setPosition(QStringLiteral("middle"));
+        QCOMPARE(shell.panel(3).location, QStringLiteral("bottom"));
+        for (const QString edge : {QStringLiteral("left"), QStringLiteral("top"), QStringLiteral("right"), QStringLiteral("bottom")}) {
+            taskbar.setPosition(edge);
+            QTRY_COMPARE(shell.panel(3).location, edge);
+            QTRY_COMPARE(taskbar.position(), edge);
+            KConfig rc(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+            QCOMPARE(rc.group(QStringLiteral("Taskbar")).readEntry("Position"), edge);
+        }
+        // a panel moved by hand still says where it is, and is still the main one
+        shell.store = R"({"panels": [{"id": 3, "screen": 0, "location": "left", "hiding": "none", "height": 48, "widgets": [
+            {"id": 5, "plugin": "org.raye.start", "general": {}, "root": {}}]}]})";
+        taskbar.reload();
+        QTRY_COMPARE(taskbar.position(), QStringLiteral("left"));
+    }
+
+    void positionOnHyprland()
+    {
+        FakeShell shell;
+        shell.reachable = false;
+        TaskbarSettings taskbar(shell.shell(), describe);
+        taskbar.setHyprland(true);
+        QCOMPARE(taskbar.position(), QStringLiteral("bottom"));
+        taskbar.setPosition(QStringLiteral("top"));
+        QCOMPARE(taskbar.position(), QStringLiteral("top"));
+        KConfig rc(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+        QCOMPARE(rc.group(QStringLiteral("Taskbar")).readEntry("Position"), QStringLiteral("top"));
+    }
+
     // on Hyprland there is no Plasma panel: the same choices go to
     // rayeshellrc alone, auto-hide included
     void hyprlandWritesTheShellKeys()
@@ -759,6 +801,10 @@ private Q_SLOTS:
             QVERIFY(!shown("taskbarItems"));
             QVERIFY(!shown("trayIcons"));
             QVERIFY(!shown("otherTrayIcons"));
+            // the location row is there, and can be set
+            QQuickItem *where = root->findChild<QQuickItem *>(QStringLiteral("positionChoice"));
+            QVERIFY(where);
+            QVERIFY(where->isEnabled());
         }
         qunsetenv("HYPRLAND_INSTANCE_SIGNATURE");
         {

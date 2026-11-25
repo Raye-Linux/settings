@@ -24,7 +24,7 @@ PageScaffold {
         function onAnchorRequested(anchor) {
             if (["search", "task-view", "widgets"].indexOf(anchor) >= 0)
                 items.expanded = true
-            else if (["taskbar-alignment", "icon-size", "bar-height", "auto-hide", "badges", "flashing", "all-displays",
+            else if (["taskbar-alignment", "taskbar-position", "icon-size", "bar-height", "auto-hide", "badges", "flashing", "all-displays",
                       "multi-display-apps", "show-desktop-corner", "combine"].indexOf(anchor) >= 0)
                 behaviours.expanded = true
         }
@@ -37,7 +37,7 @@ PageScaffold {
 
     PlasmaOnlyNote {
         objectName: "hyprlandNote"
-        text: i18nc("@info", "On Hyprland, the taskbar follows the alignment, size, height and auto-hide settings below. Its other options are available on KDE Plasma.")
+        text: i18nc("@info", "On Hyprland, the taskbar follows the alignment, location, size, height and auto-hide settings below. Its other options are available on KDE Plasma.")
     }
 
     InfoBar {
@@ -184,6 +184,22 @@ PageScaffold {
                 currentIndex: Math.max(0, modes.indexOf(taskbar.alignment))
                 Accessible.name: i18n("Taskbar alignment") + ", " + displayText
                 onActivated: (index) => taskbar.alignment = modes[index]
+            }
+        }
+        ExpanderRow {
+            searchId: "taskbar-position"
+            title: i18n("Taskbar location on screen")
+            description: i18nc("@info", "Bottom, top, left or right edge of the screen")
+            enabled: taskbar.layoutAvailable
+            ComboBox {
+                objectName: "positionChoice"
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                readonly property var edges: ["bottom", "top", "left", "right"]
+                model: [i18nc("@item taskbar location", "Bottom"), i18nc("@item taskbar location", "Top"),
+                        i18nc("@item taskbar location", "Left"), i18nc("@item taskbar location", "Right")]
+                currentIndex: Math.max(0, edges.indexOf(taskbar.position))
+                Accessible.name: i18n("Taskbar location on screen") + ", " + displayText
+                onActivated: (index) => taskbar.position = edges[index]
             }
         }
         ExpanderRow {
