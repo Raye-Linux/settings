@@ -206,7 +206,7 @@ const Panel *mainPanel(const State &state)
             return &p;
     }
     for (const Panel &p : state.panels) {
-        if (!p.secondary && first(p, kickoff))
+        if (!p.secondary && (first(p, kickoff) || first(p, rayeStart)))
             return &p;
     }
     return state.panels.isEmpty() ? nullptr : &state.panels.first();
@@ -390,6 +390,20 @@ QJsonArray heightOps(const State &state, int pixels)
         ops.append(QJsonObject{{QStringLiteral("op"), QStringLiteral("height")},
                                {QStringLiteral("panel"), panel.id},
                                {QStringLiteral("value"), pixels}});
+    }
+    return ops;
+}
+
+QJsonArray locationOps(const State &state, const QString &edge)
+{
+    QJsonArray ops;
+    const QString value = shellPosition(edge);
+    for (const Panel &panel : ownPanels(state)) {
+        if (panel.location == value)
+            continue;
+        ops.append(QJsonObject{{QStringLiteral("op"), QStringLiteral("location")},
+                               {QStringLiteral("panel"), panel.id},
+                               {QStringLiteral("value"), value}});
     }
     return ops;
 }
@@ -611,6 +625,10 @@ for (var i = 0; i < ops.length; ++i) {
         var sp = rayePanel(op.panel);
         if (sp)
             sp.height = op.value;
+    } else if (op.op == "location") {
+        var lp = rayePanel(op.panel);
+        if (lp)
+            lp.location = op.value;
     }
 }
 )js")
@@ -665,6 +683,11 @@ QString shellSmallButtons(const QString &value)
     if (value == QLatin1String("whenfull"))
         return QStringLiteral("full");
     return oneOf(value, {QStringLiteral("never"), QStringLiteral("always"), QStringLiteral("full")});
+}
+
+QString shellPosition(const QString &value)
+{
+    return oneOf(value, {QStringLiteral("bottom"), QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")});
 }
 
 } // namespace TaskbarLogic

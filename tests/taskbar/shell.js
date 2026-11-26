@@ -28,7 +28,9 @@ function wrapWidget(p, w) {
 }
 function wrapPanel(p) {
     return {
-        id: p.id, screen: p.screen, location: p.location, currentConfigGroup: [],
+        id: p.id, screen: p.screen, currentConfigGroup: [],
+        get location() { return p.location; },
+        set location(value) { p.location = value; },
         readConfig: function(key, fallback) {
             if (this.currentConfigGroup[0] == "Raye" && key == "Role" && p.role)
                 return p.role;
