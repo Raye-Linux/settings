@@ -11332,3 +11332,133 @@ msgstr "L'économiseur d'énergie s'active tout seul quand la batterie descend �
 msgctxt "@info"
 msgid "Energy saver stays off until you turn it on."
 msgstr "L'économiseur d'énergie reste désactivé tant que vous ne l'activez pas."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@title settings page"
+msgid "Raye Insider"
+msgstr "Raye Insider"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Get new Raye features before everyone else and help us make them better. You can go back to Stable at any time."
+msgstr "Recevez les nouveautés de Raye avant tout le monde et aidez-nous à les améliorer. Vous pouvez revenir à Stable à tout moment."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "The channel wasn't changed"
+msgstr "Le canal n'a pas été changé"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "The password wasn't entered. Try again."
+msgstr "Le mot de passe n'a pas été saisi. Réessayez."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Raye Update couldn't change the channel. Try again later."
+msgstr "Raye Update n'a pas pu changer de canal. Réessayez plus tard."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "You're back on Stable"
+msgstr "Vous êtes revenu sur Stable"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Nothing is taken away: the newer versions you got stay until Stable catches up, then they update from Stable as usual."
+msgstr "Rien n'est retiré : les versions plus récentes que vous avez reçues restent jusqu'à ce que Stable les rattrape, puis elles se mettent à jour depuis Stable comme d'habitude."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@title:group"
+msgid "Update channel"
+msgstr "Canal de mise à jour"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@title update channel"
+msgid "Stable"
+msgstr "Stable"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Tested updates for every day. Recommended."
+msgstr "Des mises à jour testées, pour tous les jours. Recommandé."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@title update channel"
+msgid "Public Beta"
+msgstr "Bêta publique"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "New features a few weeks early, once they work well. Open to everyone."
+msgstr "Les nouveautés quelques semaines en avance, une fois qu'elles fonctionnent bien. Ouvert à tous."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@title update channel"
+msgid "Beta"
+msgstr "Bêta"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Features while we finish them. Expect small problems and tell us about them."
+msgstr "Les nouveautés pendant qu'on les termine. Attendez-vous à de petits problèmes et signalez-les-nous."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@title update channel"
+msgid "Dev"
+msgstr "Dev"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Every change as soon as it's made, for people who build Raye. Things can break."
+msgstr "Chaque changement dès qu'il est fait, pour ceux qui construisent Raye. Des choses peuvent casser."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Sign in to your Raye account in Accounts, then apply on the website."
+msgstr "Connectez-vous à votre compte Raye dans Comptes, puis posez votre candidature sur le site."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Apply on the website with your Raye account. You can pick it here once you're accepted."
+msgstr "Posez votre candidature sur le site avec votre compte Raye. Vous pourrez le choisir ici une fois accepté."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "This PC gets updates from a channel that isn't one of Raye's. Pick a channel above to go back to Raye's updates."
+msgstr "Ce PC reçoit ses mises à jour d'un canal qui n'est pas celui de Raye. Choisissez un canal ci-dessus pour revenir aux mises à jour de Raye."
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@title"
+msgid "Join Raye Insider"
+msgstr "Rejoindre Raye Insider"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Sign up for Public Beta, or apply for Beta and Dev with your Raye account"
+msgstr "Inscrivez-vous à la bêta publique, ou posez votre candidature pour Bêta et Dev avec votre compte Raye"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "You're on Public Beta"
+msgstr "Vous êtes sur la bêta publique"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "You're on Beta"
+msgstr "Vous êtes sur Bêta"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "You're on Dev"
+msgstr "Vous êtes sur Dev"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Another update channel"
+msgstr "Un autre canal de mise à jour"
+
+#: src/qml/pages/update/InsiderPage.qml
+msgctxt "@info"
+msgid "Get new features before everyone else"
+msgstr "Les nouveautés avant tout le monde"

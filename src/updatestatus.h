@@ -71,6 +71,11 @@ class UpdateStatus : public QObject
     Q_PROPERTY(QString checkProblem READ checkProblem NOTIFY changed)
     // updates installed so far, newest first: [{ time, packages: [{ name, from, to, kind }] }]
     Q_PROPERTY(QVariantList history READ history NOTIFY historyChanged)
+    // Raye Insider: "stable", "public-beta", "beta" or "dev", read from the
+    // apt source raye-update writes ("unknown" when that file names a suite
+    // that is not one of Raye's); busy while a change runs
+    Q_PROPERTY(QString channel READ channel NOTIFY channelChanged)
+    Q_PROPERTY(bool channelBusy READ channelBusy NOTIFY channelChanged)
 
 public:
     // the restart itself: call done(false) when it could not be asked for
@@ -110,6 +115,10 @@ public:
     bool autoRestart() const { return m_autoRestart; }
     bool checkRequested() const { return m_checkRequested; }
     QString checkProblem() const { return m_checkProblem; }
+    QString channel() const { return m_channel; }
+    bool channelBusy() const { return m_channelBusy; }
+    // the channel a raye-insider.sources text names
+    static QString channelOfSource(const QByteArray &text);
     // read from apt's log the first time someone asks (the history page)
     QVariantList history();
 
@@ -125,6 +134,9 @@ public:
     Q_INVOKABLE void setActiveHours(int start, int end);
     Q_INVOKABLE void setAutoRestart(bool on);
     Q_INVOKABLE void reloadHistory();
+    // raye-update channel set <channel>, which then checks for updates
+    Q_INVOKABLE void setChannel(const QString &channel);
+    Q_INVOKABLE void reloadChannel();
 
     static bool validActiveHours(int start, int end);
     // "kernel", "driver" or "system", as raye-update sorts a package
@@ -140,6 +152,7 @@ public:
     void setToolPath(const QString &path) { m_toolPath = path; }
     void setRebootRequiredPath(const QString &path);
     void setHistoryPath(const QString &path);
+    void setInsiderSourcePath(const QString &path) { m_insiderPath = path; reloadChannel(); }
     void setRestartRequest(RestartRequest request) { m_restart = std::move(request); }
 
     static constexpr int RestartGrace = 60000; // ms
@@ -156,6 +169,9 @@ Q_SIGNALS:
     // "cancelled": the password was not given, "failed": the updates could
     // not be set up to install, "restart": the restart itself was refused
     void restartFailed(const QString &reason);
+    void channelChanged();
+    // "cancelled" (no password) or "failed"
+    void channelFailed(const QString &reason);
 
 private:
     void checkRebootRequired();
@@ -170,6 +186,9 @@ private:
     QString m_toolPath = QStringLiteral("/usr/bin/raye-update");
     QString m_rebootRequiredPath = QStringLiteral("/run/reboot-required");
     QString m_historyPath = QStringLiteral("/var/log/apt/history.log");
+    QString m_insiderPath = QStringLiteral("/etc/apt/sources.list.d/raye-insider.sources");
+    QString m_channel = QStringLiteral("stable");
+    bool m_channelBusy = false;
     QFileSystemWatcher m_watcher;
     QString m_state = QStringLiteral("idle");
     int m_count = 0;

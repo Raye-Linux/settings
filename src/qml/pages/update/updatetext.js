@@ -265,3 +265,28 @@ function firmwareAction(u, deviceId, now) {
         return "working"
     return "download"
 }
+
+// Raye Insider. Stable and Public Beta are for everyone; Beta needs a Raye
+// account accepted as a Beta tester (badge "beta-tester") and Dev one
+// accepted as a developer ("developer", who may also take Beta). The badges
+// come from the account server; an account that does not say has none.
+const INSIDER_CHANNELS = ["stable", "public-beta", "beta", "dev"]
+
+function insiderAllowed(channel, signedIn, badges) {
+    const has = (b) => !!signedIn && Array.isArray(badges) && badges.indexOf(b) >= 0
+    if (channel === "stable" || channel === "public-beta")
+        return true
+    if (channel === "beta")
+        return has("beta-tester") || has("developer")
+    if (channel === "dev")
+        return has("developer")
+    return false
+}
+
+// what a channel card says under its title when it cannot be picked yet:
+// "sign-in" (no account on this PC), "apply" (signed in, not accepted)
+function insiderLock(channel, signedIn, badges) {
+    if (insiderAllowed(channel, signedIn, badges))
+        return ""
+    return signedIn ? "apply" : "sign-in"
+}

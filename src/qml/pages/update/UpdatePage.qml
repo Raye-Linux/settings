@@ -541,6 +541,20 @@ PageScaffold {
         target: "update/advanced"
     }
 
+    NavCard {
+        searchId: "update-insider"
+        iconName: "org.raye.settings-update"
+        iconFallback: "system-software-update"
+        title: i18nc("@title settings page", "Raye Insider")
+        description: page.status && page.status.channel !== "stable"
+                     ? (page.status.channel === "public-beta" ? i18nc("@info", "You're on Public Beta")
+                        : page.status.channel === "beta" ? i18nc("@info", "You're on Beta")
+                        : page.status.channel === "dev" ? i18nc("@info", "You're on Dev")
+                        : i18nc("@info", "Another update channel"))
+                     : i18nc("@info", "Get new features before everyone else")
+        target: "update/insider"
+    }
+
     // --- restart ---------------------------------------------------------------
     ContentDialog {
         id: restartDialog
