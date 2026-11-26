@@ -213,7 +213,7 @@ PageScaffold {
             delegate: Button {
                 required property var modelData
                 Layout.fillWidth: true
-                text: modelData.model + (modelData.usb ? " (USB)" : "")
+                text: modelData.usb ? i18nc("@item %1 is a printer model", "%1 (USB)", modelData.model) : modelData.model
                 onClicked: {
                     addressField.text = modelData.address
                     nameField.text = modelData.suggestedName

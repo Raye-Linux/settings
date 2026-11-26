@@ -231,6 +231,23 @@ private Q_SLOTS:
         QVERIFY(PrinterList::nameProblem(usb.value(QStringLiteral("suggestedName")).toString()).isEmpty());
     }
 
+    // the search lists what is not set up yet: a printer already in the
+    // list above (by its address, or by the dnssd name CUPS keeps) is left out
+    void foundPrintersLeaveOutTheOnesSetUp()
+    {
+        const QVariantList found = PrinterList::parseFound(QStringLiteral(
+            "HP Laser 4100|ipps://hp4100.local:443/ipp/print|HP LaserJet 4100\n"
+            "Brother HL|ipp://brother.local:631/ipp/print|Brother HL-L2350\n"
+            "Epson ET|ipps://epson-et.local:443/ipp/print|Epson ET-2850\n"));
+        const QVariantList left = PrinterList::withoutSetUp(found, QStringLiteral(
+            "device for hp4100: ipps://HP4100.local.:443/ipp/print\n"
+            "device for Epson: dnssd://Epson%20ET._ipps._tcp.local/?uuid=1234\n"));
+        QCOMPARE(left.size(), 1);
+        QCOMPARE(left.at(0).toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Brother HL"));
+        // nothing set up: nothing left out
+        QCOMPARE(PrinterList::withoutSetUp(found, QString()).size(), 3);
+    }
+
     void scannersAreReadFromScanimage()
     {
         const QVariantList scanners = PrinterList::parseScanners(QStringLiteral(

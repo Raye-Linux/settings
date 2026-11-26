@@ -71,6 +71,42 @@ QVariantList PrinterList::parseFound(const QString &output)
     return found;
 }
 
+static QString printerKey(const QUrl &url)
+{
+    QString host = url.host().toLower();
+    while (host.endsWith(QLatin1Char('.')))
+        host.chop(1);
+    return host + url.path();
+}
+
+QVariantList PrinterList::withoutSetUp(const QVariantList &found, const QString &lpstatV)
+{
+    QStringList keys, services;
+    static const QRegularExpression line(QStringLiteral("^device for [^:]+:\\s*(\\S+)"));
+    for (const QString &text : lpstatV.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+        const auto match = line.match(text.trimmed());
+        if (!match.hasMatch())
+            continue;
+        const QUrl url(match.captured(1));
+        if (url.scheme() == QLatin1String("dnssd")) {
+            // dnssd://NAME._ipps._tcp.local/: the service name ippfind gives
+            const QString host = QUrl::fromPercentEncoding(match.captured(1).mid(8).section(QLatin1Char('/'), 0, 0).toUtf8());
+            services << host.section(QStringLiteral("._ipp"), 0, 0).toLower();
+        } else {
+            keys << printerKey(url);
+        }
+    }
+    QVariantList left;
+    for (const QVariant &v : found) {
+        const QVariantMap p = v.toMap();
+        if (keys.contains(printerKey(QUrl(p.value(QStringLiteral("address")).toString())))
+            || services.contains(p.value(QStringLiteral("name")).toString().toLower()))
+            continue;
+        left << v;
+    }
+    return left;
+}
+
 QVariantList PrinterList::parseScanners(const QString &output)
 {
     QVariantList scanners;
@@ -97,9 +133,13 @@ void PrinterList::search()
                                 QStringLiteral("-x"), QStringLiteral("/usr/bin/printf"), QStringLiteral("%s|%s|%s\\n"),
                                 QStringLiteral("{service_name}"), QStringLiteral("{service_uri}"), QStringLiteral("{txt_ty}"), QStringLiteral(";")};
     run(QStringLiteral("ippfind"), arguments, [this](int, const QString &output) {
-        m_found = parseFound(output);
-        m_searching = false;
-        Q_EMIT foundChanged();
+        const QVariantList found = parseFound(output);
+        // what is already set up stays out of "found"
+        run(QStringLiteral("lpstat"), {QStringLiteral("-v")}, [this, found](int, const QString &devices) {
+            m_found = withoutSetUp(found, devices);
+            m_searching = false;
+            Q_EMIT foundChanged();
+        });
     });
 }
 

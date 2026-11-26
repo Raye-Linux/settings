@@ -11474,3 +11474,7 @@ msgstr "Les mises à jour s'installent maintenant. Votre PC redémarre dès qu'e
 msgctxt "@info"
 msgid "Restarting when the updates are installed"
 msgstr "Redémarrage dès que les mises à jour sont installées"
+
+msgctxt "@item %1 is a printer model"
+msgid "%1 (USB)"
+msgstr "%1 (USB)"

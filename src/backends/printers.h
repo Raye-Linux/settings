@@ -65,6 +65,9 @@ public:
 
     // ippfind, one "service name|address|model" a line
     static QVariantList parseFound(const QString &output);
+    // found printers minus the ones set up, from lpstat -v ("device for
+    // NAME: URI"): same host and path, or the dnssd name CUPS keeps
+    static QVariantList withoutSetUp(const QVariantList &found, const QString &lpstatV);
     // scanimage -L: "device `airscan:e0:HP' is a eSCL HP Laser MFP scanner"
     static QVariantList parseScanners(const QString &output);
 
