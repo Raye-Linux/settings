@@ -11501,3 +11501,17 @@ msgstr "Redémarrage dès que les mises à jour sont installées"
 msgctxt "@item %1 is a printer model"
 msgid "%1 (USB)"
 msgstr "%1 (USB)"
+
+msgctxt "@info"
+msgid "This PC draws the screen without much help from its graphics. Turn effects back on below if you like."
+msgstr "Ce PC dessine l'écran sans grande aide de sa carte graphique. Vous pouvez réactiver les effets ci-dessous si vous le souhaitez."
+
+msgctxt "@info %1 is a size such as 1.2 GB"
+msgid "Windows program · %1"
+msgstr "Programme Windows · %1"
+
+msgid "Add the VPN from this configuration file"
+msgstr "Ajouter le VPN de ce fichier de configuration"
+
+msgid "file"
+msgstr "fichier"
