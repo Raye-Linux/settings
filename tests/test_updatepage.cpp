@@ -81,6 +81,9 @@ private Q_SLOTS:
         // a kernel from unattended-upgrades asks for a restart too
         QCOMPARE(state(QStringLiteral("{phase: 'idle', restartNeeded: true}")), QStringLiteral("restart"));
         QCOMPARE(state(QStringLiteral("{phase: 'armed', state: 'ready', restartNeeded: true}")), QStringLiteral("armed"));
+        // Restart now pressed while updates install in use: the PC restarts
+        // after them, and the page says so instead of offering Restart now
+        QCOMPARE(state(QStringLiteral("{phase: 'armed', armedAfterInstall: true}")), QStringLiteral("restarting"));
         // a pause wins while it lasts, and ends on its own
         QCOMPARE(state(QStringLiteral("{phase: 'paused', pausedUntil: 2000}"), QStringLiteral("1000000")), QStringLiteral("paused"));
         QCOMPARE(state(QStringLiteral("{phase: 'idle', pausedUntil: 900, checked: 5}"), QStringLiteral("1000000")),

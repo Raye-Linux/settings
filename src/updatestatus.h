@@ -59,6 +59,9 @@ class UpdateStatus : public QObject
     Q_PROPERTY(QVariantList brokenSources READ brokenSources NOTIFY changed)
     // "restart" or "shutdown" once someone picked "Update and restart", else empty
     Q_PROPERTY(QString armedThen READ armedThen NOTIFY changed)
+    // "Restart now" pressed while updates install in use: the PC restarts
+    // once they are in (raye-update writes armed.afterInstall)
+    Q_PROPERTY(bool armedAfterInstall READ armedAfterInstall NOTIFY changed)
     Q_PROPERTY(int activeHoursStart READ activeHoursStart NOTIFY changed)
     Q_PROPERTY(int activeHoursEnd READ activeHoursEnd NOTIFY changed)
     Q_PROPERTY(bool autoRestart READ autoRestart NOTIFY changed)
@@ -110,6 +113,7 @@ public:
     bool checkedEverything() const { return m_checkedEverything; }
     QVariantList brokenSources() const { return m_brokenSources; }
     QString armedThen() const { return m_armedThen; }
+    bool armedAfterInstall() const { return m_armedAfterInstall; }
     int activeHoursStart() const { return m_activeStart; }
     int activeHoursEnd() const { return m_activeEnd; }
     bool autoRestart() const { return m_autoRestart; }
@@ -214,6 +218,7 @@ private:
     bool m_checkedEverything = true;
     QVariantList m_brokenSources;
     QString m_armedThen;
+    bool m_armedAfterInstall = false;
     int m_activeStart = 8;
     int m_activeEnd = 17;
     bool m_autoRestart = false;

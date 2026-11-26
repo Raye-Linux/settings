@@ -76,6 +76,7 @@ PageScaffold {
         switch (updateState) {
         case "restart":
         case "armed": return i18nc("@info", "Restart to finish updating")
+        case "restarting": return i18nc("@info", "Restarting when the updates are installed")
         case "checking": return i18nc("@info", "Checking for updates…")
         case "downloading": return i18nc("@info", "Downloading updates…")
         case "paused": return i18nc("@info", "Updates are paused")

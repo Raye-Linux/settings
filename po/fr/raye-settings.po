@@ -11462,3 +11462,15 @@ msgstr "Un autre canal de mise à jour"
 msgctxt "@info"
 msgid "Get new features before everyone else"
 msgstr "Les nouveautés avant tout le monde"
+
+msgctxt "@title"
+msgid "Restarting when the updates are installed"
+msgstr "Redémarrage dès que les mises à jour sont installées"
+
+msgctxt "@info"
+msgid "Updates are installing now. Your PC restarts as soon as they finish. Save your work."
+msgstr "Les mises à jour s'installent maintenant. Votre PC redémarre dès qu'elles sont terminées. Enregistrez votre travail."
+
+msgctxt "@info"
+msgid "Restarting when the updates are installed"
+msgstr "Redémarrage dès que les mises à jour sont installées"

@@ -6,7 +6,8 @@
 
 // One of: "paused", "armed", "restart", "installing", "install",
 // "downloading", "checking", "waiting", "error", "available", "uptodate",
-// "incomplete", "never". "install": downloaded, and none of it needs a
+// "incomplete", "never", "restarting" (Restart now pressed while updates
+// install in use: the PC restarts once they are in). "install": downloaded, and none of it needs a
 // restart; "installing": those install now, while the PC is in use.
 // "incomplete": nothing to install, in what could be read. It looks exactly
 // like up to date, and is not (update/docs/state.md).
@@ -18,7 +19,8 @@ function pageState(u, now) {
         return "paused"
     const phase = u.phase || u.state
     if (phase === "armed")
-        return "armed"
+        // "Restart now" while updates install in use: it restarts after them
+        return u.armedAfterInstall ? "restarting" : "armed"
     if (u.installingNow)
         return "installing"
     // "Check for updates" was pressed: "Checking" at once, until the state

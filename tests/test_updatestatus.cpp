@@ -141,6 +141,16 @@ private Q_SLOTS:
         writeRaw(R"({"version": 2, "phase": "installing", "armed": {"then": "restart", "at": 0}})");
         u->reload();
         QVERIFY(!u->installingNow());
+        QVERIFY(!u->armedAfterInstall());
+    }
+
+    // Restart now pressed while updates install in use
+    void armedAfterInstallIsRead()
+    {
+        writeRaw(R"({"version": 2, "phase": "armed", "armed": {"then": "restart", "at": 0, "afterInstall": true}})");
+        auto u = make();
+        QVERIFY(u->armedAfterInstall());
+        QCOMPARE(u->armedThen(), QStringLiteral("restart"));
     }
 
     // both go through raye-update (pkexec): a standard user may take as
@@ -359,6 +369,7 @@ private Q_SLOTS:
         QCOMPARE(u->lastInstall().value(QStringLiteral("count")).toInt(), 14);
         QCOMPARE(u->errorCode(), QStringLiteral("no-space"));
         QCOMPARE(u->armedThen(), QStringLiteral("shutdown"));
+        QVERIFY(!u->armedAfterInstall());
         QCOMPARE(u->activeHoursStart(), 9);
         QCOMPARE(u->activeHoursEnd(), 19);
         QVERIFY(u->autoRestart());

@@ -71,7 +71,7 @@ PageScaffold {
     readonly property var otherRows: groups.raye.length > 0 ? groups.other : rows
     readonly property bool showList: rows.length + firmwareCount > 0 && state_ !== "paused"
     readonly property string listState: state_ === "downloading" ? i18nc("@info", "Downloading")
-                                      : state_ === "installing" ? i18nc("@info", "Installing")
+                                      : state_ === "installing" || state_ === "restarting" ? i18nc("@info", "Installing")
                                       : ["restart", "armed", "install"].indexOf(state_) >= 0 ? i18nc("@info", "Ready to install")
                                       : state_ === "waiting" ? i18nc("@info", "Waiting to download")
                                       : i18nc("@info", "Downloads on its own")
@@ -191,7 +191,7 @@ PageScaffold {
                     objectName: "heroStatusIcon"
                     anchors.fill: parent
                     visible: page.state_ !== "checking"
-                    source: page.state_ === "restart" || page.state_ === "armed" ? "org.raye.settings-status-restart"
+                    source: page.state_ === "restart" || page.state_ === "armed" || page.state_ === "restarting" ? "org.raye.settings-status-restart"
                           : page.busy ? "org.raye.settings-status-updating"
                           : page.state_ === "error" || page.state_ === "incomplete" ? "org.raye.settings-status-warning"
                           : page.state_ === "paused" || page.state_ === "waiting" ? "org.raye.settings-status-info"
@@ -232,6 +232,7 @@ PageScaffold {
                         switch (page.state_) {
                         case "paused": return i18nc("@title", "Updates are paused")
                         case "armed": return i18nc("@title", "Your PC will update when it restarts")
+                        case "restarting": return i18nc("@title", "Restarting when the updates are installed")
                         case "restart": return page.status.state === "ready" || page.updateCount > 0
                                                ? i18nc("@title", "Restart required")
                                                : i18nc("@title", "Restart to finish updating")
@@ -259,6 +260,7 @@ PageScaffold {
                         case "paused": return i18nc("@info %1 is a date", "Until %1. Security fixes still install.",
                                                     new Date(page.status.pausedUntil * 1000).toLocaleDateString(Qt.locale(), Locale.LongFormat))
                         case "armed": return i18nc("@info", "Save your work. The updates install while your PC restarts.")
+                        case "restarting": return i18nc("@info", "Updates are installing now. Your PC restarts as soon as they finish. Save your work.")
                         case "restart": return page.status.state === "ready" || page.updateCount > 0
                                                ? i18nc("@info", "Updates are downloaded. They install when you restart.")
                                                : i18nc("@info", "Some updates were installed and need a restart to finish.")

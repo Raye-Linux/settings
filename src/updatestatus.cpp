@@ -156,6 +156,7 @@ void UpdateStatus::reload()
             m_installedPackages.append(v.toString());
         m_errorCode = o.value(QStringLiteral("error")).toObject().value(QStringLiteral("code")).toString();
         m_armedThen = o.value(QStringLiteral("armed")).toObject().value(QStringLiteral("then")).toString();
+        m_armedAfterInstall = o.value(QStringLiteral("armed")).toObject().value(QStringLiteral("afterInstall")).toBool();
         m_checkedEverything = o.value(QStringLiteral("checkedEverything")).toBool(true);
         m_brokenSources = o.value(QStringLiteral("brokenSources")).toArray().toVariantList();
         const QJsonObject hours = o.value(QStringLiteral("activeHours")).toObject();
