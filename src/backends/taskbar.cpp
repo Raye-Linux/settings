@@ -257,6 +257,32 @@ void TaskbarSettings::setAutoHide(bool on)
     queue([on](const State &s) { return autoHideOps(s, on); });
 }
 
+// The edge is the panel's on Plasma (moved by hand, it still says where it
+// is), else rayeshellrc's, which the Hyprland taskbar follows
+QString TaskbarSettings::position() const
+{
+    if (!m_hyprland) {
+        const Panel *p = mainPanel(m_state);
+        if (p && TaskbarLogic::shellPosition(p->location) == p->location)
+            return p->location;
+    }
+    return TaskbarLogic::shellPosition(shellValue("Position", QStringLiteral("bottom")));
+}
+
+void TaskbarSettings::setPosition(const QString &edge)
+{
+    const QString value = TaskbarLogic::shellPosition(edge);
+    if (value != edge)
+        return;
+    // the shell's own flyouts read the key, on Plasma too
+    if (value != TaskbarLogic::shellPosition(shellValue("Position", QStringLiteral("bottom"))))
+        writeShell("Position", value);
+    if (!m_hyprland && available())
+        queue([value](const State &s) { return locationOps(s, value); });
+    else
+        Q_EMIT changed();
+}
+
 int TaskbarSettings::iconSize() const
 {
     return qBound(16, m_shellrc->group(taskbarGroup).readEntry("IconSize", 24), 40);

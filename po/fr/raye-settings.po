@@ -3951,6 +3951,29 @@ msgctxt "@info"
 msgid "Icons on the left or in the center, in either desktop style"
 msgstr "Icônes à gauche ou au centre, dans l'un ou l'autre style de bureau"
 
+msgid "Taskbar location on screen"
+msgstr "Emplacement de la barre des tâches à l'écran"
+
+msgctxt "@info"
+msgid "Bottom, top, left or right edge of the screen"
+msgstr "Bord inférieur, supérieur, gauche ou droit de l'écran"
+
+msgctxt "@item taskbar location"
+msgid "Bottom"
+msgstr "En bas"
+
+msgctxt "@item taskbar location"
+msgid "Top"
+msgstr "En haut"
+
+msgctxt "@item taskbar location"
+msgid "Left"
+msgstr "À gauche"
+
+msgctxt "@item taskbar location"
+msgid "Right"
+msgstr "À droite"
+
 msgid "Taskbar icon size"
 msgstr "Taille des icônes de la barre des tâches"
 
@@ -11258,8 +11281,8 @@ msgid "Available on KDE Plasma. Hyprland has its own settings: see Desktop envir
 msgstr "Disponible sous KDE Plasma. Hyprland a ses propres réglages : voir Environnement de bureau."
 
 msgctxt "@info"
-msgid "On Hyprland, the taskbar follows the alignment, size, height and auto-hide settings below. Its other options are available on KDE Plasma."
-msgstr "Sous Hyprland, la barre des tâches suit l'alignement, la taille, la hauteur et le masquage automatique ci-dessous. Ses autres options sont disponibles sous KDE Plasma."
+msgid "On Hyprland, the taskbar follows the alignment, location, size, height and auto-hide settings below. Its other options are available on KDE Plasma."
+msgstr "Sous Hyprland, la barre des tâches suit l'alignement, l'emplacement, la taille, la hauteur et le masquage automatique ci-dessous. Ses autres options sont disponibles sous KDE Plasma."
 
 msgctxt "@info"
 msgid "Your PC's graphics can't show this effect"

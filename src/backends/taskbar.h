@@ -10,6 +10,8 @@
 //                     always left with Raye's taskbar in the Windows 10 style
 //                     ([Appearance] Look), which keeps the key as it is
 //   Automatically hide  the panel's hiding mode
+//   Position          the panel's location (and rayeshellrc [Taskbar] Position,
+//                     which Raye's applets and the Hyprland taskbar follow)
 //   Far corner        the show-desktop applet at the end of the panel
 //   Combine buttons   icontasks (icons only) or taskmanager (labels), and
 //                     its groupingStrategy / onlyGroupWhenFull / taskMaxWidth
@@ -129,6 +131,8 @@ QJsonArray alignmentOps(const State &state, const QString &mode);
 QJsonArray autoHideOps(const State &state, bool on);
 //   { op: "height", panel, value }
 QJsonArray heightOps(const State &state, int pixels);
+//   { op: "location", panel, value }: the screen edge ("bottom", "top", "left", "right")
+QJsonArray locationOps(const State &state, const QString &edge);
 QJsonArray showDesktopCornerOps(const State &state, bool on);
 QJsonArray combineOps(const State &state, const QString &mode);
 QJsonArray systemIconOps(const State &state, const QString &id, bool on);
@@ -151,6 +155,7 @@ QString shellSearch(const QString &value);        // box, iconlabel, icon, hidde
 QString shellAlignment(const QString &value);     // center, left
 QString shellCombine(const QString &value);       // always, full, never
 QString shellSmallButtons(const QString &value);  // never, always, full
+QString shellPosition(const QString &value);      // bottom, top, left, right
 
 const QString milou = QStringLiteral("org.kde.milou");
 const QString kickoff = QStringLiteral("org.kde.plasma.kickoff");
@@ -182,6 +187,8 @@ class TaskbarSettings : public QObject
     Q_PROPERTY(int iconSize READ iconSize WRITE setIconSize NOTIFY changed)
     Q_PROPERTY(int barHeight READ barHeight WRITE setBarHeight NOTIFY changed)
     Q_PROPERTY(bool layoutAvailable READ layoutAvailable NOTIFY changed)
+    // the screen edge the taskbar sits on: "bottom", "top", "left", "right"
+    Q_PROPERTY(QString position READ position WRITE setPosition NOTIFY changed)
     Q_PROPERTY(bool hyprland READ hyprland NOTIFY changed)
     Q_PROPERTY(bool autoHide READ autoHide WRITE setAutoHide NOTIFY changed)
     Q_PROPERTY(bool showDesktopCorner READ showDesktopCorner WRITE setShowDesktopCorner NOTIFY changed)
@@ -227,6 +234,8 @@ public:
     int barHeight() const;
     void setBarHeight(int pixels);
     bool layoutAvailable() const;
+    QString position() const;
+    void setPosition(const QString &edge);
     // whether the shell is Raye's own on Hyprland (no Plasma panel to ask)
     bool hyprland() const { return m_hyprland; }
     void setHyprland(bool on) { m_hyprland = on; Q_EMIT changed(); }
