@@ -6,8 +6,16 @@
   <action id="org.raye.settings.printing">
     <description>Turn on printing</description>
     <description xml:lang="fr">Activer l'impression</description>
+    <description xml:lang="es">Activar la impresión</description>
+    <description xml:lang="de">Drucken aktivieren</description>
+    <description xml:lang="pt_BR">Ativar a impressão</description>
+    <description xml:lang="it">Attiva la stampa</description>
     <message>Turning on printing needs your password</message>
     <message xml:lang="fr">Activer l'impression demande votre mot de passe</message>
+    <message xml:lang="es">Para activar la impresión se necesita tu contraseña</message>
+    <message xml:lang="de">Zum Aktivieren des Druckens ist Ihr Kennwort erforderlich</message>
+    <message xml:lang="pt_BR">Ativar a impressão exige sua senha</message>
+    <message xml:lang="it">Per attivare la stampa serve la tua password</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

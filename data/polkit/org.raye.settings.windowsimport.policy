@@ -6,8 +6,16 @@
   <action id="org.raye.settings.windowsimport">
     <description>Open the Windows drive to copy files</description>
     <description xml:lang="fr">Ouvrir le disque Windows pour copier des fichiers</description>
+    <description xml:lang="es">Abrir la unidad de Windows para copiar archivos</description>
+    <description xml:lang="de">Windows-Laufwerk öffnen, um Dateien zu kopieren</description>
+    <description xml:lang="pt_BR">Abrir a unidade do Windows para copiar arquivos</description>
+    <description xml:lang="it">Apri l'unità di Windows per copiare file</description>
     <message>Opening the Windows drive needs root access</message>
     <message xml:lang="fr">Ouvrir le disque Windows demande l'accès root</message>
+    <message xml:lang="es">Para abrir la unidad de Windows se necesita acceso root</message>
+    <message xml:lang="de">Zum Öffnen des Windows-Laufwerks ist Root-Zugriff erforderlich</message>
+    <message xml:lang="pt_BR">Abrir a unidade do Windows exige acesso root</message>
+    <message xml:lang="it">Per aprire l'unità di Windows serve l'accesso root</message>
     <!-- it shows every account's files: the same rule as for a drive of the system -->
     <defaults>
       <allow_any>auth_admin</allow_any>
