@@ -11481,3 +11481,145 @@ msgstr "VPN aus dieser Konfigurationsdatei hinzufügen"
 msgid "file"
 msgstr "Datei"
 
+
+msgctxt "@label a developer tool"
+msgid "Git"
+msgstr "Git"
+
+msgctxt "@label a developer tool"
+msgid "C and C++ build tools"
+msgstr "C- und C++-Build-Werkzeuge"
+
+msgctxt "@label a developer tool"
+msgid "CMake"
+msgstr "CMake"
+
+msgctxt "@label a developer tool"
+msgid "pip for Python"
+msgstr "pip für Python"
+
+msgctxt "@label a developer tool"
+msgid "Visual Studio Code"
+msgstr "Visual Studio Code"
+
+msgctxt "@info"
+msgid "Keep track of changes to your code and work with GitHub"
+msgstr "Änderungen am Code verfolgen und mit GitHub arbeiten"
+
+msgctxt "@info"
+msgid "gcc, g++ and make, to build programs from their source code"
+msgstr "gcc, g++ und make, um Programme aus ihrem Quellcode zu erstellen"
+
+msgctxt "@info"
+msgid "Build projects that come with a CMakeLists.txt file"
+msgstr "Projekte mit einer CMakeLists.txt-Datei erstellen"
+
+msgctxt "@info"
+msgid "Install Python packages for your projects"
+msgstr "Python-Pakete für deine Projekte installieren"
+
+msgctxt "@info"
+msgid "A code editor. Opens its page in the Store."
+msgstr "Ein Code-Editor. Öffnet seine Seite im Store."
+
+msgctxt "@info"
+msgid "It couldn't be installed. Check your connection and try again."
+msgstr "Die Installation ist fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
+
+msgctxt "@label"
+msgid "Turn off by itself"
+msgstr "Automatisch ausschalten"
+
+msgctxt "@info"
+msgid "Device Portal turns itself off when nobody has used it for this long"
+msgstr "Das Geräteportal schaltet sich aus, wenn es so lange niemand benutzt hat"
+
+msgctxt "@title"
+msgid "Developer tools"
+msgstr "Entwicklerwerkzeuge"
+
+msgctxt "@info"
+msgid "Install the tools most projects need, in one click"
+msgstr "Die Werkzeuge, die die meisten Projekte brauchen, mit einem Klick installieren"
+
+msgctxt "@label"
+msgid "Installed"
+msgstr "Installiert"
+
+msgctxt "@action:button"
+msgid "Open in Store"
+msgstr "Im Store öffnen"
+
+msgctxt "@title"
+msgid "System logs"
+msgstr "Systemprotokolle"
+
+msgctxt "@info"
+msgid "See what the system and its services wrote, in the log viewer"
+msgstr "Sieh im Protokollbetrachter, was das System und seine Dienste geschrieben haben"
+
+msgctxt "@info"
+msgid "See what the system and its services wrote. Installs the log viewer first."
+msgstr "Sieh, was das System und seine Dienste geschrieben haben. Installiert zuerst den Protokollbetrachter."
+
+msgctxt "@action:button"
+msgid "Installing…"
+msgstr "Wird installiert …"
+
+msgctxt "@title"
+msgid "Secure Boot and signatures"
+msgstr "Secure Boot und Signaturen"
+
+msgctxt "@info"
+msgid "Secure Boot is on"
+msgstr "Secure Boot ist eingeschaltet"
+
+msgctxt "@info"
+msgid "Secure Boot is off"
+msgstr "Secure Boot ist ausgeschaltet"
+
+msgctxt "@info"
+msgid "This PC doesn't start with UEFI, or doesn't say"
+msgstr "Dieser PC startet nicht mit UEFI oder gibt es nicht an"
+
+msgctxt "@label"
+msgid "Raye signing key"
+msgstr "Raye-Signaturschlüssel"
+
+msgctxt "@info"
+msgid "The list of enrolled keys can't be read on this PC"
+msgstr "Die Liste der eingetragenen Schlüssel kann auf diesem PC nicht gelesen werden"
+
+msgctxt "@info"
+msgid "Enrolled: the Raye kernel and drivers start with Secure Boot on"
+msgstr "Eingetragen: Der Raye-Kernel und die Treiber starten mit eingeschaltetem Secure Boot"
+
+msgctxt "@info"
+msgid "Not enrolled: with Secure Boot on, the Raye kernel and drivers can't start until it is"
+msgstr "Nicht eingetragen: Bei eingeschaltetem Secure Boot können der Raye-Kernel und die Treiber erst starten, wenn er eingetragen ist"
+
+msgctxt "@label"
+msgid "Loaded drivers"
+msgstr "Geladene Treiber"
+
+msgctxt "@info"
+msgid "A driver without a valid signature is loaded"
+msgstr "Ein Treiber ohne gültige Signatur ist geladen"
+
+msgctxt "@info"
+msgid "Every loaded driver has a valid signature"
+msgstr "Alle geladenen Treiber haben eine gültige Signatur"
+
+msgctxt "@label"
+msgid "Enrolled keys"
+msgstr "Eingetragene Schlüssel"
+
+msgctxt "@info portal log"
+msgid "Device Portal turned itself off: nobody used it"
+msgstr "Das Geräteportal hat sich ausgeschaltet: Niemand hat es benutzt"
+
+msgctxt "@item:inlistbox"
+msgid "After %1 hour"
+msgid_plural "After %1 hours"
+msgstr[0] "Nach %1 Stunde"
+msgstr[1] "Nach %1 Stunden"
