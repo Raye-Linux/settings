@@ -6,8 +6,16 @@
   <action id="org.raye.settings.developer">
     <description>Change the settings for developers</description>
     <description xml:lang="fr">Modifier les paramètres pour les développeurs</description>
+    <description xml:lang="es">Cambiar la configuración para desarrolladores</description>
+    <description xml:lang="de">Einstellungen für Entwickler ändern</description>
+    <description xml:lang="pt_BR">Alterar as configurações para desenvolvedores</description>
+    <description xml:lang="it">Modifica le impostazioni per sviluppatori</description>
     <message>Changing the SSH server or the firewall needs your sudo password</message>
     <message xml:lang="fr">Modifier le serveur SSH ou le pare-feu demande votre mot de passe sudo</message>
+    <message xml:lang="es">Para cambiar el servidor SSH o el firewall se necesita tu contraseña de sudo</message>
+    <message xml:lang="de">Zum Ändern des SSH-Servers oder der Firewall ist Ihr sudo-Kennwort erforderlich</message>
+    <message xml:lang="pt_BR">Alterar o servidor SSH ou o firewall exige sua senha sudo</message>
+    <message xml:lang="it">Per cambiare il server SSH o il firewall serve la tua password sudo</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -19,8 +27,16 @@
   <action id="org.raye.settings.portal-power">
     <description>Restart, shut down or end a process from Device Portal</description>
     <description xml:lang="fr">Redémarrer, arrêter ou terminer un processus depuis le portail d'appareil</description>
+    <description xml:lang="es">Reiniciar, apagar o finalizar un proceso desde Portal de dispositivos</description>
+    <description xml:lang="de">Über das Geräteportal neu starten, herunterfahren oder einen Prozess beenden</description>
+    <description xml:lang="pt_BR">Reiniciar, desligar ou encerrar um processo pelo Portal do Dispositivo</description>
+    <description xml:lang="it">Riavvia, arresta o termina un processo da Portale dispositivi</description>
     <message>Device Portal needs your sudo password</message>
     <message xml:lang="fr">Le portail d'appareil demande votre mot de passe sudo</message>
+    <message xml:lang="es">Portal de dispositivos necesita tu contraseña de sudo</message>
+    <message xml:lang="de">Das Geräteportal benötigt Ihr sudo-Kennwort</message>
+    <message xml:lang="pt_BR">O Portal do Dispositivo precisa da sua senha sudo</message>
+    <message xml:lang="it">Portale dispositivi richiede la tua password sudo</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

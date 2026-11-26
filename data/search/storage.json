@@ -5,6 +5,10 @@
             "id": "system/storage#cleanup",
             "label": "Cleanup recommendations",
             "label_fr": "Recommandations de nettoyage",
+            "label_es": "Recomendaciones de limpieza",
+            "label_de": "Bereinigungsempfehlungen",
+            "label_pt": "Recomendações de limpeza",
+            "label_it": "Suggerimenti per la pulizia",
             "keywords": [
                 "clean up",
                 "cleanup",
@@ -37,6 +41,10 @@
             "id": "system/storage#storage-sense",
             "label": "Storage Sense",
             "label_fr": "Assistant Stockage",
+            "label_es": "Sensor de almacenamiento",
+            "label_de": "Speicheroptimierung",
+            "label_pt": "Sensor de Armazenamento",
+            "label_it": "Sensore memoria",
             "keywords": [
                 "automatic",
                 "empty trash",
@@ -56,6 +64,10 @@
             "id": "system/storage#trash-days",
             "label": "Delete files in my trash",
             "label_fr": "Supprimer les fichiers de ma corbeille",
+            "label_es": "Eliminar los archivos de mi papelera",
+            "label_de": "Dateien in meinem Papierkorb löschen",
+            "label_pt": "Excluir arquivos da minha lixeira",
+            "label_it": "Elimina i file nel cestino",
             "keywords": [
                 "trash",
                 "recycle bin",
@@ -72,6 +84,10 @@
             "id": "system/storage#sense-thumbnails",
             "label": "Clean up thumbnails I haven't looked at for 30 days",
             "label_fr": "Nettoyer les miniatures que je n'ai pas regardées depuis 30 jours",
+            "label_es": "Limpiar las miniaturas que no he mirado en 30 días",
+            "label_de": "Miniaturansichten bereinigen, die ich seit 30 Tagen nicht angesehen habe",
+            "label_pt": "Limpar miniaturas que não vejo há 30 dias",
+            "label_it": "Pulisci le miniature che non ho guardato da 30 giorni",
             "keywords": [
                 "thumbnails",
                 "previews",
@@ -87,6 +103,10 @@
             "id": "system/storage#run-sense",
             "label": "Run Storage Sense now",
             "label_fr": "Exécuter l'Assistant Stockage maintenant",
+            "label_es": "Ejecutar el Sensor de almacenamiento ahora",
+            "label_de": "Speicheroptimierung jetzt ausführen",
+            "label_pt": "Executar o Sensor de Armazenamento agora",
+            "label_it": "Esegui Sensore memoria ora",
             "keywords": [
                 "free up space now",
                 "clean now"
@@ -100,6 +120,10 @@
             "id": "system/storage#other-drives",
             "label": "Storage used on other drives",
             "label_fr": "Stockage utilisé sur d'autres lecteurs",
+            "label_es": "Almacenamiento usado en otras unidades",
+            "label_de": "Auf anderen Laufwerken verwendeter Speicher",
+            "label_pt": "Armazenamento usado em outras unidades",
+            "label_it": "Spazio usato su altre unità",
             "keywords": [
                 "usb drive",
                 "external drive",
@@ -119,6 +143,10 @@
             "id": "system/storage#disks-volumes",
             "label": "Disks & volumes",
             "label_fr": "Disques et volumes",
+            "label_es": "Discos y volúmenes",
+            "label_de": "Datenträger und Volumes",
+            "label_pt": "Discos e volumes",
+            "label_it": "Dischi e volumi",
             "keywords": [
                 "partition",
                 "partitions",
@@ -134,7 +162,7 @@
                 "volume"
             ]
         },
-        {"id": "system/storage#sense-frequency", "label": "Run Storage Sense", "label_fr": "Exécuter l'Assistant Stockage", "keywords": ["every day", "every week", "every month", "low disk space", "schedule"], "keywords_fr": ["chaque jour", "chaque semaine", "chaque mois", "espace disque faible", "planifier"]},
-        {"id": "system/storage#downloads-days", "label": "Delete files in my Downloads folder", "label_fr": "Supprimer les fichiers de mon dossier Téléchargements", "keywords": ["downloads", "old downloads", "clean downloads"], "keywords_fr": ["téléchargements", "anciens téléchargements", "nettoyer les téléchargements"]}
+        {"id": "system/storage#sense-frequency", "label": "Run Storage Sense", "label_fr": "Exécuter l'Assistant Stockage", "label_es": "Ejecutar el Sensor de almacenamiento", "label_de": "Speicheroptimierung ausführen", "label_pt": "Executar o Sensor de Armazenamento", "label_it": "Esegui Sensore memoria", "keywords": ["every day", "every week", "every month", "low disk space", "schedule"], "keywords_fr": ["chaque jour", "chaque semaine", "chaque mois", "espace disque faible", "planifier"]},
+        {"id": "system/storage#downloads-days", "label": "Delete files in my Downloads folder", "label_fr": "Supprimer les fichiers de mon dossier Téléchargements", "label_es": "Eliminar los archivos de mi carpeta Descargas", "label_de": "Dateien im Ordner „Downloads“ löschen", "label_pt": "Excluir arquivos da minha pasta Downloads", "label_it": "Elimina i file nella cartella Download", "keywords": ["downloads", "old downloads", "clean downloads"], "keywords_fr": ["téléchargements", "anciens téléchargements", "nettoyer les téléchargements"]}
     ]
 }

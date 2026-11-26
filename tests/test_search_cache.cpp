@@ -53,7 +53,7 @@ ModuleKeywords madeUpKeywords(const QString &module)
     ModuleKeywords k;
     const QString word = module.mid(4).replace(QLatin1Char('_'), QLatin1Char(' '));
     k.english = {word + QStringLiteral(" tweak"), QStringLiteral("Module ") + word};
-    k.french = {QStringLiteral("réglage ") + word};
+    k.local = {QStringLiteral("réglage ") + word};
     return k;
 }
 
@@ -96,7 +96,7 @@ private Q_SLOTS:
         QVERIFY(read);
         QCOMPARE(read->size(), 2);
         QCOMPARE(read->value(QStringLiteral("kcm_kscreen")).english, sample().value(QStringLiteral("kcm_kscreen")).english);
-        QCOMPARE(read->value(QStringLiteral("kcm_kscreen")).french, sample().value(QStringLiteral("kcm_kscreen")).french);
+        QCOMPARE(read->value(QStringLiteral("kcm_kscreen")).local, sample().value(QStringLiteral("kcm_kscreen")).local);
         QVERIFY(read->contains(QStringLiteral("kcm_nothing")));
     }
 

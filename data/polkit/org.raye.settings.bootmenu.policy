@@ -6,8 +6,16 @@
   <action id="org.raye.settings.bootmenu">
     <description>Show the start-up menu at the next start</description>
     <description xml:lang="fr">Afficher le menu de démarrage au prochain démarrage</description>
+    <description xml:lang="es">Mostrar el menú de inicio en el próximo arranque</description>
+    <description xml:lang="de">Startmenü beim nächsten Start anzeigen</description>
+    <description xml:lang="pt_BR">Mostrar o menu de inicialização na próxima vez</description>
+    <description xml:lang="it">Mostra il menu di avvio al prossimo avvio</description>
     <message>Showing the start-up menu needs root access</message>
     <message xml:lang="fr">Afficher le menu de démarrage demande l'accès root</message>
+    <message xml:lang="es">Para mostrar el menú de inicio se necesita acceso root</message>
+    <message xml:lang="de">Zum Anzeigen des Startmenüs ist Root-Zugriff erforderlich</message>
+    <message xml:lang="pt_BR">Mostrar o menu de inicialização exige acesso root</message>
+    <message xml:lang="it">Per mostrare il menu di avvio serve l'accesso root</message>
     <!-- the user's own password if they are a sudo user, asked once for a few minutes -->
     <defaults>
       <allow_any>auth_admin</allow_any>

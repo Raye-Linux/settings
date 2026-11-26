@@ -23,7 +23,46 @@
 namespace {
 
 constexpr int En = 0;
+// the session's own language when it is not English (fr, es, de, pt,
+// it), else French: the slot searched second
 constexpr int Fr = 1;
+
+// the languages Settings is translated into, besides English; their
+// code is the suffix of label_xx and name_xx
+const QStringList &localLanguages()
+{
+    static const QStringList codes = {QStringLiteral("fr"), QStringLiteral("es"), QStringLiteral("de"),
+                                      QStringLiteral("pt"), QStringLiteral("it")};
+    return codes;
+}
+
+// "fr", "es"... for a locale name such as "pt_BR.UTF-8"; "en" for any other
+QString languageCode(const QString &name)
+{
+    const QString code = name.section(QLatin1Char('_'), 0, 0).section(QLatin1Char('-'), 0, 0).section(QLatin1Char('.'), 0, 0);
+    return localLanguages().contains(code) ? code : QStringLiteral("en");
+}
+
+// home, the one page the layout does not name
+QString homeLabel(const QString &code)
+{
+    if (code == QLatin1String("fr")) return QStringLiteral("Accueil");
+    if (code == QLatin1String("es")) return QStringLiteral("Inicio");
+    if (code == QLatin1String("de")) return QStringLiteral("Startseite");
+    if (code == QLatin1String("pt")) return QStringLiteral("Início");
+    if (code == QLatin1String("it")) return QStringLiteral("Home");
+    return QStringLiteral("Home");
+}
+
+QString homeKeyword(const QString &code)
+{
+    if (code == QLatin1String("fr")) return QStringLiteral("page d'accueil");
+    if (code == QLatin1String("es")) return QStringLiteral("página de inicio");
+    if (code == QLatin1String("de")) return QStringLiteral("Startseite");
+    if (code == QLatin1String("pt")) return QStringLiteral("página inicial");
+    if (code == QLatin1String("it")) return QStringLiteral("pagina iniziale");
+    return QStringLiteral("start page");
+}
 
 // what a fragment or the synonyms may weigh: a page has a few dozen
 // rows, nobody needs a megabyte
@@ -223,11 +262,13 @@ bool SearchIndex::load(const Sources &sources, QString *error)
         m_categoryNames[lang].clear();
         m_pageNames[lang].clear();
     }
-    m_french = sources.language.startsWith(QLatin1String("fr"));
+    const QString code = languageCode(sources.language);
+    m_french = code != QLatin1String("en");
+    m_local = m_french ? code : QStringLiteral("fr");
 
     QString layoutError;
     const Layout layouts[2] = {parseLayout(sources.layout, QStringLiteral("en"), &layoutError),
-                               parseLayout(sources.layout, QStringLiteral("fr"))};
+                               parseLayout(sources.layout, m_local)};
     if (layouts[En].isEmpty()) {
         if (error)
             *error = layoutError.isEmpty() ? QStringLiteral("the layout has no category") : layoutError;
@@ -238,9 +279,9 @@ bool SearchIndex::load(const Sources &sources, QString *error)
     home.id = home.pageId = QStringLiteral("home");
     home.kind = SearchEntry::Home;
     home.label[En] = QStringLiteral("Home");
-    home.label[Fr] = QStringLiteral("Accueil");
+    home.label[Fr] = homeLabel(m_local);
     home.keywords[En] = {QStringLiteral("start page")};
-    home.keywords[Fr] = {QStringLiteral("page d'accueil")};
+    home.keywords[Fr] = {homeKeyword(m_local)};
     home.icon = QStringLiteral("org.raye.settings-home");
     home.iconFallback = QStringLiteral("go-home");
     addEntry(home);
@@ -298,7 +339,7 @@ bool SearchIndex::load(const Sources &sources, QString *error)
                 for (const QString &module : std::as_const(modules)) {
                     const ModuleKeywords words = sources.moduleKeywords(module);
                     pageEntry.keywords[En] += words.english;
-                    pageEntry.keywords[Fr] += words.french;
+                    pageEntry.keywords[Fr] += words.local;
                 }
             }
             addEntry(pageEntry);
@@ -321,9 +362,9 @@ bool SearchIndex::load(const Sources &sources, QString *error)
             row.anchor = row.id.section(QLatin1Char('#'), 1);
             row.kind = SearchEntry::Row;
             row.label[En] = o.value(QStringLiteral("label")).toString();
-            row.label[Fr] = o.value(QStringLiteral("label_fr")).toString();
+            row.label[Fr] = o.value(QStringLiteral("label_") + m_local).toString();
             row.keywords[En] = stringList(o.value(QStringLiteral("keywords")));
-            row.keywords[Fr] = stringList(o.value(QStringLiteral("keywords_fr")));
+            row.keywords[Fr] = stringList(o.value(QStringLiteral("keywords_") + m_local));
             if (row.id.isEmpty() || row.label[En].isEmpty()) {
                 m_warnings.append(QStringLiteral("%1: an entry without id or label").arg(fragment.name));
                 continue;
@@ -615,7 +656,7 @@ QString SearchIndex::sessionLanguage()
 {
     const QString wanted = qEnvironmentVariable("LANGUAGE").section(QLatin1Char(':'), 0, 0);
     const QString name = wanted.isEmpty() ? QLocale().name() : wanted;
-    return name.startsWith(QLatin1String("fr")) ? QStringLiteral("fr") : QStringLiteral("en");
+    return languageCode(name);
 }
 
 ModuleKeywords SearchIndex::installedModuleKeywords(const QString &moduleId)
@@ -637,13 +678,16 @@ ModuleKeywords SearchIndex::installedModuleKeywords(const QString &moduleId)
         const QJsonObject raw = data.rawData();
         const QJsonObject plugin = raw.value(QStringLiteral("KPlugin")).toObject();
         words.english = stringList(raw.value(QStringLiteral("X-KDE-Keywords")));
-        words.french = stringList(raw.value(QStringLiteral("X-KDE-Keywords[fr]")));
+        // the module's own translation: [pt_BR] for Portuguese, [fr]...
+        const QString code = sessionLanguage();
+        const QString kde = code == QLatin1String("pt") ? QStringLiteral("pt_BR") : (code == QLatin1String("en") ? QStringLiteral("fr") : code);
+        words.local = stringList(raw.value(QStringLiteral("X-KDE-Keywords[%1]").arg(kde)));
         const QString name = plugin.value(QStringLiteral("Name")).toString();
-        const QString frName = plugin.value(QStringLiteral("Name[fr]")).toString();
+        const QString frName = plugin.value(QStringLiteral("Name[%1]").arg(kde)).toString();
         if (!name.isEmpty())
             words.english.append(name);
         if (!frName.isEmpty())
-            words.french.append(frName);
+            words.local.append(frName);
         break;
     }
     return words;

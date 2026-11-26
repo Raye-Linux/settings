@@ -44,7 +44,7 @@ struct SearchEntry {
     QString anchor;      // "night-light", empty for a page
     QString categoryId;  // "system", empty for Home
     Kind kind = Page;
-    QString label[2];    // [English, French]
+    QString label[2];    // [English, the session language (French in English)]
     QStringList keywords[2];
     QString context[2];  // page and category names the row sits under
     QString icon;
@@ -70,7 +70,7 @@ struct SearchResult {
 // Keywords of one settings module, by language.
 struct ModuleKeywords {
     QStringList english;
-    QStringList french;
+    QStringList local; // the session's language (French in an English session)
 };
 
 class SearchIndex
@@ -86,7 +86,7 @@ public:
         QByteArray synonyms;
         // keywords of a module id ("kcm_kscreen"); unset: none
         std::function<ModuleKeywords(const QString &)> moduleKeywords;
-        // "en" or "fr": the language shown and searched first
+        // "en", "fr", "es", "de", "pt" or "it": the language shown and searched first
         QString language = QStringLiteral("en");
     };
 
@@ -102,7 +102,7 @@ public:
     const QList<SearchEntry> &entries() const { return m_entries; }
     const SearchEntry *entry(const QString &id) const;
     QStringList warnings() const { return m_warnings; }
-    QString language() const { return m_french ? QStringLiteral("fr") : QStringLiteral("en"); }
+    QString language() const { return m_french ? m_local : QStringLiteral("en"); }
 
     // Pages this computer has no hardware for are left out. The default
     // asks nothing (everything is shown); see Requirements.
@@ -164,7 +164,8 @@ private:
     QHash<QString, QString> m_categoryNames[2];
     QHash<QString, QString> m_pageNames[2];
     QStringList m_warnings;
-    bool m_french = false;
+    bool m_french = false;        // the session's language is not English
+    QString m_local = QStringLiteral("fr"); // the language of the second slot
     std::function<bool(const QString &)> m_available;
     mutable qint64 m_lastMicroseconds = 0;
 };

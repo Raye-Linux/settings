@@ -132,6 +132,27 @@ private Q_SLOTS:
         QCOMPARE(codes(RegionSettings::usableLanguages({}, {}, QString())), QStringList{QStringLiteral("en_US")});
     }
 
+    // The six languages Raye is written in, as an install of Raye has
+    // them: one entry each. Portuguese is Brazilian only, even though
+    // the language packs carry a "pt" translation too.
+    void theSixLanguagesOfRaye()
+    {
+        const QStringList locales = {QStringLiteral("de_DE.UTF-8"), QStringLiteral("en_US.UTF-8"), QStringLiteral("es_ES.UTF-8"),
+                                     QStringLiteral("fr_FR.UTF-8"), QStringLiteral("it_IT.UTF-8"), QStringLiteral("pt_BR.UTF-8")};
+        const auto list = RegionSettings::usableLanguages(locales,
+                                                          {QStringLiteral("fr"), QStringLiteral("es"), QStringLiteral("de"),
+                                                           QStringLiteral("pt"), QStringLiteral("pt_BR"), QStringLiteral("it")},
+                                                          QStringLiteral("US"));
+        QStringList c = codes(list);
+        c.sort();
+        QCOMPARE(c, (QStringList{QStringLiteral("de"), QStringLiteral("en_US"), QStringLiteral("es"), QStringLiteral("fr"),
+                                 QStringLiteral("it"), QStringLiteral("pt_BR")}));
+        QStringList names;
+        for (const auto &l : list)
+            names << l.name;
+        QCOMPARE(names.count(QStringLiteral("Português (Brasil)")), 1);
+    }
+
     void languageWrites()
     {
         RegionSettings r;

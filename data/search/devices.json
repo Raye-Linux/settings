@@ -5,6 +5,10 @@
             "id": "devices/mouse#primary-button",
             "label": "Primary mouse button",
             "label_fr": "Bouton principal de la souris",
+            "label_es": "Botón principal del mouse",
+            "label_de": "Primäre Maustaste",
+            "label_pt": "Botão principal do mouse",
+            "label_it": "Pulsante principale del mouse",
             "keywords": [
                 "left handed",
                 "right handed",
@@ -20,6 +24,10 @@
             "id": "devices/mouse#pointer-speed",
             "label": "Mouse pointer speed",
             "label_fr": "Vitesse du pointeur",
+            "label_es": "Velocidad del puntero del mouse",
+            "label_de": "Zeigergeschwindigkeit der Maus",
+            "label_pt": "Velocidade do ponteiro do mouse",
+            "label_it": "Velocità del puntatore del mouse",
             "keywords": [
                 "cursor speed",
                 "sensitivity",
@@ -34,6 +42,10 @@
             "id": "devices/mouse#pointer-precision",
             "label": "Enhance pointer precision",
             "label_fr": "Améliorer la précision du pointeur",
+            "label_es": "Mejorar la precisión del puntero",
+            "label_de": "Zeigerbeschleunigung",
+            "label_pt": "Aprimorar a precisão do ponteiro",
+            "label_it": "Migliora la precisione del puntatore",
             "keywords": [
                 "acceleration",
                 "mouse acceleration"
@@ -46,6 +58,10 @@
             "id": "devices/mouse#scroll-speed",
             "label": "Scroll speed",
             "label_fr": "Vitesse de défilement",
+            "label_es": "Velocidad de desplazamiento",
+            "label_de": "Bildlaufgeschwindigkeit",
+            "label_pt": "Velocidade de rolagem",
+            "label_it": "Velocità di scorrimento",
             "keywords": [
                 "wheel",
                 "lines",
@@ -60,6 +76,10 @@
             "id": "devices/mouse#scroll-direction",
             "label": "Scrolling direction",
             "label_fr": "Sens du défilement",
+            "label_es": "Dirección de desplazamiento",
+            "label_de": "Bildlaufrichtung",
+            "label_pt": "Direção da rolagem",
+            "label_it": "Direzione di scorrimento",
             "keywords": [
                 "natural scrolling",
                 "reverse scrolling"
@@ -73,6 +93,10 @@
             "id": "devices/touchpad#touchpad",
             "label": "Touchpad",
             "label_fr": "Pavé tactile",
+            "label_es": "Panel táctil",
+            "label_de": "Touchpad",
+            "label_pt": "Touchpad",
+            "label_it": "Touchpad",
             "keywords": [
                 "trackpad",
                 "turn off touchpad"
@@ -85,6 +109,10 @@
             "id": "devices/touchpad#keep-on-with-mouse",
             "label": "Leave touchpad on when a mouse is connected",
             "label_fr": "Laisser le pavé tactile actif quand une souris est connectée",
+            "label_es": "Dejar el panel táctil activado cuando hay un mouse conectado",
+            "label_de": "Touchpad aktiviert lassen, wenn eine Maus angeschlossen ist",
+            "label_pt": "Deixar o touchpad ativado quando um mouse estiver conectado",
+            "label_it": "Lascia attivo il touchpad quando è collegato un mouse",
             "keywords": [
                 "mouse connected"
             ],
@@ -96,6 +124,10 @@
             "id": "devices/touchpad#cursor-speed",
             "label": "Cursor speed",
             "label_fr": "Vitesse du curseur",
+            "label_es": "Velocidad del cursor",
+            "label_de": "Cursorgeschwindigkeit",
+            "label_pt": "Velocidade do cursor",
+            "label_it": "Velocità del cursore",
             "keywords": [
                 "touchpad speed",
                 "sensitivity"
@@ -108,6 +140,10 @@
             "id": "devices/touchpad#disable-while-typing",
             "label": "Turn the touchpad off while I type",
             "label_fr": "Désactiver le pavé tactile pendant la frappe",
+            "label_es": "Desactivar el panel táctil mientras escribo",
+            "label_de": "Touchpad beim Tippen deaktivieren",
+            "label_pt": "Desativar o touchpad enquanto digito",
+            "label_it": "Disattiva il touchpad mentre digito",
             "keywords": [
                 "palm",
                 "typing"
@@ -121,6 +157,10 @@
             "id": "devices/touchpad#tap-to-click",
             "label": "Tap with a single finger to click",
             "label_fr": "Appuyer avec un doigt pour cliquer",
+            "label_es": "Pulsar con un dedo para hacer clic",
+            "label_de": "Mit einem Finger tippen, um zu klicken",
+            "label_pt": "Tocar com um dedo para clicar",
+            "label_it": "Tocca con un dito per fare clic",
             "keywords": [
                 "tap",
                 "click"
@@ -134,6 +174,10 @@
             "id": "devices/touchpad#two-finger-tap",
             "label": "Tap with two fingers",
             "label_fr": "Appuyer avec deux doigts",
+            "label_es": "Pulsar con dos dedos",
+            "label_de": "Mit zwei Fingern tippen",
+            "label_pt": "Tocar com dois dedos",
+            "label_it": "Tocca con due dita",
             "keywords": [
                 "right click"
             ],
@@ -145,6 +189,10 @@
             "id": "devices/touchpad#tap-and-drag",
             "label": "Tap twice and drag",
             "label_fr": "Appuyer deux fois et faire glisser",
+            "label_es": "Pulsar dos veces y arrastrar",
+            "label_de": "Zweimal tippen und ziehen",
+            "label_pt": "Tocar duas vezes e arrastar",
+            "label_it": "Tocca due volte e trascina",
             "keywords": [
                 "drag",
                 "select"
@@ -158,6 +206,10 @@
             "id": "devices/touchpad#scroll-method",
             "label": "Scroll with",
             "label_fr": "Faire défiler avec",
+            "label_es": "Desplazarse con",
+            "label_de": "Bildlauf mit",
+            "label_pt": "Rolar com",
+            "label_it": "Scorri con",
             "keywords": [
                 "two fingers",
                 "edge scrolling"
@@ -171,6 +223,10 @@
             "id": "devices/touchpad#scroll-direction",
             "label": "Scrolling direction",
             "label_fr": "Sens du défilement",
+            "label_es": "Dirección de desplazamiento",
+            "label_de": "Bildlaufrichtung",
+            "label_pt": "Direção da rolagem",
+            "label_it": "Direzione di scorrimento",
             "keywords": [
                 "natural scrolling"
             ],
@@ -182,6 +238,10 @@
             "id": "devices/pen#tablet-settings",
             "label": "Tablet settings",
             "label_fr": "Paramètres de la tablette",
+            "label_es": "Configuración de la tableta",
+            "label_de": "Tableteinstellungen",
+            "label_pt": "Configurações da mesa digitalizadora",
+            "label_it": "Impostazioni della tavoletta",
             "keywords": [
                 "drawing tablet",
                 "pressure",
@@ -197,6 +257,10 @@
             "id": "devices/printers#add-printer",
             "label": "Add a printer",
             "label_fr": "Ajouter une imprimante",
+            "label_es": "Agregar una impresora",
+            "label_de": "Drucker hinzufügen",
+            "label_pt": "Adicionar uma impressora",
+            "label_it": "Aggiungi una stampante",
             "keywords": [
                 "install printer",
                 "printer",
@@ -213,6 +277,10 @@
             "id": "devices/printers#scan-app",
             "label": "Scan",
             "label_fr": "Numériser",
+            "label_es": "Escanear",
+            "label_de": "Scannen",
+            "label_pt": "Digitalizar",
+            "label_it": "Scansione",
             "keywords": [
                 "scanner",
                 "scan a document",
@@ -229,6 +297,10 @@
             "id": "devices/phone#pc-name",
             "label": "Your phone sees this PC as",
             "label_fr": "Votre téléphone voit ce PC sous le nom",
+            "label_es": "Tu teléfono ve este PC como",
+            "label_de": "Ihr Smartphone sieht diesen PC als",
+            "label_pt": "Seu celular vê este PC como",
+            "label_it": "Il telefono vede questo PC come",
             "keywords": [
                 "pair phone",
                 "link phone",
@@ -241,6 +313,6 @@
                 "envoyer des fichiers"
             ]
         },
-        {"id": "devices/touchpad#corner-right-click", "label": "Press the lower right corner of the touchpad to right-click", "label_fr": "Appuyer dans le coin inférieur droit du pavé tactile pour cliquer avec le bouton droit", "keywords": ["right click", "clickpad", "two finger click", "bottom right corner"], "keywords_fr": ["clic droit", "pavé cliquable", "clic à deux doigts", "coin inférieur droit"]}
+        {"id": "devices/touchpad#corner-right-click", "label": "Press the lower right corner of the touchpad to right-click", "label_fr": "Appuyer dans le coin inférieur droit du pavé tactile pour cliquer avec le bouton droit", "label_es": "Presionar la esquina inferior derecha del panel táctil para hacer clic con el botón derecho", "label_de": "Untere rechte Ecke des Touchpads drücken, um einen Rechtsklick auszuführen", "label_pt": "Pressionar o canto inferior direito do touchpad para clicar com o botão direito", "label_it": "Premi l'angolo inferiore destro del touchpad per fare clic con il pulsante destro", "keywords": ["right click", "clickpad", "two finger click", "bottom right corner"], "keywords_fr": ["clic droit", "pavé cliquable", "clic à deux doigts", "coin inférieur droit"]}
     ]
 }

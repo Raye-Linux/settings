@@ -137,6 +137,10 @@ private Q_SLOTS:
         QTest::addColumn<QString>("language");
         QTest::newRow("en") << QStringLiteral("en");
         QTest::newRow("fr") << QStringLiteral("fr");
+        QTest::newRow("es") << QStringLiteral("es");
+        QTest::newRow("de") << QStringLiteral("de");
+        QTest::newRow("pt") << QStringLiteral("pt");
+        QTest::newRow("it") << QStringLiteral("it");
     }
     void everyPageIsFoundByItsName()
     {
@@ -155,6 +159,63 @@ private Q_SLOTS:
             }
         }
         QVERIFY2(lost.isEmpty(), qPrintable(lost.join(QStringLiteral(", "))));
+    }
+
+    // In Spanish, German, Portuguese and Italian the index shows and
+    // searches the session's language first: a row is found by its own
+    // label, and that label is what the result shows.
+    void rowsAreFoundInTheSessionLanguage_data()
+    {
+        QTest::addColumn<QString>("language");
+        QTest::newRow("fr") << QStringLiteral("fr");
+        QTest::newRow("es") << QStringLiteral("es");
+        QTest::newRow("de") << QStringLiteral("de");
+        QTest::newRow("pt") << QStringLiteral("pt");
+        QTest::newRow("it") << QStringLiteral("it");
+    }
+    void rowsAreFoundInTheSessionLanguage()
+    {
+        QFETCH(QString, language);
+        SearchIndex index;
+        QVERIFY(index.load(packageSources(language)));
+        QCOMPARE(index.language(), language);
+        QStringList lost;
+        int rows = 0;
+        const QDir dir(QStringLiteral(SOURCE_DIR "/data/search"));
+        for (const QFileInfo &info : dir.entryInfoList({QStringLiteral("*.json")}, QDir::Files, QDir::Name)) {
+            const QJsonDocument doc = QJsonDocument::fromJson(readFile(info.filePath()));
+            const QJsonArray entries = doc.isArray() ? doc.array() : doc.object().value(QStringLiteral("entries")).toArray();
+            for (const QJsonValue &v : entries) {
+                const QJsonObject o = v.toObject();
+                const QString label = o.value(QStringLiteral("label_") + language).toString();
+                if (label.isEmpty()) {
+                    lost.append(o.value(QStringLiteral("id")).toString() + QLatin1String(" (no label_") + language + QLatin1Char(')'));
+                    continue;
+                }
+                ++rows;
+                bool found = false;
+                for (const auto &r : index.search(label, 12))
+                    found = found || (r.id == o.value(QStringLiteral("id")).toString() && r.label == label);
+                if (!found)
+                    lost.append(o.value(QStringLiteral("id")).toString() + QLatin1String(" (") + label + QLatin1Char(')'));
+            }
+        }
+        QVERIFY(rows > 300);
+        QVERIFY2(lost.isEmpty(), qPrintable(QString::number(lost.size()) + QLatin1String(": ") + lost.mid(0, 20).join(QStringLiteral(", "))));
+    }
+
+    void sessionLanguageCoversEveryTranslation()
+    {
+        const QByteArray saved = qgetenv("LANGUAGE");
+        const QList<QPair<QByteArray, QString>> cases = {
+            {"es_ES", QStringLiteral("es")}, {"de_DE", QStringLiteral("de")}, {"pt_BR", QStringLiteral("pt")},
+            {"it_IT", QStringLiteral("it")}, {"fr_CA", QStringLiteral("fr")}, {"en_US", QStringLiteral("en")},
+            {"ja_JP", QStringLiteral("en")}};
+        for (const auto &c : cases) {
+            qputenv("LANGUAGE", QByteArray(c.first + QByteArray(":en")));
+            QCOMPARE(SearchIndex::sessionLanguage(), c.second);
+        }
+        qputenv("LANGUAGE", saved);
     }
 
     void anchorsMeet()

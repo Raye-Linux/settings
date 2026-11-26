@@ -62,6 +62,9 @@ QString moduleKeywordStamp(const QStringList &roots)
     QCryptographicHash hash(QCryptographicHash::Sha256);
     for (const QString &root : roots)
         stampOf(root, stampDepth, hash);
+    // the keywords are read in the session's language: another language,
+    // another copy
+    hash.addData(SearchIndex::sessionLanguage().toUtf8());
     return QString::fromLatin1(hash.result().toHex());
 }
 
@@ -79,7 +82,7 @@ bool writeModuleKeywords(const QString &file, const QString &stamp, const Module
     modules.sort();
     for (const QString &module : std::as_const(modules)) {
         const ModuleKeywords &k = words[module];
-        stream << module << k.english << k.french;
+        stream << module << k.english << k.local;
     }
     if (stream.status() != QDataStream::Ok) {
         out.cancelWriting();
@@ -110,7 +113,7 @@ std::optional<ModuleKeywordMap> readModuleKeywords(const QString &file, const QS
     for (qint32 i = 0; i < count; ++i) {
         QString module;
         ModuleKeywords k;
-        stream >> module >> k.english >> k.french;
+        stream >> module >> k.english >> k.local;
         if (stream.status() != QDataStream::Ok)
             return std::nullopt;
         words.insert(module, k);
