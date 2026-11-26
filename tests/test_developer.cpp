@@ -105,6 +105,22 @@ private Q_SLOTS:
         QVERIFY(!dev.readStatus("not json"));
     }
 
+    void autoOffHoursAreReadAndSet()
+    {
+        DeveloperSettings dev;
+        fakes(dev);
+        QCOMPARE(dev.autoOffHours(), 4);
+        QVERIFY(dev.readStatus("{\"enabled\": true, \"auto_off_hours\": 2}"));
+        QCOMPARE(dev.autoOffHours(), 2);
+        // a value the portal does not offer is never sent
+        dev.setAutoOffHours(3);
+        QTest::qWait(200);
+        QVERIFY(!read(m_portalLog).contains(QStringLiteral("auto-off")));
+        dev.setAutoOffHours(8);
+        QCOMPARE(dev.autoOffHours(), 8);
+        QTRY_VERIFY(read(m_portalLog).contains(QStringLiteral("set auto-off 8\n")));
+    }
+
     void portalNeedsDeveloperMode()
     {
         DeveloperSettings dev;

@@ -40,6 +40,8 @@ class DeveloperSettings : public QObject
     Q_PROPERTY(QVariantList portalLog READ portalLog NOTIFY changed)
     Q_PROPERTY(bool allowScreenshot READ allowScreenshot WRITE setAllowScreenshot NOTIFY changed)
     Q_PROPERTY(bool discovery READ discovery WRITE setDiscovery NOTIFY changed)
+    // the portal turns itself off after this many hours without a visit: 1, 2, 4 or 8
+    Q_PROPERTY(int autoOffHours READ autoOffHours WRITE setAutoOffHours NOTIFY changed)
 
     Q_PROPERTY(bool sshInstalled READ sshInstalled NOTIFY changed)
     Q_PROPERTY(bool sshRunning READ sshRunning NOTIFY changed)
@@ -75,6 +77,8 @@ public:
     void setAllowScreenshot(bool on);
     bool discovery() const { return m_discovery; }
     void setDiscovery(bool on);
+    int autoOffHours() const { return m_autoOffHours; }
+    void setAutoOffHours(int hours);
 
     bool sshInstalled() const;
     bool sshRunning() const { return m_sshRunning; }
@@ -144,6 +148,7 @@ private:
     QVariantList m_log;
     bool m_allowScreenshot = false;
     bool m_discovery = false;
+    int m_autoOffHours = 4;
     bool m_firewall = false;
     bool m_sshRunning = false;
     bool m_sshBusy = false;
