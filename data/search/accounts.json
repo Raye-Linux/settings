@@ -5,6 +5,10 @@
             "id": "accounts/your-info#picture",
             "label": "Change your picture",
             "label_fr": "Changer votre image",
+            "label_es": "Cambiar tu imagen",
+            "label_de": "Bild ändern",
+            "label_pt": "Alterar sua imagem",
+            "label_it": "Modifica l'immagine",
             "keywords": [
                 "avatar",
                 "profile picture",
@@ -19,6 +23,10 @@
             "id": "accounts/your-info#raye-pictures",
             "label": "Pick a Raye picture",
             "label_fr": "Choisir une image Raye",
+            "label_es": "Elegir una imagen de Raye",
+            "label_de": "Raye-Bild auswählen",
+            "label_pt": "Escolher uma imagem do Raye",
+            "label_it": "Scegli un'immagine di Raye",
             "keywords": [
                 "avatar"
             ],
@@ -30,6 +38,10 @@
             "id": "accounts/your-info#name",
             "label": "Your name",
             "label_fr": "Votre nom",
+            "label_es": "Tu nombre",
+            "label_de": "Ihr Name",
+            "label_pt": "Seu nome",
+            "label_it": "Il tuo nome",
             "keywords": [
                 "change name",
                 "full name",
@@ -44,6 +56,10 @@
             "id": "accounts/your-info#account-type",
             "label": "Account type",
             "label_fr": "Type de compte",
+            "label_es": "Tipo de cuenta",
+            "label_de": "Kontotyp",
+            "label_pt": "Tipo de conta",
+            "label_it": "Tipo di account",
             "keywords": [
                 "administrator",
                 "root",
@@ -61,6 +77,10 @@
             "id": "accounts/sign-in#password",
             "label": "Change your password",
             "label_fr": "Changer votre mot de passe",
+            "label_es": "Cambiar la contraseña",
+            "label_de": "Kennwort ändern",
+            "label_pt": "Alterar sua senha",
+            "label_it": "Modifica la password",
             "keywords": [
                 "password",
                 "reset password"
@@ -73,6 +93,10 @@
             "id": "accounts/sign-in#fingerprint",
             "label": "Fingerprint",
             "label_fr": "Empreinte digitale",
+            "label_es": "Huella digital",
+            "label_de": "Fingerabdruck",
+            "label_pt": "Impressão digital",
+            "label_it": "Impronta digitale",
             "keywords": [
                 "biometric",
                 "finger",
@@ -88,6 +112,10 @@
             "id": "accounts/sign-in#automatic-sign-in",
             "label": "Sign in automatically",
             "label_fr": "Se connecter automatiquement",
+            "label_es": "Iniciar sesión automáticamente",
+            "label_de": "Automatisch anmelden",
+            "label_pt": "Entrar automaticamente",
+            "label_it": "Accedi automaticamente",
             "keywords": [
                 "auto login",
                 "autologin",
@@ -102,6 +130,10 @@
             "id": "accounts/sign-in#when-away",
             "label": "Ask to sign in again when away",
             "label_fr": "Redemander la connexion en cas d'absence",
+            "label_es": "Pedir que inicie sesión de nuevo tras una ausencia",
+            "label_de": "Nach Abwesenheit erneute Anmeldung anfordern",
+            "label_pt": "Pedir para entrar novamente após ausência",
+            "label_it": "Chiedi di accedere di nuovo dopo un'assenza",
             "keywords": [
                 "lock screen",
                 "require password",
@@ -116,6 +148,10 @@
             "id": "accounts/email#online-accounts",
             "label": "Online accounts",
             "label_fr": "Comptes en ligne",
+            "label_es": "Cuentas en línea",
+            "label_de": "Onlinekonten",
+            "label_pt": "Contas online",
+            "label_it": "Account online",
             "keywords": [
                 "email",
                 "cloud",
@@ -130,6 +166,10 @@
             "id": "accounts/other-users#add-user",
             "label": "Add someone else to this PC",
             "label_fr": "Ajouter une autre personne à ce PC",
+            "label_es": "Agregar a otra persona a este PC",
+            "label_de": "Andere Person zu diesem PC hinzufügen",
+            "label_pt": "Adicionar outra pessoa a este PC",
+            "label_it": "Aggiungi un'altra persona a questo PC",
             "keywords": [
                 "new account",
                 "family",
@@ -147,6 +187,10 @@
             "id": "accounts/windows-files#drive",
             "label": "Bring your files from Windows",
             "label_fr": "Récupérer vos fichiers de Windows",
+            "label_es": "Trae tus archivos de Windows",
+            "label_de": "Übernehmen Sie Ihre Dateien aus Windows",
+            "label_pt": "Traga seus arquivos do Windows",
+            "label_it": "Porta i tuoi file da Windows",
             "keywords": [
                 "transfer",
                 "migrate",
@@ -169,6 +213,10 @@
             "id": "accounts/windows-files#folder",
             "label": "Copy files from a USB drive",
             "label_fr": "Copier des fichiers depuis une clé USB",
+            "label_es": "Copiar archivos desde una unidad USB",
+            "label_de": "Dateien von einem USB-Laufwerk kopieren",
+            "label_pt": "Copiar arquivos de uma unidade USB",
+            "label_it": "Copia file da un'unità USB",
             "keywords": [
                 "usb",
                 "external drive",
@@ -182,6 +230,6 @@
                 "fichiers Windows"
             ]
         },
-        {"id": "accounts/sign-in#restart-apps", "label": "Automatically save my restartable apps and restart them when I sign back in", "label_fr": "Enregistrer automatiquement mes applications redémarrables et les redémarrer à ma prochaine connexion", "keywords": ["restore session", "reopen apps", "session restore", "remember open apps"], "keywords_fr": ["restaurer la session", "rouvrir les applications", "mémoriser les applications ouvertes"]}
+        {"id": "accounts/sign-in#restart-apps", "label": "Automatically save my restartable apps and restart them when I sign back in", "label_fr": "Enregistrer automatiquement mes applications redémarrables et les redémarrer à ma prochaine connexion", "label_es": "Guardar automáticamente mis aplicaciones reiniciables y reiniciarlas cuando vuelva a iniciar sesión", "label_de": "Neu startbare Apps automatisch speichern und bei der erneuten Anmeldung neu starten", "label_pt": "Salvar automaticamente meus aplicativos reinicializáveis e reiniciá-los quando eu entrar novamente", "label_it": "Salva automaticamente le app riavviabili e riavviale quando accedo di nuovo", "keywords": ["restore session", "reopen apps", "session restore", "remember open apps"], "keywords_fr": ["restaurer la session", "rouvrir les applications", "mémoriser les applications ouvertes"]}
     ]
 }

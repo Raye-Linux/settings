@@ -128,5 +128,48 @@ class Languages(unittest.TestCase):
                     self.assertEqual(problems[:40], [], f"{len(problems)} problem(s)")
 
 
+# The names of the pages and categories (data/layout.json) and the rows
+# search finds (data/search/*.json) carry their own translations:
+# name_fr, label_fr... and the same in each language.
+JSON_CODES = ["es", "de", "pt", "it"]
+
+
+def json_texts(path):
+    """(where, key, english, french, {code: text}) for every *_fr text of the file"""
+    import json
+    found = []
+
+    def walk(o, where):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k.endswith("_fr") and isinstance(v, str):
+                    base = k[:-3]
+                    found.append((where, base, o.get(base, ""), v, {c: o.get(f"{base}_{c}", "") for c in JSON_CODES}))
+                walk(v, o.get("id", where))
+        elif isinstance(o, list):
+            for x in o:
+                walk(x, where)
+
+    walk(json.loads(path.read_text(encoding="utf-8")), path.name)
+    return found
+
+
+class PageNamesAndSearch(unittest.TestCase):
+    def test_every_name_and_search_label_is_translated(self):
+        files = [ROOT / "data/layout.json"] + sorted((ROOT / "data/search").glob("*.json"))
+        problems, seen = [], 0
+        for path in files:
+            for where, key, english, french, texts in json_texts(path):
+                seen += 1
+                for code, text in texts.items():
+                    if not text:
+                        problems.append(f"{path.name} {where} {key}_{code} is missing")
+                    # "Ethernet, VPN, proxy" reads the same in French too: names, not words
+                    elif text == english != french and len(re.findall(r"[A-Za-z]{2,}", english)) >= 3:
+                        problems.append(f"{path.name} {where} {key}_{code} left in English: {english!r}")
+        self.assertGreater(seen, 500)
+        self.assertEqual(problems[:40], [], f"{len(problems)} problem(s)")
+
+
 if __name__ == "__main__":
     unittest.main()

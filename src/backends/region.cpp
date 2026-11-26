@@ -189,6 +189,20 @@ QList<RegionSettings::Language> RegionSettings::usableLanguages(const QStringLis
         if (!locale.isEmpty())
             add(code, locale);
     }
+    // "pt" with no Portuguese locale of its own borrows pt_BR's: when
+    // pt_BR is translated too, the list would say "Português (Brasil)"
+    // twice, and the generic one would show European Portuguese, or
+    // English where only Brazilian exists. The exact code stays.
+    QSet<QString> exactLocales;
+    for (const Language &l : std::as_const(list)) {
+        if (l.code.contains(QLatin1Char('_')))
+            exactLocales.insert(l.locale);
+    }
+    list.erase(std::remove_if(list.begin(), list.end(),
+                              [&exactLocales](const Language &l) {
+                                  return !l.code.contains(QLatin1Char('_')) && exactLocales.contains(l.locale);
+                              }),
+               list.end());
     QCollator collator;
     collator.setCaseSensitivity(Qt::CaseInsensitive);
     std::sort(list.begin(), list.end(), [&collator](const Language &a, const Language &b) {

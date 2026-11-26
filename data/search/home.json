@@ -1,17 +1,17 @@
 [
-  {"id": "home#raye-account", "label": "Raye account", "label_fr": "Compte Raye",
+  {"id": "home#raye-account", "label": "Raye account", "label_fr": "Compte Raye", "label_es": "Cuenta de Raye", "label_de": "Raye-Konto", "label_pt": "Conta Raye", "label_it": "Account Raye",
    "keywords": ["account", "sign in", "online accounts", "cloud"],
    "keywords_fr": ["compte", "se connecter", "comptes en ligne", "cloud"]},
-  {"id": "home#update", "label": "Raye Update status", "label_fr": "État de Raye Update",
+  {"id": "home#update", "label": "Raye Update status", "label_fr": "État de Raye Update", "label_es": "Estado de Raye Update", "label_de": "Raye Update-Status", "label_pt": "Status do Raye Update", "label_it": "Stato di Raye Update",
    "keywords": ["up to date", "last checked", "restart to update"],
    "keywords_fr": ["à jour", "dernière vérification", "redémarrer pour mettre à jour"]},
-  {"id": "home#your-device", "label": "Your device", "label_fr": "Votre appareil",
+  {"id": "home#your-device", "label": "Your device", "label_fr": "Votre appareil", "label_es": "Tu dispositivo", "label_de": "Ihr Gerät", "label_pt": "Seu dispositivo", "label_it": "Il tuo dispositivo",
    "keywords": ["this pc", "specs", "processor", "memory", "ram", "storage left"],
    "keywords_fr": ["ce pc", "caractéristiques", "processeur", "mémoire", "espace restant"]},
-  {"id": "home#bluetooth-devices", "label": "Recent Bluetooth devices", "label_fr": "Appareils Bluetooth récents",
+  {"id": "home#bluetooth-devices", "label": "Recent Bluetooth devices", "label_fr": "Appareils Bluetooth récents", "label_es": "Dispositivos Bluetooth recientes", "label_de": "Zuletzt verwendete Bluetooth-Geräte", "label_pt": "Dispositivos Bluetooth recentes", "label_it": "Dispositivi Bluetooth recenti",
    "keywords": ["headphones battery", "paired devices"],
    "keywords_fr": ["batterie du casque", "appareils associés"]},
-  {"id": "home#make-it-yours", "label": "Make it yours", "label_fr": "Personnalisez-le",
+  {"id": "home#make-it-yours", "label": "Make it yours", "label_fr": "Personnalisez-le", "label_es": "Hazlo tuyo", "label_de": "Machen Sie ihn zu Ihrem", "label_pt": "Deixe com a sua cara", "label_it": "Rendilo tuo",
    "keywords": ["raye night", "raye day", "light theme", "dark theme", "look"],
    "keywords_fr": ["thème clair", "thème sombre", "apparence"]}
 ]
