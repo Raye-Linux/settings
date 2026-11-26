@@ -25,6 +25,12 @@ raye-settings (1.0~rc3) resolute; urgency=medium
   * Device Portal turns itself off after 1, 2, 4 or 8 hours without a visit
     (4 by default), only answers devices on a private network, and its
     overview shows the updates waiting and whether Remote Desktop is on.
+  * Settings is now available in Spanish, German, Brazilian Portuguese and
+    Italian, page names and search included.
+  * The display language list shows Brazilian Portuguese once.
+  * Administrator prompts are now available in Spanish, German, Brazilian
+    Portuguese and Italian.
+  * Raye Insider opens Beta and Dev to accounts with the matching badge.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
 
