@@ -116,6 +116,15 @@ function ask(message, withPassword) {
 
 const pages = {};
 
+function updatesCard(u) {
+    if (!u) return null;
+    const value = u.restart ? T.updates_restart
+        : u.state === "unknown" ? T.updates_unknown
+        : u.count > 0 ? say("updates_count", { n: u.count })
+        : T.updates_none;
+    return card(T.updates, value, u.checked ? say("updates_checked", { when: when(u.checked) }) : null);
+}
+
 pages.overview = async () => {
     const draw = async () => {
         const s = await getJson("/api/overview");
@@ -128,6 +137,11 @@ pages.overview = async () => {
             card(T.memory, `${bytes(s.memory.used)} / ${bytes(s.memory.total)}`, null, used),
             s.temperature !== null ? card(T.temperature, `${number(s.temperature, 1)} °C`) : null,
             card(T.network, `↓ ${rate(s.network.down)}`, `↑ ${rate(s.network.up)}`),
+            updatesCard(s.updates),
+            s.remote_desktop && s.remote_desktop.installed
+                ? card(T.remote_desktop, s.remote_desktop.running ? say("rdp_on", { port: s.remote_desktop.port }) : T.rdp_off,
+                       T.rdp_hint)
+                : null,
             ...s.disks.map((d) => card(`${T.disk} ${d.mount}`, `${bytes(d.used)} / ${bytes(d.total)}`, d.device, 100 * d.used / d.total)),
         ];
         content.replaceChildren(el("div", { class: "grid" }, tiles));

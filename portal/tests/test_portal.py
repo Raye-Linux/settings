@@ -575,6 +575,25 @@ class Server(Base):
         reply, _ = self.request("GET", "/api/stats")
         self.assertEqual(reply.status, 401)
 
+    # Device Portal turns itself off after hours unused: a visit counts
+    def test_signed_in_visit_moves_the_clock(self):
+        self.sign_in()
+        config.mark_used()
+        os.utime(config.used_path(), (1, 1))
+        reply, data = self.request("GET", "/api/overview")
+        self.assertEqual(reply.status, 200)
+        self.assertLess(time.time() - config.last_used(), 5)
+        overview = json.loads(data)
+        self.assertIn("updates", overview)
+        self.assertIn("remote_desktop", overview)
+
+    def test_signed_out_visit_does_not(self):
+        config.mark_used()
+        os.utime(config.used_path(), (1, 1))
+        self.request("GET", "/api/overview")
+        self.request("GET", "/login")
+        self.assertEqual(config.last_used(), 1)
+
     def test_sign_in(self):
         reply, _ = self.sign_in()
         self.assertEqual(reply.status, 303)

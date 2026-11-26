@@ -6,6 +6,7 @@ import glob
 import json
 import os
 import pwd
+import shutil
 import signal
 import socket
 import subprocess
@@ -366,3 +367,53 @@ def screenshot(path):
 
 def hostname():
     return socket.gethostname()
+
+
+UPDATE_STATE = "/var/lib/raye-update/state.json"
+REBOOT_REQUIRED = "/run/reboot-required"
+
+
+def updates(path=UPDATE_STATE, reboot_flag=REBOOT_REQUIRED):
+    """What Raye Update last found, as Settings shows it."""
+    restart = os.path.exists(reboot_flag)
+    try:
+        with open(path, encoding="utf-8") as f:
+            state = json.load(f)
+        if not isinstance(state, dict):
+            raise ValueError
+    except (OSError, ValueError):
+        return {"state": "unknown", "count": 0, "checked": 0, "restart": restart}
+    count = state.get("updates", 0)
+    checked = state.get("checked", 0)
+    return {"state": str(state.get("state", "idle"))[:32],
+            "count": count if isinstance(count, int) else 0,
+            "checked": int(checked) if isinstance(checked, (int, float)) else 0,
+            "restart": restart or state.get("needsRestart") is True}
+
+
+KRDP_UNIT = "app-org.kde.krdpserver.service"
+
+
+def rdp_port(rc=None):
+    """The port of Remote Desktop (KRDP), 3389 unless changed."""
+    rc = rc or os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "krdpserverrc")
+    try:
+        with open(rc, encoding="utf-8") as f:
+            for line in f:
+                key, _, value = line.strip().partition("=")
+                if key == "Port" and value.isdigit() and 0 < int(value) < 65536:
+                    return int(value)
+    except OSError:
+        pass
+    return 3389
+
+
+def remote_desktop():
+    """Is Remote Desktop on? The portal only says so: the desktop itself
+    goes through a Remote Desktop app, never through the browser."""
+    try:
+        running = subprocess.run(["systemctl", "--user", "is-active", KRDP_UNIT], capture_output=True,
+                                 text=True, timeout=5).stdout.strip() == "active"
+    except (OSError, subprocess.SubprocessError):
+        running = False
+    return {"installed": shutil.which("krdpserver") is not None, "running": running, "port": rdp_port()}

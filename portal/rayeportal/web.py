@@ -71,6 +71,12 @@ class Portal:
         self._noise = {}
         self._noise_lock = threading.Lock()
 
+    def used(self):
+        """A signed-in request: the hours without a visit start again. The
+        file is written once a minute at most."""
+        if time.time() - config.last_used() > 60:
+            config.mark_used()
+
     def log_noise(self, event, address):
         """Refusals anyone can cause: one line per machine and hour, so a
         flood of them cannot push the real sign-ins out of the log."""
@@ -256,6 +262,8 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/pair" and method == "POST":
                 return self.pair()
             session = self.session()
+            if session:
+                self.portal.used()
             if path.startswith("/api/"):
                 if not session:
                     return self.json({"error": "signed-out"}, 401)
@@ -420,7 +428,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def api_get_overview(self, session):
         stats = self.portal.sampler.stats()
-        self.json({"host": system.hostname(), "version": system.raye_version(), **stats})
+        self.json({"host": system.hostname(), "version": system.raye_version(),
+                   "updates": system.updates(), "remote_desktop": system.remote_desktop(), **stats})
 
     def api_get_stats(self, session):
         self.json(self.portal.sampler.stats())
