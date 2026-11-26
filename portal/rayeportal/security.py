@@ -74,6 +74,10 @@ class Neighbourhood:
             return False
         if ip.is_loopback:
             return True
+        # a PC plugged straight into a modem sits on a public network: the
+        # whole street is "on its network" then, and still not welcome
+        if not ip.is_private:
+            return False
         with self._lock:
             if time.monotonic() - self._read > 30:
                 self._nets = self._reader()

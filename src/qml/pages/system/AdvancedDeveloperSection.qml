@@ -2,6 +2,8 @@
 // System > Advanced > For developers: Developer Mode, Device Portal (a
 // page in a browser on the same network to manage this PC), device
 // discovery, debug messages of Windows programs and the OpenSSH server.
+// With Developer Mode on: tools in one click, the system logs and Secure
+// Boot (read only).
 import QtQuick
 import QtQuick.Layouts
 import org.raye.settings
@@ -14,6 +16,8 @@ ColumnLayout {
 
     DeveloperSettings { id: dev }
     WindowsDebug { id: windowsDebug }
+    DevTools { id: tools }
+    Component.onCompleted: tools.refresh()
 
     // the portal can be turned off from a terminal, and its log grows on its own
     Timer {
@@ -41,9 +45,9 @@ ColumnLayout {
         implicitWidth: Theme.contentMaxWidth
         severity: "error"
         closable: false
-        open: dev.error !== ""
+        open: dev.error !== "" || tools.error !== ""
         title: i18nc("@title", "Something went wrong")
-        message: dev.error
+        message: dev.error !== "" ? dev.error : tools.error
     }
 
     ToggleCard {
@@ -54,6 +58,87 @@ ColumnLayout {
         searchId: "developer-mode"
         checked: dev.developerMode
         onToggled: dev.developerMode = checked
+    }
+
+    Expander {
+        iconName: "org.raye.settings-advanced"
+        iconFallback: "applications-development"
+        title: i18nc("@title", "Developer tools")
+        description: i18nc("@info", "Install the tools most projects need, in one click")
+        searchId: "developer-tools"
+        visible: dev.developerMode
+
+        Repeater {
+            model: tools.tools
+            delegate: ExpanderRow {
+                required property var modelData
+                title: modelData.name
+                description: modelData.description
+                ProgressBar {
+                    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                    visible: tools.busyId === modelData.id
+                    width: 120
+                    indeterminate: tools.busyPercent < 0
+                    value: tools.busyPercent / 100
+                }
+                Text {
+                    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                    visible: modelData.installed && tools.busyId !== modelData.id
+                    text: i18nc("@label", "Installed")
+                    font: Theme.body
+                    color: Theme.textSecondary
+                }
+                Button {
+                    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                    visible: !modelData.installed && tools.busyId !== modelData.id
+                    enabled: tools.busyId === ""
+                    text: modelData.store ? i18nc("@action:button", "Open in Store") : i18nc("@action:button", "Install")
+                    Accessible.name: text + ", " + modelData.name
+                    onClicked: tools.install(modelData.id)
+                }
+            }
+        }
+    }
+
+    ButtonCard {
+        iconName: "org.raye.settings-advanced"
+        iconFallback: "utilities-log-viewer"
+        title: i18nc("@title", "System logs")
+        description: tools.logViewerInstalled ? i18nc("@info", "See what the system and its services wrote, in the log viewer")
+                                              : i18nc("@info", "See what the system and its services wrote. Installs the log viewer first.")
+        searchId: "system-logs"
+        visible: dev.developerMode
+        enabled: tools.busyId === ""
+        buttonText: tools.busyId === "logs" ? i18nc("@action:button", "Installing…") : i18nc("@action:button", "Open")
+        onButtonClicked: tools.openLogs()
+    }
+
+    Expander {
+        iconName: "org.raye.settings-advanced"
+        iconFallback: "security-high"
+        title: i18nc("@title", "Secure Boot and signatures")
+        description: tools.secureBoot === 1 ? i18nc("@info", "Secure Boot is on")
+                   : tools.secureBoot === 0 ? i18nc("@info", "Secure Boot is off")
+                   : i18nc("@info", "This PC doesn't start with UEFI, or doesn't say")
+        searchId: "secure-boot"
+        visible: dev.developerMode
+        onExpandedChanged: if (expanded) tools.refresh()
+
+        ExpanderRow {
+            title: i18nc("@label", "Raye signing key")
+            description: !tools.mokRead ? i18nc("@info", "The list of enrolled keys can't be read on this PC")
+                       : tools.rayeKeyEnrolled ? i18nc("@info", "Enrolled: the Raye kernel and drivers start with Secure Boot on")
+                       : i18nc("@info", "Not enrolled: with Secure Boot on, the Raye kernel and drivers can't start until it is")
+        }
+        ExpanderRow {
+            title: i18nc("@label", "Loaded drivers")
+            description: tools.unsignedModules ? i18nc("@info", "A driver without a valid signature is loaded")
+                                               : i18nc("@info", "Every loaded driver has a valid signature")
+        }
+        ExpanderRow {
+            title: i18nc("@label", "Enrolled keys")
+            description: tools.mokKeys.length > 0 ? tools.mokKeys.join("\n") : i18nc("@info", "None")
+        }
     }
 
     Expander {
@@ -125,6 +210,20 @@ ColumnLayout {
                     dev.newPairCode()
                     pairDialog.open()
                 }
+            }
+        }
+        ExpanderRow {
+            title: i18nc("@label", "Turn off by itself")
+            description: i18nc("@info", "Device Portal turns itself off when nobody has used it for this long")
+            searchId: "device-portal-auto-off"
+            ComboBox {
+                id: autoOff
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                readonly property var hours: [1, 2, 4, 8]
+                model: hours.map((h) => i18ncp("@item:inlistbox", "After %1 hour", "After %1 hours", h))
+                currentIndex: hours.indexOf(dev.autoOffHours)
+                Accessible.name: i18nc("@label", "Turn off by itself") + ", " + displayText
+                onActivated: (index) => dev.autoOffHours = hours[index]
             }
         }
         ExpanderRow {

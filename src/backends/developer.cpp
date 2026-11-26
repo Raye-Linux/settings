@@ -135,6 +135,7 @@ bool DeveloperSettings::readStatus(const QByteArray &json)
     m_paired = o.value(QStringLiteral("paired")).toInt();
     m_allowScreenshot = o.value(QStringLiteral("allow_screenshot")).toBool();
     m_discovery = o.value(QStringLiteral("discovery")).toBool(false);
+    m_autoOffHours = o.value(QStringLiteral("auto_off_hours")).toInt(4);
     m_firewall = o.value(QStringLiteral("firewall")).toBool();
     m_log = o.value(QStringLiteral("log")).toArray().toVariantList();
     return true;
@@ -222,6 +223,16 @@ void DeveloperSettings::newPairCode()
 void DeveloperSettings::forgetPairedDevices()
 {
     portal({QStringLiteral("forget-devices")}, [this](int, const QByteArray &) { refresh(); });
+}
+
+void DeveloperSettings::setAutoOffHours(int hours)
+{
+    if (hours != 1 && hours != 2 && hours != 4 && hours != 8)
+        return;
+    m_autoOffHours = hours;
+    Q_EMIT changed();
+    portal({QStringLiteral("set"), QStringLiteral("auto-off"), QString::number(hours)},
+           [this](int, const QByteArray &) { refresh(); });
 }
 
 void DeveloperSettings::setAllowScreenshot(bool on)

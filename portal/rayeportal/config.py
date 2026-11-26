@@ -20,7 +20,10 @@ DEFAULTS = {
     "password": "",
     "allow_screenshot": False,
     "discovery": False,
+    # the portal turns itself off after this many hours without a visit
+    "auto_off_hours": 4,
 }
+AUTO_OFF_CHOICES = (1, 2, 4, 8)
 
 
 def config_dir():
@@ -59,6 +62,8 @@ def _write_json(path, value):
 def load():
     config = dict(DEFAULTS)
     config.update(_read_json(os.path.join(config_dir(), "config.json"), {}))
+    if config["auto_off_hours"] not in AUTO_OFF_CHOICES:
+        config["auto_off_hours"] = DEFAULTS["auto_off_hours"]
     return config
 
 
@@ -257,3 +262,25 @@ def read_log(count=50):
         except ValueError:
             continue
     return out
+
+
+# The last time somebody used the portal: turning it on, or a signed-in
+# request. Kept as the time of a file, so writing it costs nothing.
+def used_path():
+    return os.path.join(data_dir(), "last-used")
+
+
+def mark_used():
+    path = used_path()
+    _ensure(data_dir())
+    try:
+        os.utime(path)
+    except FileNotFoundError:
+        os.close(os.open(path, os.O_WRONLY | os.O_CREAT, 0o600))
+
+
+def last_used():
+    try:
+        return os.stat(used_path()).st_mtime
+    except OSError:
+        return 0.0

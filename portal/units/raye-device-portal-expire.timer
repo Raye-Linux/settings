@@ -1,0 +1,13 @@
+# Device Portal turns itself off after the hours chosen in Settings
+# without a visit. Enabled and started with the portal, never by the package.
+[Unit]
+Description=Turn Device Portal off when nobody uses it
+
+[Timer]
+OnActiveSec=2min
+OnUnitActiveSec=10min
+AccuracySec=1min
+Unit=raye-device-portal-expire.service
+
+[Install]
+WantedBy=timers.target

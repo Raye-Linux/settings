@@ -25,6 +25,7 @@ QtObject {
         case "poweroff-ok": return i18nc("@info portal log", "Shut down the PC")
         case "turned-on": return i18nc("@info portal log", "Device Portal turned on")
         case "turned-off": return i18nc("@info portal log", "Device Portal turned off")
+        case "turned-off-unused": return i18nc("@info portal log", "Device Portal turned itself off: nobody used it")
         case "sign-in-changed": return i18nc("@info portal log", "Sign-in changed")
         case "pair-code": return i18nc("@info portal log", "Pairing code made")
         case "devices-forgotten": return i18nc("@info portal log", "Paired browsers forgotten")

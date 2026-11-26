@@ -7,6 +7,8 @@
 #   device-portal pair              a new pairing code, printed once
 #   device-portal forget-devices    paired browsers must pair again
 #   device-portal set KEY on|off    allow-screenshot, discovery
+#   device-portal set auto-off HOURS  1, 2, 4 or 8
+#   device-portal expire            turn off when unused for those hours (the timer)
 #   device-portal serve             the portal itself (systemd starts it)
 #   device-portal elevate ARGS      a root action for the portal, outside its sandbox
 import hashlib
@@ -16,10 +18,11 @@ import socket
 import ssl
 import subprocess
 import sys
+import time
 
 from . import config, setting, system
 
-UNITS = ["raye-device-portal.socket"]
+UNITS = ["raye-device-portal.socket", "raye-device-portal-expire.timer"]
 DISCOVERY = "raye-device-portal-discovery.service"
 
 
@@ -99,6 +102,7 @@ def status():
         "user": cfg["user"],
         "allow_screenshot": bool(cfg["allow_screenshot"]),
         "discovery": bool(cfg["discovery"]),
+        "auto_off_hours": cfg["auto_off_hours"],
         "paired": len(config.paired_devices()),
         "firewall": firewall_on(),
         "log": config.read_log(30),
@@ -107,6 +111,8 @@ def status():
 
 def enable():
     make_certificate()
+    # the hours without a visit count from now
+    config.mark_used()
     result = systemctl("enable", "--now", *UNITS)
     if result.returncode != 0:
         sys.stderr.write(result.stderr)
@@ -117,11 +123,23 @@ def enable():
     return 0
 
 
-def disable():
+def disable(event="turned-off"):
     systemctl("stop", DISCOVERY)
     result = systemctl("disable", "--now", *UNITS, "raye-device-portal.service")
-    config.log("turned-off")
+    config.log(event)
     return 0 if result.returncode == 0 else 1
+
+
+def expire(now=None):
+    """Turn the portal off when nobody used it for the hours chosen.
+    1 when it was turned off, 0 when it stays as it is."""
+    if not enabled():
+        return 0
+    now = time.time() if now is None else now
+    if now - config.last_used() < config.load()["auto_off_hours"] * 3600:
+        return 0
+    disable("turned-off-unused")
+    return 1
 
 
 def main(argv=None):
@@ -159,6 +177,21 @@ def main(argv=None):
         if argv[0] == "discovery" and enabled():
             systemctl("start" if argv[1] == "on" else "stop", DISCOVERY)
         return 0
+    if command == "set" and len(argv) == 2 and argv[0] == "auto-off":
+        try:
+            hours = int(argv[1])
+        except ValueError:
+            hours = 0
+        if hours not in config.AUTO_OFF_CHOICES:
+            sys.stderr.write("auto-off: 1, 2, 4 or 8 hours\n")
+            return 2
+        cfg = config.load()
+        cfg["auto_off_hours"] = hours
+        config.save(cfg)
+        return 0
+    if command == "expire":
+        expire()
+        return 0
     if command == "elevate" and argv:
         from . import elevate
         return elevate.main(argv)
@@ -167,5 +200,5 @@ def main(argv=None):
         web.serve()
         return 0
     sys.stderr.write("usage: device-portal status|enable|disable|set-login USER|pair|forget-devices|"
-                     "set allow-screenshot|discovery on|off|serve\n")
+                     "set allow-screenshot|discovery on|off|set auto-off HOURS|expire|serve\n")
     return 2
