@@ -212,7 +212,7 @@ private Q_SLOTS:
             {"it_IT", QStringLiteral("it")}, {"fr_CA", QStringLiteral("fr")}, {"en_US", QStringLiteral("en")},
             {"ja_JP", QStringLiteral("en")}};
         for (const auto &c : cases) {
-            qputenv("LANGUAGE", c.first + ":en");
+            qputenv("LANGUAGE", QByteArray(c.first + QByteArray(":en")));
             QCOMPARE(SearchIndex::sessionLanguage(), c.second);
         }
         qputenv("LANGUAGE", saved);
