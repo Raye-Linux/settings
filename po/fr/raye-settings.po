@@ -11272,3 +11272,63 @@ msgstr "Synchroniser mes réglages"
 msgctxt "@info"
 msgid "Your Raye settings follow you to every PC signed in to this account. Passwords and Wi-Fi networks never leave this PC."
 msgstr "Vos réglages Raye vous suivent sur chaque PC connecté à ce compte. Les mots de passe et les réseaux Wi-Fi ne quittent jamais ce PC."
+
+msgctxt "@title:group"
+msgid "Scanners"
+msgstr "Scanners"
+
+msgctxt "@title"
+msgid "Scan"
+msgstr "Numériser"
+
+msgctxt "@info"
+msgid "Scan a page or a whole document to a PDF or a picture."
+msgstr "Numérisez une page ou un document entier en PDF ou en image."
+
+msgctxt "@action:button"
+msgid "Open Scan"
+msgstr "Ouvrir Numériser"
+
+msgctxt "@title"
+msgid "No scanners found"
+msgstr "Aucun scanner trouvé"
+
+msgctxt "@info"
+msgid "Turn your scanner on and connect it to your network or to a USB port, then look again."
+msgstr "Allumez votre scanner et branchez-le à votre réseau ou à un port USB, puis cherchez à nouveau."
+
+msgctxt "@info a scanner"
+msgid "Ready to scan"
+msgstr "Prêt à numériser"
+
+msgctxt "@action:button"
+msgid "Scan"
+msgstr "Numériser"
+
+msgctxt "@info"
+msgid "Looking for printers…"
+msgstr "Recherche d'imprimantes…"
+
+msgctxt "@label"
+msgid "Printers found"
+msgstr "Imprimantes trouvées"
+
+msgctxt "@info"
+msgid "No new printer found. Check that it is on, or add it by its address below."
+msgstr "Aucune nouvelle imprimante trouvée. Vérifiez qu'elle est allumée, ou ajoutez-la par son adresse ci-dessous."
+
+msgctxt "@info"
+msgid "The Scan app could not be opened."
+msgstr "L'application Numériser n'a pas pu s'ouvrir."
+
+msgctxt "@info"
+msgid "Unplug the PC and Energy saver turns on. Plug it in and your usual mode comes back. Devices that are not in use also rest while on battery."
+msgstr "Débranchez le PC et l'économiseur d'énergie s'active. Rebranchez-le et votre mode habituel revient. Les appareils inutilisés se mettent aussi au repos sur batterie."
+
+msgctxt "@info %1 is a battery level in percent"
+msgid "Energy saver turns on by itself when the battery is down to %1%."
+msgstr "L'économiseur d'énergie s'active tout seul quand la batterie descend à %1 %."
+
+msgctxt "@info"
+msgid "Energy saver stays off until you turn it on."
+msgstr "L'économiseur d'énergie reste désactivé tant que vous ne l'activez pas."

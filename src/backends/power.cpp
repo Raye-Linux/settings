@@ -28,6 +28,10 @@ const char sleepGuard[] = "/usr/libexec/raye-sleep-guard";
 const char sleepGuardState[] = "/var/lib/raye/sleep-guard/state.json";
 // pkexec: the password prompt was closed
 constexpr int pkexecDismissed = 126;
+// Energy saver comes on by itself whenever the PC runs on battery (the
+// "Always" choice) until the person picks a level or Never: it is what makes
+// a laptop last longer without anyone opening Settings
+constexpr int defaultEnergySaverAt = 100;
 
 struct HistoryItem {
     uint time = 0;
@@ -458,7 +462,7 @@ bool PowerSettings::energySaverAutoAvailable() const
 
 int PowerSettings::energySaverAt() const
 {
-    const int at = m_own->group(QStringLiteral("EnergySaver")).readEntry("TurnOnAt", 20);
+    const int at = m_own->group(QStringLiteral("EnergySaver")).readEntry("TurnOnAt", defaultEnergySaverAt);
     return std::clamp(at, 0, 100);
 }
 
