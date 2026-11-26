@@ -18,6 +18,13 @@ raye-settings (1.0~rc3) resolute; urgency=medium
   * Settings > Personalization > Taskbar: new "Taskbar location on screen"
     choice (Bottom, Top, Left, Right), applied at once on Plasma and on
     Hyprland. The bottom stays the default.
+  * Settings > System > For developers shows tools to install in one
+    click, opens the system logs, and shows whether Secure Boot is on,
+    whether the Raye signing key is enrolled, and whether a driver without a
+    valid signature is loaded.
+  * Device Portal turns itself off after 1, 2, 4 or 8 hours without a visit
+    (4 by default), only answers devices on a private network, and its
+    overview shows the updates waiting and whether Remote Desktop is on.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
 
