@@ -401,6 +401,9 @@ private Q_SLOTS:
         QVERIFY(allowed("'dev', true, ['developer']"));
         QVERIFY(allowed("'beta', true, ['developer']"));
         QVERIFY(!allowed("'nightly', true, ['developer']"));
+        // RayeAccount.badges is a QStringList: QML hands it over as a list
+        // that is not a JS Array (seen in VM 130: a beta tester stayed locked)
+        QVERIFY(allowed("'beta', true, {length: 1, 0: 'beta-tester', indexOf: undefined}"));
         QCOMPARE(lock("'public-beta', false, []"), QString());
         QCOMPARE(lock("'beta', false, []"), QStringLiteral("sign-in"));
         QCOMPARE(lock("'dev', true, ['beta-tester']"), QStringLiteral("apply"));

@@ -275,7 +275,10 @@ function firmwareAction(u, deviceId, now) {
 const INSIDER_CHANNELS = ["stable", "public-beta", "beta", "dev"]
 
 function insiderAllowed(channel, signedIn, badges) {
-    const has = (b) => !!signedIn && Array.isArray(badges) && badges.indexOf(b) >= 0
+    // a QStringList from the account module arrives as a list that is not
+    // a JS Array: read it by index
+    const list = badges && typeof badges.length === "number" ? Array.prototype.slice.call(badges) : []
+    const has = (b) => !!signedIn && list.indexOf(b) >= 0
     if (channel === "stable" || channel === "public-beta")
         return true
     if (channel === "beta")
