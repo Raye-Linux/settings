@@ -1,3 +1,26 @@
+raye-settings (1.0~rc3) resolute; urgency=medium
+
+  * Raye backup: a new "Sync my settings" switch above the categories.
+  * Printers & scanners finds printers on your network, and USB printers
+    that speak IPP, when you press Add: pick one and it is set up. Printers
+    already set up are not offered again.
+  * Printers & scanners lists your scanners and opens Scan on the one you
+    pick.
+  * On a laptop, Energy saver now turns on by itself when you unplug the
+    charger, and your usual mode comes back when you plug it in. Power &
+    battery says so in one line.
+  * Raye Update > Raye Insider: pick your update channel. Public Beta is
+    open to everyone; Beta and Dev open for Raye accounts accepted by the
+    Raye Team.
+  * The Raye Update page shows which channel you're on.
+  * Restart now pressed while updates install in use: the page says the PC
+    restarts once they are installed.
+  * Settings > Personalization > Taskbar: new "Taskbar location on screen"
+    choice (Bottom, Top, Left, Right), applied at once on Plasma and on
+    Hyprland. The bottom stays the default.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
+
 raye-settings (1.0~rc2) resolute; urgency=medium
 
   * Double-clicking a WireGuard .conf file opens the Add VPN window with the
