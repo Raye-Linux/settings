@@ -47,6 +47,18 @@ PageScaffold {
         source: Qt.resolvedUrl("../accounts/RayeAccountHandle.qml")
     }
 
+    // A badge the Raye Team just gave unlocks Beta or Dev without a sync:
+    // ask the account when the page opens, then every 30 seconds while it
+    // stays open (the service sends at most one request every 10 seconds).
+    Timer {
+        interval: 30000
+        repeat: true
+        triggeredOnStart: true
+        running: page.visible && page.signedIn && page.account !== null
+                 && typeof page.account.refreshBadges === "function"
+        onTriggered: page.account.refreshBadges()
+    }
+
     Text {
         Layout.fillWidth: true
         Layout.bottomMargin: Theme.s3

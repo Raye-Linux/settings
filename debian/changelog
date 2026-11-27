@@ -1,3 +1,10 @@
+raye-settings (1.0.1) resolute; urgency=high
+
+  * Raye Insider unlocks Beta or Dev as soon as the Raye Team accepts you,
+    without a sync or signing out.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 27 Nov 2026 01:36:43 +0000
+
 raye-settings (1.0~rc3) resolute; urgency=medium
 
   * Raye backup: a new "Sync my settings" switch above the categories.
