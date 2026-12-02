@@ -39,8 +39,8 @@ struct DriverEntry {
     bool installed = false;
     // another NVIDIA driver is installed: remove it before this one
     bool otherInstalled = false;
-    // an NVIDIA driver while the Raye kernel runs: its signed modules are
-    // built for Ubuntu's kernel only, the card would get no driver
+    // an NVIDIA driver while the Raye kernel runs and the repository has no
+    // modules Raye signed for it (Ubuntu's only load on Ubuntu's kernel)
     bool rayeKernel = false;
 };
 
@@ -98,8 +98,9 @@ public:
     // the entries the page shows, from all ubuntu-drivers lists and the
     // installed names and the running kernel's release; sets
     // otherInstalled and rayeKernel
+    // available: the linux-modules-nvidia-*-raye packages apt knows
     static QList<DriverEntry> offered(const QList<DriverEntry> &all, const QStringList &installed,
-                                      const QString &kernel = QString());
+                                      const QString &kernel = QString(), const QStringList &available = {});
 
 Q_SIGNALS:
     void countChanged();
@@ -110,7 +111,7 @@ Q_SIGNALS:
 private:
     void listed(const QString &devices, const QString &modules);
     void readInstalled();
-    void show(const QStringList &installed);
+    void show(const QStringList &installed, const QStringList &available = {});
     void run(const DriverEntry &entry, bool installing);
     void done(bool ok, const QString &message);
     const DriverEntry *find(const QString &package) const;

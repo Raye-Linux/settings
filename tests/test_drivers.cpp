@@ -149,6 +149,11 @@ private Q_SLOTS:
                  QStringLiteral("kernel"));
         QCOMPARE(DriverUpdates::stateOf(DriverUpdates::offered({e}, {}, QStringLiteral("7.0.0-44-generic")).at(0)),
                  QStringLiteral("installable"));
+        // with the modules Raye signed for its kernel in the repository, it installs with them
+        const DriverEntry raye = DriverUpdates::offered({e}, {}, QStringLiteral("7.0.14-44r4-raye"),
+                                                        {QStringLiteral("linux-modules-nvidia-595-open-raye")}).at(0);
+        QCOMPARE(DriverUpdates::stateOf(raye), QStringLiteral("installable"));
+        QVERIFY(DriverUpdates::packagesOf(raye).contains(QStringLiteral("linux-modules-nvidia-595-open-raye")));
     }
 
     void withoutARecommendationTheNewestBranch()

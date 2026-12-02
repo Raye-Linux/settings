@@ -154,7 +154,8 @@ QStringList DriverUpdates::packagesOf(const DriverEntry &entry)
     return packages;
 }
 
-QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const QStringList &installed, const QString &kernel)
+QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const QStringList &installed, const QString &kernel,
+                                          const QStringList &available)
 {
     const bool rayeKernel = kernel.endsWith(QLatin1String("-raye"));
     // the NVIDIA branch to show for each device: the recommended one, or
@@ -183,7 +184,14 @@ QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const Q
             if (branch.isEmpty() || branch != wanted)
                 continue;
             e.otherInstalled = nvidiaIn;
-            e.rayeKernel = rayeKernel;
+            // on the Raye kernel the driver comes with the modules Raye signed
+            // for it, as raye-drivers installs it, when the repository has them
+            const QString raye = QStringLiteral("linux-modules-nvidia-%1%2-raye")
+                                     .arg(branch, e.package.endsWith(QLatin1String("-open")) ? QStringLiteral("-open") : QString());
+            if (rayeKernel && available.contains(raye))
+                e.modules = raye;
+            else
+                e.rayeKernel = rayeKernel;
         }
         out << e;
     }
@@ -284,17 +292,23 @@ void DriverUpdates::readInstalled()
     connect(query, &QProcess::finished, this, [this, query] {
         const QStringList installed = parseInstalled(QString::fromUtf8(query->readAllStandardOutput()));
         query->deleteLater();
-        show(installed);
-        m_checking = false;
-        Q_EMIT checkingChanged();
+        QProcess *names = start(this, QStringLiteral("apt-cache"),
+                                {QStringLiteral("pkgnames"), QStringLiteral("linux-modules-nvidia-")});
+        connect(names, &QProcess::finished, this, [this, names, installed] {
+            const QStringList available = QString::fromUtf8(names->readAllStandardOutput()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+            names->deleteLater();
+            show(installed, available);
+            m_checking = false;
+            Q_EMIT checkingChanged();
+        });
     });
 }
 
-void DriverUpdates::show(const QStringList &installed)
+void DriverUpdates::show(const QStringList &installed, const QStringList &available)
 {
     const int before = m_entries.size();
     beginResetModel();
-    m_entries = offered(m_all, installed, QSysInfo::kernelVersion());
+    m_entries = offered(m_all, installed, QSysInfo::kernelVersion(), available);
     endResetModel();
     if (before != m_entries.size())
         Q_EMIT countChanged();
