@@ -30,6 +30,9 @@ class LockScreenSettings : public QObject
     Q_PROPERTY(QVariantList recentImages READ recentImages NOTIFY changed)
     // the sign-in screen shows a picture of the user's
     Q_PROPERTY(bool onSignIn READ onSignIn NOTIFY changed)
+    Q_PROPERTY(bool showClock READ showClock WRITE setShowClock NOTIFY changed)
+    Q_PROPERTY(bool showDate READ showDate WRITE setShowDate NOTIFY changed)
+    Q_PROPERTY(bool showMediaControls READ showMediaControls WRITE setShowMediaControls NOTIFY changed)
     // asking for the password, or the helper is at work
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
 
@@ -39,6 +42,12 @@ public:
     QUrl image() const;
     QVariantList recentImages() const;
     bool onSignIn() const;
+    bool showClock() const;
+    void setShowClock(bool show);
+    bool showDate() const;
+    void setShowDate(bool show);
+    bool showMediaControls() const;
+    void setShowMediaControls(bool show);
     bool busy() const { return m_helper != nullptr; }
 
     Q_INVOKABLE void setPicture(const QUrl &image);
@@ -63,6 +72,7 @@ Q_SIGNALS:
 private:
     void runHelper(const QStringList &arguments, const QString &input);
     void remember(const QUrl &image);
+    void setContentOption(const char *key, bool show);
 
     KSharedConfigPtr m_config;
     KSharedConfigPtr m_settings;

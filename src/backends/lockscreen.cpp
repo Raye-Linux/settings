@@ -16,6 +16,13 @@ KConfigGroup pictureGroup(const KSharedConfigPtr &config)
         .group(QStringLiteral("General"));
 }
 
+KConfigGroup contentGroup(const KSharedConfigPtr &config)
+{
+    return config->group(QStringLiteral("Greeter"))
+        .group(QStringLiteral("LnF"))
+        .group(QStringLiteral("General"));
+}
+
 constexpr int MaxRecent = 5;
 constexpr int NotAPicture = 3;
 // what pkexec exits with when no password was given
@@ -65,6 +72,46 @@ bool LockScreenSettings::onSignIn() const
 {
     QFile file(m_themeConfig);
     return file.open(QIODevice::ReadOnly) && !backgroundIn(file.readAll()).isEmpty();
+}
+
+bool LockScreenSettings::showClock() const
+{
+    return contentGroup(m_config).readEntry("showClock", true);
+}
+
+void LockScreenSettings::setShowClock(bool show)
+{
+    setContentOption("showClock", show);
+}
+
+bool LockScreenSettings::showDate() const
+{
+    return contentGroup(m_config).readEntry("showDate", true);
+}
+
+void LockScreenSettings::setShowDate(bool show)
+{
+    setContentOption("showDate", show);
+}
+
+bool LockScreenSettings::showMediaControls() const
+{
+    return contentGroup(m_config).readEntry("showMediaControls", true);
+}
+
+void LockScreenSettings::setShowMediaControls(bool show)
+{
+    setContentOption("showMediaControls", show);
+}
+
+void LockScreenSettings::setContentOption(const char *key, bool show)
+{
+    KConfigGroup group = contentGroup(m_config);
+    if (group.readEntry(key, true) == show)
+        return;
+    group.writeEntry(key, show, KConfig::Notify);
+    m_config->sync();
+    Q_EMIT changed();
 }
 
 void LockScreenSettings::remember(const QUrl &image)

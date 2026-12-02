@@ -63,7 +63,7 @@ PageScaffold {
         Column {
             anchors { top: parent.top; topMargin: 28; horizontalCenter: parent.horizontalCenter }
             Text {
-                id: clock
+                visible: lock.showClock
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: Qt.formatTime(new Date(), Qt.locale().timeFormat(Locale.ShortFormat))
                 font.family: Theme.body.family
@@ -73,6 +73,7 @@ PageScaffold {
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
+                visible: lock.showDate
                 text: new Date().toLocaleDateString(Qt.locale(), Locale.LongFormat)
                 font: Theme.caption
                 color: "#f1f0f4"
@@ -130,6 +131,35 @@ PageScaffold {
         enabled: !page.rayePicture && !lock.busy
         checked: lock.onSignIn || page.rayePicture
         onCheckedChanged: if (enabled && checked !== lock.onSignIn) lock.setOnSignIn(checked)
+    }
+
+    SectionHeader { text: i18nc("@title:group", "Lock screen content") }
+    ToggleCard {
+        Layout.fillWidth: true
+        searchId: "lock-clock"
+        iconName: "org.raye.settings-lock-screen"
+        iconFallback: "clock"
+        title: i18nc("@title", "Show the clock")
+        checked: lock.showClock
+        onToggled: lock.showClock = checked
+    }
+    ToggleCard {
+        Layout.fillWidth: true
+        searchId: "lock-date"
+        iconName: "org.raye.settings-lock-screen"
+        iconFallback: "view-calendar"
+        title: i18nc("@title", "Show the date")
+        checked: lock.showDate
+        onToggled: lock.showDate = checked
+    }
+    ToggleCard {
+        Layout.fillWidth: true
+        searchId: "lock-media"
+        iconName: "org.raye.settings-lock-screen"
+        iconFallback: "multimedia-player"
+        title: i18nc("@title", "Show the media card")
+        checked: lock.showMediaControls
+        onToggled: lock.showMediaControls = checked
     }
 
     SectionHeader { text: i18nc("@title:group", "Related settings") }

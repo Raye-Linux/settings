@@ -11681,3 +11681,23 @@ msgid "After %1 hour"
 msgid_plural "After %1 hours"
 msgstr[0] "Après %1 heure"
 msgstr[1] "Après %1 heures"
+
+#: src/qml/pages/personalization/LockScreenPage.qml:136
+msgctxt "@title:group"
+msgid "Lock screen content"
+msgstr "Contenu de l'écran de verrouillage"
+
+#: src/qml/pages/personalization/LockScreenPage.qml:142
+msgctxt "@title"
+msgid "Show the clock"
+msgstr "Afficher l'horloge"
+
+#: src/qml/pages/personalization/LockScreenPage.qml:151
+msgctxt "@title"
+msgid "Show the date"
+msgstr "Afficher la date"
+
+#: src/qml/pages/personalization/LockScreenPage.qml:160
+msgctxt "@title"
+msgid "Show the media card"
+msgstr "Afficher la carte multimédia"

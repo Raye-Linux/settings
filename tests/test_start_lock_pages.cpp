@@ -264,6 +264,27 @@ private Q_SLOTS:
                  QStringLiteral("<absent>"));
     }
 
+    void lockContentIsVisibleByDefaultAndCanBeChanged()
+    {
+        const QString file = QStringLiteral("kscreenlockerrc");
+        const QStringList groups = {QStringLiteral("Greeter"), QStringLiteral("LnF"), QStringLiteral("General")};
+        LockScreenSettings lock;
+        for (const char *key : {"showClock", "showDate", "showMediaControls"}) {
+            QCOMPARE(lock.property(key), QVariant(true));
+            QVERIFY(lock.setProperty(key, false));
+            QCOMPARE(lock.property(key), QVariant(false));
+            QCOMPARE(readConfig(file, groups, key), QStringLiteral("false"));
+        }
+
+        KSharedConfig::openConfig(file)->reparseConfiguration();
+        LockScreenSettings reopened;
+        for (const char *key : {"showClock", "showDate", "showMediaControls"}) {
+            QCOMPARE(reopened.property(key), QVariant(false));
+            QVERIFY(reopened.setProperty(key, true));
+            QCOMPARE(readConfig(file, groups, key), QStringLiteral("true"));
+        }
+    }
+
     void recentPicturesAreFiveNewestFirst()
     {
         LockScreenSettings lock;
