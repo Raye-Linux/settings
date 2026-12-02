@@ -53,6 +53,31 @@ PageScaffold {
         }
     }
 
+    SectionHeader {
+        property string searchId: "start-icon-size"
+        visible: start.iconSizeFollowed
+        text: i18nc("@title:group", "Start icon size")
+    }
+    RowLayout {
+        visible: start.iconSizeFollowed
+        Layout.fillWidth: true
+        spacing: Theme.s2
+        RadioCard {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            title: i18nc("@item Start icon size", "Normal")
+            checked: start.iconSize === "normal"
+            onClicked: start.iconSize = "normal"
+        }
+        RadioCard {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            title: i18nc("@item Start icon size", "Large")
+            checked: start.iconSize === "large"
+            onClicked: start.iconSize = "large"
+        }
+    }
+
     SectionHeader { text: i18nc("@title:group", "What Start shows") }
     ToggleCard {
         Layout.fillWidth: true

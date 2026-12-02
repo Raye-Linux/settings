@@ -9057,6 +9057,18 @@ msgid "Layout"
 msgstr "Diseño"
 
 msgctxt "@title:group"
+msgid "Start icon size"
+msgstr "Tamaño de los iconos de Inicio"
+
+msgctxt "@item Start icon size"
+msgid "Normal"
+msgstr "Normal"
+
+msgctxt "@item Start icon size"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@title:group"
 msgid "What Start shows"
 msgstr "Lo que muestra Inicio"
 

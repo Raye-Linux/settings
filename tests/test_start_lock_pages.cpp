@@ -170,6 +170,25 @@ private Q_SLOTS:
         QCOMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "Layout"), QStringLiteral("recommendations"));
     }
 
+    void startIconSizeIsWrittenAndFollowed()
+    {
+        StartSettings noMenu(path(QStringLiteral("no-menu")));
+        QCOMPARE(noMenu.property("iconSizeFollowed"), QVariant(false));
+        QCOMPARE(noMenu.property("iconSize").toString(), QStringLiteral("normal"));
+
+        writeFile(QStringLiteral("menu/ui/start/View.qml"), "property string size: ShellSettings.startIconSize\n");
+        StartSettings start(path(QStringLiteral("menu")));
+        QCOMPARE(start.property("iconSizeFollowed"), QVariant(true));
+        QSignalSpy changed(&start, &StartSettings::changed);
+        QVERIFY(start.setProperty("iconSize", QStringLiteral("large")));
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "IconSize"), QStringLiteral("large"));
+        QVERIFY(start.setProperty("iconSize", QStringLiteral("unknown")));
+        QCOMPARE(start.property("iconSize").toString(), QStringLiteral("large"));
+        QVERIFY(start.setProperty("iconSize", QStringLiteral("normal")));
+        QCOMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "IconSize"), QStringLiteral("normal"));
+    }
+
     void startReadsTheWordsTheShellAccepts()
     {
         KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));

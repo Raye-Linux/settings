@@ -9057,6 +9057,18 @@ msgid "Layout"
 msgstr "Disposition"
 
 msgctxt "@title:group"
+msgid "Start icon size"
+msgstr "Taille des icônes de Démarrer"
+
+msgctxt "@item Start icon size"
+msgid "Normal"
+msgstr "Normale"
+
+msgctxt "@item Start icon size"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@title:group"
 msgid "What Start shows"
 msgstr "Ce que Démarrer affiche"
 

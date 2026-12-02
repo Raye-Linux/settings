@@ -21,6 +21,8 @@ class StartSettings : public QObject
     QML_ELEMENT
     // "default", "pins" or "recommendations"
     Q_PROPERTY(QString layout READ layout WRITE setLayout NOTIFY changed)
+    Q_PROPERTY(QString iconSize READ iconSize WRITE setIconSize NOTIFY changed)
+    Q_PROPERTY(bool iconSizeFollowed READ iconSizeFollowed CONSTANT)
     Q_PROPERTY(bool recommended READ recommended WRITE setRecommended NOTIFY changed)
     Q_PROPERTY(bool recentApps READ recentApps WRITE setRecentApps NOTIFY changed)
     Q_PROPERTY(bool mostUsed READ mostUsed WRITE setMostUsed NOTIFY changed)
@@ -36,6 +38,9 @@ public:
 
     QString layout() const;
     void setLayout(const QString &layout);
+    QString iconSize() const;
+    void setIconSize(const QString &size);
+    bool iconSizeFollowed() const { return m_read.contains(QLatin1String("startIconSize")); }
     bool recommended() const;
     void setRecommended(bool on);
     bool recentApps() const;

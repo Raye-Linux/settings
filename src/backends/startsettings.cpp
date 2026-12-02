@@ -18,7 +18,8 @@ StartSettings::StartSettings(QObject *parent)
 StartSettings::StartSettings(const QString &menuFolder, QObject *parent)
     : QObject(parent)
     , m_config(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")))
-    , m_read(namedIn(menuFolder, {QStringLiteral("startRecentApps"), QStringLiteral("startMostUsed"), QStringLiteral("startFolders")}))
+    , m_read(namedIn(menuFolder, {QStringLiteral("startRecentApps"), QStringLiteral("startMostUsed"),
+                                  QStringLiteral("startFolders"), QStringLiteral("startIconSize")}))
 {
     m_watcher = KConfigWatcher::create(m_config);
     connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this] {
@@ -65,6 +66,18 @@ void StartSettings::setLayout(const QString &layout)
 {
     if (layouts.contains(layout) && layout != this->layout())
         write("Layout", layout);
+}
+
+QString StartSettings::iconSize() const
+{
+    const QString value = m_config->group(QStringLiteral("Start")).readEntry("IconSize", QString()).trimmed().toLower();
+    return value == QLatin1String("large") ? QStringLiteral("large") : QStringLiteral("normal");
+}
+
+void StartSettings::setIconSize(const QString &size)
+{
+    if ((size == QLatin1String("normal") || size == QLatin1String("large")) && size != iconSize())
+        write("IconSize", size);
 }
 
 bool StartSettings::readBool(const char *key, bool fallback) const
