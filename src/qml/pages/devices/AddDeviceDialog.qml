@@ -2,8 +2,9 @@
 // "Add a device", as Windows asks it: first the kind of device
 // (Bluetooth, or everything else, which is printers and cameras), then
 // the devices found nearby with placeholders while it looks, then
-// connecting and the result in plain words. A code to compare or a PIN
-// is asked by the desktop's Bluetooth helper, in a notification.
+// connecting and the result in plain words. A code to type on the device
+// or to compare with the one it shows appears here, while it connects
+// (Settings' own Bluetooth agent answers everything else by itself).
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
@@ -201,9 +202,46 @@ ContentDialog {
             visible: dialog.step === "pairing"
             indeterminate: true
         }
+        // a code from the device: to type on it, or to compare
+        ColumnLayout {
+            Layout.fillWidth: true
+            visible: dialog.step === "pairing" && dialog.bluetooth !== null && dialog.bluetooth.pairingCode !== ""
+            spacing: Theme.s3
+            Text {
+                Layout.fillWidth: true
+                text: dialog.bluetooth && dialog.bluetooth.pairingCodeKind === "confirm"
+                    ? i18nc("@info a Bluetooth device", "Does your device show this code?")
+                    : i18nc("@info a Bluetooth device", "On your device, type this code, then press Enter:")
+                font: Theme.body
+                color: Theme.text
+                wrapMode: Text.Wrap
+            }
+            Text {
+                objectName: "pairingCode"
+                text: dialog.bluetooth ? dialog.bluetooth.pairingCode : ""
+                font: Theme.title
+                color: Theme.text
+                textFormat: Text.PlainText
+                Accessible.name: text.split("").join(" ")
+            }
+            RowLayout {
+                visible: dialog.bluetooth !== null && dialog.bluetooth.pairingCodeKind === "confirm"
+                spacing: Theme.s3
+                Button {
+                    accent: true
+                    text: i18nc("@action:button a Bluetooth code", "Yes")
+                    onClicked: dialog.bluetooth.answerCode(true)
+                }
+                Button {
+                    text: i18nc("@action:button a Bluetooth code", "No")
+                    onClicked: dialog.bluetooth.answerCode(false)
+                }
+            }
+        }
         Text {
             Layout.fillWidth: true
-            text: dialog.step === "pairing" ? i18nc("@info", "Connecting… If your device shows a code or asks for a PIN, check the notification on this PC.")
+            visible: !(dialog.step === "pairing" && dialog.bluetooth !== null && dialog.bluetooth.pairingCode !== "")
+            text: dialog.step === "pairing" ? i18nc("@info a Bluetooth device", "Connecting…")
                 : dialog.step === "done" ? i18nc("@info", "Your device is ready to go!")
                 : (dialog.failure !== "" ? dialog.failure : i18nc("@info", "That didn't work. Make sure your device is still ready to connect, then try again."))
             font: Theme.body

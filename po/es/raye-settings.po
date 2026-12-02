@@ -2526,9 +2526,21 @@ msgctxt "@info"
 msgid "Looking for devices…"
 msgstr "Buscando dispositivos…"
 
-msgctxt "@info"
-msgid "Connecting… If your device shows a code or asks for a PIN, check the notification on this PC."
-msgstr "Conectando… Si el dispositivo muestra un código o pide un PIN, revisa la notificación de este PC."
+msgctxt "@info a Bluetooth device"
+msgid "Does your device show this code?"
+msgstr "¿Tu dispositivo muestra este código?"
+
+msgctxt "@info a Bluetooth device"
+msgid "On your device, type this code, then press Enter:"
+msgstr "En tu dispositivo, escribe este código y luego pulsa Intro:"
+
+msgctxt "@action:button a Bluetooth code"
+msgid "Yes"
+msgstr "Sí"
+
+msgctxt "@action:button a Bluetooth code"
+msgid "No"
+msgstr "No"
 
 msgctxt "@info"
 msgid "Your device is ready to go!"

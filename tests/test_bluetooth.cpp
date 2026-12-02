@@ -5,6 +5,7 @@
 // adapter's name, a device found nearby, pairing it, connecting,
 // disconnecting and forgetting it. Skipped when dbusmock is missing.
 #include "bluetooth.h"
+#include "pairingagent.h"
 
 #include <BluezQt/Device>
 #include <KLocalizedContext>
@@ -12,6 +13,8 @@
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QDBusInterface>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
 #include <QDBusReply>
 #include <QFile>
 #include <QJsonArray>
@@ -205,6 +208,100 @@ private Q_SLOTS:
         // forget it
         QVERIFY(bt.removeDevice(QStringLiteral("11:22:33:44:55:66")));
         QTRY_COMPARE_WITH_TIMEOUT(bt.pairedDevices()->rowCount(), 0, 5000);
+    }
+
+    // which PIN goes to which kind of device, with no Bluetooth at all
+    void pins()
+    {
+        QCOMPARE(PairingAgent::fixedPin(BluezQt::Device::Headphones), QStringLiteral("0000"));
+        QCOMPARE(PairingAgent::fixedPin(BluezQt::Device::Headset), QStringLiteral("0000"));
+        QCOMPARE(PairingAgent::fixedPin(BluezQt::Device::Uncategorized), QStringLiteral("0000"));
+        QCOMPARE(PairingAgent::fixedPin(BluezQt::Device::Keyboard), QString());
+        QCOMPARE(PairingAgent::fixedPin(BluezQt::Device::Phone), QString());
+        QCOMPARE(PairingAgent::fixedPin(BluezQt::Device::Computer), QString());
+        for (int i = 0; i < 50; ++i) {
+            const QString pin = PairingAgent::newPin();
+            QCOMPARE(pin.size(), 6);
+            bool ok = false;
+            pin.toInt(&ok);
+            QVERIFY(ok);
+        }
+    }
+
+    // Headphones and adapters with no screen asked BlueDevil, in a
+    // notification that timed out, and pairing failed with "The code did
+    // not match" (2026-11-28). Pairings started in Settings are answered by
+    // its own agent: asked by the Bluetooth service as it would.
+    void agentAnswersForSettings()
+    {
+        if (!m_ready)
+            QSKIP("python3-dbusmock is not installed");
+        QDBusReply<QString> added = mock()->call(QStringLiteral("AddAdapter"), QStringLiteral("hci1"), QStringLiteral("Raye PC 2"));
+        QVERIFY2(added.isValid(), qPrintable(added.error().message()));
+        QVERIFY(mock()->call(QStringLiteral("AddDevice"), QStringLiteral("hci1"), QStringLiteral("AA:BB:CC:DD:EE:01"), QStringLiteral("Headphones"))
+                    .type() != QDBusMessage::ErrorMessage);
+        QVERIFY(mock()->call(QStringLiteral("AddDevice"), QStringLiteral("hci1"), QStringLiteral("AA:BB:CC:DD:EE:02"), QStringLiteral("Keyboard"))
+                    .type() != QDBusMessage::ErrorMessage);
+        const QString headphones = QStringLiteral("/org/bluez/hci1/dev_AA_BB_CC_DD_EE_01");
+        const QString keyboard = QStringLiteral("/org/bluez/hci1/dev_AA_BB_CC_DD_EE_02");
+        const auto setClass = [](const QString &path, uint deviceClass) {
+            QDBusInterface dev(QStringLiteral("org.bluez"), path, QStringLiteral("org.freedesktop.DBus.Mock"), QDBusConnection::systemBus());
+            const QDBusMessage r = dev.call(QStringLiteral("UpdateProperties"), QStringLiteral("org.bluez.Device1"),
+                                            QVariantMap{{QStringLiteral("Class"), QVariant::fromValue(deviceClass)}});
+            QVERIFY2(r.type() != QDBusMessage::ErrorMessage, qPrintable(r.errorMessage()));
+        };
+        setClass(headphones, 0x240418); // audio / headphones
+        setClass(keyboard, 0x002540); // peripheral / keyboard
+
+        BluetoothSettings bt;
+        QTRY_VERIFY_WITH_TIMEOUT(bt.available(), 5000);
+        QTRY_COMPARE_WITH_TIMEOUT(bt.nearbyDevices()->rowCount() + bt.pairedDevices()->rowCount() >= 2, true, 5000);
+
+        // the Bluetooth service calls the agent from outside this process
+        const QString self = QDBusConnection::systemBus().baseService();
+        QDBusConnection service = QDBusConnection::connectToBus(QString::fromLatin1(qgetenv("DBUS_SYSTEM_BUS_ADDRESS")), QStringLiteral("bluez-side"));
+        QVERIFY(service.isConnected());
+        const auto agentCall = [&](const QString &method, const QVariantList &args) {
+            QDBusMessage m = QDBusMessage::createMethodCall(self, QStringLiteral("/org/raye/settings/BluetoothAgent"), QStringLiteral("org.bluez.Agent1"), method);
+            m.setArguments(args);
+            return service.asyncCall(m, 5000);
+        };
+
+        // headphones: allowed, and the old fixed PIN, with nothing to show
+        QDBusPendingReply<> allowed = agentCall(QStringLiteral("RequestAuthorization"), {QVariant::fromValue(QDBusObjectPath(headphones))});
+        QTRY_VERIFY_WITH_TIMEOUT(allowed.isFinished(), 5000);
+        QVERIFY2(!allowed.isError(), qPrintable(allowed.error().message()));
+        QDBusPendingReply<QString> pin = agentCall(QStringLiteral("RequestPinCode"), {QVariant::fromValue(QDBusObjectPath(headphones))});
+        QTRY_VERIFY_WITH_TIMEOUT(pin.isFinished(), 5000);
+        QVERIFY2(!pin.isError(), qPrintable(pin.error().message()));
+        QCOMPARE(pin.value(), QStringLiteral("0000"));
+        QCOMPARE(bt.pairingCode(), QString());
+
+        // a keyboard: a new PIN, shown to be typed on it
+        QSignalSpy shown(&bt, &BluetoothSettings::pairingCodeChanged);
+        QDBusPendingReply<QString> typed = agentCall(QStringLiteral("RequestPinCode"), {QVariant::fromValue(QDBusObjectPath(keyboard))});
+        QTRY_VERIFY_WITH_TIMEOUT(typed.isFinished(), 5000);
+        QVERIFY2(!typed.isError(), qPrintable(typed.error().message()));
+        QCOMPARE(typed.value().size(), 6);
+        QCOMPARE(bt.pairingCode(), typed.value());
+        QCOMPARE(bt.pairingCodeKind(), QStringLiteral("type"));
+
+        // a code to compare: answered by the person, in the dialog
+        QDBusPendingCall confirm = agentCall(QStringLiteral("RequestConfirmation"), {QVariant::fromValue(QDBusObjectPath(keyboard)), QVariant::fromValue(uint(123456))});
+        QTRY_COMPARE_WITH_TIMEOUT(bt.pairingCodeKind(), QStringLiteral("confirm"), 5000);
+        QCOMPARE(bt.pairingCode(), QStringLiteral("123456"));
+        QVERIFY(!confirm.isFinished());
+        bt.answerCode(true);
+        QTRY_VERIFY_WITH_TIMEOUT(confirm.isFinished(), 5000);
+        QVERIFY(!confirm.isError());
+        QCOMPARE(bt.pairingCode(), QString());
+
+        QDBusPendingCall refused = agentCall(QStringLiteral("RequestConfirmation"), {QVariant::fromValue(QDBusObjectPath(keyboard)), QVariant::fromValue(uint(654321))});
+        QTRY_COMPARE_WITH_TIMEOUT(bt.pairingCode(), QStringLiteral("654321"), 5000);
+        bt.answerCode(false);
+        QTRY_VERIFY_WITH_TIMEOUT(refused.isFinished(), 5000);
+        QVERIFY(refused.isError());
+        QDBusConnection::disconnectFromBus(QStringLiteral("bluez-side"));
     }
 
     // the pages of this package load as Settings shows them, with the

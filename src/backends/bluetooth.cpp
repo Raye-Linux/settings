@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "bluetooth.h"
+#include "pairingagent.h"
 
 #include <BluezQt/Adapter>
 #include <BluezQt/Battery>
@@ -115,8 +116,15 @@ BluetoothSettings::BluetoothSettings(QObject *parent)
     connect(m_manager, &BluezQt::Manager::deviceRemoved, this, later);
     connect(m_manager, &BluezQt::Manager::deviceChanged, this, later);
 
+    m_agent = new PairingAgent(this);
+    connect(m_agent, &PairingAgent::codeShown, this, [this](const QString &, const QString &code, const QString &kind) {
+        setCode(code, kind);
+    });
+
     BluezQt::InitManagerJob *job = m_manager->init();
     connect(job, &BluezQt::InitManagerJob::result, this, [this] {
+        // pairings started here are answered here, in the dialog
+        m_manager->registerAgent(m_agent);
         watchAdapter();
         refresh();
     });
@@ -128,6 +136,8 @@ BluetoothSettings::~BluetoothSettings()
     // the search is the dialog's: it ends with the page
     if (m_wantScan)
         stopScan();
+    if (m_manager->isOperational())
+        m_manager->unregisterAgent(m_agent);
 }
 
 QString BluetoothSettings::groupOf(int deviceType)
@@ -319,6 +329,7 @@ void BluetoothSettings::track(BluezQt::PendingCall *call, const QString &address
                         d->connectToDevice();
                 }
             }
+            setCode(QString(), QString());
             Q_EMIT pairingFinished(address, ok, ok ? QString() : plainError(c->error()));
         } else if (!ok) {
             Q_EMIT actionFailed(address, plainError(c->error()));
@@ -336,6 +347,21 @@ bool BluetoothSettings::pair(const QString &address)
     stopScan();
     track(d->pair(), address, true);
     return true;
+}
+
+void BluetoothSettings::answerCode(bool matches)
+{
+    m_agent->answerConfirmation(matches);
+    setCode(QString(), QString());
+}
+
+void BluetoothSettings::setCode(const QString &code, const QString &kind)
+{
+    if (m_code == code && m_codeKind == kind)
+        return;
+    m_code = code;
+    m_codeKind = code.isEmpty() ? QString() : kind;
+    Q_EMIT pairingCodeChanged();
 }
 
 bool BluetoothSettings::connectDevice(const QString &address)

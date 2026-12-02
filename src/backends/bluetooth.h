@@ -6,14 +6,16 @@
 // Bluetooth service (org.bluez on the system bus). Turning Bluetooth on
 // lifts a radio block first if there is one, then powers the adapter;
 // off powers it down, as the tray's switch does. A PIN or a code to
-// confirm while pairing is asked by the desktop's Bluetooth agent
-// (BlueDevil), which shows it as a notification.
+// confirm while pairing a device from Add a device is answered by
+// Settings' own agent (pairingagent.h) and shown in the dialog.
 #pragma once
 
 #include <BluezQt/Types>
 #include <QAbstractListModel>
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
+
+class PairingAgent;
 
 namespace BluezQt
 {
@@ -77,6 +79,10 @@ class BluetoothSettings : public QObject
     Q_PROPERTY(bool scanning READ scanning NOTIFY changed)
     Q_PROPERTY(BluetoothDeviceList *pairedDevices READ pairedDevices CONSTANT)
     Q_PROPERTY(BluetoothDeviceList *nearbyDevices READ nearbyDevices CONSTANT)
+    // while pairing: a code to type on the device ("type") or to compare
+    // with the one it shows ("confirm"); empty otherwise
+    Q_PROPERTY(QString pairingCode READ pairingCode NOTIFY pairingCodeChanged)
+    Q_PROPERTY(QString pairingCodeKind READ pairingCodeKind NOTIFY pairingCodeChanged)
 
 public:
     explicit BluetoothSettings(QObject *parent = nullptr);
@@ -95,6 +101,10 @@ public:
     Q_INVOKABLE void stopScan();
     // pair, trust and connect a device found nearby
     Q_INVOKABLE bool pair(const QString &address);
+    // the person's answer to "Does your device show this code?"
+    Q_INVOKABLE void answerCode(bool matches);
+    QString pairingCode() const { return m_code; }
+    QString pairingCodeKind() const { return m_codeKind; }
     Q_INVOKABLE bool connectDevice(const QString &address);
     Q_INVOKABLE bool disconnectDevice(const QString &address);
     // forget a paired device
@@ -111,6 +121,7 @@ Q_SIGNALS:
     // after pair(): ok, and what went wrong in plain words when not
     void pairingFinished(const QString &address, bool ok, const QString &message);
     void actionFailed(const QString &address, const QString &message);
+    void pairingCodeChanged();
 
 private:
     void refresh();
@@ -125,5 +136,9 @@ private:
     BluetoothDeviceList *m_nearby = nullptr;
     QSet<QString> m_busy;
     bool m_wantScan = false;
+    PairingAgent *m_agent = nullptr;
+    QString m_code;
+    QString m_codeKind;
+    void setCode(const QString &code, const QString &kind);
     QPointer<QObject> m_adapterWatch;
 };
