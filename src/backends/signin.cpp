@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "signin.h"
+#include "wallethandoff.h"
 
 #include <KConfigGroup>
 #include <KLocalizedString>
@@ -9,6 +10,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QGuiApplication>
 #include <QProcess>
 #include <QRegularExpression>
 #include <QSocketNotifier>
@@ -43,6 +45,23 @@ SignInSettings::SignInSettings(QObject *parent)
                      {QStringLiteral("pkexec"), QStringLiteral(RAYE_LIBEXECDIR "/autologin")},
                      QStringLiteral("passwd"), QStringLiteral("powerdevilrc"), loginName(), parent)
 {
+    m_walletFollower = &SignInSettings::followWithWallet;
+}
+
+void SignInSettings::followWithWallet()
+{
+    // The wallet is locked with a key made from the sign-in password
+    // (pam_kwallet). passwd changes the password, not the wallet: at the
+    // next sign-in the wallet did not open, and KDE's window refused the
+    // new password ("Error code -9", 2026-11-29). The wallet service
+    // re-locks it with the password the person types in its own window.
+    if (!WalletHandoff::loginWalletExists())
+        return;
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kwalletd6"), QStringLiteral("/modules/kwalletd6"),
+                                                       QStringLiteral("org.kde.KWallet"), QStringLiteral("changePassword"));
+    const QString app = QGuiApplication::applicationDisplayName().isEmpty() ? QStringLiteral("Settings") : QGuiApplication::applicationDisplayName();
+    call << QStringLiteral("kdewallet") << qlonglong(0) << app;
+    QDBusConnection::sessionBus().asyncCall(call);
 }
 
 SignInSettings::SignInSettings(const QStringList &sddmConfigs, const QStringList &autologinHelper, const QString &passwdProgram,
@@ -318,6 +337,9 @@ void SignInSettings::passwdFinished(int exitCode)
     m_passwordError = describePasswdOutput(QString::fromUtf8(m_output), exitCode);
     m_output.clear();
     Q_EMIT changed();
-    if (m_passwordError.isEmpty())
+    if (m_passwordError.isEmpty()) {
+        if (m_walletFollower)
+            m_walletFollower();
         Q_EMIT passwordChanged();
+    }
 }

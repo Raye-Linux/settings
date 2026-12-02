@@ -14,6 +14,8 @@
 
 #include <KSharedConfig>
 #include <QObject>
+
+#include <functional>
 #include <QStringList>
 #include <QtQml/qqmlregistration.h>
 
@@ -59,6 +61,13 @@ public:
     void setRestartApps(bool on);
     // For the tests: a file instead of the user's ksmserverrc
     void setSessionFile(const QString &path);
+    // What runs after the password changed, so the saved passwords (KDE
+    // wallet) follow it. The default constructor sets the real one; the
+    // tests' constructor none.
+    void setWalletFollower(const std::function<void()> &follow) { m_walletFollower = follow; }
+    // the real one: when a wallet the sign-in password opens exists, ask
+    // the wallet service to take a new password
+    static void followWithWallet();
     bool passwordBusy() const { return m_passwordBusy; }
     QString passwordError() const { return m_passwordError; }
 
@@ -103,4 +112,5 @@ private:
     QByteArray m_answerNew;
     int m_newAsked = 0;
     bool m_currentAsked = false;
+    std::function<void()> m_walletFollower;
 };

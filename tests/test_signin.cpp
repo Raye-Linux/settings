@@ -168,6 +168,32 @@ private Q_SLOTS:
         QCOMPARE(written.readAll(), QByteArray("brand-new-phrase"));
     }
 
+    // The saved passwords (KDE wallet) are locked with the sign-in
+    // password: after a change they must follow it, or the next sign-in
+    // cannot open them and the new password is refused (2026-11-29).
+    void theWalletFollowsOnlyAChangedPassword()
+    {
+        qputenv("FAKE_RESULT", m_dir.filePath(QStringLiteral("result")).toLocal8Bit());
+        auto signin = settings();
+        int followed = 0;
+        signin->setWalletFollower([&followed] {
+            ++followed;
+        });
+        QSignalSpy changed(signin.get(), &SignInSettings::passwordChanged);
+        signin->changePassword(QStringLiteral("right-one"), QStringLiteral("brand-new-phrase"));
+        QVERIFY(changed.wait(5000));
+        QCOMPARE(followed, 1);
+
+        qputenv("FAKE_RESULT", m_dir.filePath(QStringLiteral("no")).toLocal8Bit());
+        auto refused = settings();
+        refused->setWalletFollower([&followed] {
+            ++followed;
+        });
+        refused->changePassword(QStringLiteral("wrong"), QStringLiteral("brand-new-phrase"));
+        QTRY_VERIFY_WITH_TIMEOUT(!refused->passwordBusy(), 5000);
+        QCOMPARE(followed, 1);
+    }
+
     void wrongCurrentPasswordIsSaid()
     {
         qputenv("FAKE_RESULT", m_dir.filePath(QStringLiteral("no")).toLocal8Bit());
