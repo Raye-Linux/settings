@@ -281,6 +281,9 @@ function insiderAllowed(channel, signedIn, badges) {
     const has = (b) => !!signedIn && list.indexOf(b) >= 0
     if (channel === "stable" || channel === "public-beta")
         return true
+    // the Raye team tests every channel
+    if (has("raye-team") && (channel === "beta" || channel === "dev"))
+        return true
     if (channel === "beta")
         return has("beta-tester") || has("developer")
     if (channel === "dev")
