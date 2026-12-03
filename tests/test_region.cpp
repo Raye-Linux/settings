@@ -92,6 +92,17 @@ private Q_SLOTS:
         QVERIFY(RegionSettings::parseLocales(QStringLiteral("fr_FR.utf8;rm -rf\n../x.utf8\n")).isEmpty());
     }
 
+    void parseSupported()
+    {
+        const QString text = QStringLiteral(
+            "# Supported locales\n\nid_ID.UTF-8 UTF-8\n  en_US.UTF-8\tUTF-8\n"
+            "sr_RS@latin UTF-8 UTF-8\nsr_RS@latin UTF-8\nsr_RS UTF-8\n"
+            "id_ID ISO-8859-1\nja_JP.EUC-JP EUC-JP\nC.UTF-8 UTF-8\nen.UTF-8 UTF-8\n");
+        QCOMPARE(RegionSettings::parseSupported(text),
+                 (QStringList{QStringLiteral("en_US.UTF-8"), QStringLiteral("id_ID.UTF-8"),
+                              QStringLiteral("sr_RS.UTF-8"), QStringLiteral("sr_RS.UTF-8@latin")}));
+    }
+
     void names()
     {
         QCOMPARE(RegionSettings::nameOf(QStringLiteral("fr_FR.UTF-8")), QStringLiteral("Français (France)"));
@@ -130,6 +141,26 @@ private Q_SLOTS:
         }
         // English is there even with nothing installed
         QCOMPARE(codes(RegionSettings::usableLanguages({}, {}, QString())), QStringList{QStringLiteral("en_US")});
+
+        const QStringList installed{QStringLiteral("en_US.UTF-8")};
+        const QStringList producible{QStringLiteral("en_US.UTF-8"), QStringLiteral("id_ID.UTF-8")};
+        const auto languages = RegionSettings::usableLanguages(
+            installed, {QStringLiteral("en_US"), QStringLiteral("id")}, QStringLiteral("US"), producible);
+        QVERIFY(codes(languages).contains(QStringLiteral("id")));
+        for (const auto &language : languages) {
+            if (language.code == QLatin1String("id"))
+                QCOMPARE(language.locale, QStringLiteral("id_ID.UTF-8"));
+        }
+        QCOMPARE(codes(RegionSettings::usableLanguages(installed, {QStringLiteral("xx")}, QStringLiteral("US"), producible)),
+                 QStringList{QStringLiteral("en_US")});
+
+        const auto french = RegionSettings::usableLanguages(
+            {QStringLiteral("fr_CA.UTF-8")}, {QStringLiteral("fr")}, QStringLiteral("FR"), {QStringLiteral("fr_FR.UTF-8")});
+        QVERIFY(codes(french).contains(QStringLiteral("fr")));
+        for (const auto &language : french) {
+            if (language.code == QLatin1String("fr"))
+                QCOMPARE(language.locale, QStringLiteral("fr_CA.UTF-8"));
+        }
     }
 
     // The six languages Raye is written in, as an install of Raye has

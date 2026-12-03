@@ -10,9 +10,9 @@
 //             language's own locale, unless the user picked another
 // A new display language also asks the system to take it (locale1), because
 // the sign-in screen and the system services read the system's language.
-// Only languages that can show (a locale is installed and the desktop is
-// translated) are offered; adding one, with its locale and language
-// pack, is the desktop module's job ("More language options").
+// Raye offers every language the desktop is translated into and whose
+// locale the system can produce. The system generates the locale when
+// the language is applied.
 //
 // Typing reads the keyboard layouts (kxkbrc [Layout] LayoutList,
 // VariantList, Use) and sets key repeat (kcminputrc [Keyboard]
@@ -76,19 +76,21 @@ public:
     Q_INVOKABLE void openMoreOptions();
     Q_INVOKABLE void signOut();
 
-    // the tests hand the installed locales and translations in
-    void setInstalled(const QStringList &locales, const QStringList &translations);
+    // the tests hand the locales and translations in
+    void setInstalled(const QStringList &locales, const QStringList &translations, const QStringList &producible = {});
 
     // `locale -a` output -> "fr_FR.UTF-8" for each UTF-8 locale, sorted,
     // no "C" or "POSIX"; "fr_FR.utf8" is written the usual way
     static QStringList parseLocales(const QString &output);
+    // glibc's SUPPORTED file -> UTF-8 locales in the same form as parseLocales
+    static QStringList parseSupported(const QString &text);
     // "fr_FR.UTF-8" -> "Français (France)"
     static QString nameOf(const QString &locale);
     // the languages that can show: English always, then each translated
-    // language with an installed locale (the one of `preferredTerritory`
-    // when there is one); `translations` holds codes such as "fr", "pt_BR"
+    // language with an installed or producible locale, preferring installed
+    // locales and matching `preferredTerritory` within each list
     static QList<Language> usableLanguages(const QStringList &locales, const QStringList &translations,
-                                           const QString &preferredTerritory);
+                                           const QString &preferredTerritory, const QStringList &producible = {});
     static QVariantMap samplesFor(const QString &locale, const QDateTime &when);
     // the locale names regional formats are written to
     static const QStringList formatKeys;
@@ -105,6 +107,7 @@ private:
 
     KSharedConfigPtr m_config;
     QStringList m_locales;
+    QStringList m_producible;
     QList<Language> m_languages;
     // what the session started with
     QString m_startLanguage;

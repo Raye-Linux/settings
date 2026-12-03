@@ -85,15 +85,20 @@ void RegionSettings::readInstalled()
     QString output;
     if (process.waitForFinished(3000))
         output = QString::fromLocal8Bit(process.readAllStandardOutput());
+    QFile supported(QStringLiteral("/usr/share/i18n/SUPPORTED"));
+    const QStringList producible = supported.open(QIODevice::ReadOnly)
+        ? parseSupported(QString::fromUtf8(supported.readAll()))
+        : QStringList();
     const auto domains = KLocalizedString::availableDomainTranslations("plasmashell");
-    setInstalled(parseLocales(output), QStringList(domains.cbegin(), domains.cend()));
+    setInstalled(parseLocales(output), QStringList(domains.cbegin(), domains.cend()), producible);
 }
 
-void RegionSettings::setInstalled(const QStringList &locales, const QStringList &translations)
+void RegionSettings::setInstalled(const QStringList &locales, const QStringList &translations, const QStringList &producible)
 {
     m_locales = locales;
+    m_producible = producible;
     const QString territory = localeOf(m_config->group(formatsGroup).readEntry("LANG", environment("LANG"))).name().section(QLatin1Char('_'), 1);
-    m_languages = usableLanguages(locales, translations, territory);
+    m_languages = usableLanguages(m_locales, translations, territory, m_producible);
     m_startLanguage = language();
     m_startFormat = effectiveFormat();
     Q_EMIT changed();
@@ -127,6 +132,25 @@ QStringList RegionSettings::parseLocales(const QString &output)
     return list;
 }
 
+QStringList RegionSettings::parseSupported(const QString &text)
+{
+    static const QRegularExpression utf8(QStringLiteral("^([^#\\s]+)[ \\t]+(?:UTF-8[ \\t]+)?UTF-8$"));
+    QStringList locales;
+    const QStringList lines = text.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    for (const QString &line : lines) {
+        const auto match = utf8.match(line.trimmed());
+        if (!match.hasMatch())
+            continue;
+        QString locale = match.captured(1);
+        if (!locale.contains(QLatin1Char('.'))) {
+            const auto modifier = locale.indexOf(QLatin1Char('@'));
+            locale.insert(modifier < 0 ? locale.size() : modifier, QStringLiteral(".UTF-8"));
+        }
+        locales << locale;
+    }
+    return parseLocales(locales.join(QLatin1Char('\n')));
+}
+
 QString RegionSettings::nameOf(const QString &locale)
 {
     const QLocale l = localeOf(locale);
@@ -143,7 +167,7 @@ QString RegionSettings::nameOf(const QString &locale)
 }
 
 QList<RegionSettings::Language> RegionSettings::usableLanguages(const QStringList &locales, const QStringList &translations,
-                                                                const QString &preferredTerritory)
+                                                                const QString &preferredTerritory, const QStringList &producible)
 {
     QList<Language> list;
     QSet<QString> seen;
@@ -154,7 +178,7 @@ QList<RegionSettings::Language> RegionSettings::usableLanguages(const QStringLis
         seen.insert(code);
         list << Language{code, locale, nameOf(locale)};
     };
-    auto localeFor = [&](const QString &code) -> QString {
+    auto localeFor = [&preferredTerritory](const QString &code, const QStringList &locales) -> QString {
         // "pt_BR": that exact locale; "fr": fr_<territory>, else the
         // language's usual country, else any
         if (code.contains(QLatin1Char('_'))) {
@@ -174,18 +198,23 @@ QList<RegionSettings::Language> RegionSettings::usableLanguages(const QStringLis
         return QString();
     };
 
-    // English is the language everything is written in: always there,
-    // with the English of the user's country when it is installed
-    QString english = preferredTerritory.isEmpty() ? QString() : localeFor(QStringLiteral("en_") + preferredTerritory);
+    auto englishFor = [&](const QStringList &available) {
+        const QString preferred = localeFor(QStringLiteral("en_") + preferredTerritory, available);
+        return preferred.isEmpty() ? localeFor(QStringLiteral("en_US"), available) : preferred;
+    };
+    // English is the language everything is written in: always there
+    QString english = englishFor(locales);
     if (english.isEmpty())
-        english = localeFor(QStringLiteral("en_US"));
+        english = englishFor(producible);
     if (english.isEmpty())
         english = QStringLiteral("en_US.UTF-8");
     add(QStringLiteral("en_US"), english);
     for (const QString &code : translations) {
         if (code.startsWith(QLatin1String("en")) || code.contains(QLatin1Char('@')))
             continue;
-        const QString locale = localeFor(code);
+        QString locale = localeFor(code, locales);
+        if (locale.isEmpty())
+            locale = localeFor(code, producible);
         if (!locale.isEmpty())
             add(code, locale);
     }

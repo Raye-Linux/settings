@@ -1,3 +1,11 @@
+raye-settings (1.0.10) resolute; urgency=medium
+
+  * Time & language: Display language now lists every language the desktop can show,
+    not only the ones whose system locale was already installed. Picking one installs
+    its locale; Raye's own words stay English where Raye is not translated yet.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 06:31:08 +0000
+
 raye-settings (1.0.9) resolute; urgency=medium
 
   * Gaming > Windows programs: Remove now really removes the program, its
