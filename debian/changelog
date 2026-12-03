@@ -1,3 +1,11 @@
+raye-settings (1.0.7) resolute; urgency=medium
+
+  * Device security: turning on Secure Boot is two guided steps. Raye's key is
+    added first (code shown big, with the blue-screen steps), then the firmware
+    steps, so the PC always starts again.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 01:33:04 +0000
+
 raye-settings (1.0.6) resolute; urgency=medium
 
   * The Raye team badge opens the Beta and Dev channels in Raye Insider.
