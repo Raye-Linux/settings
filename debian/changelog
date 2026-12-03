@@ -1,3 +1,11 @@
+raye-settings (1.0.8) resolute; urgency=medium
+
+  * Personalization > Start: choose the size of the Start menu's icons.
+  * Personalization > Lock screen: choose whether it shows the clock, the
+    date and the media card.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 01:53:22 +0000
+
 raye-settings (1.0.7) resolute; urgency=medium
 
   * Device security: turning on Secure Boot is two guided steps. Raye's key is
