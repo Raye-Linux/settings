@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Gaming > Windows programs: each Windows program someone has run has its
-// own space. Removing one deletes the program and its settings, so it asks.
+// Gaming > Windows programs, including programs in shared spaces.
 import QtQuick
 import QtQuick.Layouts
 import org.raye.settings
@@ -18,6 +17,12 @@ PageScaffold {
     Component.onCompleted: if (sys) sys.loadWindowsSpaces()
     property string removing: ""
     property string removingName: ""
+    property string removingKey: ""
+
+    Connections {
+        target: page.sys
+        function onWindowsRemovalFinished(ok) { failure.open = !ok }
+    }
 
     EmptyState {
         objectName: "noPrograms"
@@ -35,7 +40,7 @@ PageScaffold {
         wrapMode: Text.WordWrap
         font: Theme.body
         color: Theme.textSecondary
-        text: i18nc("@info", "Each Windows program you have run has its own space. Removing one deletes that program and its settings.")
+        text: i18nc("@info", "Removing a Windows program deletes it and can delete its settings.")
     }
 
     Repeater {
@@ -50,10 +55,12 @@ PageScaffold {
             description: modelData.size >= 0
                 ? i18nc("@info %1 is a size such as 1.2 GB", "Windows program · %1", Qt.locale().formattedDataSize(modelData.size, 1, Locale.DataSizeTraditionalFormat))
                 : i18nc("@info", "Windows program")
+            enabled: modelData.removable && !page.sys.windowsRemoving
             buttonText: i18nc("@action:button", "Remove")
             onButtonClicked: {
                 page.removing = modelData.space
                 page.removingName = modelData.name
+                page.removingKey = modelData.key
                 confirm.open()
             }
         }
@@ -65,7 +72,6 @@ PageScaffold {
         open: false
         severity: "error"
         title: i18nc("@title", "Couldn't remove it")
-        message: i18nc("@info", "Close the program and try again.")
     }
 
     SectionHeader { text: i18nc("@title:group", "Related settings") }
@@ -80,8 +86,13 @@ PageScaffold {
     ContentDialog {
         id: confirm
         title: i18nc("@title:window %1 is a program", "Remove %1?", page.removingName)
-        text: i18n("This deletes the program and its settings. Files you saved in your own folders stay.")
+        text: page.removingKey
+            ? i18n("This runs the program’s uninstaller. Other programs in the same Windows space will close.")
+            : i18n("This deletes the program and its settings. Files you saved in your own folders stay.")
         primaryText: i18nc("@action:button", "Remove")
-        onAccepted: failure.open = !page.sys.forgetWindowsApp(page.removing)
+        onAccepted: {
+            failure.open = false
+            page.sys.forgetWindowsApp(page.removing, page.removingKey)
+        }
     }
 }

@@ -21,6 +21,7 @@
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickView>
+#include <QScopeGuard>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -227,21 +228,36 @@ private Q_SLOTS:
     // removing deletes the program: it asks first, and only then it goes
     void removingAsksFirst()
     {
+        const QByteArray previousPath = qgetenv("PATH");
+        const auto restorePath = qScopeGuard([previousPath] { qputenv("PATH", previousPath); });
+        const QString bin = path(QStringLiteral("bin"));
+        QVERIFY(QDir().mkpath(bin));
+        QFile tool(bin + QStringLiteral("/raye-windows"));
+        QVERIFY(tool.open(QIODevice::WriteOnly));
+        tool.write("#!/bin/sh\n"
+                   "if [ \"$1\" = list ]; then echo '[]'; exit 0; fi\n"
+                   "[ \"$1\" = remove-space ] && [ \"$2\" = notepad-plus ] || exit 1\n"
+                   "rm -r \"$XDG_DATA_HOME/raye/windows/$2\"\n"
+                   "touch \"$XDG_DATA_HOME/removed-by-tool\"\n");
+        QVERIFY(tool.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner));
+        tool.close();
+        qputenv("PATH", QByteArray(QFile::encodeName(bin) + ':' + previousPath));
         const QString root = windowsRootForTest();
-        QVERIFY(QDir().mkpath(root + QStringLiteral("/Notepad Plus/drive_c")));
-        QVERIFY(m_system->windowsApps().contains(QStringLiteral("Notepad Plus")));
+        QVERIFY(QDir().mkpath(root + QStringLiteral("/notepad-plus/drive_c")));
+        QVERIFY(m_system->windowsApps().contains(QStringLiteral("notepad-plus")));
         auto view = load(QStringLiteral("pages/gaming/WindowsProgramsPage.qml"));
         QVERIFY(view);
-        QQuickItem *row = withProperty(view->rootObject(), "title", QStringLiteral("Notepad Plus"));
+        QQuickItem *row = withProperty(view->rootObject(), "title", QStringLiteral("notepad-plus"));
         QVERIFY(row);
         QVERIFY(QMetaObject::invokeMethod(row, "buttonClicked"));
-        QVERIFY(QDir(root + QStringLiteral("/Notepad Plus")).exists());
+        QVERIFY(QDir(root + QStringLiteral("/notepad-plus")).exists());
         QObject *dialog = dialogOf(view->rootObject(), QStringLiteral("Remove"));
         QVERIFY(dialog);
         QTRY_VERIFY(dialog->property("visible").toBool());
         QVERIFY(QMetaObject::invokeMethod(dialog, "accept"));
-        QTRY_VERIFY(!QDir(root + QStringLiteral("/Notepad Plus")).exists());
-        QTRY_VERIFY(withProperty(view->rootObject(), "title", QStringLiteral("Notepad Plus")) == nullptr);
+        QTRY_VERIFY(QFile::exists(path(QStringLiteral("data/removed-by-tool"))));
+        QTRY_VERIFY(!QDir(root + QStringLiteral("/notepad-plus")).exists());
+        QTRY_VERIFY(withProperty(view->rootObject(), "title", QStringLiteral("notepad-plus")) == nullptr);
     }
 
 private:

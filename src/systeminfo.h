@@ -23,7 +23,8 @@ class SystemInfo : public QObject
     Q_PROPERTY(bool mangohud READ mangohud WRITE setMangohud NOTIFY changed)
     Q_PROPERTY(QStringList windowsApps READ windowsApps NOTIFY changed)
     // every Windows space (what the Store and a double-click on a .exe both
-    // make), each {space, name, size, iconSource, programs}
+    // make), one row per program in a shared space
+    Q_PROPERTY(bool windowsRemoving READ windowsRemoving NOTIFY changed)
     Q_PROPERTY(QVariantList windowsSpaces READ windowsSpaces NOTIFY changed)
     // running, enrolled (restart to use it), pending (key waits for the
     // blue screen), off, unavailable
@@ -46,6 +47,7 @@ public:
     void setMangohud(bool on);
     QStringList windowsApps() const;
     QVariantList windowsSpaces() const { return m_windowsSpaces; }
+    bool windowsRemoving() const { return m_windowsRemover != nullptr; }
     QString rayeKernel() const { return m_rayeKernel; }
     QString enrollCode() const { return m_enrollCode; }
     bool kernelBusy() const { return m_kernelBusy; }
@@ -54,7 +56,7 @@ public:
     // read the Windows spaces again (the Store may have added one)
     Q_INVOKABLE void loadWindowsSpaces();
     Q_INVOKABLE void lookForDrivers();
-    Q_INVOKABLE bool forgetWindowsApp(const QString &name);
+    Q_INVOKABLE void forgetWindowsApp(const QString &space, const QString &key);
     Q_INVOKABLE void enableRayeKernel();
     Q_INVOKABLE void enrollRayeKey();
     Q_INVOKABLE void disableRayeKernel();
@@ -82,6 +84,7 @@ public:
 
 Q_SIGNALS:
     void changed();
+    void windowsRemovalFinished(bool ok);
 
 private:
     void enroll(const QString &command);
@@ -96,5 +99,6 @@ private:
     QString m_enrollCode;
     bool m_kernelBusy = false;
     QVariantList m_windowsSpaces;
+    QProcess *m_windowsRemover = nullptr;
     QProcess *m_windowsLister = nullptr;
 };

@@ -69,16 +69,18 @@ private Q_SLOTS:
             {"space": "affinity", "key": "k3", "name": "Affinity Designer", "size": 250},
             {"space": "gone", "key": "k4", "name": "Not here", "size": 5}])";
         const QVariantList rows = SystemInfo::windowsSpacesFrom({QStringLiteral("affinity"), QStringLiteral("fl-studio"), QStringLiteral("plain")}, json);
-        QCOMPARE(rows.size(), 3);
-        const QVariantMap affinity = rows.at(0).toMap();
-        QCOMPARE(affinity.value(QStringLiteral("name")).toString(), QStringLiteral("Affinity Photo, Affinity Designer"));
-        QCOMPARE(affinity.value(QStringLiteral("size")).toLongLong(), 750);
-        QCOMPARE(affinity.value(QStringLiteral("programs")).toInt(), 2);
-        const QVariantMap fl = rows.at(1).toMap();
+        QCOMPARE(rows.size(), 4);
+        const QVariantMap photo = rows.at(0).toMap();
+        QCOMPARE(photo.value(QStringLiteral("name")).toString(), QStringLiteral("Affinity Photo"));
+        QCOMPARE(photo.value(QStringLiteral("key")).toString(), QStringLiteral("k2"));
+        const QVariantMap designer = rows.at(1).toMap();
+        QCOMPARE(designer.value(QStringLiteral("name")).toString(), QStringLiteral("Affinity Designer"));
+        QCOMPARE(designer.value(QStringLiteral("key")).toString(), QStringLiteral("k3"));
+        const QVariantMap fl = rows.at(2).toMap();
         QCOMPARE(fl.value(QStringLiteral("name")).toString(), QStringLiteral("FL Studio"));
+        QVERIFY(fl.value(QStringLiteral("key")).toString().isEmpty());
         QCOMPARE(fl.value(QStringLiteral("iconSource")).toUrl(), QUrl::fromLocalFile(QStringLiteral("/home/a/icon.png")));
-        // a space the tool does not know yet is still listed, by its folder name
-        const QVariantMap plain = rows.at(2).toMap();
+        const QVariantMap plain = rows.at(3).toMap();
         QCOMPARE(plain.value(QStringLiteral("name")).toString(), QStringLiteral("plain"));
         QCOMPARE(plain.value(QStringLiteral("size")).toLongLong(), -1);
         // nothing from the tool: every folder is still there

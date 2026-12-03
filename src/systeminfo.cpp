@@ -144,44 +144,40 @@ void SystemInfo::setMangohud(bool on)
 
 QStringList SystemInfo::windowsApps() const
 {
-    return QDir(windowsRoot()).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+    return QDir(windowsRoot()).entryList(QDir::Dirs | QDir::NoDotAndDotDot | QDir::NoSymLinks, QDir::Name);
 }
 
 QVariantList SystemInfo::windowsSpacesFrom(const QStringList &spaces, const QByteArray &listJson)
 {
-    struct Known {
-        QStringList names;
-        qint64 size = -1;
-        QString icon;
-    };
-    QHash<QString, Known> known;
-    const QJsonArray list = QJsonDocument::fromJson(listJson).array();
-    for (const QJsonValue &value : list) {
-        const QJsonObject o = value.toObject();
-        const QString space = o.value(QStringLiteral("space")).toString();
-        const QString name = o.value(QStringLiteral("name")).toString();
-        if (space.isEmpty() || name.isEmpty())
-            continue;
-        Known &k = known[space];
-        if (!k.names.contains(name))
-            k.names << name;
-        const QJsonValue size = o.value(QStringLiteral("size"));
-        if (size.isDouble() && size.toDouble() >= 0)
-            k.size = qMax<qint64>(k.size, 0) + static_cast<qint64>(size.toDouble());
-        const QString icon = o.value(QStringLiteral("icon")).toString();
-        if (k.icon.isEmpty() && QDir::isAbsolutePath(icon))
-            k.icon = icon;
+    QHash<QString, QList<QJsonObject>> known;
+    for (const QJsonValue &value : QJsonDocument::fromJson(listJson).array()) {
+        const QJsonObject program = value.toObject();
+        const QString space = program.value(QStringLiteral("space")).toString();
+        if (!space.isEmpty() && !program.value(QStringLiteral("name")).toString().isEmpty())
+            known[space].append(program);
     }
     QVariantList out;
     for (const QString &space : spaces) {
-        const Known k = known.value(space);
-        QVariantMap row;
-        row.insert(QStringLiteral("space"), space);
-        row.insert(QStringLiteral("name"), k.names.isEmpty() ? space : k.names.join(QStringLiteral(", ")));
-        row.insert(QStringLiteral("size"), k.size);
-        row.insert(QStringLiteral("iconSource"), k.icon.isEmpty() ? QUrl() : QUrl::fromLocalFile(k.icon));
-        row.insert(QStringLiteral("programs"), int(k.names.size()));
-        out << row;
+        const auto programs = known.value(space);
+        const bool shared = space == QLatin1String("default") || programs.size() > 1
+            || (!programs.isEmpty() && programs.first().value(QStringLiteral("shared")).toBool());
+        const auto row = [&](const QJsonObject &program) {
+            const QString name = program.value(QStringLiteral("name")).toString();
+            const QString icon = program.value(QStringLiteral("icon")).toString();
+            const QString key = program.value(QStringLiteral("key")).toString();
+            return QVariantMap{
+                {QStringLiteral("space"), space},
+                {QStringLiteral("name"), name.isEmpty() ? space : name},
+                {QStringLiteral("size"), program.value(QStringLiteral("size")).toInteger(-1)},
+                {QStringLiteral("iconSource"), QDir::isAbsolutePath(icon) ? QUrl::fromLocalFile(icon) : QUrl()},
+                {QStringLiteral("key"), shared ? key : QString()},
+                {QStringLiteral("removable"), !shared || (!key.isEmpty() && program.value(QStringLiteral("removable")).toBool(true))}};
+        };
+        if (programs.isEmpty())
+            out << row({});
+        else
+            for (const QJsonObject &program : programs)
+                out << row(program);
     }
     return out;
 }
@@ -223,15 +219,36 @@ void SystemInfo::lookForDrivers()
                             {QStringLiteral("start"), QStringLiteral("--no-block"), QStringLiteral("raye-drivers-check.service")});
 }
 
-bool SystemInfo::forgetWindowsApp(const QString &name)
+void SystemInfo::forgetWindowsApp(const QString &space, const QString &key)
 {
-    // names come from our own folder listing; refuse anything else
-    if (name.isEmpty() || name.contains(QLatin1Char('/')) || name.startsWith(QLatin1Char('.')))
-        return false;
-    const bool ok = QDir(windowsRoot() + QLatin1Char('/') + name).removeRecursively();
-    loadWindowsSpaces();
+    if (m_windowsRemover)
+        return;
+    auto *process = new QProcess(this);
+    m_windowsRemover = process;
     Q_EMIT changed();
-    return ok;
+    const auto done = [this, process](bool ok) {
+        m_windowsRemover = nullptr;
+        process->deleteLater();
+        if (m_windowsLister) {
+            m_windowsLister->disconnect(this);
+            m_windowsLister->kill();
+            m_windowsLister->deleteLater();
+            m_windowsLister = nullptr;
+        }
+        loadWindowsSpaces();
+        Q_EMIT windowsRemovalFinished(ok);
+    };
+    connect(process, &QProcess::finished, this, [done](int code, QProcess::ExitStatus status) {
+        done(code == 0 && status == QProcess::NormalExit);
+    });
+    connect(process, &QProcess::errorOccurred, this, [done](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart)
+            done(false);
+    });
+    const QStringList args = key.isEmpty()
+        ? QStringList{QStringLiteral("remove-space"), space}
+        : QStringList{QStringLiteral("uninstall"), space, key};
+    process->start(QStringLiteral("raye-windows"), args);
 }
 
 QString SystemInfo::kernelState(const QString &uname, const QString &setupStatus)
