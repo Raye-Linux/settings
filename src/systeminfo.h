@@ -13,6 +13,7 @@ class SystemInfo : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(int secureBoot READ secureBoot NOTIFY changed)        // 1 on, 0 off, -1 not UEFI
+    Q_PROPERTY(QString rayeKeyStatus READ rayeKeyStatus NOTIFY changed)
     Q_PROPERTY(bool tpm READ tpm NOTIFY changed)
     Q_PROPERTY(bool encrypted READ encrypted NOTIFY changed)
     Q_PROPERTY(bool recoveryKeyFile READ recoveryKeyFile NOTIFY changed)
@@ -34,6 +35,7 @@ public:
     explicit SystemInfo(QObject *parent = nullptr);
 
     int secureBoot() const { return m_secureBoot; }
+    QString rayeKeyStatus() const { return m_rayeKeyStatus; }
     bool tpm() const { return m_tpm; }
     bool encrypted() const { return m_encrypted; }
     bool recoveryKeyFile() const;
@@ -54,6 +56,7 @@ public:
     Q_INVOKABLE void lookForDrivers();
     Q_INVOKABLE bool forgetWindowsApp(const QString &name);
     Q_INVOKABLE void enableRayeKernel();
+    Q_INVOKABLE void enrollRayeKey();
     Q_INVOKABLE void disableRayeKernel();
 
     // the spaces as the page lists them: every folder of `spaces`, named,
@@ -61,6 +64,7 @@ public:
     static QVariantList windowsSpacesFrom(const QStringList &spaces, const QByteArray &listJson);
 
     // the parsing, public for the tests
+    static QString enrollmentCode(const QByteArray &output);
     static int parseSecureBoot(const QByteArray &efivar);
     static bool crypttabHasEntries(const QString &crypttab);
     static QStringList parseGpus(const QString &lspciMachine);
@@ -80,6 +84,8 @@ Q_SIGNALS:
     void changed();
 
 private:
+    void enroll(const QString &command);
+    QString m_rayeKeyStatus;
     int m_secureBoot = -1;
     bool m_tpm = false;
     bool m_encrypted = false;

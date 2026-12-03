@@ -14,6 +14,13 @@ private Q_SLOTS:
         QCOMPARE(SystemInfo::parseSecureBoot(QByteArray("\x06\x00", 2)), -1);
     }
 
+    void enrollmentCode()
+    {
+        QCOMPARE(SystemInfo::enrollmentCode("012345\n"), QStringLiteral("012345"));
+        QVERIFY(SystemInfo::enrollmentCode("12345").isEmpty());
+        QVERIFY(SystemInfo::enrollmentCode("123456\nqueued").isEmpty());
+    }
+
     void crypttab()
     {
         QVERIFY(!SystemInfo::crypttabHasEntries(QStringLiteral("# <target name> <source device>\n\n")));

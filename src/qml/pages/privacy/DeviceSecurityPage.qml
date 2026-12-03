@@ -88,6 +88,14 @@ PageScaffold {
         onAccepted: recovery.restartToFirmware()
     }
 
+    ContentDialog {
+        id: enrollRestartDialog
+        title: i18nc("@title:window", "Restart to add Raye's key?")
+        text: i18nc("@info", "Save your work before you restart. Have your code ready for the blue screen.")
+        primaryText: i18nc("@action:button", "Restart now")
+        onAccepted: recovery.restartAfterRepair()
+    }
+
     TpmRebindDialog {
         id: rebindDialog
         onPasswordGiven: (password) => tpm.rebind(password)
@@ -172,11 +180,16 @@ PageScaffold {
 
     Expander {
         Layout.fillWidth: true
+        id: secureBootCard
+        readonly property bool keyEnrolled: system.rayeKeyStatus === "enrolled"
+        readonly property bool keyPending: system.rayeKeyStatus === "pending"
+        property bool enrollAttempted: false
+
         searchId: "secure-boot"
         iconName: "security-high"
         title: i18nc("@label", "Secure Boot")
         description: system.secureBoot === 1 ? i18nc("@info", "On. Only trusted software can start this PC.")
-                   : system.secureBoot === 0 ? i18nc("@info", "Off. Turn it on in your PC's firmware settings to stop harmful software from starting before Raye.")
+                   : system.secureBoot === 0 ? i18nc("@info", "Off. Follow the steps below to stop harmful software from starting before Raye.")
                    : i18nc("@info", "This PC starts in legacy mode, so Secure Boot isn't available.")
         expanded: system.secureBoot === 0
         headerContent: SecurityStatus {
@@ -192,14 +205,60 @@ PageScaffold {
             description: i18nc("@info", "Your PC checks the signature of everything that starts before Raye: the boot menu and the system itself. Nothing else needs to be done.")
         }
         ExpanderRow {
-            visible: system.secureBoot === 0
-            title: i18nc("@label", "How to turn it on")
+            visible: system.secureBoot === 0 && !secureBootCard.keyEnrolled
+            title: i18nc("@label", "Step 1: Add Raye's key")
+            description: secureBootCard.keyPending
+                ? (system.enrollCode !== ""
+                   ? i18nc("@info", "Write down the code before you restart. On the blue screen, select Enroll MOK → Continue → Yes, type the code, then select Reboot.")
+                   : i18nc("@info", "A key is waiting to be added. If you still have the code, select Enroll MOK → Continue → Yes on the blue screen, type the code, then select Reboot. If you lost it, select Continue boot and try again here."))
+                : secureBootCard.enrollAttempted && !system.kernelBusy
+                  ? i18nc("@info", "Raye's key couldn't be queued. Try again.")
+                  : i18nc("@info", "Add Raye's key so this PC can start Raye with Secure Boot on.")
+            Button {
+                visible: !secureBootCard.keyPending
+                enabled: !system.kernelBusy
+                text: i18nc("@action:button", "Add Raye's key")
+                onClicked: {
+                    secureBootCard.enrollAttempted = true
+                    system.enrollRayeKey()
+                }
+            }
+            ColumnLayout {
+                visible: secureBootCard.keyPending
+                spacing: Theme.s2
+                TextEdit {
+                    id: enrollmentCode
+                    visible: text !== ""
+                    text: system.enrollCode
+                    font: Theme.titleLarge
+                    color: Theme.text
+                    readOnly: true
+                    selectByMouse: true
+                }
+                Button {
+                    visible: enrollmentCode.visible
+                    text: i18nc("@action:button", "Copy code")
+                    onClicked: {
+                        enrollmentCode.selectAll()
+                        enrollmentCode.copy()
+                        enrollmentCode.deselect()
+                    }
+                }
+                Button {
+                    text: i18nc("@action:button", "Restart now")
+                    onClicked: enrollRestartDialog.open()
+                }
+            }
+        }
+        ExpanderRow {
+            visible: system.secureBoot === 0 && secureBootCard.keyEnrolled
+            title: i18nc("@label", "Step 2: Turn on Secure Boot")
             description: encryption.setupMode
                 ? i18nc("@info", "1. Restart your PC into its firmware settings.\n2. Find Secure Boot, often under Boot or Security.\n3. Choose to restore the factory keys, then set Secure Boot to Enabled.\n4. Save your changes and exit. Raye starts as usual.")
                 : i18nc("@info", "1. Restart your PC into its firmware settings.\n2. Find Secure Boot, often under Boot or Security.\n3. Set it to Enabled and keep the standard keys.\n4. Save your changes and exit. Raye starts as usual.")
         }
         ExpanderRow {
-            visible: system.secureBoot === 0
+            visible: system.secureBoot === 0 && secureBootCard.keyEnrolled
             title: i18nc("@label", "Firmware settings")
             description: recovery.firmwareAvailable ? i18nc("@info", "Your PC can open them for you when it restarts.")
                                                     : i18nc("@info", "Press the key your PC shows when it starts, often F2, F10, Del or Esc.")

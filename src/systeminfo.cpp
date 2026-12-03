@@ -95,11 +95,17 @@ void SystemInfo::refresh()
     m_gamemode = !QStandardPaths::findExecutable(QStringLiteral("gamemoderun")).isEmpty();
 
     QString status;
+    m_rayeKeyStatus.clear();
     if (QFile::exists(QString::fromLatin1(kernelSetup))) {
         QProcess setup;
         setup.start(QString::fromLatin1(kernelSetup), {QStringLiteral("status")});
         if (setup.waitForFinished(5000))
             status = QString::fromUtf8(setup.readAllStandardOutput());
+        if (m_secureBoot == 0 && setup.state() == QProcess::NotRunning) {
+            setup.start(QString::fromLatin1(kernelSetup), {QStringLiteral("status"), QStringLiteral("key")});
+            if (setup.waitForFinished(5000) && setup.exitStatus() == QProcess::NormalExit && setup.exitCode() == 0)
+                m_rayeKeyStatus = QString::fromUtf8(setup.readAllStandardOutput()).trimmed();
+        }
     }
     m_rayeKernel = kernelState(readAll(QStringLiteral("/proc/sys/kernel/osrelease")).trimmed(), status);
 
@@ -261,7 +267,25 @@ QStringList SystemInfo::actionsNeeded(int secureBoot, const QString &tpmState, b
     return actions;
 }
 
+QString SystemInfo::enrollmentCode(const QByteArray &output)
+{
+    static const QRegularExpression digits(QStringLiteral("^[0-9]{6}$"));
+    const QString code = QString::fromUtf8(output).trimmed();
+    return digits.match(code).hasMatch() ? code : QString();
+}
+
 void SystemInfo::enableRayeKernel()
+{
+    enroll(QStringLiteral("enroll"));
+}
+
+void SystemInfo::enrollRayeKey()
+{
+    if (m_secureBoot == 0 && m_rayeKeyStatus != QLatin1String("enrolled"))
+        enroll(QStringLiteral("enroll-key"));
+}
+
+void SystemInfo::enroll(const QString &command)
 {
     if (m_kernelBusy)
         return;
@@ -270,17 +294,19 @@ void SystemInfo::enableRayeKernel()
     Q_EMIT changed();
     // asks for the password: this changes what the computer starts
     auto *setup = new QProcess(this);
-    connect(setup, &QProcess::finished, this, [this, setup](int code, QProcess::ExitStatus st) {
-        const QString out = QString::fromUtf8(setup->readAllStandardOutput()).trimmed();
-        // six digits: the code to type at the blue screen after restarting
-        static const QRegularExpression digits(QStringLiteral("^[0-9]{6}$"));
-        if (st == QProcess::NormalExit && code == 0 && digits.match(out).hasMatch())
-            m_enrollCode = out;
+    const auto finished = [this, setup](int code, QProcess::ExitStatus status) {
+        if (status == QProcess::NormalExit && code == 0)
+            m_enrollCode = enrollmentCode(setup->readAllStandardOutput());
         m_kernelBusy = false;
         setup->deleteLater();
         refresh();
+    };
+    connect(setup, &QProcess::finished, this, finished);
+    connect(setup, &QProcess::errorOccurred, this, [finished](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart)
+            finished(-1, QProcess::CrashExit);
     });
-    setup->start(QStringLiteral("pkexec"), {QString::fromLatin1(kernelSetup), QStringLiteral("enroll")});
+    setup->start(QStringLiteral("pkexec"), {QString::fromLatin1(kernelSetup), command});
 }
 
 void SystemInfo::disableRayeKernel()
