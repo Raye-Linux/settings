@@ -12,7 +12,6 @@ ProtectSystem=strict
 # uploads land in the home folder; nothing else is written
 ReadWritePaths=%h
 PrivateTmp=yes
-PrivateDevices=yes
 ProtectKernelTunables=yes
 ProtectControlGroups=yes
 UMask=0077

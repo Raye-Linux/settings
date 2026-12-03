@@ -9282,6 +9282,10 @@ msgctxt "@info"
 msgid "Shown once Device Portal is on"
 msgstr "Exibido quando o Portal de Dispositivos estiver ativado"
 
+msgctxt "@info"
+msgid "Device Portal isn't running. Turn it off and on again; if it still fails, see the log below."
+msgstr "O Portal de Dispositivos não está em execução. Desative-o e ative-o novamente; se continuar falhando, consulte o registro abaixo."
+
 msgctxt "@label"
 msgid "Certificate fingerprint"
 msgstr "Impressão digital do certificado"

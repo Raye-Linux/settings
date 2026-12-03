@@ -23,6 +23,7 @@ import time
 from . import config, setting, system
 
 UNITS = ["raye-device-portal.socket", "raye-device-portal-expire.timer"]
+SERVICE = "raye-device-portal.service"
 DISCOVERY = "raye-device-portal-discovery.service"
 
 
@@ -89,12 +90,21 @@ def firewall_on():
         return False
 
 
+def unit_state(unit):
+    return systemctl("is-active", unit).stdout.strip()
+
+
 def status():
     cfg = config.load()
     on = enabled()
+    socket_state = unit_state(UNITS[0])
+    service_state = unit_state(SERVICE)
     return {
         "enabled": on,
-        "listening": on and systemctl("is-active", UNITS[0]).stdout.strip() == "active",
+        "listening": on and socket_state == "active",
+        "socket": socket_state,
+        "service": service_state,
+        "failed": on and "failed" in (socket_state, service_state),
         "port": config.PORT,
         "addresses": addresses(),
         "hostname": socket.gethostname(),
@@ -113,9 +123,14 @@ def enable():
     make_certificate()
     # the hours without a visit count from now
     config.mark_used()
+    systemctl("reset-failed", UNITS[0], SERVICE)
     result = systemctl("enable", "--now", *UNITS)
     if result.returncode != 0:
         sys.stderr.write(result.stderr)
+        return 1
+    state = unit_state(UNITS[0])
+    if state != "active":
+        print(f"Device Portal socket is not active (state: {state or 'unknown'}).", file=sys.stderr)
         return 1
     if config.load()["discovery"]:
         systemctl("start", DISCOVERY)
@@ -125,7 +140,7 @@ def enable():
 
 def disable(event="turned-off"):
     systemctl("stop", DISCOVERY)
-    result = systemctl("disable", "--now", *UNITS, "raye-device-portal.service")
+    result = systemctl("disable", "--now", *UNITS, SERVICE)
     config.log(event)
     return 0 if result.returncode == 0 else 1
 

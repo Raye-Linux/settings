@@ -4,7 +4,6 @@
 import ipaddress
 import json
 import os
-import stat
 import sys
 import time
 import unittest
@@ -14,42 +13,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
 from rayeportal import cli, config, security, system  # noqa: E402
-from test_portal import Base  # noqa: E402
-
-
-class FakeSystemctl(Base):
-    """A systemctl that says the portal is enabled and writes down what it is asked."""
-
-    def setUp(self):
-        super().setUp()
-        self.calls = os.path.join(self.tmp, "calls")
-        self.state = os.path.join(self.tmp, "enabled")
-        script = os.path.join(self.tmp, "systemctl")
-        with open(script, "w") as f:
-            f.write("#!/bin/sh\n"
-                    f'echo "$*" >> {self.calls}\n'
-                    'case "$2" in\n'
-                    f'  is-enabled) [ -e {self.state} ] && echo enabled || echo disabled ;;\n'
-                    f'  enable) touch {self.state} ;;\n'
-                    f'  disable) rm -f {self.state} ;;\n'
-                    "esac\n")
-        os.chmod(script, os.stat(script).st_mode | stat.S_IXUSR)
-        self.old = os.environ.get("RAYE_PORTAL_SYSTEMCTL")
-        os.environ["RAYE_PORTAL_SYSTEMCTL"] = script
-
-    def tearDown(self):
-        if self.old is None:
-            os.environ.pop("RAYE_PORTAL_SYSTEMCTL", None)
-        else:
-            os.environ["RAYE_PORTAL_SYSTEMCTL"] = self.old
-        super().tearDown()
-
-    def asked(self):
-        try:
-            with open(self.calls) as f:
-                return f.read()
-        except OSError:
-            return ""
+from test_portal import Base, FakeSystemctl  # noqa: E402
 
 
 class AutoOff(FakeSystemctl):

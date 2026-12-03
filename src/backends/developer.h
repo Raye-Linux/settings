@@ -27,6 +27,8 @@ class DeveloperSettings : public QObject
     Q_PROPERTY(bool developerMode READ developerMode WRITE setDeveloperMode NOTIFY changed)
 
     Q_PROPERTY(bool portalEnabled READ portalEnabled NOTIFY changed)
+    Q_PROPERTY(bool portalListening READ portalListening NOTIFY changed)
+    Q_PROPERTY(bool portalFailed READ portalFailed NOTIFY changed)
     Q_PROPERTY(bool portalBusy READ portalBusy NOTIFY changed)
     // "https://192.168.1.20:50443", IPv4 first
     Q_PROPERTY(QStringList portalAddresses READ portalAddresses NOTIFY changed)
@@ -66,6 +68,8 @@ public:
     void setDeveloperMode(bool on);
 
     bool portalEnabled() const { return m_portalEnabled; }
+    bool portalListening() const { return m_portalListening; }
+    bool portalFailed() const { return m_portalFailed; }
     bool portalBusy() const { return m_portalBusy; }
     QStringList portalAddresses() const { return m_addresses; }
     QString portalFingerprint() const { return m_fingerprint; }
@@ -139,6 +143,8 @@ private:
 
     bool m_developerMode = false;
     bool m_portalEnabled = false;
+    bool m_portalListening = false;
+    bool m_portalFailed = false;
     bool m_portalBusy = false;
     QStringList m_addresses;
     QString m_fingerprint;

@@ -143,6 +143,7 @@ ColumnLayout {
 
     Expander {
         id: portal
+        readonly property bool running: dev.portalListening && !dev.portalFailed
         iconName: "org.raye.settings-advanced"
         iconFallback: "internet-web-browser"
         title: i18nc("@title", "Device Portal")
@@ -174,11 +175,12 @@ ColumnLayout {
 
         ExpanderRow {
             title: i18nc("@label", "Address")
-            description: dev.portalEnabled ? dev.portalAddresses.join("\n")
-                                           : i18nc("@info", "Shown once Device Portal is on")
+            description: !dev.portalEnabled ? i18nc("@info", "Shown once Device Portal is on")
+                         : portal.running ? dev.portalAddresses.join("\n")
+                         : i18nc("@info", "Device Portal isn't running. Turn it off and on again; if it still fails, see the log below.")
             Button {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-                visible: dev.portalEnabled && dev.portalAddresses.length > 0
+                visible: dev.portalEnabled && portal.running && dev.portalAddresses.length > 0
                 text: i18nc("@action:button", "Copy")
                 onClicked: section.copy(dev.portalAddresses[0])
             }

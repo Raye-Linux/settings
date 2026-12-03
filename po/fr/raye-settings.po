@@ -9283,6 +9283,10 @@ msgctxt "@info"
 msgid "Shown once Device Portal is on"
 msgstr "Affichée une fois le portail d'appareil activé"
 
+msgctxt "@info"
+msgid "Device Portal isn't running. Turn it off and on again; if it still fails, see the log below."
+msgstr "Le portail d'appareil ne fonctionne pas. Désactivez-le puis réactivez-le ; si l'erreur persiste, consultez le journal ci-dessous."
+
 msgctxt "@label"
 msgid "Certificate fingerprint"
 msgstr "Empreinte du certificat"

@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # The portal's locks, tried for real: a server on 127.0.0.1 with its own
 # certificate, a home folder and a config of its own.
+import contextlib
 import http.client
+import io
 import json
 import os
 import shutil
 import socket
 import ssl
+import stat
 import subprocess
 import sys
 import tempfile
@@ -35,6 +38,75 @@ class Base(unittest.TestCase):
             else:
                 os.environ[key] = value
         shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+class FakeSystemctl(Base):
+    """A systemctl that reports unit state and records its calls."""
+
+    def setUp(self):
+        super().setUp()
+        self.calls = os.path.join(self.tmp, "calls")
+        self.state = os.path.join(self.tmp, "enabled")
+        self.socket_failed = os.path.join(self.tmp, "socket-failed")
+        script = os.path.join(self.tmp, "systemctl")
+        with open(script, "w") as f:
+            f.write("#!/bin/sh\n"
+                    f'echo "$*" >> {self.calls}\n'
+                    'case "$2" in\n'
+                    f'  is-enabled) [ -e {self.state} ] && echo enabled || echo disabled ;;\n'
+                    '  is-active)\n'
+                    '    case "$3" in\n'
+                    '      *.socket)\n'
+                    f'        if [ -e {self.socket_failed} ]; then echo failed; exit 3; fi\n'
+                    f'        if [ -e {self.state} ]; then echo active; exit 0; fi ;;\n'
+                    '    esac\n'
+                    '    echo inactive; exit 3 ;;\n'
+                    f'  enable) touch {self.state} ;;\n'
+                    f'  disable) rm -f {self.state} ;;\n'
+                    "esac\n")
+        os.chmod(script, os.stat(script).st_mode | stat.S_IXUSR)
+        self.old = os.environ.get("RAYE_PORTAL_SYSTEMCTL")
+        os.environ["RAYE_PORTAL_SYSTEMCTL"] = script
+
+    def tearDown(self):
+        if self.old is None:
+            os.environ.pop("RAYE_PORTAL_SYSTEMCTL", None)
+        else:
+            os.environ["RAYE_PORTAL_SYSTEMCTL"] = self.old
+        super().tearDown()
+
+    def asked(self):
+        try:
+            with open(self.calls) as f:
+                return f.read()
+        except OSError:
+            return ""
+
+
+class PortalUnitState(FakeSystemctl):
+    def test_enabled_portal_reports_failed_socket(self):
+        open(self.state, "w").close()
+        open(self.socket_failed, "w").close()
+        state = cli.status()
+        self.assertEqual(state["socket"], "failed")
+        self.assertEqual(state["service"], "inactive")
+        self.assertTrue(state["failed"])
+        self.assertFalse(state["listening"])
+
+    def test_enable_resets_failures_before_starting(self):
+        self.assertEqual(cli.enable(), 0)
+        calls = self.asked().splitlines()
+        reset = "--user reset-failed raye-device-portal.socket raye-device-portal.service"
+        start = "--user enable --now raye-device-portal.socket raye-device-portal-expire.timer"
+        self.assertIn(reset, calls)
+        self.assertLess(calls.index(reset), calls.index(start))
+
+    def test_enable_errors_if_socket_stays_failed(self):
+        open(self.socket_failed, "w").close()
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            self.assertNotEqual(cli.enable(), 0)
+        self.assertIn("socket", stderr.getvalue())
 
 
 class Passwords(Base):

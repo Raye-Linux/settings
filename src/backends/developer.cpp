@@ -126,6 +126,8 @@ bool DeveloperSettings::readStatus(const QByteArray &json)
         return false;
     const QJsonObject o = doc.object();
     m_portalEnabled = o.value(QStringLiteral("enabled")).toBool();
+    m_portalListening = o.value(QStringLiteral("listening")).toBool();
+    m_portalFailed = o.value(QStringLiteral("failed")).toBool();
     m_addresses.clear();
     const QJsonArray addresses = o.value(QStringLiteral("addresses")).toArray();
     for (const QJsonValue &a : addresses)
