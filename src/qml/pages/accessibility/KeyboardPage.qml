@@ -12,6 +12,7 @@ PageScaffold {
              { text: i18nc("@title settings page", "Keyboard") }]
 
     AccessSettings { id: access }
+    TextInputSettings { id: input }
 
     Connections {
         target: Router
@@ -154,13 +155,13 @@ PageScaffold {
         iconName: "org.raye.settings-accessibility-keyboard"
         iconFallback: "input-keyboard-virtual"
         title: i18n("On-screen keyboard")
-        description: access.onScreenKeyboardAvailable
+        description: input.available
                      ? i18n("Type with the mouse or a touch screen")
                      : i18n("No on-screen keyboard is set up on this PC")
         searchId: "on-screen-keyboard"
-        enabled: access.onScreenKeyboardAvailable
-        checked: access.onScreenKeyboard
-        onToggled: access.onScreenKeyboard = checked
+        enabled: input.available
+        checked: input.onScreenKeyboard
+        onToggled: input.onScreenKeyboard = checked
     }
 
     ToggleCard {
