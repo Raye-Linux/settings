@@ -462,7 +462,7 @@ void UpdateStatus::setAutoRestart(bool on)
 }
 
 // Raye Insider (raye-update docs/insider.md): no file is Stable; the file
-// raye-update writes names one suite, and that suite is the channel.
+// raye-update writes lists the channel suite first.
 QString UpdateStatus::channelOfSource(const QByteArray &text)
 {
     static const QHash<QString, QString> suites = {
@@ -474,8 +474,10 @@ QString UpdateStatus::channelOfSource(const QByteArray &text)
         const QString line = QString::fromUtf8(raw).trimmed();
         if (line.startsWith(QLatin1Char('#')))
             continue;
-        if (line.section(QLatin1Char(':'), 0, 0).trimmed().compare(QLatin1String("Suites"), Qt::CaseInsensitive) == 0)
-            return suites.value(line.section(QLatin1Char(':'), 1).trimmed(), QStringLiteral("unknown"));
+        if (line.section(QLatin1Char(':'), 0, 0).trimmed().compare(QLatin1String("Suites"), Qt::CaseInsensitive) == 0) {
+            const QString firstSuite = line.section(QLatin1Char(':'), 1).simplified().section(QLatin1Char(' '), 0, 0);
+            return suites.value(firstSuite, QStringLiteral("unknown"));
+        }
     }
     return QStringLiteral("unknown");
 }

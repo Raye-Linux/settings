@@ -559,10 +559,13 @@ End-Date: 2026-11-01  07:00:09
         QTRY_VERIFY(calls().endsWith("disarm\n"));
         QVERIFY(!calls().contains("active-hours 0 20"));
     }
-    // Raye Insider: the channel is the suite raye-update's file names, no
+    // Raye Insider: the channel is the first suite raye-update's file names, no
     // file is Stable, and a change goes through raye-update
     void theChannelIsTheSuiteOfTheInsiderSource()
     {
+        QCOMPARE(UpdateStatus::channelOfSource("Suites: resolute-dev resolute-beta resolute-public-beta"), QStringLiteral("dev"));
+        QCOMPARE(UpdateStatus::channelOfSource("Suites: resolute-beta\tresolute-public-beta"), QStringLiteral("beta"));
+        QCOMPARE(UpdateStatus::channelOfSource("Suites: elsewhere resolute-beta"), QStringLiteral("unknown"));
         QCOMPARE(UpdateStatus::channelOfSource("# x\nTypes: deb\nSuites: resolute-beta\n"), QStringLiteral("beta"));
         QCOMPARE(UpdateStatus::channelOfSource("Suites: resolute-public-beta"), QStringLiteral("public-beta"));
         QCOMPARE(UpdateStatus::channelOfSource("suites:  resolute-dev  "), QStringLiteral("dev"));
