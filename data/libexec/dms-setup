@@ -1,0 +1,70 @@
+#!/bin/sh
+set -eu
+
+root=
+key=/usr/share/raye-settings/duxlabs-ppa.asc
+if [ -z "${PKEXEC_UID:-}" ] && [ -n "${RAYE_ROOT:-}" ]; then
+    root=$RAYE_ROOT
+    key=${RAYE_DMS_KEY:-$key}
+fi
+sources=$root/etc/apt/sources.list.d/raye-dms.sources
+pins=$root/etc/apt/preferences.d/raye-dms
+
+die() { echo "dms-setup: $2" >&2; exit "$1"; }
+
+suite() {
+    name=$(. "$root/etc/os-release" 2>/dev/null && printf '%s' "${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}")
+    name=$(printf '%s' "$name" | tr -cd 'a-z')
+    printf '%s\n' "${name:-resolute}"
+}
+
+write() {
+    mkdir -p "${1%/*}"
+    cat > "$1.new" && chmod 644 "$1.new" && mv -f "$1.new" "$1"
+}
+
+add_source() {
+    [ -r "$key" ] || die 1 "the signing key of the Dux Labs PPAs is missing ($key)"
+    s=$(suite)
+    write "$sources" <<SOURCES
+# Written by Raye Settings (Personalization > Desktop environment):
+# DankMaterialShell and what it needs, from its makers' PPAs.
+Types: deb
+URIs: https://ppa.launchpadcontent.net/duxlabs/dms/ubuntu
+Suites: $s
+Components: main
+Signed-By: $key
+
+Types: deb
+URIs: https://ppa.launchpadcontent.net/duxlabs/dux-repo/ubuntu
+Suites: $s
+Components: main
+Signed-By: $key
+SOURCES
+    write "$pins" <<'PINS'
+# Written by Raye Settings: the Dux Labs PPAs only bring what Ubuntu and
+# Raye do not have. A package of theirs never replaces one of ours.
+Package: *
+Pin: release o=LP-PPA-duxlabs-dms
+Pin-Priority: 100
+
+Package: *
+Pin: release o=LP-PPA-duxlabs-dux-repo
+Pin-Priority: 100
+PINS
+}
+
+case "${1:-}" in
+install)
+    [ $# -eq 1 ] || die 2 "usage: dms-setup install"
+    add_source
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -q -o Dir::Etc::sourcelist="$sources" -o Dir::Etc::sourceparts=- \
+        -o APT::Get::List-Cleanup=0 >&2 || die 3 "the Dux Labs PPAs could not be read"
+    apt-get install -y -q -o DPkg::Lock::Timeout=120 dms >&2 || die 4 "dms could not be installed"
+    systemctl --global disable dms.service >/dev/null 2>&1 || true
+    ;;
+*)
+    die 2 "usage: dms-setup install"
+    ;;
+esac

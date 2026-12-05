@@ -11671,3 +11671,19 @@ msgstr "Mostrar a data"
 msgctxt "@title"
 msgid "Show the media card"
 msgstr "Mostrar o cartão de mídia"
+
+msgctxt "@title DankMaterialShell is a product name"
+msgid "Use DankMaterialShell on Hyprland"
+msgstr "Usar o DankMaterialShell no Hyprland"
+
+msgctxt "@info"
+msgid "Downloading and installing DankMaterialShell. This can take a few minutes."
+msgstr "Baixando e instalando o DankMaterialShell. Isso pode levar alguns minutos."
+
+msgctxt "@info"
+msgid "DankMaterialShell couldn't be set up. Check that you're connected to the internet, then try again."
+msgstr "Não foi possível configurar o DankMaterialShell. Verifique se você está conectado à internet e tente de novo."
+
+msgctxt "@info"
+msgid "A community bar, launcher and notifications instead of Raye's taskbar and Start, on Hyprland only. Raye downloads it from its makers (Dux Labs) the first time. Turn it off to get Raye's taskbar back."
+msgstr "Uma barra, um lançador e notificações da comunidade no lugar da barra de tarefas e do Iniciar do Raye, somente no Hyprland. O Raye baixa isso dos seus autores (Dux Labs) na primeira vez. Desative para ter a barra de tarefas do Raye de volta."
