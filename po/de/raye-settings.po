@@ -11671,3 +11671,19 @@ msgstr "Datum anzeigen"
 msgctxt "@title"
 msgid "Show the media card"
 msgstr "Medienkarte anzeigen"
+
+msgctxt "@title DankMaterialShell is a product name"
+msgid "Use DankMaterialShell on Hyprland"
+msgstr "DankMaterialShell unter Hyprland verwenden"
+
+msgctxt "@info"
+msgid "Downloading and installing DankMaterialShell. This can take a few minutes."
+msgstr "DankMaterialShell wird heruntergeladen und installiert. Das kann einige Minuten dauern."
+
+msgctxt "@info"
+msgid "DankMaterialShell couldn't be set up. Check that you're connected to the internet, then try again."
+msgstr "DankMaterialShell konnte nicht eingerichtet werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+
+msgctxt "@info"
+msgid "A community bar, launcher and notifications instead of Raye's taskbar and Start, on Hyprland only. Raye downloads it from its makers (Dux Labs) the first time. Turn it off to get Raye's taskbar back."
+msgstr "Leiste, Starter und Benachrichtigungen aus der Community anstelle von Rayes Taskleiste und Startmenü, nur unter Hyprland. Raye lädt sie beim ersten Mal von den Entwicklern (Dux Labs) herunter. Ausschalten bringt Rayes Taskleiste zurück."

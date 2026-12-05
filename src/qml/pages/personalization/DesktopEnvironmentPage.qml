@@ -26,6 +26,8 @@ PageScaffold {
              { text: i18nc("@title settings page", "Desktop environment") }]
 
     property DesktopEnvironment desktops: DesktopEnvironment {}
+    property HyprlandShell shell: HyprlandShell {}
+    property bool shellFailed: false
     // the card picked on this page; the next sign-in's desktop until then
     property string target: desktops.next
     // "Later" closes the sign-out bar until the choice changes again
@@ -112,6 +114,8 @@ PageScaffold {
                 walletPassword.forceActiveFocus()
                 return
             }
+            if (ok && action === "install")
+                page.shell.refresh()
             if (ok) {
                 page.signOutLater = false
                 page.failure = null
@@ -130,6 +134,13 @@ PageScaffold {
         }
         function onSwitchNowUnavailable(desktop) {
             page.notNow = desktop
+        }
+    }
+
+    Connections {
+        target: page.shell
+        function onFinished(ok, dismissed) {
+            page.shellFailed = !ok && !dismissed
         }
     }
 
@@ -435,6 +446,30 @@ PageScaffold {
         searchId: "hyprland-settings"
         buttonText: i18nc("@action:button", "Open")
         onButtonClicked: page.desktops.openHyprlandSettings()
+    }
+
+    ToggleCard {
+        id: dmsCard
+        objectName: "dmsShell"
+        Layout.fillWidth: true
+        property bool wanted: false
+        visible: page.desktops.hyprlandInstalled && page.shell.supported
+        enabled: page.shell.busy === "" && page.desktops.busy === ""
+        iconName: "org.raye.settings-taskbar"
+        title: i18nc("@title DankMaterialShell is a product name", "Use DankMaterialShell on Hyprland")
+        description: page.shell.busy === "installing"
+                     ? i18nc("@info", "Downloading and installing DankMaterialShell. This can take a few minutes.")
+                     : page.shellFailed
+                     ? i18nc("@info", "DankMaterialShell couldn't be set up. Check that you're connected to the internet, then try again.")
+                     : i18nc("@info", "A community bar, launcher and notifications instead of Raye's taskbar and Start, on Hyprland only. Raye downloads it from its makers (Dux Labs) the first time. Turn it off to get Raye's taskbar back.")
+        searchId: "dankmaterialshell"
+        checked: page.shell.busy !== "" ? wanted : page.shell.dms
+        onToggled: {
+            wanted = checked
+            page.shellFailed = false
+            page.shell.setDms(checked)
+            checked = Qt.binding(() => page.shell.busy !== "" ? dmsCard.wanted : page.shell.dms)
+        }
     }
 
     ButtonCard {
