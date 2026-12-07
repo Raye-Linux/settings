@@ -148,13 +148,25 @@ QList<InstalledApp> packageApps()
         run(QStringLiteral("dpkg-query"),
             QStringList{QStringLiteral("-W"), QStringLiteral("-f=${binary:Package}\\t${Version}\\t${Installed-Size}\\n")} + packages)
             .toUtf8());
-    // what the desktop is made of cannot be removed from here
+    // what the desktop is made of cannot be removed from here (direct and
+    // transitive dependencies of raye-desktop / raye-system / raye-release)
     QSet<QString> core{QStringLiteral("raye-settings"), QStringLiteral("raye-store"), QStringLiteral("raye-update"),
-                       QStringLiteral("raye-desktop"), QStringLiteral("raye-system")};
+                       QStringLiteral("raye-desktop"), QStringLiteral("raye-system"), QStringLiteral("raye-release"),
+                       QStringLiteral("raye-windows-apps"), QStringLiteral("raye-theme"), QStringLiteral("raye-shell"),
+                       QStringLiteral("plasma-desktop"), QStringLiteral("plasma-workspace"), QStringLiteral("kwin-wayland"),
+                       QStringLiteral("sddm")};
     const QString depends = run(QStringLiteral("dpkg-query"),
                                 {QStringLiteral("-W"), QStringLiteral("-f=${Depends}, ${Pre-Depends}\\n"),
-                                 QStringLiteral("raye-desktop"), QStringLiteral("raye-system")});
+                                 QStringLiteral("raye-desktop"), QStringLiteral("raye-system"), QStringLiteral("raye-release")});
     for (const QString &name : InstalledApps::parseDepends(depends))
+        core.insert(name);
+    const QString recursive = run(
+        QStringLiteral("apt-cache"),
+        {QStringLiteral("depends"), QStringLiteral("--recurse"), QStringLiteral("--no-recommends"),
+         QStringLiteral("--no-suggests"), QStringLiteral("--no-conflicts"), QStringLiteral("--no-breaks"),
+         QStringLiteral("--no-replaces"), QStringLiteral("--no-enhances"),
+         QStringLiteral("raye-desktop"), QStringLiteral("raye-system"), QStringLiteral("raye-release")});
+    for (const QString &name : InstalledApps::parseAptCacheDepends(recursive))
         core.insert(name);
 
     for (InstalledApp &a : apps) {
@@ -249,6 +261,27 @@ QStringList InstalledApps::parseDepends(const QString &depends)
         part = withoutArch(part);
         if (!part.isEmpty() && !names.contains(part))
             names << part;
+    }
+    return names;
+}
+
+QStringList InstalledApps::parseAptCacheDepends(const QString &output)
+{
+    // Lines like "  Depends: plasma-workspace" or " |PreDepends: libc6" or top-level package names
+    static const QRegularExpression depLine(QStringLiteral("^\\s*\\|?(?:Pre)?Depends:\\s*<?([a-z0-9][a-z0-9+.-]+)>?"));
+    static const QRegularExpression pkgLine(QStringLiteral("^([a-z0-9][a-z0-9+.-]+)$"));
+    QSet<QString> seen;
+    QStringList names;
+    for (const QString &raw : output.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+        QString pkg;
+        if (const auto m = depLine.match(raw); m.hasMatch())
+            pkg = withoutArch(m.captured(1));
+        else if (const auto m = pkgLine.match(raw.trimmed()); m.hasMatch())
+            pkg = withoutArch(m.captured(1));
+        if (!pkg.isEmpty() && !seen.contains(pkg)) {
+            seen.insert(pkg);
+            names << pkg;
+        }
     }
     return names;
 }

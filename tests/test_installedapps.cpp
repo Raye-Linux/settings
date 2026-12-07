@@ -123,6 +123,23 @@ private Q_SLOTS:
                                  QStringLiteral("kwrite"), QStringLiteral("foo"), QStringLiteral("python3"), QStringLiteral("bar")}));
     }
 
+    void aptCacheDepends()
+    {
+        const QString out = QStringLiteral(
+            "raye-desktop\n"
+            "  Depends: plasma-desktop\n"
+            "  Depends: <kwin-wayland>\n"
+            " |PreDepends: libc6:amd64\n"
+            "plasma-desktop\n"
+            "  Depends: plasma-workspace\n");
+        const QStringList parsed = InstalledApps::parseAptCacheDepends(out);
+        QVERIFY(parsed.contains(QStringLiteral("raye-desktop")));
+        QVERIFY(parsed.contains(QStringLiteral("plasma-desktop")));
+        QVERIFY(parsed.contains(QStringLiteral("kwin-wayland")));
+        QVERIFY(parsed.contains(QStringLiteral("libc6")));
+        QVERIFY(parsed.contains(QStringLiteral("plasma-workspace")));
+    }
+
     void windowsList()
     {
         const QByteArray json = R"([

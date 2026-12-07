@@ -114,6 +114,7 @@ public:
     static QHash<QString, QPair<QString, qint64>> parsePackageInfo(const QByteArray &output);
     // a Depends: field -> the package names in it (every alternative)
     static QStringList parseDepends(const QString &depends);
+    static QStringList parseAptCacheDepends(const QString &output);
     // `raye-windows list --json`
     static QList<InstalledApp> parseWindowsList(const QByteArray &json);
     // `raye-windows-profile` JSON ({space: {"optimized": bool}}) onto the list
