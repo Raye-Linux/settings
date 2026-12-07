@@ -194,6 +194,18 @@ PageScaffold {
     SectionHeader { text: i18n("Scale & layout") }
 
     ComboCard {
+        searchId: "display-target"
+        visible: display.ready && page.several
+        title: i18n("Display to adjust")
+        description: i18n("Choose which screen the scale, resolution and refresh rate below apply to")
+        iconName: "video-display"
+        model: page.screens.map(s => ({ text: i18nc("@item %1 number, %2 name", "%1. %2", s.number, s.name), id: s.id }))
+        textRole: "text"
+        currentIndex: page.screens.findIndex(s => s.id === display.selected)
+        onActivated: (index) => display.selected = page.screens[index].id
+    }
+
+    ComboCard {
         searchId: "scale"
         title: i18n("Scale")
         description: i18n("Change the size of text, apps and other items")

@@ -329,6 +329,16 @@ private Q_SLOTS:
         QCOMPARE(int(applied.size()), before + 1);
     }
 
+    void returningToRecommendedResolutionRestoresHighRefreshRate()
+    {
+        DisplayConfig display(twoScreens(), [](const KScreen::ConfigPtr &) { return true; });
+        display.setResolution(0); // 2560x1440 @ 59.95 Hz
+        display.keepChanges();
+        display.setResolution(1); // back to recommended 1920x1080 -> picks 144 Hz (index 0)
+        QCOMPARE(display.resolutionIndex(), 1);
+        QCOMPARE(display.refreshIndex(), 0);
+    }
+
     void modes()
     {
         QList<KScreen::ConfigPtr> applied;

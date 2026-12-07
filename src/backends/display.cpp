@@ -548,11 +548,20 @@ void DisplayConfig::setResolution(int index)
     const auto all = DisplayLogic::resolutions(o->modes(), o->preferredModeId());
     if (index < 0 || index >= all.size() || index == resolutionIndex())
         return;
-    // keep the rate when the new resolution has it, else its best one
+    // keep the rate when the new resolution has it, else its best one;
+    // when returning to the monitor's recommended native resolution from a
+    // slower mode (e.g. fake 4K@59.94Hz back to 1080p@144Hz), prefer its best rate
     const ModePtr current = o->currentMode();
     const QSize size = all.at(index).size;
     const auto rates = DisplayLogic::refreshRates(o->modes(), size);
-    const double hz = current ? double(current->refreshRate()) : (rates.isEmpty() ? 60.0 : rates.first());
+    double hz = rates.isEmpty() ? 60.0 : rates.first();
+    if (current && !rates.isEmpty()) {
+        const double curHz = double(current->refreshRate());
+        const bool hasCurrent = std::any_of(rates.cbegin(), rates.cend(), [curHz](double r) { return std::abs(r - curHz) < 0.5; });
+        const bool upgradeToRecommended = all.at(index).recommended && rates.first() > curHz + 1.0;
+        if (hasCurrent && !upgradeToRecommended)
+            hz = curHz;
+    }
     const QString mode = DisplayLogic::modeFor(o->modes(), size, hz);
     if (mode.isEmpty())
         return;
