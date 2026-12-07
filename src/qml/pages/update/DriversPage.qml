@@ -81,6 +81,8 @@ PageScaffold {
                         parts.push(drivers.busyRemoving ? i18nc("@info", "Removing…") : i18nc("@info", "Installing…"))
                     else if (model.state === "installed")
                         parts.push(i18nc("@info driver", "Installed"))
+                    else if (model.state === "legacy")
+                        parts.push(i18nc("@info driver", "Built into Raye · Older NVIDIA cards stay on the open-source driver (do not run NVIDIA's .run installer)"))
                     else if (model.state === "builtin")
                         parts.push(i18nc("@info driver", "Built into Raye"))
                     else if (model.state === "unsigned")

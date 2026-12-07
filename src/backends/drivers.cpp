@@ -130,6 +130,8 @@ QString DriverUpdates::stateOf(const DriverEntry &entry)
 {
     if (entry.installed)
         return QStringLiteral("installed");
+    if (entry.legacyNvidia)
+        return QStringLiteral("legacy");
     if (entry.builtin)
         return QStringLiteral("builtin");
     if (entry.rayeKernel)
@@ -154,8 +156,32 @@ QStringList DriverUpdates::packagesOf(const DriverEntry &entry)
     return packages;
 }
 
+QStringList DriverUpdates::parseNvidiaLspci(const QString &output)
+{
+    QStringList gpus;
+    // e.g. "01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GK208B [GeForce GT 730] [10de:1287] (rev a1)"
+    static const QRegularExpression lineRe(QStringLiteral(":\\s+(NVIDIA Corporation[^\\n]*)"));
+    for (const QString &raw : output.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+        if (!raw.contains(QLatin1String("VGA"), Qt::CaseInsensitive)
+            && !raw.contains(QLatin1String("3D controller"), Qt::CaseInsensitive)
+            && !raw.contains(QLatin1String("[0300]"))
+            && !raw.contains(QLatin1String("[0302]")))
+            continue;
+        const QRegularExpressionMatch m = lineRe.match(raw);
+        if (m.hasMatch()) {
+            QString name = m.captured(1).trimmed();
+            // strip trailing PCI ID / rev suffixes like "[10de:1287] (rev a1)"
+            name.remove(QRegularExpression(QStringLiteral("\\s*\\(rev [^)]+\\)\\s*$")));
+            name.remove(QRegularExpression(QStringLiteral("\\s*\\[[0-9a-fA-F]{4}:[0-9a-fA-F]{4}\\]\\s*$")));
+            if (!name.isEmpty() && !gpus.contains(name))
+                gpus << name;
+        }
+    }
+    return gpus;
+}
+
 QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const QStringList &installed, const QString &kernel,
-                                          const QStringList &available)
+                                          const QStringList &available, const QStringList &nvidiaGpus)
 {
     const bool rayeKernel = kernel.endsWith(QLatin1String("-raye"));
     // the NVIDIA branch to show for each device: the recommended one, or
@@ -163,9 +189,11 @@ QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const Q
     QHash<QString, QString> recommended;
     QHash<QString, int> newest;
     bool nvidiaIn = false;
+    bool hasProprietaryNvidia = false;
     for (const DriverEntry &e : all) {
         const QString b = nvidiaBranch(e.package);
         if (!b.isEmpty()) {
+            hasProprietaryNvidia = true;
             if (e.recommended)
                 recommended.insert(e.device, b);
             newest.insert(e.device, std::max(newest.value(e.device), b.toInt()));
@@ -194,6 +222,17 @@ QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const Q
                 e.rayeKernel = rayeKernel;
         }
         out << e;
+    }
+    if (!hasProprietaryNvidia && !nvidiaIn && !nvidiaGpus.isEmpty()) {
+        for (const QString &gpu : nvidiaGpus) {
+            DriverEntry legacy;
+            legacy.device = gpu;
+            legacy.package = QStringLiteral("nouveau");
+            legacy.free = true;
+            legacy.builtin = true;
+            legacy.legacyNvidia = true;
+            out << legacy;
+        }
     }
     return out;
 }
@@ -306,9 +345,16 @@ void DriverUpdates::readInstalled()
 
 void DriverUpdates::show(const QStringList &installed, const QStringList &available)
 {
+    QStringList nvidiaGpus;
+    if (!QStandardPaths::findExecutable(QStringLiteral("lspci")).isEmpty()) {
+        QProcess probe;
+        probe.start(QStringLiteral("lspci"), {QStringLiteral("-nn")});
+        if (probe.waitForFinished(3000))
+            nvidiaGpus = parseNvidiaLspci(QString::fromUtf8(probe.readAllStandardOutput()));
+    }
     const int before = m_entries.size();
     beginResetModel();
-    m_entries = offered(m_all, installed, QSysInfo::kernelVersion(), available);
+    m_entries = offered(m_all, installed, QSysInfo::kernelVersion(), available, nvidiaGpus);
     endResetModel();
     if (before != m_entries.size())
         Q_EMIT countChanged();

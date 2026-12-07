@@ -184,6 +184,19 @@ private Q_SLOTS:
         QVERIFY(!shown.at(0).otherInstalled && !shown.at(1).otherInstalled);
         QCOMPARE(DriverUpdates::packagesOf(cpu), QStringList{QStringLiteral("intel-microcode")});
     }
+
+    void legacyNvidiaGpuShowsBuiltinWarningWhenNoProprietaryDriverExists()
+    {
+        const QString lspciOut = QStringLiteral(
+            "00:02.0 VGA compatible controller [0300]: Intel Corporation HD Graphics [8086:5916]\n"
+            "01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GK208B [GeForce GT 730] [10de:1287] (rev a1)\n");
+        const QStringList gpus = DriverUpdates::parseNvidiaLspci(lspciOut);
+        QCOMPARE(gpus, QStringList{QStringLiteral("NVIDIA Corporation GK208B [GeForce GT 730]")});
+        const QList<DriverEntry> shown = DriverUpdates::offered({}, {}, QStringLiteral("7.0.14-44r4-raye"), {}, gpus);
+        QCOMPARE(shown.size(), 1);
+        QCOMPARE(DriverUpdates::stateOf(shown.at(0)), QStringLiteral("legacy"));
+        QVERIFY(shown.at(0).builtin);
+    }
 };
 
 QTEST_GUILESS_MAIN(TestDrivers)

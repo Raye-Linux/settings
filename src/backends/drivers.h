@@ -42,6 +42,9 @@ struct DriverEntry {
     // an NVIDIA driver while the Raye kernel runs and the repository has no
     // modules Raye signed for it (Ubuntu's only load on Ubuntu's kernel)
     bool rayeKernel = false;
+    // older NVIDIA GPU (e.g. Fermi/Kepler GT 440, GT 730) whose proprietary
+    // driver is no longer supported on modern kernels/Wayland: stays on nouveau
+    bool legacyNvidia = false;
 };
 
 class DriverUpdates : public QAbstractListModel
@@ -64,7 +67,7 @@ public:
         RecommendedRole,
         InstalledRole,
         BuiltinRole,
-        // "installable", "installed", "builtin", "unsigned", "other", "kernel"
+        // "installable", "installed", "builtin", "unsigned", "other", "kernel", "legacy"
         StateRole,
     };
     Q_ENUM(Roles)
@@ -100,7 +103,9 @@ public:
     // otherInstalled and rayeKernel
     // available: the linux-modules-nvidia-*-raye packages apt knows
     static QList<DriverEntry> offered(const QList<DriverEntry> &all, const QStringList &installed,
-                                      const QString &kernel = QString(), const QStringList &available = {});
+                                      const QString &kernel = QString(), const QStringList &available = {},
+                                      const QStringList &nvidiaGpus = {});
+    static QStringList parseNvidiaLspci(const QString &output);
 
 Q_SIGNALS:
     void countChanged();
