@@ -1,10 +1,118 @@
 {
     "version": 1,
     "entries": [
-        {"id": "devices/autoplay#autoplay", "label": "Use AutoPlay for all media and devices", "label_fr": "Utiliser l'exécution automatique pour tous les médias et appareils", "label_es": "Usar Reproducción automática para todos los medios y dispositivos", "label_de": "Automatische Wiedergabe für alle Medien und Geräte verwenden", "label_pt": "Usar a Reprodução Automática para todas as mídias e dispositivos", "label_it": "Usa AutoPlay per tutti i supporti e dispositivi", "keywords": ["autoplay", "autorun", "plug in", "usb stick", "turn off autoplay"], "keywords_fr": ["exécution automatique", "autorun", "brancher", "clé usb", "désactiver l'exécution automatique"]},
-        {"id": "devices/autoplay#removable-drive", "label": "Removable drive", "label_fr": "Lecteur amovible", "label_es": "Unidad extraíble", "label_de": "Wechseldatenträger", "label_pt": "Unidade removível", "label_it": "Unità rimovibile", "keywords": ["usb drive", "usb key", "external drive", "open folder", "take no action"], "keywords_fr": ["clé usb", "disque externe", "ouvrir le dossier", "ne rien faire"]},
-        {"id": "devices/autoplay#memory-card", "label": "Memory card", "label_fr": "Carte mémoire", "label_es": "Tarjeta de memoria", "label_de": "Speicherkarte", "label_pt": "Cartão de memória", "label_it": "Scheda di memoria", "keywords": ["sd card", "camera card", "card reader"], "keywords_fr": ["carte sd", "carte d'appareil photo", "lecteur de cartes"]},
-        {"id": "update/drivers#driver-updates", "label": "Driver updates", "label_fr": "Mises à jour des pilotes", "label_es": "Actualizaciones de controladores", "label_de": "Treiberupdates", "label_pt": "Atualizações de drivers", "label_it": "Aggiornamenti dei driver", "keywords": ["drivers", "graphics driver", "nvidia", "wifi driver", "install driver", "remove driver", "optional updates"], "keywords_fr": ["pilotes", "pilote graphique", "nvidia", "pilote wifi", "installer un pilote", "supprimer un pilote", "mises à jour facultatives"]},
-        {"id": "update/drivers#other-updates", "label": "Raye kernel (optional update)", "label_fr": "Noyau Raye (mise à jour facultative)", "label_es": "Kernel de Raye (actualización opcional)", "label_de": "Raye-Kernel (optionales Update)", "label_pt": "Kernel do Raye (atualização opcional)", "label_it": "Kernel di Raye (aggiornamento facoltativo)", "keywords": ["kernel", "crash screen"], "keywords_fr": ["noyau", "écran d'erreur"]}
+        {
+            "id": "devices/autoplay#autoplay",
+            "label": "Use AutoPlay for all media and devices",
+            "label_fr": "Utiliser l'exécution automatique pour tous les médias et appareils",
+            "label_es": "Usar Reproducción automática para todos los medios y dispositivos",
+            "label_de": "Automatische Wiedergabe für alle Medien und Geräte verwenden",
+            "label_pt": "Usar a Reprodução Automática para todas as mídias e dispositivos",
+            "label_it": "Usa AutoPlay per tutti i supporti e dispositivi",
+            "label_uk": "Використовувати автовідтворення для всіх носіїв і пристроїв",
+            "keywords": [
+                "autoplay",
+                "autorun",
+                "plug in",
+                "usb stick",
+                "turn off autoplay"
+            ],
+            "keywords_fr": [
+                "exécution automatique",
+                "autorun",
+                "brancher",
+                "clé usb",
+                "désactiver l'exécution automatique"
+            ]
+        },
+        {
+            "id": "devices/autoplay#removable-drive",
+            "label": "Removable drive",
+            "label_fr": "Lecteur amovible",
+            "label_es": "Unidad extraíble",
+            "label_de": "Wechseldatenträger",
+            "label_pt": "Unidade removível",
+            "label_it": "Unità rimovibile",
+            "label_uk": "Знімний накопичувач",
+            "keywords": [
+                "usb drive",
+                "usb key",
+                "external drive",
+                "open folder",
+                "take no action"
+            ],
+            "keywords_fr": [
+                "clé usb",
+                "disque externe",
+                "ouvrir le dossier",
+                "ne rien faire"
+            ]
+        },
+        {
+            "id": "devices/autoplay#memory-card",
+            "label": "Memory card",
+            "label_fr": "Carte mémoire",
+            "label_es": "Tarjeta de memoria",
+            "label_de": "Speicherkarte",
+            "label_pt": "Cartão de memória",
+            "label_it": "Scheda di memoria",
+            "label_uk": "Карта пам’яті",
+            "keywords": [
+                "sd card",
+                "camera card",
+                "card reader"
+            ],
+            "keywords_fr": [
+                "carte sd",
+                "carte d'appareil photo",
+                "lecteur de cartes"
+            ]
+        },
+        {
+            "id": "update/drivers#driver-updates",
+            "label": "Driver updates",
+            "label_fr": "Mises à jour des pilotes",
+            "label_es": "Actualizaciones de controladores",
+            "label_de": "Treiberupdates",
+            "label_pt": "Atualizações de drivers",
+            "label_it": "Aggiornamenti dei driver",
+            "label_uk": "Оновлення драйверів",
+            "keywords": [
+                "drivers",
+                "graphics driver",
+                "nvidia",
+                "wifi driver",
+                "install driver",
+                "remove driver",
+                "optional updates"
+            ],
+            "keywords_fr": [
+                "pilotes",
+                "pilote graphique",
+                "nvidia",
+                "pilote wifi",
+                "installer un pilote",
+                "supprimer un pilote",
+                "mises à jour facultatives"
+            ]
+        },
+        {
+            "id": "update/drivers#other-updates",
+            "label": "Raye kernel (optional update)",
+            "label_fr": "Noyau Raye (mise à jour facultative)",
+            "label_es": "Kernel de Raye (actualización opcional)",
+            "label_de": "Raye-Kernel (optionales Update)",
+            "label_pt": "Kernel do Raye (atualização opcional)",
+            "label_it": "Kernel di Raye (aggiornamento facoltativo)",
+            "label_uk": "Ядро Raye (додаткове оновлення)",
+            "keywords": [
+                "kernel",
+                "crash screen"
+            ],
+            "keywords_fr": [
+                "noyau",
+                "écran d'erreur"
+            ]
+        }
     ]
 }

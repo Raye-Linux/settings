@@ -9,6 +9,7 @@
             "label_de": "Bereinigungsempfehlungen",
             "label_pt": "Recomendações de limpeza",
             "label_it": "Suggerimenti per la pulizia",
+            "label_uk": "Рекомендації щодо очищення",
             "keywords": [
                 "clean up",
                 "cleanup",
@@ -45,6 +46,7 @@
             "label_de": "Speicheroptimierung",
             "label_pt": "Sensor de Armazenamento",
             "label_it": "Sensore memoria",
+            "label_uk": "Контроль пам’яті",
             "keywords": [
                 "automatic",
                 "empty trash",
@@ -68,6 +70,7 @@
             "label_de": "Dateien in meinem Papierkorb löschen",
             "label_pt": "Excluir arquivos da minha lixeira",
             "label_it": "Elimina i file nel cestino",
+            "label_uk": "Видалення файлів із кошика",
             "keywords": [
                 "trash",
                 "recycle bin",
@@ -88,6 +91,7 @@
             "label_de": "Miniaturansichten bereinigen, die ich seit 30 Tagen nicht angesehen habe",
             "label_pt": "Limpar miniaturas que não vejo há 30 dias",
             "label_it": "Pulisci le miniature che non ho guardato da 30 giorni",
+            "label_uk": "Очищати ескізи, які я не переглядав(ла) протягом 30 днів",
             "keywords": [
                 "thumbnails",
                 "previews",
@@ -107,6 +111,7 @@
             "label_de": "Speicheroptimierung jetzt ausführen",
             "label_pt": "Executar o Sensor de Armazenamento agora",
             "label_it": "Esegui Sensore memoria ora",
+            "label_uk": "Запустити Контроль пам’яті зараз",
             "keywords": [
                 "free up space now",
                 "clean now"
@@ -124,6 +129,7 @@
             "label_de": "Auf anderen Laufwerken verwendeter Speicher",
             "label_pt": "Armazenamento usado em outras unidades",
             "label_it": "Spazio usato su altre unità",
+            "label_uk": "Сховище на інших дисках",
             "keywords": [
                 "usb drive",
                 "external drive",
@@ -147,6 +153,7 @@
             "label_de": "Datenträger und Volumes",
             "label_pt": "Discos e volumes",
             "label_it": "Dischi e volumi",
+            "label_uk": "Диски та томи",
             "keywords": [
                 "partition",
                 "partitions",
@@ -162,7 +169,49 @@
                 "volume"
             ]
         },
-        {"id": "system/storage#sense-frequency", "label": "Run Storage Sense", "label_fr": "Exécuter l'Assistant Stockage", "label_es": "Ejecutar el Sensor de almacenamiento", "label_de": "Speicheroptimierung ausführen", "label_pt": "Executar o Sensor de Armazenamento", "label_it": "Esegui Sensore memoria", "keywords": ["every day", "every week", "every month", "low disk space", "schedule"], "keywords_fr": ["chaque jour", "chaque semaine", "chaque mois", "espace disque faible", "planifier"]},
-        {"id": "system/storage#downloads-days", "label": "Delete files in my Downloads folder", "label_fr": "Supprimer les fichiers de mon dossier Téléchargements", "label_es": "Eliminar los archivos de mi carpeta Descargas", "label_de": "Dateien im Ordner „Downloads“ löschen", "label_pt": "Excluir arquivos da minha pasta Downloads", "label_it": "Elimina i file nella cartella Download", "keywords": ["downloads", "old downloads", "clean downloads"], "keywords_fr": ["téléchargements", "anciens téléchargements", "nettoyer les téléchargements"]}
+        {
+            "id": "system/storage#sense-frequency",
+            "label": "Run Storage Sense",
+            "label_fr": "Exécuter l'Assistant Stockage",
+            "label_es": "Ejecutar el Sensor de almacenamiento",
+            "label_de": "Speicheroptimierung ausführen",
+            "label_pt": "Executar o Sensor de Armazenamento",
+            "label_it": "Esegui Sensore memoria",
+            "label_uk": "Запускати Контроль пам’яті",
+            "keywords": [
+                "every day",
+                "every week",
+                "every month",
+                "low disk space",
+                "schedule"
+            ],
+            "keywords_fr": [
+                "chaque jour",
+                "chaque semaine",
+                "chaque mois",
+                "espace disque faible",
+                "planifier"
+            ]
+        },
+        {
+            "id": "system/storage#downloads-days",
+            "label": "Delete files in my Downloads folder",
+            "label_fr": "Supprimer les fichiers de mon dossier Téléchargements",
+            "label_es": "Eliminar los archivos de mi carpeta Descargas",
+            "label_de": "Dateien im Ordner „Downloads“ löschen",
+            "label_pt": "Excluir arquivos da minha pasta Downloads",
+            "label_it": "Elimina i file nella cartella Download",
+            "label_uk": "Видалення файлів із папки «Завантаження»",
+            "keywords": [
+                "downloads",
+                "old downloads",
+                "clean downloads"
+            ],
+            "keywords_fr": [
+                "téléchargements",
+                "anciens téléchargements",
+                "nettoyer les téléchargements"
+            ]
+        }
     ]
 }

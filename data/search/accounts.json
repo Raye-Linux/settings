@@ -9,6 +9,7 @@
             "label_de": "Bild ändern",
             "label_pt": "Alterar sua imagem",
             "label_it": "Modifica l'immagine",
+            "label_uk": "Зміна вашого зображення",
             "keywords": [
                 "avatar",
                 "profile picture",
@@ -27,6 +28,7 @@
             "label_de": "Raye-Bild auswählen",
             "label_pt": "Escolher uma imagem do Raye",
             "label_it": "Scegli un'immagine di Raye",
+            "label_uk": "Вибір зображення Raye",
             "keywords": [
                 "avatar"
             ],
@@ -42,6 +44,7 @@
             "label_de": "Ihr Name",
             "label_pt": "Seu nome",
             "label_it": "Il tuo nome",
+            "label_uk": "Ваше ім’я",
             "keywords": [
                 "change name",
                 "full name",
@@ -60,6 +63,7 @@
             "label_de": "Kontotyp",
             "label_pt": "Tipo de conta",
             "label_it": "Tipo di account",
+            "label_uk": "Тип облікового запису",
             "keywords": [
                 "administrator",
                 "root",
@@ -81,6 +85,7 @@
             "label_de": "Kennwort ändern",
             "label_pt": "Alterar sua senha",
             "label_it": "Modifica la password",
+            "label_uk": "Зміна пароля",
             "keywords": [
                 "password",
                 "reset password"
@@ -97,6 +102,7 @@
             "label_de": "Fingerabdruck",
             "label_pt": "Impressão digital",
             "label_it": "Impronta digitale",
+            "label_uk": "Відбиток пальця",
             "keywords": [
                 "biometric",
                 "finger",
@@ -116,6 +122,7 @@
             "label_de": "Automatisch anmelden",
             "label_pt": "Entrar automaticamente",
             "label_it": "Accedi automaticamente",
+            "label_uk": "Входити автоматично",
             "keywords": [
                 "auto login",
                 "autologin",
@@ -134,6 +141,7 @@
             "label_de": "Nach Abwesenheit erneute Anmeldung anfordern",
             "label_pt": "Pedir para entrar novamente após ausência",
             "label_it": "Chiedi di accedere di nuovo dopo un'assenza",
+            "label_uk": "Запитувати повторний вхід після відсутності",
             "keywords": [
                 "lock screen",
                 "require password",
@@ -152,6 +160,7 @@
             "label_de": "Onlinekonten",
             "label_pt": "Contas online",
             "label_it": "Account online",
+            "label_uk": "Онлайн-облікові записи",
             "keywords": [
                 "email",
                 "cloud",
@@ -170,6 +179,7 @@
             "label_de": "Andere Person zu diesem PC hinzufügen",
             "label_pt": "Adicionar outra pessoa a este PC",
             "label_it": "Aggiungi un'altra persona a questo PC",
+            "label_uk": "Додати іншу людину на цей ПК",
             "keywords": [
                 "new account",
                 "family",
@@ -191,6 +201,7 @@
             "label_de": "Übernehmen Sie Ihre Dateien aus Windows",
             "label_pt": "Traga seus arquivos do Windows",
             "label_it": "Porta i tuoi file da Windows",
+            "label_uk": "Перенесіть свої файли з Windows",
             "keywords": [
                 "transfer",
                 "migrate",
@@ -217,6 +228,7 @@
             "label_de": "Dateien von einem USB-Laufwerk kopieren",
             "label_pt": "Copiar arquivos de uma unidade USB",
             "label_it": "Copia file da un'unità USB",
+            "label_uk": "Копіювання файлів із USB-накопичувача",
             "keywords": [
                 "usb",
                 "external drive",
@@ -230,6 +242,26 @@
                 "fichiers Windows"
             ]
         },
-        {"id": "accounts/sign-in#restart-apps", "label": "Automatically save my restartable apps and restart them when I sign back in", "label_fr": "Enregistrer automatiquement mes applications redémarrables et les redémarrer à ma prochaine connexion", "label_es": "Guardar automáticamente mis aplicaciones reiniciables y reiniciarlas cuando vuelva a iniciar sesión", "label_de": "Neu startbare Apps automatisch speichern und bei der erneuten Anmeldung neu starten", "label_pt": "Salvar automaticamente meus aplicativos reinicializáveis e reiniciá-los quando eu entrar novamente", "label_it": "Salva automaticamente le app riavviabili e riavviale quando accedo di nuovo", "keywords": ["restore session", "reopen apps", "session restore", "remember open apps"], "keywords_fr": ["restaurer la session", "rouvrir les applications", "mémoriser les applications ouvertes"]}
+        {
+            "id": "accounts/sign-in#restart-apps",
+            "label": "Automatically save my restartable apps and restart them when I sign back in",
+            "label_fr": "Enregistrer automatiquement mes applications redémarrables et les redémarrer à ma prochaine connexion",
+            "label_es": "Guardar automáticamente mis aplicaciones reiniciables y reiniciarlas cuando vuelva a iniciar sesión",
+            "label_de": "Neu startbare Apps automatisch speichern und bei der erneuten Anmeldung neu starten",
+            "label_pt": "Salvar automaticamente meus aplicativos reinicializáveis e reiniciá-los quando eu entrar novamente",
+            "label_it": "Salva automaticamente le app riavviabili e riavviale quando accedo di nuovo",
+            "label_uk": "Автоматично зберігати програми з підтримкою перезапуску та перезапускати їх під час повторного входу",
+            "keywords": [
+                "restore session",
+                "reopen apps",
+                "session restore",
+                "remember open apps"
+            ],
+            "keywords_fr": [
+                "restaurer la session",
+                "rouvrir les applications",
+                "mémoriser les applications ouvertes"
+            ]
+        }
     ]
 }

@@ -1,24 +1,416 @@
 {
     "version": 1,
     "entries": [
-        {"id": "apps/installed#search-apps", "label": "Search apps", "label_fr": "Rechercher des applications", "label_es": "Buscar aplicaciones", "label_de": "Apps suchen", "label_pt": "Pesquisar aplicativos", "label_it": "Cerca app", "keywords": ["installed programs", "programs and features", "add or remove programs", "uninstall a program", "app list", "remove app", "delete app", "reset app", "app permissions", "terminate app", "repair app"], "keywords_fr": ["programmes installés", "programmes et fonctionnalités", "ajout ou suppression de programmes", "désinstaller un programme", "liste des applications", "supprimer une application", "réinitialiser une application", "autorisations de l'application", "arrêter une application", "réparer une application"]},
-        {"id": "apps/installed#sort-apps", "label": "Sort apps by name, size or date installed", "label_fr": "Trier les applications par nom, taille ou date d'installation", "label_es": "Ordenar aplicaciones por nombre, tamaño o fecha de instalación", "label_de": "Apps nach Name, Größe oder Installationsdatum sortieren", "label_pt": "Classificar aplicativos por nome, tamanho ou data de instalação", "label_it": "Ordina le app per nome, dimensioni o data di installazione", "keywords": ["app size", "biggest apps", "disk space", "recently installed"], "keywords_fr": ["taille des applications", "plus grosses applications", "espace disque", "installées récemment"]},
-        {"id": "apps/installed#filter-apps", "label": "Show Store apps, system apps or Windows programs", "label_fr": "Afficher les applications du Store, du système ou les programmes Windows", "label_es": "Mostrar aplicaciones de la Store, del sistema o programas de Windows", "label_de": "Store-Apps, System-Apps oder Windows-Programme anzeigen", "label_pt": "Mostrar aplicativos da Store, do sistema ou programas do Windows", "label_it": "Mostra app dello Store, app di sistema o programmi Windows", "keywords": ["flatpak", "store apps", "windows programs", "exe"], "keywords_fr": ["applications du store", "programmes windows", "exe"]},
-        {"id": "apps/default#role-browser", "label": "Web browser", "label_fr": "Navigateur web", "label_es": "Explorador web", "label_de": "Webbrowser", "label_pt": "Navegador da web", "label_it": "Browser web", "keywords": ["default browser", "internet", "firefox", "http", "links open in"], "keywords_fr": ["navigateur par défaut", "internet", "firefox", "liens"]},
-        {"id": "apps/default#role-email", "label": "Email", "label_fr": "Courrier", "label_es": "Correo electrónico", "label_de": "E-Mail", "label_pt": "Email", "label_it": "Posta elettronica", "keywords": ["default email", "mail app", "mailto"], "keywords_fr": ["messagerie par défaut", "application de courrier", "e-mail", "mailto"]},
-        {"id": "apps/default#role-music", "label": "Music player", "label_fr": "Lecteur de musique", "label_es": "Reproductor de música", "label_de": "Musikplayer", "label_pt": "Player de música", "label_it": "Lettore musicale", "keywords": ["default music", "mp3", "audio files"], "keywords_fr": ["musique par défaut", "mp3", "fichiers audio"]},
-        {"id": "apps/default#role-video", "label": "Video player", "label_fr": "Lecteur vidéo", "label_es": "Reproductor de vídeo", "label_de": "Videoplayer", "label_pt": "Player de vídeo", "label_it": "Lettore video", "keywords": ["default video", "movies", "mp4"], "keywords_fr": ["vidéo par défaut", "films", "mp4"]},
-        {"id": "apps/default#role-photos", "label": "Photo viewer", "label_fr": "Visionneuse de photos", "label_es": "Visor de fotos", "label_de": "Fotoanzeige", "label_pt": "Visualizador de fotos", "label_it": "Visualizzatore foto", "keywords": ["default photos", "pictures", "images", "jpg", "png"], "keywords_fr": ["photos par défaut", "images", "jpg", "png"]},
-        {"id": "apps/default#role-files", "label": "Files", "label_fr": "Fichiers", "label_es": "Archivos", "label_de": "Dateien", "label_pt": "Arquivos", "label_it": "File", "keywords": ["file manager", "file explorer", "folders"], "keywords_fr": ["gestionnaire de fichiers", "explorateur de fichiers", "dossiers"]},
-        {"id": "apps/default#role-terminal", "label": "Terminal", "label_fr": "Terminal", "label_es": "Terminal", "label_de": "Terminal", "label_pt": "Terminal", "label_it": "Terminale", "keywords": ["command line", "console", "shell"], "keywords_fr": ["ligne de commande", "console"]},
-        {"id": "apps/default#role-text", "label": "Text editor", "label_fr": "Éditeur de texte", "label_es": "Editor de texto", "label_de": "Texteditor", "label_pt": "Editor de texto", "label_it": "Editor di testo", "keywords": ["notepad", "txt", "plain text"], "keywords_fr": ["bloc-notes", "txt", "texte brut"]},
-        {"id": "apps/default#role-pdf", "label": "PDF reader", "label_fr": "Lecteur PDF", "label_es": "Lector de PDF", "label_de": "PDF-Reader", "label_pt": "Leitor de PDF", "label_it": "Lettore PDF", "keywords": ["pdf", "documents"], "keywords_fr": ["pdf", "documents"]},
-        {"id": "apps/default#role-maps", "label": "Maps", "label_fr": "Cartes", "label_es": "Mapas", "label_de": "Karten", "label_pt": "Mapas", "label_it": "Mappe", "keywords": ["map app", "geo"], "keywords_fr": ["application de cartes", "géo"]},
-        {"id": "apps/default#file-types", "label": "Choose defaults by file type or link type", "label_fr": "Choisir les valeurs par défaut par type de fichier ou de lien", "label_es": "Elegir valores predeterminados por tipo de archivo o de vínculo", "label_de": "Standardwerte nach Datei- oder Linktyp auswählen", "label_pt": "Escolher padrões por tipo de arquivo ou de link", "label_it": "Scegli i valori predefiniti per tipo di file o di collegamento", "keywords": ["open with", "file association", "file extension", "always open with", "default program"], "keywords_fr": ["ouvrir avec", "association de fichiers", "extension de fichier", "toujours ouvrir avec", "programme par défaut"]},
-        {"id": "apps/startup#sort-startup", "label": "Sort startup apps", "label_fr": "Trier les applications de démarrage", "label_es": "Ordenar aplicaciones de inicio", "label_de": "Autostart-Apps sortieren", "label_pt": "Classificar aplicativos de inicialização", "label_it": "Ordina le app di avvio", "keywords": ["startup apps", "run at login"], "keywords_fr": ["applications de démarrage", "lancer à la connexion"]},
-        {"id": "apps/startup#add-startup-app", "label": "Add an app to startup", "label_fr": "Ajouter une application au démarrage", "label_es": "Agregar una aplicación al inicio", "label_de": "App zum Autostart hinzufügen", "label_pt": "Adicionar um aplicativo à inicialização", "label_it": "Aggiungi un'app all'avvio", "keywords": ["start app when I sign in", "autostart", "start automatically", "launch at login"], "keywords_fr": ["lancer au démarrage", "démarrage automatique", "lancer à l'ouverture de session"]},
-        {"id": "apps/startup#more-startup-options", "label": "More startup options", "label_fr": "Plus d'options de démarrage", "label_es": "Más opciones de inicio", "label_de": "Weitere Autostartoptionen", "label_pt": "Mais opções de inicialização", "label_it": "Altre opzioni di avvio", "keywords": ["login scripts", "startup scripts", "services"], "keywords_fr": ["scripts de connexion", "scripts de démarrage", "services"]},
-        {"id": "apps/startup#startup-apps", "label": "Startup apps", "label_fr": "Applications de démarrage", "label_es": "Aplicaciones de inicio", "label_de": "Autostart-Apps", "label_pt": "Aplicativos de inicialização", "label_it": "App di avvio", "keywords": ["turn off apps at startup", "disable startup apps", "slow startup", "slow sign in", "task manager startup", "autostart"], "keywords_fr": ["désactiver des applications au démarrage", "démarrage lent", "connexion lente", "démarrage automatique"]},
-        {"id": "apps/features#features", "label": "Add or remove optional features", "label_fr": "Ajouter ou supprimer des fonctionnalités facultatives", "label_es": "Agregar o quitar características opcionales", "label_de": "Optionale Features hinzufügen oder entfernen", "label_pt": "Adicionar ou remover recursos opcionais", "label_it": "Aggiungi o rimuovi funzionalità facoltative", "keywords": ["language pack", "add a language", "gaming tools", "windows programs support", "features"], "keywords_fr": ["module linguistique", "ajouter une langue", "outils de jeu", "prise en charge des programmes windows", "fonctionnalités"]}
+        {
+            "id": "apps/installed#search-apps",
+            "label": "Search apps",
+            "label_fr": "Rechercher des applications",
+            "label_es": "Buscar aplicaciones",
+            "label_de": "Apps suchen",
+            "label_pt": "Pesquisar aplicativos",
+            "label_it": "Cerca app",
+            "label_uk": "Пошук програм",
+            "keywords": [
+                "installed programs",
+                "programs and features",
+                "add or remove programs",
+                "uninstall a program",
+                "app list",
+                "remove app",
+                "delete app",
+                "reset app",
+                "app permissions",
+                "terminate app",
+                "repair app"
+            ],
+            "keywords_fr": [
+                "programmes installés",
+                "programmes et fonctionnalités",
+                "ajout ou suppression de programmes",
+                "désinstaller un programme",
+                "liste des applications",
+                "supprimer une application",
+                "réinitialiser une application",
+                "autorisations de l'application",
+                "arrêter une application",
+                "réparer une application"
+            ]
+        },
+        {
+            "id": "apps/installed#sort-apps",
+            "label": "Sort apps by name, size or date installed",
+            "label_fr": "Trier les applications par nom, taille ou date d'installation",
+            "label_es": "Ordenar aplicaciones por nombre, tamaño o fecha de instalación",
+            "label_de": "Apps nach Name, Größe oder Installationsdatum sortieren",
+            "label_pt": "Classificar aplicativos por nome, tamanho ou data de instalação",
+            "label_it": "Ordina le app per nome, dimensioni o data di installazione",
+            "label_uk": "Сортування програм за назвою, розміром або датою інсталяції",
+            "keywords": [
+                "app size",
+                "biggest apps",
+                "disk space",
+                "recently installed"
+            ],
+            "keywords_fr": [
+                "taille des applications",
+                "plus grosses applications",
+                "espace disque",
+                "installées récemment"
+            ]
+        },
+        {
+            "id": "apps/installed#filter-apps",
+            "label": "Show Store apps, system apps or Windows programs",
+            "label_fr": "Afficher les applications du Store, du système ou les programmes Windows",
+            "label_es": "Mostrar aplicaciones de la Store, del sistema o programas de Windows",
+            "label_de": "Store-Apps, System-Apps oder Windows-Programme anzeigen",
+            "label_pt": "Mostrar aplicativos da Store, do sistema ou programas do Windows",
+            "label_it": "Mostra app dello Store, app di sistema o programmi Windows",
+            "label_uk": "Показувати програми Store, системні програми або програми Windows",
+            "keywords": [
+                "flatpak",
+                "store apps",
+                "windows programs",
+                "exe"
+            ],
+            "keywords_fr": [
+                "applications du store",
+                "programmes windows",
+                "exe"
+            ]
+        },
+        {
+            "id": "apps/default#role-browser",
+            "label": "Web browser",
+            "label_fr": "Navigateur web",
+            "label_es": "Explorador web",
+            "label_de": "Webbrowser",
+            "label_pt": "Navegador da web",
+            "label_it": "Browser web",
+            "label_uk": "Веббраузер",
+            "keywords": [
+                "default browser",
+                "internet",
+                "firefox",
+                "http",
+                "links open in"
+            ],
+            "keywords_fr": [
+                "navigateur par défaut",
+                "internet",
+                "firefox",
+                "liens"
+            ]
+        },
+        {
+            "id": "apps/default#role-email",
+            "label": "Email",
+            "label_fr": "Courrier",
+            "label_es": "Correo electrónico",
+            "label_de": "E-Mail",
+            "label_pt": "Email",
+            "label_it": "Posta elettronica",
+            "label_uk": "Електронна пошта",
+            "keywords": [
+                "default email",
+                "mail app",
+                "mailto"
+            ],
+            "keywords_fr": [
+                "messagerie par défaut",
+                "application de courrier",
+                "e-mail",
+                "mailto"
+            ]
+        },
+        {
+            "id": "apps/default#role-music",
+            "label": "Music player",
+            "label_fr": "Lecteur de musique",
+            "label_es": "Reproductor de música",
+            "label_de": "Musikplayer",
+            "label_pt": "Player de música",
+            "label_it": "Lettore musicale",
+            "label_uk": "Музичний плеєр",
+            "keywords": [
+                "default music",
+                "mp3",
+                "audio files"
+            ],
+            "keywords_fr": [
+                "musique par défaut",
+                "mp3",
+                "fichiers audio"
+            ]
+        },
+        {
+            "id": "apps/default#role-video",
+            "label": "Video player",
+            "label_fr": "Lecteur vidéo",
+            "label_es": "Reproductor de vídeo",
+            "label_de": "Videoplayer",
+            "label_pt": "Player de vídeo",
+            "label_it": "Lettore video",
+            "label_uk": "Відеоплеєр",
+            "keywords": [
+                "default video",
+                "movies",
+                "mp4"
+            ],
+            "keywords_fr": [
+                "vidéo par défaut",
+                "films",
+                "mp4"
+            ]
+        },
+        {
+            "id": "apps/default#role-photos",
+            "label": "Photo viewer",
+            "label_fr": "Visionneuse de photos",
+            "label_es": "Visor de fotos",
+            "label_de": "Fotoanzeige",
+            "label_pt": "Visualizador de fotos",
+            "label_it": "Visualizzatore foto",
+            "label_uk": "Перегляд фотографій",
+            "keywords": [
+                "default photos",
+                "pictures",
+                "images",
+                "jpg",
+                "png"
+            ],
+            "keywords_fr": [
+                "photos par défaut",
+                "images",
+                "jpg",
+                "png"
+            ]
+        },
+        {
+            "id": "apps/default#role-files",
+            "label": "Files",
+            "label_fr": "Fichiers",
+            "label_es": "Archivos",
+            "label_de": "Dateien",
+            "label_pt": "Arquivos",
+            "label_it": "File",
+            "label_uk": "Файли",
+            "keywords": [
+                "file manager",
+                "file explorer",
+                "folders"
+            ],
+            "keywords_fr": [
+                "gestionnaire de fichiers",
+                "explorateur de fichiers",
+                "dossiers"
+            ]
+        },
+        {
+            "id": "apps/default#role-terminal",
+            "label": "Terminal",
+            "label_fr": "Terminal",
+            "label_es": "Terminal",
+            "label_de": "Terminal",
+            "label_pt": "Terminal",
+            "label_it": "Terminale",
+            "label_uk": "Термінал",
+            "keywords": [
+                "command line",
+                "console",
+                "shell"
+            ],
+            "keywords_fr": [
+                "ligne de commande",
+                "console"
+            ]
+        },
+        {
+            "id": "apps/default#role-text",
+            "label": "Text editor",
+            "label_fr": "Éditeur de texte",
+            "label_es": "Editor de texto",
+            "label_de": "Texteditor",
+            "label_pt": "Editor de texto",
+            "label_it": "Editor di testo",
+            "label_uk": "Текстовий редактор",
+            "keywords": [
+                "notepad",
+                "txt",
+                "plain text"
+            ],
+            "keywords_fr": [
+                "bloc-notes",
+                "txt",
+                "texte brut"
+            ]
+        },
+        {
+            "id": "apps/default#role-pdf",
+            "label": "PDF reader",
+            "label_fr": "Lecteur PDF",
+            "label_es": "Lector de PDF",
+            "label_de": "PDF-Reader",
+            "label_pt": "Leitor de PDF",
+            "label_it": "Lettore PDF",
+            "label_uk": "Перегляд PDF",
+            "keywords": [
+                "pdf",
+                "documents"
+            ],
+            "keywords_fr": [
+                "pdf",
+                "documents"
+            ]
+        },
+        {
+            "id": "apps/default#role-maps",
+            "label": "Maps",
+            "label_fr": "Cartes",
+            "label_es": "Mapas",
+            "label_de": "Karten",
+            "label_pt": "Mapas",
+            "label_it": "Mappe",
+            "label_uk": "Карти",
+            "keywords": [
+                "map app",
+                "geo"
+            ],
+            "keywords_fr": [
+                "application de cartes",
+                "géo"
+            ]
+        },
+        {
+            "id": "apps/default#file-types",
+            "label": "Choose defaults by file type or link type",
+            "label_fr": "Choisir les valeurs par défaut par type de fichier ou de lien",
+            "label_es": "Elegir valores predeterminados por tipo de archivo o de vínculo",
+            "label_de": "Standardwerte nach Datei- oder Linktyp auswählen",
+            "label_pt": "Escolher padrões por tipo de arquivo ou de link",
+            "label_it": "Scegli i valori predefiniti per tipo di file o di collegamento",
+            "label_uk": "Вибрати значення за замовчуванням за типом файлу або посилання",
+            "keywords": [
+                "open with",
+                "file association",
+                "file extension",
+                "always open with",
+                "default program"
+            ],
+            "keywords_fr": [
+                "ouvrir avec",
+                "association de fichiers",
+                "extension de fichier",
+                "toujours ouvrir avec",
+                "programme par défaut"
+            ]
+        },
+        {
+            "id": "apps/startup#sort-startup",
+            "label": "Sort startup apps",
+            "label_fr": "Trier les applications de démarrage",
+            "label_es": "Ordenar aplicaciones de inicio",
+            "label_de": "Autostart-Apps sortieren",
+            "label_pt": "Classificar aplicativos de inicialização",
+            "label_it": "Ordina le app di avvio",
+            "label_uk": "Сортування програм автозапуску",
+            "keywords": [
+                "startup apps",
+                "run at login"
+            ],
+            "keywords_fr": [
+                "applications de démarrage",
+                "lancer à la connexion"
+            ]
+        },
+        {
+            "id": "apps/startup#add-startup-app",
+            "label": "Add an app to startup",
+            "label_fr": "Ajouter une application au démarrage",
+            "label_es": "Agregar una aplicación al inicio",
+            "label_de": "App zum Autostart hinzufügen",
+            "label_pt": "Adicionar um aplicativo à inicialização",
+            "label_it": "Aggiungi un'app all'avvio",
+            "label_uk": "Додати програму до автозавантаження",
+            "keywords": [
+                "start app when I sign in",
+                "autostart",
+                "start automatically",
+                "launch at login"
+            ],
+            "keywords_fr": [
+                "lancer au démarrage",
+                "démarrage automatique",
+                "lancer à l'ouverture de session"
+            ]
+        },
+        {
+            "id": "apps/startup#more-startup-options",
+            "label": "More startup options",
+            "label_fr": "Plus d'options de démarrage",
+            "label_es": "Más opciones de inicio",
+            "label_de": "Weitere Autostartoptionen",
+            "label_pt": "Mais opções de inicialização",
+            "label_it": "Altre opzioni di avvio",
+            "label_uk": "Додаткові параметри автозавантаження",
+            "keywords": [
+                "login scripts",
+                "startup scripts",
+                "services"
+            ],
+            "keywords_fr": [
+                "scripts de connexion",
+                "scripts de démarrage",
+                "services"
+            ]
+        },
+        {
+            "id": "apps/startup#startup-apps",
+            "label": "Startup apps",
+            "label_fr": "Applications de démarrage",
+            "label_es": "Aplicaciones de inicio",
+            "label_de": "Autostart-Apps",
+            "label_pt": "Aplicativos de inicialização",
+            "label_it": "App di avvio",
+            "label_uk": "Програми автозавантаження",
+            "keywords": [
+                "turn off apps at startup",
+                "disable startup apps",
+                "slow startup",
+                "slow sign in",
+                "task manager startup",
+                "autostart"
+            ],
+            "keywords_fr": [
+                "désactiver des applications au démarrage",
+                "démarrage lent",
+                "connexion lente",
+                "démarrage automatique"
+            ]
+        },
+        {
+            "id": "apps/features#features",
+            "label": "Add or remove optional features",
+            "label_fr": "Ajouter ou supprimer des fonctionnalités facultatives",
+            "label_es": "Agregar o quitar características opcionales",
+            "label_de": "Optionale Features hinzufügen oder entfernen",
+            "label_pt": "Adicionar ou remover recursos opcionais",
+            "label_it": "Aggiungi o rimuovi funzionalità facoltative",
+            "label_uk": "Додавання або вилучення додаткових компонентів",
+            "keywords": [
+                "language pack",
+                "add a language",
+                "gaming tools",
+                "windows programs support",
+                "features"
+            ],
+            "keywords_fr": [
+                "module linguistique",
+                "ajouter une langue",
+                "outils de jeu",
+                "prise en charge des programmes windows",
+                "fonctionnalités"
+            ]
+        }
     ]
 }

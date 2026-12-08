@@ -131,7 +131,7 @@ class Languages(unittest.TestCase):
 # The names of the pages and categories (data/layout.json) and the rows
 # search finds (data/search/*.json) carry their own translations:
 # name_fr, label_fr... and the same in each language.
-JSON_CODES = ["es", "de", "pt", "it"]
+JSON_CODES = ["es", "de", "pt", "it", "uk"]
 
 
 def json_texts(path):
