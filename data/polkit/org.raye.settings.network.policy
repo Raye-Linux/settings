@@ -11,12 +11,16 @@
     <description xml:lang="de">Netzwerkeinstellungen zurücksetzen</description>
     <description xml:lang="pt_BR">Redefinir as configurações de rede</description>
     <description xml:lang="it">Reimposta le impostazioni di rete</description>
+    <description xml:lang="ru">Сбросить сетевые настройки</description>
+    <description xml:lang="uk">Скинути мережеві налаштування</description>
     <message>Authentication is needed to forget all Wi-Fi networks and VPNs and restart networking.</message>
     <message xml:lang="fr">Une authentification est nécessaire pour oublier tous les réseaux Wi-Fi et VPN et redémarrer le réseau.</message>
     <message xml:lang="es">Se necesita autenticación para olvidar todas las redes Wi-Fi y VPN y reiniciar la red.</message>
     <message xml:lang="de">Zum Vergessen aller WLAN-Netzwerke und VPNs und zum Neustarten des Netzwerks ist eine Authentifizierung erforderlich.</message>
     <message xml:lang="pt_BR">É necessário autenticar para esquecer todas as redes Wi-Fi e VPNs e reiniciar a rede.</message>
     <message xml:lang="it">È necessaria l'autenticazione per dimenticare tutte le reti Wi-Fi e VPN e riavviare la rete.</message>
+    <message xml:lang="ru">Требуется аутентификация, чтобы удалить все сети Wi-Fi и VPN и перезапустить сеть.</message>
+    <message xml:lang="uk">Потрібна автентифікація, щоб забути всі мережі Wi-Fi та VPN і перезапустити мережу.</message>
     <icon_name>preferences-system-network</icon_name>
     <defaults>
       <allow_any>auth_admin</allow_any>

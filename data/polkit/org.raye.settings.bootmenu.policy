@@ -10,12 +10,16 @@
     <description xml:lang="de">Startmenü beim nächsten Start anzeigen</description>
     <description xml:lang="pt_BR">Mostrar o menu de inicialização na próxima vez</description>
     <description xml:lang="it">Mostra il menu di avvio al prossimo avvio</description>
+    <description xml:lang="ru">Показать меню запуска при следующем запуске</description>
+    <description xml:lang="uk">Показати меню запуску під час наступного запуску</description>
     <message>Showing the start-up menu needs root access</message>
     <message xml:lang="fr">Afficher le menu de démarrage demande l'accès root</message>
     <message xml:lang="es">Para mostrar el menú de inicio se necesita acceso root</message>
     <message xml:lang="de">Zum Anzeigen des Startmenüs ist Root-Zugriff erforderlich</message>
     <message xml:lang="pt_BR">Mostrar o menu de inicialização exige acesso root</message>
     <message xml:lang="it">Per mostrare il menu di avvio serve l'accesso root</message>
+    <message xml:lang="ru">Для показа меню запуска требуются права root</message>
+    <message xml:lang="uk">Для показу меню запуску потрібні права root</message>
     <!-- the user's own password if they are a sudo user, asked once for a few minutes -->
     <defaults>
       <allow_any>auth_admin</allow_any>

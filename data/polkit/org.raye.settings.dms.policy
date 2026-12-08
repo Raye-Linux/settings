@@ -10,12 +10,16 @@
     <description xml:lang="de">DankMaterialShell installieren</description>
     <description xml:lang="pt_BR">Instalar o DankMaterialShell</description>
     <description xml:lang="it">Installa DankMaterialShell</description>
+    <description xml:lang="ru">Установить DankMaterialShell</description>
+    <description xml:lang="uk">Установити DankMaterialShell</description>
     <message>Installing DankMaterialShell from its makers' software source needs your sudo password</message>
     <message xml:lang="fr">Installer DankMaterialShell depuis la source de logiciels de ses auteurs demande votre mot de passe sudo</message>
     <message xml:lang="es">Para instalar DankMaterialShell desde el origen de software de sus autores se necesita tu contraseña de sudo</message>
     <message xml:lang="de">Zum Installieren von DankMaterialShell aus der Softwarequelle seiner Entwickler ist Ihr sudo-Kennwort erforderlich</message>
     <message xml:lang="pt_BR">Instalar o DankMaterialShell a partir da fonte de software dos seus autores exige sua senha sudo</message>
     <message xml:lang="it">Per installare DankMaterialShell dalla sorgente software dei suoi autori serve la tua password sudo</message>
+    <message xml:lang="ru">Для установки DankMaterialShell из источника ПО его разработчиков требуется ваш пароль sudo</message>
+    <message xml:lang="uk">Для встановлення DankMaterialShell із джерела ПЗ його розробників потрібен ваш пароль sudo</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
