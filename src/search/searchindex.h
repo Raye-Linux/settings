@@ -86,7 +86,7 @@ public:
         QByteArray synonyms;
         // keywords of a module id ("kcm_kscreen"); unset: none
         std::function<ModuleKeywords(const QString &)> moduleKeywords;
-        // "en", "fr", "es", "de", "pt" or "it": the language shown and searched first
+        // "en", "fr", "es", "de", "pt", "it" or "uk": the language shown and searched first
         QString language = QStringLiteral("en");
     };
 

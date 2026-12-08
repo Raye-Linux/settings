@@ -1,52 +1,391 @@
 {
     "version": 1,
     "entries": [
-        {"id": "time/date-time#set-time-automatically", "label": "Set time automatically", "label_fr": "Régler l'heure automatiquement", "label_es": "Establecer la hora automáticamente", "label_de": "Uhrzeit automatisch festlegen", "label_pt": "Definir horário automaticamente", "label_it": "Imposta ora automaticamente",
-         "keywords": ["clock", "ntp", "internet time", "automatic time", "wrong time", "time sync"],
-         "keywords_fr": ["horloge", "ntp", "heure internet", "heure automatique", "mauvaise heure", "synchronisation"]},
-        {"id": "time/date-time#time-zone", "label": "Time zone", "label_fr": "Fuseau horaire", "label_es": "Zona horaria", "label_de": "Zeitzone", "label_pt": "Fuso horário", "label_it": "Fuso orario",
-         "keywords": ["timezone", "utc", "gmt", "daylight saving", "summer time", "city", "country"],
-         "keywords_fr": ["fuseau", "utc", "gmt", "heure d'été", "heure d'hiver", "ville", "pays"]},
-        {"id": "time/date-time#set-time-manually", "label": "Set the date and time manually", "label_fr": "Régler la date et l'heure manuellement", "label_es": "Establecer la fecha y la hora manualmente", "label_de": "Datum und Uhrzeit manuell festlegen", "label_pt": "Definir data e hora manualmente", "label_it": "Imposta data e ora manualmente",
-         "keywords": ["change time", "change date", "set clock", "calendar date"],
-         "keywords_fr": ["changer l'heure", "changer la date", "régler l'horloge", "date du calendrier"]},
-        {"id": "time/date-time#sync-now", "label": "Sync now", "label_fr": "Synchroniser maintenant", "label_es": "Sincronizar ahora", "label_de": "Jetzt synchronisieren", "label_pt": "Sincronizar agora", "label_it": "Sincronizza ora",
-         "keywords": ["synchronize clock", "time server", "update time", "last sync"],
-         "keywords_fr": ["synchroniser l'horloge", "serveur de temps", "mettre l'heure à jour", "dernière synchronisation"]},
-        {"id": "time/date-time#show-date", "label": "Show the date in the system tray", "label_fr": "Afficher la date dans la zone de notification", "label_es": "Mostrar la fecha en la bandeja del sistema", "label_de": "Datum im Infobereich anzeigen", "label_pt": "Mostrar a data na bandeja do sistema", "label_it": "Mostra la data nell'area di notifica",
-         "keywords": ["taskbar clock", "date on taskbar", "system tray date"],
-         "keywords_fr": ["horloge de la barre des tâches", "date dans la barre des tâches"]},
-        {"id": "time/date-time#show-seconds", "label": "Show seconds in the system tray clock", "label_fr": "Afficher les secondes dans l'horloge de la zone de notification", "label_es": "Mostrar los segundos en el reloj de la bandeja del sistema", "label_de": "Sekunden in der Uhr des Infobereichs anzeigen", "label_pt": "Mostrar os segundos no relógio da bandeja do sistema", "label_it": "Mostra i secondi nell'orologio dell'area di notifica",
-         "keywords": ["seconds", "taskbar clock", "clock seconds"],
-         "keywords_fr": ["secondes", "horloge de la barre des tâches"]},
-        {"id": "time/date-time#time-format", "label": "Time format", "label_fr": "Format de l'heure", "label_es": "Formato de hora", "label_de": "Zeitformat", "label_pt": "Formato de hora", "label_it": "Formato dell'ora",
-         "keywords": ["24 hour", "12 hour", "am pm", "military time", "clock format"],
-         "keywords_fr": ["24 heures", "12 heures", "am pm", "format de l'horloge"]},
-
-        {"id": "time/language#display-language", "label": "Display language", "label_fr": "Langue d'affichage", "label_es": "Idioma para mostrar", "label_de": "Anzeigesprache", "label_pt": "Idioma de exibição", "label_it": "Lingua di visualizzazione",
-         "keywords": ["language", "change language", "english", "french", "translation", "interface language"],
-         "keywords_fr": ["langue", "changer de langue", "anglais", "français", "traduction", "langue de l'interface"]},
-        {"id": "time/language#add-language", "label": "Add a language", "label_fr": "Ajouter une langue", "label_es": "Agregar un idioma", "label_de": "Sprache hinzufügen", "label_pt": "Adicionar um idioma", "label_it": "Aggiungi una lingua",
-         "keywords": ["install language", "language pack", "preferred languages", "more languages"],
-         "keywords_fr": ["installer une langue", "module linguistique", "langues préférées", "autres langues"]},
-        {"id": "time/language#regional-format", "label": "Regional format", "label_fr": "Format régional", "label_es": "Formato regional", "label_de": "Regionales Format", "label_pt": "Formato regional", "label_it": "Formato internazionale",
-         "keywords": ["date format", "number format", "currency", "decimal", "first day of week", "region", "locale", "country"],
-         "keywords_fr": ["format de date", "format des nombres", "devise", "décimale", "premier jour de la semaine", "région", "pays"]},
-
-        {"id": "time/typing#keyboard-layouts", "label": "Keyboard layouts", "label_fr": "Dispositions du clavier", "label_es": "Distribuciones de teclado", "label_de": "Tastaturlayouts", "label_pt": "Layouts de teclado", "label_it": "Layout di tastiera",
-         "keywords": ["keyboard", "layout", "azerty", "qwerty", "input language", "add a keyboard"],
-         "keywords_fr": ["clavier", "disposition", "azerty", "qwerty", "langue de saisie", "ajouter un clavier"]},
-        {"id": "time/typing#layout-options", "label": "Change the shortcut to switch layouts", "label_fr": "Modifier le raccourci pour changer de disposition", "label_es": "Cambiar el atajo para cambiar de distribución", "label_de": "Tastenkombination zum Wechseln des Layouts ändern", "label_pt": "Alterar o atalho para trocar de layout", "label_it": "Modifica la scelta rapida per cambiare layout",
-         "keywords": ["switch keyboard", "language bar", "input switch", "shortcut", "compose key", "caps lock"],
-         "keywords_fr": ["changer de clavier", "barre de langue", "raccourci", "touche compose", "verrouillage majuscules"]},
-        {"id": "time/typing#repeat-delay", "label": "Repeat delay", "label_fr": "Délai avant répétition", "label_es": "Retraso de repetición", "label_de": "Verzögerung vor Wiederholung", "label_pt": "Atraso da repetição", "label_it": "Ritardo di ripetizione",
-         "keywords": ["key repeat", "hold key", "keyboard delay"],
-         "keywords_fr": ["répétition des touches", "maintenir une touche", "délai du clavier"]},
-        {"id": "time/typing#repeat-rate", "label": "Repeat rate", "label_fr": "Vitesse de répétition", "label_es": "Velocidad de repetición", "label_de": "Wiederholrate", "label_pt": "Taxa de repetição", "label_it": "Velocità di ripetizione",
-         "keywords": ["key repeat", "repeat speed", "keyboard speed"],
-         "keywords_fr": ["répétition des touches", "vitesse du clavier"]},
-        {"id": "time/typing#layout-per-window", "label": "Let me use a different keyboard layout for each app window", "label_fr": "Me laisser utiliser une disposition de clavier différente pour chaque fenêtre d'application", "label_es": "Permitirme usar una distribución de teclado diferente para cada ventana de aplicación", "label_de": "Für jedes App-Fenster ein anderes Tastaturlayout zulassen", "label_pt": "Permitir que eu use um layout de teclado diferente para cada janela de aplicativo", "label_it": "Consenti di usare un layout di tastiera diverso per ogni finestra dell'app", "keywords": ["input method per window", "layout per app", "keyboard per window"], "keywords_fr": ["méthode d'entrée par fenêtre", "disposition par application", "clavier par fenêtre"]},
-        {"id": "time/typing#highlight-misspelled", "label": "Highlight misspelled words", "label_fr": "Mettre en évidence les mots mal orthographiés", "label_es": "Resaltar las palabras mal escritas", "label_de": "Falsch geschriebene Wörter markieren", "label_pt": "Realçar palavras com erros ortográficos", "label_it": "Evidenzia le parole con errori di ortografia", "keywords": ["spell check", "spelling", "typos", "red underline"], "keywords_fr": ["correcteur orthographique", "orthographe", "fautes de frappe", "soulignement rouge"]},
-        {"id": "time/typing#spelling-language", "label": "Spelling language", "label_fr": "Langue de l'orthographe", "label_es": "Idioma de ortografía", "label_de": "Rechtschreibsprache", "label_pt": "Idioma da ortografia", "label_it": "Lingua per l'ortografia", "keywords": ["dictionary", "spell check language"], "keywords_fr": ["dictionnaire", "langue du correcteur"]}
+        {
+            "id": "time/date-time#set-time-automatically",
+            "label": "Set time automatically",
+            "label_fr": "Régler l'heure automatiquement",
+            "label_es": "Establecer la hora automáticamente",
+            "label_de": "Uhrzeit automatisch festlegen",
+            "label_pt": "Definir horário automaticamente",
+            "label_it": "Imposta ora automaticamente",
+            "label_uk": "Установлювати час автоматично",
+            "keywords": [
+                "clock",
+                "ntp",
+                "internet time",
+                "automatic time",
+                "wrong time",
+                "time sync"
+            ],
+            "keywords_fr": [
+                "horloge",
+                "ntp",
+                "heure internet",
+                "heure automatique",
+                "mauvaise heure",
+                "synchronisation"
+            ]
+        },
+        {
+            "id": "time/date-time#time-zone",
+            "label": "Time zone",
+            "label_fr": "Fuseau horaire",
+            "label_es": "Zona horaria",
+            "label_de": "Zeitzone",
+            "label_pt": "Fuso horário",
+            "label_it": "Fuso orario",
+            "label_uk": "Часовий пояс",
+            "keywords": [
+                "timezone",
+                "utc",
+                "gmt",
+                "daylight saving",
+                "summer time",
+                "city",
+                "country"
+            ],
+            "keywords_fr": [
+                "fuseau",
+                "utc",
+                "gmt",
+                "heure d'été",
+                "heure d'hiver",
+                "ville",
+                "pays"
+            ]
+        },
+        {
+            "id": "time/date-time#set-time-manually",
+            "label": "Set the date and time manually",
+            "label_fr": "Régler la date et l'heure manuellement",
+            "label_es": "Establecer la fecha y la hora manualmente",
+            "label_de": "Datum und Uhrzeit manuell festlegen",
+            "label_pt": "Definir data e hora manualmente",
+            "label_it": "Imposta data e ora manualmente",
+            "label_uk": "Установити дату й час вручну",
+            "keywords": [
+                "change time",
+                "change date",
+                "set clock",
+                "calendar date"
+            ],
+            "keywords_fr": [
+                "changer l'heure",
+                "changer la date",
+                "régler l'horloge",
+                "date du calendrier"
+            ]
+        },
+        {
+            "id": "time/date-time#sync-now",
+            "label": "Sync now",
+            "label_fr": "Synchroniser maintenant",
+            "label_es": "Sincronizar ahora",
+            "label_de": "Jetzt synchronisieren",
+            "label_pt": "Sincronizar agora",
+            "label_it": "Sincronizza ora",
+            "label_uk": "Синхронізувати зараз",
+            "keywords": [
+                "synchronize clock",
+                "time server",
+                "update time",
+                "last sync"
+            ],
+            "keywords_fr": [
+                "synchroniser l'horloge",
+                "serveur de temps",
+                "mettre l'heure à jour",
+                "dernière synchronisation"
+            ]
+        },
+        {
+            "id": "time/date-time#show-date",
+            "label": "Show the date in the system tray",
+            "label_fr": "Afficher la date dans la zone de notification",
+            "label_es": "Mostrar la fecha en la bandeja del sistema",
+            "label_de": "Datum im Infobereich anzeigen",
+            "label_pt": "Mostrar a data na bandeja do sistema",
+            "label_it": "Mostra la data nell'area di notifica",
+            "label_uk": "Показувати дату в системному лотку",
+            "keywords": [
+                "taskbar clock",
+                "date on taskbar",
+                "system tray date"
+            ],
+            "keywords_fr": [
+                "horloge de la barre des tâches",
+                "date dans la barre des tâches"
+            ]
+        },
+        {
+            "id": "time/date-time#show-seconds",
+            "label": "Show seconds in the system tray clock",
+            "label_fr": "Afficher les secondes dans l'horloge de la zone de notification",
+            "label_es": "Mostrar los segundos en el reloj de la bandeja del sistema",
+            "label_de": "Sekunden in der Uhr des Infobereichs anzeigen",
+            "label_pt": "Mostrar os segundos no relógio da bandeja do sistema",
+            "label_it": "Mostra i secondi nell'orologio dell'area di notifica",
+            "label_uk": "Показувати секунди на годиннику в системному лотку",
+            "keywords": [
+                "seconds",
+                "taskbar clock",
+                "clock seconds"
+            ],
+            "keywords_fr": [
+                "secondes",
+                "horloge de la barre des tâches"
+            ]
+        },
+        {
+            "id": "time/date-time#time-format",
+            "label": "Time format",
+            "label_fr": "Format de l'heure",
+            "label_es": "Formato de hora",
+            "label_de": "Zeitformat",
+            "label_pt": "Formato de hora",
+            "label_it": "Formato dell'ora",
+            "label_uk": "Формат часу",
+            "keywords": [
+                "24 hour",
+                "12 hour",
+                "am pm",
+                "military time",
+                "clock format"
+            ],
+            "keywords_fr": [
+                "24 heures",
+                "12 heures",
+                "am pm",
+                "format de l'horloge"
+            ]
+        },
+        {
+            "id": "time/language#display-language",
+            "label": "Display language",
+            "label_fr": "Langue d'affichage",
+            "label_es": "Idioma para mostrar",
+            "label_de": "Anzeigesprache",
+            "label_pt": "Idioma de exibição",
+            "label_it": "Lingua di visualizzazione",
+            "label_uk": "Мова інтерфейсу",
+            "keywords": [
+                "language",
+                "change language",
+                "english",
+                "french",
+                "translation",
+                "interface language"
+            ],
+            "keywords_fr": [
+                "langue",
+                "changer de langue",
+                "anglais",
+                "français",
+                "traduction",
+                "langue de l'interface"
+            ]
+        },
+        {
+            "id": "time/language#add-language",
+            "label": "Add a language",
+            "label_fr": "Ajouter une langue",
+            "label_es": "Agregar un idioma",
+            "label_de": "Sprache hinzufügen",
+            "label_pt": "Adicionar um idioma",
+            "label_it": "Aggiungi una lingua",
+            "label_uk": "Додати мову",
+            "keywords": [
+                "install language",
+                "language pack",
+                "preferred languages",
+                "more languages"
+            ],
+            "keywords_fr": [
+                "installer une langue",
+                "module linguistique",
+                "langues préférées",
+                "autres langues"
+            ]
+        },
+        {
+            "id": "time/language#regional-format",
+            "label": "Regional format",
+            "label_fr": "Format régional",
+            "label_es": "Formato regional",
+            "label_de": "Regionales Format",
+            "label_pt": "Formato regional",
+            "label_it": "Formato internazionale",
+            "label_uk": "Регіональний формат",
+            "keywords": [
+                "date format",
+                "number format",
+                "currency",
+                "decimal",
+                "first day of week",
+                "region",
+                "locale",
+                "country"
+            ],
+            "keywords_fr": [
+                "format de date",
+                "format des nombres",
+                "devise",
+                "décimale",
+                "premier jour de la semaine",
+                "région",
+                "pays"
+            ]
+        },
+        {
+            "id": "time/typing#keyboard-layouts",
+            "label": "Keyboard layouts",
+            "label_fr": "Dispositions du clavier",
+            "label_es": "Distribuciones de teclado",
+            "label_de": "Tastaturlayouts",
+            "label_pt": "Layouts de teclado",
+            "label_it": "Layout di tastiera",
+            "label_uk": "Розкладки клавіатури",
+            "keywords": [
+                "keyboard",
+                "layout",
+                "azerty",
+                "qwerty",
+                "input language",
+                "add a keyboard"
+            ],
+            "keywords_fr": [
+                "clavier",
+                "disposition",
+                "azerty",
+                "qwerty",
+                "langue de saisie",
+                "ajouter un clavier"
+            ]
+        },
+        {
+            "id": "time/typing#layout-options",
+            "label": "Change the shortcut to switch layouts",
+            "label_fr": "Modifier le raccourci pour changer de disposition",
+            "label_es": "Cambiar el atajo para cambiar de distribución",
+            "label_de": "Tastenkombination zum Wechseln des Layouts ändern",
+            "label_pt": "Alterar o atalho para trocar de layout",
+            "label_it": "Modifica la scelta rapida per cambiare layout",
+            "label_uk": "Зміна поєднання клавіш для перемикання розкладок",
+            "keywords": [
+                "switch keyboard",
+                "language bar",
+                "input switch",
+                "shortcut",
+                "compose key",
+                "caps lock"
+            ],
+            "keywords_fr": [
+                "changer de clavier",
+                "barre de langue",
+                "raccourci",
+                "touche compose",
+                "verrouillage majuscules"
+            ]
+        },
+        {
+            "id": "time/typing#repeat-delay",
+            "label": "Repeat delay",
+            "label_fr": "Délai avant répétition",
+            "label_es": "Retraso de repetición",
+            "label_de": "Verzögerung vor Wiederholung",
+            "label_pt": "Atraso da repetição",
+            "label_it": "Ritardo di ripetizione",
+            "label_uk": "Затримка перед повторенням",
+            "keywords": [
+                "key repeat",
+                "hold key",
+                "keyboard delay"
+            ],
+            "keywords_fr": [
+                "répétition des touches",
+                "maintenir une touche",
+                "délai du clavier"
+            ]
+        },
+        {
+            "id": "time/typing#repeat-rate",
+            "label": "Repeat rate",
+            "label_fr": "Vitesse de répétition",
+            "label_es": "Velocidad de repetición",
+            "label_de": "Wiederholrate",
+            "label_pt": "Taxa de repetição",
+            "label_it": "Velocità di ripetizione",
+            "label_uk": "Швидкість повторення",
+            "keywords": [
+                "key repeat",
+                "repeat speed",
+                "keyboard speed"
+            ],
+            "keywords_fr": [
+                "répétition des touches",
+                "vitesse du clavier"
+            ]
+        },
+        {
+            "id": "time/typing#layout-per-window",
+            "label": "Let me use a different keyboard layout for each app window",
+            "label_fr": "Me laisser utiliser une disposition de clavier différente pour chaque fenêtre d'application",
+            "label_es": "Permitirme usar una distribución de teclado diferente para cada ventana de aplicación",
+            "label_de": "Für jedes App-Fenster ein anderes Tastaturlayout zulassen",
+            "label_pt": "Permitir que eu use um layout de teclado diferente para cada janela de aplicativo",
+            "label_it": "Consenti di usare un layout di tastiera diverso per ogni finestra dell'app",
+            "label_uk": "Дозволити використовувати окрему розкладку клавіатури для кожного вікна програми",
+            "keywords": [
+                "input method per window",
+                "layout per app",
+                "keyboard per window"
+            ],
+            "keywords_fr": [
+                "méthode d'entrée par fenêtre",
+                "disposition par application",
+                "clavier par fenêtre"
+            ]
+        },
+        {
+            "id": "time/typing#highlight-misspelled",
+            "label": "Highlight misspelled words",
+            "label_fr": "Mettre en évidence les mots mal orthographiés",
+            "label_es": "Resaltar las palabras mal escritas",
+            "label_de": "Falsch geschriebene Wörter markieren",
+            "label_pt": "Realçar palavras com erros ortográficos",
+            "label_it": "Evidenzia le parole con errori di ortografia",
+            "label_uk": "Підсвічувати слова з помилками",
+            "keywords": [
+                "spell check",
+                "spelling",
+                "typos",
+                "red underline"
+            ],
+            "keywords_fr": [
+                "correcteur orthographique",
+                "orthographe",
+                "fautes de frappe",
+                "soulignement rouge"
+            ]
+        },
+        {
+            "id": "time/typing#spelling-language",
+            "label": "Spelling language",
+            "label_fr": "Langue de l'orthographe",
+            "label_es": "Idioma de ortografía",
+            "label_de": "Rechtschreibsprache",
+            "label_pt": "Idioma da ortografia",
+            "label_it": "Lingua per l'ortografia",
+            "label_uk": "Мова перевірки правопису",
+            "keywords": [
+                "dictionary",
+                "spell check language"
+            ],
+            "keywords_fr": [
+                "dictionnaire",
+                "langue du correcteur"
+            ]
+        }
     ]
 }

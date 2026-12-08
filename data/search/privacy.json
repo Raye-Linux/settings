@@ -1,50 +1,503 @@
 [
-    {"id": "privacy/device-security#secure-boot", "label": "Secure Boot", "label_fr": "Démarrage sécurisé", "label_es": "Arranque seguro", "label_de": "Sicherer Start", "label_pt": "Inicialização Segura", "label_it": "Avvio protetto",
-     "keywords": ["uefi", "firmware", "bios", "signed", "boot"], "keywords_fr": ["uefi", "micrologiciel", "bios", "signé", "démarrage"]},
-    {"id": "privacy/device-security#disk-encryption", "label": "Disk encryption", "label_fr": "Chiffrement du disque", "label_es": "Cifrado del disco", "label_de": "Datenträgerverschlüsselung", "label_pt": "Criptografia do disco", "label_it": "Crittografia del disco",
-     "keywords": ["encryption", "encrypted", "luks", "device encryption", "bitlocker"], "keywords_fr": ["chiffrement", "chiffré", "luks", "chiffrement de l'appareil", "bitlocker"]},
-    {"id": "privacy/device-security#tpm-rebind", "label": "Use the security chip again", "label_fr": "Utiliser à nouveau la puce de sécurité", "label_es": "Volver a usar el chip de seguridad", "label_de": "Sicherheitschip wieder verwenden", "label_pt": "Usar o chip de segurança novamente", "label_it": "Usa di nuovo il chip di sicurezza",
-     "keywords": ["tpm", "disk password", "asks for password", "unlock", "start-up password"], "keywords_fr": ["tpm", "mot de passe du disque", "demande le mot de passe", "déverrouiller", "mot de passe au démarrage"]},
-    {"id": "privacy/device-security#security-chip", "label": "Security chip (TPM)", "label_fr": "Puce de sécurité (TPM)", "label_es": "Chip de seguridad (TPM)", "label_de": "Sicherheitschip (TPM)", "label_pt": "Chip de segurança (TPM)", "label_it": "Chip di sicurezza (TPM)",
-     "keywords": ["tpm", "security processor", "trusted platform module"], "keywords_fr": ["tpm", "processeur de sécurité", "module de plateforme sécurisée"]},
-    {"id": "privacy/device-security#recovery-key", "label": "Recovery key", "label_fr": "Clé de récupération", "label_es": "Clave de recuperación", "label_de": "Wiederherstellungsschlüssel", "label_pt": "Chave de recuperação", "label_it": "Chiave di ripristino",
-     "keywords": ["recovery key", "forgot disk password", "bitlocker key"], "keywords_fr": ["clé de récupération", "mot de passe du disque oublié", "clé bitlocker"]},
-    {"id": "privacy/device-security#firewall", "label": "Firewall", "label_fr": "Pare-feu", "label_es": "Firewall", "label_de": "Firewall", "label_pt": "Firewall", "label_it": "Firewall",
-     "keywords": ["firewall", "ufw", "network protection", "block connections"], "keywords_fr": ["pare-feu", "ufw", "protection du réseau", "bloquer les connexions"]},
-    {"id": "privacy/device-security#firewall-rules", "label": "Allow an app through the firewall", "label_fr": "Autoriser une application à travers le pare-feu", "label_es": "Permitir una aplicación a través del firewall", "label_de": "Eine App durch die Firewall zulassen", "label_pt": "Permitir um aplicativo pelo firewall", "label_it": "Consenti un'app attraverso il firewall",
-     "keywords": ["firewall rules", "open port", "allow app"], "keywords_fr": ["règles du pare-feu", "ouvrir un port", "autoriser une application"]},
-    {"id": "privacy/camera#camera-access", "label": "Let apps use your camera", "label_fr": "Autoriser les applications à utiliser votre caméra", "label_es": "Permitir que las aplicaciones usen la cámara", "label_de": "Apps die Verwendung der Kamera erlauben", "label_pt": "Permitir que os aplicativos usem a câmera", "label_it": "Consenti alle app di usare la fotocamera",
-     "keywords": ["camera", "webcam", "app permissions"], "keywords_fr": ["caméra", "webcam", "autorisations des applications"]},
-    {"id": "privacy/microphone#microphone-access", "label": "Let apps use your microphone", "label_fr": "Autoriser les applications à utiliser votre microphone", "label_es": "Permitir que las aplicaciones usen el micrófono", "label_de": "Apps die Verwendung des Mikrofons erlauben", "label_pt": "Permitir que os aplicativos usem o microfone", "label_it": "Consenti alle app di usare il microfono",
-     "keywords": ["microphone", "mic", "app permissions"], "keywords_fr": ["microphone", "micro", "autorisations des applications"]},
-    {"id": "privacy/location#location-access", "label": "Let apps know your location", "label_fr": "Autoriser les applications à connaître votre position", "label_es": "Permitir que las aplicaciones conozcan tu ubicación", "label_de": "Apps den Zugriff auf Ihren Standort erlauben", "label_pt": "Permitir que os aplicativos saibam sua localização", "label_it": "Consenti alle app di conoscere la tua posizione",
-     "keywords": ["location", "gps", "where am i", "app permissions"], "keywords_fr": ["localisation", "position", "gps", "autorisations des applications"]},
-    {"id": "privacy/screenshots#screenshots-access", "label": "Let apps take screenshots", "label_fr": "Autoriser les applications à faire des captures d'écran", "label_es": "Permitir que las aplicaciones hagan capturas de pantalla", "label_de": "Apps das Erstellen von Screenshots erlauben", "label_pt": "Permitir que os aplicativos façam capturas de tela", "label_it": "Consenti alle app di acquisire screenshot",
-     "keywords": ["screenshot", "screen recording", "capture"], "keywords_fr": ["capture d'écran", "enregistrement de l'écran", "capture"]},
-    {"id": "privacy/background-apps#background-access", "label": "Let apps run in the background", "label_fr": "Autoriser les applications à s'exécuter en arrière-plan", "label_es": "Permitir que las aplicaciones se ejecuten en segundo plano", "label_de": "Apps im Hintergrund ausführen lassen", "label_pt": "Permitir que os aplicativos sejam executados em segundo plano", "label_it": "Consenti alle app di essere eseguite in background",
-     "keywords": ["background apps", "run in background", "battery"], "keywords_fr": ["applications en arrière-plan", "exécuter en arrière-plan", "batterie"]},
-    {"id": "privacy/files#files-access", "label": "Let apps reach all your files", "label_fr": "Autoriser les applications à accéder à tous vos fichiers", "label_es": "Permitir que las aplicaciones lleguen a todos tus archivos", "label_de": "Apps den Zugriff auf alle Ihre Dateien erlauben", "label_pt": "Permitir que os aplicativos acessem todos os seus arquivos", "label_it": "Consenti alle app di raggiungere tutti i tuoi file",
-     "keywords": ["file system access", "documents", "home folder", "app permissions"], "keywords_fr": ["accès au système de fichiers", "documents", "dossier personnel", "autorisations des applications"]},
-    {"id": "privacy/diagnostics#no-data", "label": "Raye sends no data about you", "label_fr": "Raye n'envoie aucune donnée sur vous", "label_es": "Raye no envía datos sobre ti", "label_de": "Raye sendet keine Daten über Sie", "label_pt": "O Raye não envia dados sobre você", "label_it": "Raye non invia dati su di te",
-     "keywords": ["telemetry", "tracking", "privacy", "data collection"], "keywords_fr": ["télémétrie", "pistage", "confidentialité", "collecte de données"]},
-    {"id": "privacy/diagnostics#usage-statistics", "label": "Send anonymous usage statistics", "label_fr": "Envoyer des statistiques d'utilisation anonymes", "label_es": "Enviar estadísticas de uso anónimas", "label_de": "Anonyme Nutzungsstatistiken senden", "label_pt": "Enviar estatísticas de uso anônimas", "label_it": "Invia statistiche di utilizzo anonime",
-     "keywords": ["telemetry", "feedback", "usage data", "diagnostic data"], "keywords_fr": ["télémétrie", "commentaires", "données d'utilisation", "données de diagnostic"]},
-    {"id": "privacy/activity-history#remember-files", "label": "Remember the files I open", "label_fr": "Mémoriser les fichiers que j'ouvre", "label_es": "Recordar los archivos que abro", "label_de": "Geöffnete Dateien merken", "label_pt": "Lembrar os arquivos que eu abro", "label_it": "Ricorda i file che apro",
-     "keywords": ["recent files", "recently opened", "history", "recommended"], "keywords_fr": ["fichiers récents", "ouverts récemment", "historique", "recommandés"]},
-    {"id": "privacy/activity-history#clear-history", "label": "Clear activity history", "label_fr": "Effacer l'historique d'activité", "label_es": "Borrar historial de actividades", "label_de": "Aktivitätsverlauf löschen", "label_pt": "Limpar histórico de atividades", "label_it": "Cancella cronologia attività",
-     "keywords": ["clear recent files", "delete history", "forget"], "keywords_fr": ["effacer les fichiers récents", "supprimer l'historique", "oublier"]},
-    {"id": "privacy/file-search#index-files", "label": "Index my files for search", "label_fr": "Indexer mes fichiers pour la recherche", "label_es": "Indizar mis archivos para la búsqueda", "label_de": "Meine Dateien für die Suche indizieren", "label_pt": "Indexar meus arquivos para a pesquisa", "label_it": "Indicizza i miei file per la ricerca",
-     "keywords": ["indexing", "search index", "find files"], "keywords_fr": ["indexation", "index de recherche", "trouver des fichiers"]},
-    {"id": "privacy/file-search#exclude-folder", "label": "Exclude folders from search", "label_fr": "Exclure des dossiers de la recherche", "label_es": "Excluir carpetas de la búsqueda", "label_de": "Ordner von der Suche ausschließen", "label_pt": "Excluir pastas da pesquisa", "label_it": "Escludi cartelle dalla ricerca",
-     "keywords": ["exclude folder", "hide from search", "private folder"], "keywords_fr": ["exclure un dossier", "masquer de la recherche", "dossier privé"]},
-    {"id": "privacy/file-search#indexing-options", "label": "More indexing options", "label_fr": "Plus d'options d'indexation", "label_es": "Más opciones de indización", "label_de": "Weitere Indizierungsoptionen", "label_pt": "Mais opções de indexação", "label_it": "Altre opzioni di indicizzazione",
-     "keywords": ["indexing options", "hidden folders", "file contents"], "keywords_fr": ["options d'indexation", "dossiers cachés", "contenu des fichiers"]},
-    {"id": "privacy/virus#virus-firewall", "label": "Firewall and network protection", "label_fr": "Pare-feu et protection du réseau", "label_es": "Firewall y protección de red", "label_de": "Firewall- und Netzwerkschutz", "label_pt": "Firewall e proteção de rede", "label_it": "Firewall e protezione della rete",
-     "keywords": ["protection areas", "network protection", "firewall status"], "keywords_fr": ["zones de protection", "protection du réseau", "état du pare-feu"]},
-    {"id": "privacy/virus#virus-updates", "label": "Security updates", "label_fr": "Mises à jour de sécurité", "label_es": "Actualizaciones de seguridad", "label_de": "Sicherheitsupdates", "label_pt": "Atualizações de segurança", "label_it": "Aggiornamenti di sicurezza",
-     "keywords": ["security fixes", "protection updates", "definitions"], "keywords_fr": ["correctifs de sécurité", "mises à jour de protection"]},
-    {"id": "privacy/virus#virus-apps", "label": "App protection", "label_fr": "Protection des applications", "label_es": "Protección de aplicaciones", "label_de": "App-Schutz", "label_pt": "Proteção de aplicativos", "label_it": "Protezione delle app",
-     "keywords": ["sandbox", "app isolation", "store apps"], "keywords_fr": ["bac à sable", "isolation des applications", "applications du store"]},
-    {"id": "privacy/virus#virus-windows", "label": "Windows program protection", "label_fr": "Protection des programmes Windows", "label_es": "Protección de programas de Windows", "label_de": "Schutz von Windows-Programmen", "label_pt": "Proteção de programas do Windows", "label_it": "Protezione dei programmi Windows",
-     "keywords": ["exe safety", "windows programs space"], "keywords_fr": ["sécurité des exe", "espace des programmes windows"]}
+    {
+        "id": "privacy/device-security#secure-boot",
+        "label": "Secure Boot",
+        "label_fr": "Démarrage sécurisé",
+        "label_es": "Arranque seguro",
+        "label_de": "Sicherer Start",
+        "label_pt": "Inicialização Segura",
+        "label_it": "Avvio protetto",
+        "label_uk": "Безпечне завантаження",
+        "keywords": [
+            "uefi",
+            "firmware",
+            "bios",
+            "signed",
+            "boot"
+        ],
+        "keywords_fr": [
+            "uefi",
+            "micrologiciel",
+            "bios",
+            "signé",
+            "démarrage"
+        ]
+    },
+    {
+        "id": "privacy/device-security#disk-encryption",
+        "label": "Disk encryption",
+        "label_fr": "Chiffrement du disque",
+        "label_es": "Cifrado del disco",
+        "label_de": "Datenträgerverschlüsselung",
+        "label_pt": "Criptografia do disco",
+        "label_it": "Crittografia del disco",
+        "label_uk": "Шифрування диска",
+        "keywords": [
+            "encryption",
+            "encrypted",
+            "luks",
+            "device encryption",
+            "bitlocker"
+        ],
+        "keywords_fr": [
+            "chiffrement",
+            "chiffré",
+            "luks",
+            "chiffrement de l'appareil",
+            "bitlocker"
+        ]
+    },
+    {
+        "id": "privacy/device-security#tpm-rebind",
+        "label": "Use the security chip again",
+        "label_fr": "Utiliser à nouveau la puce de sécurité",
+        "label_es": "Volver a usar el chip de seguridad",
+        "label_de": "Sicherheitschip wieder verwenden",
+        "label_pt": "Usar o chip de segurança novamente",
+        "label_it": "Usa di nuovo il chip di sicurezza",
+        "label_uk": "Знову використовувати модуль безпеки",
+        "keywords": [
+            "tpm",
+            "disk password",
+            "asks for password",
+            "unlock",
+            "start-up password"
+        ],
+        "keywords_fr": [
+            "tpm",
+            "mot de passe du disque",
+            "demande le mot de passe",
+            "déverrouiller",
+            "mot de passe au démarrage"
+        ]
+    },
+    {
+        "id": "privacy/device-security#security-chip",
+        "label": "Security chip (TPM)",
+        "label_fr": "Puce de sécurité (TPM)",
+        "label_es": "Chip de seguridad (TPM)",
+        "label_de": "Sicherheitschip (TPM)",
+        "label_pt": "Chip de segurança (TPM)",
+        "label_it": "Chip di sicurezza (TPM)",
+        "label_uk": "Модуль безпеки (TPM)",
+        "keywords": [
+            "tpm",
+            "security processor",
+            "trusted platform module"
+        ],
+        "keywords_fr": [
+            "tpm",
+            "processeur de sécurité",
+            "module de plateforme sécurisée"
+        ]
+    },
+    {
+        "id": "privacy/device-security#recovery-key",
+        "label": "Recovery key",
+        "label_fr": "Clé de récupération",
+        "label_es": "Clave de recuperación",
+        "label_de": "Wiederherstellungsschlüssel",
+        "label_pt": "Chave de recuperação",
+        "label_it": "Chiave di ripristino",
+        "label_uk": "Ключ відновлення",
+        "keywords": [
+            "recovery key",
+            "forgot disk password",
+            "bitlocker key"
+        ],
+        "keywords_fr": [
+            "clé de récupération",
+            "mot de passe du disque oublié",
+            "clé bitlocker"
+        ]
+    },
+    {
+        "id": "privacy/device-security#firewall",
+        "label": "Firewall",
+        "label_fr": "Pare-feu",
+        "label_es": "Firewall",
+        "label_de": "Firewall",
+        "label_pt": "Firewall",
+        "label_it": "Firewall",
+        "label_uk": "Брандмауер",
+        "keywords": [
+            "firewall",
+            "ufw",
+            "network protection",
+            "block connections"
+        ],
+        "keywords_fr": [
+            "pare-feu",
+            "ufw",
+            "protection du réseau",
+            "bloquer les connexions"
+        ]
+    },
+    {
+        "id": "privacy/device-security#firewall-rules",
+        "label": "Allow an app through the firewall",
+        "label_fr": "Autoriser une application à travers le pare-feu",
+        "label_es": "Permitir una aplicación a través del firewall",
+        "label_de": "Eine App durch die Firewall zulassen",
+        "label_pt": "Permitir um aplicativo pelo firewall",
+        "label_it": "Consenti un'app attraverso il firewall",
+        "label_uk": "Дозволити програмі роботу через брандмауер",
+        "keywords": [
+            "firewall rules",
+            "open port",
+            "allow app"
+        ],
+        "keywords_fr": [
+            "règles du pare-feu",
+            "ouvrir un port",
+            "autoriser une application"
+        ]
+    },
+    {
+        "id": "privacy/camera#camera-access",
+        "label": "Let apps use your camera",
+        "label_fr": "Autoriser les applications à utiliser votre caméra",
+        "label_es": "Permitir que las aplicaciones usen la cámara",
+        "label_de": "Apps die Verwendung der Kamera erlauben",
+        "label_pt": "Permitir que os aplicativos usem a câmera",
+        "label_it": "Consenti alle app di usare la fotocamera",
+        "label_uk": "Дозволити програмам використовувати камеру",
+        "keywords": [
+            "camera",
+            "webcam",
+            "app permissions"
+        ],
+        "keywords_fr": [
+            "caméra",
+            "webcam",
+            "autorisations des applications"
+        ]
+    },
+    {
+        "id": "privacy/microphone#microphone-access",
+        "label": "Let apps use your microphone",
+        "label_fr": "Autoriser les applications à utiliser votre microphone",
+        "label_es": "Permitir que las aplicaciones usen el micrófono",
+        "label_de": "Apps die Verwendung des Mikrofons erlauben",
+        "label_pt": "Permitir que os aplicativos usem o microfone",
+        "label_it": "Consenti alle app di usare il microfono",
+        "label_uk": "Дозволити програмам використовувати мікрофон",
+        "keywords": [
+            "microphone",
+            "mic",
+            "app permissions"
+        ],
+        "keywords_fr": [
+            "microphone",
+            "micro",
+            "autorisations des applications"
+        ]
+    },
+    {
+        "id": "privacy/location#location-access",
+        "label": "Let apps know your location",
+        "label_fr": "Autoriser les applications à connaître votre position",
+        "label_es": "Permitir que las aplicaciones conozcan tu ubicación",
+        "label_de": "Apps den Zugriff auf Ihren Standort erlauben",
+        "label_pt": "Permitir que os aplicativos saibam sua localização",
+        "label_it": "Consenti alle app di conoscere la tua posizione",
+        "label_uk": "Дозволити програмам знати ваше розташування",
+        "keywords": [
+            "location",
+            "gps",
+            "where am i",
+            "app permissions"
+        ],
+        "keywords_fr": [
+            "localisation",
+            "position",
+            "gps",
+            "autorisations des applications"
+        ]
+    },
+    {
+        "id": "privacy/screenshots#screenshots-access",
+        "label": "Let apps take screenshots",
+        "label_fr": "Autoriser les applications à faire des captures d'écran",
+        "label_es": "Permitir que las aplicaciones hagan capturas de pantalla",
+        "label_de": "Apps das Erstellen von Screenshots erlauben",
+        "label_pt": "Permitir que os aplicativos façam capturas de tela",
+        "label_it": "Consenti alle app di acquisire screenshot",
+        "label_uk": "Дозволити програмам робити знімки екрана",
+        "keywords": [
+            "screenshot",
+            "screen recording",
+            "capture"
+        ],
+        "keywords_fr": [
+            "capture d'écran",
+            "enregistrement de l'écran",
+            "capture"
+        ]
+    },
+    {
+        "id": "privacy/background-apps#background-access",
+        "label": "Let apps run in the background",
+        "label_fr": "Autoriser les applications à s'exécuter en arrière-plan",
+        "label_es": "Permitir que las aplicaciones se ejecuten en segundo plano",
+        "label_de": "Apps im Hintergrund ausführen lassen",
+        "label_pt": "Permitir que os aplicativos sejam executados em segundo plano",
+        "label_it": "Consenti alle app di essere eseguite in background",
+        "label_uk": "Дозволити програмам працювати у фоновому режимі",
+        "keywords": [
+            "background apps",
+            "run in background",
+            "battery"
+        ],
+        "keywords_fr": [
+            "applications en arrière-plan",
+            "exécuter en arrière-plan",
+            "batterie"
+        ]
+    },
+    {
+        "id": "privacy/files#files-access",
+        "label": "Let apps reach all your files",
+        "label_fr": "Autoriser les applications à accéder à tous vos fichiers",
+        "label_es": "Permitir que las aplicaciones lleguen a todos tus archivos",
+        "label_de": "Apps den Zugriff auf alle Ihre Dateien erlauben",
+        "label_pt": "Permitir que os aplicativos acessem todos os seus arquivos",
+        "label_it": "Consenti alle app di raggiungere tutti i tuoi file",
+        "label_uk": "Дозволити програмам доступ до всіх ваших файлів",
+        "keywords": [
+            "file system access",
+            "documents",
+            "home folder",
+            "app permissions"
+        ],
+        "keywords_fr": [
+            "accès au système de fichiers",
+            "documents",
+            "dossier personnel",
+            "autorisations des applications"
+        ]
+    },
+    {
+        "id": "privacy/diagnostics#no-data",
+        "label": "Raye sends no data about you",
+        "label_fr": "Raye n'envoie aucune donnée sur vous",
+        "label_es": "Raye no envía datos sobre ti",
+        "label_de": "Raye sendet keine Daten über Sie",
+        "label_pt": "O Raye não envia dados sobre você",
+        "label_it": "Raye non invia dati su di te",
+        "label_uk": "Raye не надсилає жодних даних про вас",
+        "keywords": [
+            "telemetry",
+            "tracking",
+            "privacy",
+            "data collection"
+        ],
+        "keywords_fr": [
+            "télémétrie",
+            "pistage",
+            "confidentialité",
+            "collecte de données"
+        ]
+    },
+    {
+        "id": "privacy/diagnostics#usage-statistics",
+        "label": "Send anonymous usage statistics",
+        "label_fr": "Envoyer des statistiques d'utilisation anonymes",
+        "label_es": "Enviar estadísticas de uso anónimas",
+        "label_de": "Anonyme Nutzungsstatistiken senden",
+        "label_pt": "Enviar estatísticas de uso anônimas",
+        "label_it": "Invia statistiche di utilizzo anonime",
+        "label_uk": "Надсилати анонімну статистику використання",
+        "keywords": [
+            "telemetry",
+            "feedback",
+            "usage data",
+            "diagnostic data"
+        ],
+        "keywords_fr": [
+            "télémétrie",
+            "commentaires",
+            "données d'utilisation",
+            "données de diagnostic"
+        ]
+    },
+    {
+        "id": "privacy/activity-history#remember-files",
+        "label": "Remember the files I open",
+        "label_fr": "Mémoriser les fichiers que j'ouvre",
+        "label_es": "Recordar los archivos que abro",
+        "label_de": "Geöffnete Dateien merken",
+        "label_pt": "Lembrar os arquivos que eu abro",
+        "label_it": "Ricorda i file che apro",
+        "label_uk": "Запам’ятовувати відкриті файли",
+        "keywords": [
+            "recent files",
+            "recently opened",
+            "history",
+            "recommended"
+        ],
+        "keywords_fr": [
+            "fichiers récents",
+            "ouverts récemment",
+            "historique",
+            "recommandés"
+        ]
+    },
+    {
+        "id": "privacy/activity-history#clear-history",
+        "label": "Clear activity history",
+        "label_fr": "Effacer l'historique d'activité",
+        "label_es": "Borrar historial de actividades",
+        "label_de": "Aktivitätsverlauf löschen",
+        "label_pt": "Limpar histórico de atividades",
+        "label_it": "Cancella cronologia attività",
+        "label_uk": "Очистити журнал активності",
+        "keywords": [
+            "clear recent files",
+            "delete history",
+            "forget"
+        ],
+        "keywords_fr": [
+            "effacer les fichiers récents",
+            "supprimer l'historique",
+            "oublier"
+        ]
+    },
+    {
+        "id": "privacy/file-search#index-files",
+        "label": "Index my files for search",
+        "label_fr": "Indexer mes fichiers pour la recherche",
+        "label_es": "Indizar mis archivos para la búsqueda",
+        "label_de": "Meine Dateien für die Suche indizieren",
+        "label_pt": "Indexar meus arquivos para a pesquisa",
+        "label_it": "Indicizza i miei file per la ricerca",
+        "label_uk": "Індексувати мої файли для пошуку",
+        "keywords": [
+            "indexing",
+            "search index",
+            "find files"
+        ],
+        "keywords_fr": [
+            "indexation",
+            "index de recherche",
+            "trouver des fichiers"
+        ]
+    },
+    {
+        "id": "privacy/file-search#exclude-folder",
+        "label": "Exclude folders from search",
+        "label_fr": "Exclure des dossiers de la recherche",
+        "label_es": "Excluir carpetas de la búsqueda",
+        "label_de": "Ordner von der Suche ausschließen",
+        "label_pt": "Excluir pastas da pesquisa",
+        "label_it": "Escludi cartelle dalla ricerca",
+        "label_uk": "Виключити папки з пошуку",
+        "keywords": [
+            "exclude folder",
+            "hide from search",
+            "private folder"
+        ],
+        "keywords_fr": [
+            "exclure un dossier",
+            "masquer de la recherche",
+            "dossier privé"
+        ]
+    },
+    {
+        "id": "privacy/file-search#indexing-options",
+        "label": "More indexing options",
+        "label_fr": "Plus d'options d'indexation",
+        "label_es": "Más opciones de indización",
+        "label_de": "Weitere Indizierungsoptionen",
+        "label_pt": "Mais opções de indexação",
+        "label_it": "Altre opzioni di indicizzazione",
+        "label_uk": "Додаткові параметри індексування",
+        "keywords": [
+            "indexing options",
+            "hidden folders",
+            "file contents"
+        ],
+        "keywords_fr": [
+            "options d'indexation",
+            "dossiers cachés",
+            "contenu des fichiers"
+        ]
+    },
+    {
+        "id": "privacy/virus#virus-firewall",
+        "label": "Firewall and network protection",
+        "label_fr": "Pare-feu et protection du réseau",
+        "label_es": "Firewall y protección de red",
+        "label_de": "Firewall- und Netzwerkschutz",
+        "label_pt": "Firewall e proteção de rede",
+        "label_it": "Firewall e protezione della rete",
+        "label_uk": "Брандмауер і захист мережі",
+        "keywords": [
+            "protection areas",
+            "network protection",
+            "firewall status"
+        ],
+        "keywords_fr": [
+            "zones de protection",
+            "protection du réseau",
+            "état du pare-feu"
+        ]
+    },
+    {
+        "id": "privacy/virus#virus-updates",
+        "label": "Security updates",
+        "label_fr": "Mises à jour de sécurité",
+        "label_es": "Actualizaciones de seguridad",
+        "label_de": "Sicherheitsupdates",
+        "label_pt": "Atualizações de segurança",
+        "label_it": "Aggiornamenti di sicurezza",
+        "label_uk": "Оновлення безпеки",
+        "keywords": [
+            "security fixes",
+            "protection updates",
+            "definitions"
+        ],
+        "keywords_fr": [
+            "correctifs de sécurité",
+            "mises à jour de protection"
+        ]
+    },
+    {
+        "id": "privacy/virus#virus-apps",
+        "label": "App protection",
+        "label_fr": "Protection des applications",
+        "label_es": "Protección de aplicaciones",
+        "label_de": "App-Schutz",
+        "label_pt": "Proteção de aplicativos",
+        "label_it": "Protezione delle app",
+        "label_uk": "Захист програм",
+        "keywords": [
+            "sandbox",
+            "app isolation",
+            "store apps"
+        ],
+        "keywords_fr": [
+            "bac à sable",
+            "isolation des applications",
+            "applications du store"
+        ]
+    },
+    {
+        "id": "privacy/virus#virus-windows",
+        "label": "Windows program protection",
+        "label_fr": "Protection des programmes Windows",
+        "label_es": "Protección de programas de Windows",
+        "label_de": "Schutz von Windows-Programmen",
+        "label_pt": "Proteção de programas do Windows",
+        "label_it": "Protezione dei programmi Windows",
+        "label_uk": "Захист програм Windows",
+        "keywords": [
+            "exe safety",
+            "windows programs space"
+        ],
+        "keywords_fr": [
+            "sécurité des exe",
+            "espace des programmes windows"
+        ]
+    }
 ]

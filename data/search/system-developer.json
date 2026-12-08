@@ -1,32 +1,231 @@
 {
     "version": 1,
     "entries": [
-        {"id": "system/advanced#developer-mode", "label": "Developer Mode", "label_fr": "Mode développeur", "label_es": "Modo de desarrollador", "label_de": "Entwicklermodus", "label_pt": "Modo de Desenvolvedor", "label_it": "Modalità sviluppatore",
-         "keywords": ["developer mode", "developer", "for developers", "debug logs", "dev mode"],
-         "keywords_fr": ["mode développeur", "développeur", "pour les développeurs", "journaux de débogage"]},
-        {"id": "system/advanced#device-portal", "label": "Device Portal", "label_fr": "Portail d'appareil", "label_es": "Portal de dispositivos", "label_de": "Geräteportal", "label_pt": "Portal de Dispositivos", "label_it": "Portale dispositivi",
-         "keywords": ["device portal", "remote management", "web page", "manage from browser", "remote diagnostics"],
-         "keywords_fr": ["portail d'appareil", "gestion à distance", "page web", "gérer depuis un navigateur", "diagnostic à distance"]},
-        {"id": "system/advanced#device-discovery", "label": "Device discovery", "label_fr": "Découverte d'appareil", "label_es": "Detección de dispositivos", "label_de": "Geräteerkennung", "label_pt": "Descoberta de dispositivos", "label_it": "Individuazione dei dispositivi",
-         "keywords": ["device discovery", "mdns", "bonjour", "find this pc", "network name"],
-         "keywords_fr": ["découverte d'appareil", "mdns", "trouver ce pc", "nom réseau"]},
-        {"id": "system/advanced#windows-debug", "label": "Debug messages from Windows programs", "label_fr": "Messages de débogage des programmes Windows", "label_es": "Mensajes de depuración de los programas de Windows", "label_de": "Debugmeldungen von Windows-Programmen", "label_pt": "Mensagens de depuração dos programas do Windows", "label_it": "Messaggi di debug dei programmi Windows",
-         "keywords": ["debug", "debug messages", "windows programs", "exe", "logs", "fixme", "terminal output"],
-         "keywords_fr": ["débogage", "messages de débogage", "programmes windows", "exe", "journaux", "sortie du terminal"]},
-        {"id": "system/advanced#ssh-server", "label": "OpenSSH server", "label_fr": "Serveur OpenSSH", "label_es": "Servidor OpenSSH", "label_de": "OpenSSH-Server", "label_pt": "Servidor OpenSSH", "label_it": "Server OpenSSH",
-         "keywords": ["ssh", "openssh", "ssh server", "sshd", "remote shell", "secure shell"],
-         "keywords_fr": ["ssh", "openssh", "serveur ssh", "shell à distance", "connexion à distance"]},
-        {"id": "system/advanced#device-portal-auto-off", "label": "Turn Device Portal off by itself", "label_fr": "Désactivation automatique du portail d'appareil", "label_es": "Apagar solo el Portal de dispositivos", "label_de": "Geräteportal automatisch ausschalten", "label_pt": "Desligar sozinho o Portal de Dispositivos", "label_it": "Spegnimento automatico del Portale dispositivi",
-         "keywords": ["auto off", "turn off", "timeout", "hours", "device portal"],
-         "keywords_fr": ["désactivation automatique", "délai", "heures", "portail d'appareil"]},
-        {"id": "system/advanced#developer-tools", "label": "Developer tools", "label_fr": "Outils de développement", "label_es": "Herramientas de desarrollo", "label_de": "Entwicklerwerkzeuge", "label_pt": "Ferramentas de desenvolvimento", "label_it": "Strumenti per sviluppatori",
-         "keywords": ["git", "build-essential", "gcc", "make", "cmake", "pip", "vs code", "visual studio code", "compiler"],
-         "keywords_fr": ["outils de développement", "git", "gcc", "compilateur", "cmake", "pip", "vs code"]},
-        {"id": "system/advanced#system-logs", "label": "System logs", "label_fr": "Journaux système", "label_es": "Registros del sistema", "label_de": "Systemprotokolle", "label_pt": "Logs do sistema", "label_it": "Log di sistema",
-         "keywords": ["logs", "journal", "journalctl", "event viewer", "log viewer", "ksystemlog"],
-         "keywords_fr": ["journaux", "journal", "observateur d'événements", "visionneuse de journaux"]},
-        {"id": "system/advanced#secure-boot", "label": "Secure Boot and signatures", "label_fr": "Secure Boot et signatures", "label_es": "Arranque seguro y firmas", "label_de": "Secure Boot und Signaturen", "label_pt": "Inicialização Segura e assinaturas", "label_it": "Avvio protetto e firme",
-         "keywords": ["secure boot", "mok", "mokutil", "signature", "signed drivers", "uefi", "key"],
-         "keywords_fr": ["secure boot", "démarrage sécurisé", "mok", "signature", "pilotes signés", "clé"]}
+        {
+            "id": "system/advanced#developer-mode",
+            "label": "Developer Mode",
+            "label_fr": "Mode développeur",
+            "label_es": "Modo de desarrollador",
+            "label_de": "Entwicklermodus",
+            "label_pt": "Modo de Desenvolvedor",
+            "label_it": "Modalità sviluppatore",
+            "label_uk": "Режим розробника",
+            "keywords": [
+                "developer mode",
+                "developer",
+                "for developers",
+                "debug logs",
+                "dev mode"
+            ],
+            "keywords_fr": [
+                "mode développeur",
+                "développeur",
+                "pour les développeurs",
+                "journaux de débogage"
+            ]
+        },
+        {
+            "id": "system/advanced#device-portal",
+            "label": "Device Portal",
+            "label_fr": "Portail d'appareil",
+            "label_es": "Portal de dispositivos",
+            "label_de": "Geräteportal",
+            "label_pt": "Portal de Dispositivos",
+            "label_it": "Portale dispositivi",
+            "label_uk": "Портал пристроїв",
+            "keywords": [
+                "device portal",
+                "remote management",
+                "web page",
+                "manage from browser",
+                "remote diagnostics"
+            ],
+            "keywords_fr": [
+                "portail d'appareil",
+                "gestion à distance",
+                "page web",
+                "gérer depuis un navigateur",
+                "diagnostic à distance"
+            ]
+        },
+        {
+            "id": "system/advanced#device-discovery",
+            "label": "Device discovery",
+            "label_fr": "Découverte d'appareil",
+            "label_es": "Detección de dispositivos",
+            "label_de": "Geräteerkennung",
+            "label_pt": "Descoberta de dispositivos",
+            "label_it": "Individuazione dei dispositivi",
+            "label_uk": "Виявлення пристроїв",
+            "keywords": [
+                "device discovery",
+                "mdns",
+                "bonjour",
+                "find this pc",
+                "network name"
+            ],
+            "keywords_fr": [
+                "découverte d'appareil",
+                "mdns",
+                "trouver ce pc",
+                "nom réseau"
+            ]
+        },
+        {
+            "id": "system/advanced#windows-debug",
+            "label": "Debug messages from Windows programs",
+            "label_fr": "Messages de débogage des programmes Windows",
+            "label_es": "Mensajes de depuración de los programas de Windows",
+            "label_de": "Debugmeldungen von Windows-Programmen",
+            "label_pt": "Mensagens de depuração dos programas do Windows",
+            "label_it": "Messaggi di debug dei programmi Windows",
+            "label_uk": "Повідомлення налагодження від програм Windows",
+            "keywords": [
+                "debug",
+                "debug messages",
+                "windows programs",
+                "exe",
+                "logs",
+                "fixme",
+                "terminal output"
+            ],
+            "keywords_fr": [
+                "débogage",
+                "messages de débogage",
+                "programmes windows",
+                "exe",
+                "journaux",
+                "sortie du terminal"
+            ]
+        },
+        {
+            "id": "system/advanced#ssh-server",
+            "label": "OpenSSH server",
+            "label_fr": "Serveur OpenSSH",
+            "label_es": "Servidor OpenSSH",
+            "label_de": "OpenSSH-Server",
+            "label_pt": "Servidor OpenSSH",
+            "label_it": "Server OpenSSH",
+            "label_uk": "Сервер OpenSSH",
+            "keywords": [
+                "ssh",
+                "openssh",
+                "ssh server",
+                "sshd",
+                "remote shell",
+                "secure shell"
+            ],
+            "keywords_fr": [
+                "ssh",
+                "openssh",
+                "serveur ssh",
+                "shell à distance",
+                "connexion à distance"
+            ]
+        },
+        {
+            "id": "system/advanced#device-portal-auto-off",
+            "label": "Turn Device Portal off by itself",
+            "label_fr": "Désactivation automatique du portail d'appareil",
+            "label_es": "Apagar solo el Portal de dispositivos",
+            "label_de": "Geräteportal automatisch ausschalten",
+            "label_pt": "Desligar sozinho o Portal de Dispositivos",
+            "label_it": "Spegnimento automatico del Portale dispositivi",
+            "label_uk": "Автоматичне вимкнення Device Portal",
+            "keywords": [
+                "auto off",
+                "turn off",
+                "timeout",
+                "hours",
+                "device portal"
+            ],
+            "keywords_fr": [
+                "désactivation automatique",
+                "délai",
+                "heures",
+                "portail d'appareil"
+            ]
+        },
+        {
+            "id": "system/advanced#developer-tools",
+            "label": "Developer tools",
+            "label_fr": "Outils de développement",
+            "label_es": "Herramientas de desarrollo",
+            "label_de": "Entwicklerwerkzeuge",
+            "label_pt": "Ferramentas de desenvolvimento",
+            "label_it": "Strumenti per sviluppatori",
+            "label_uk": "Інструменти розробника",
+            "keywords": [
+                "git",
+                "build-essential",
+                "gcc",
+                "make",
+                "cmake",
+                "pip",
+                "vs code",
+                "visual studio code",
+                "compiler"
+            ],
+            "keywords_fr": [
+                "outils de développement",
+                "git",
+                "gcc",
+                "compilateur",
+                "cmake",
+                "pip",
+                "vs code"
+            ]
+        },
+        {
+            "id": "system/advanced#system-logs",
+            "label": "System logs",
+            "label_fr": "Journaux système",
+            "label_es": "Registros del sistema",
+            "label_de": "Systemprotokolle",
+            "label_pt": "Logs do sistema",
+            "label_it": "Log di sistema",
+            "label_uk": "Системні журнали",
+            "keywords": [
+                "logs",
+                "journal",
+                "journalctl",
+                "event viewer",
+                "log viewer",
+                "ksystemlog"
+            ],
+            "keywords_fr": [
+                "journaux",
+                "journal",
+                "observateur d'événements",
+                "visionneuse de journaux"
+            ]
+        },
+        {
+            "id": "system/advanced#secure-boot",
+            "label": "Secure Boot and signatures",
+            "label_fr": "Secure Boot et signatures",
+            "label_es": "Arranque seguro y firmas",
+            "label_de": "Secure Boot und Signaturen",
+            "label_pt": "Inicialização Segura e assinaturas",
+            "label_it": "Avvio protetto e firme",
+            "label_uk": "Безпечне завантаження та підписи",
+            "keywords": [
+                "secure boot",
+                "mok",
+                "mokutil",
+                "signature",
+                "signed drivers",
+                "uefi",
+                "key"
+            ],
+            "keywords_fr": [
+                "secure boot",
+                "démarrage sécurisé",
+                "mok",
+                "signature",
+                "pilotes signés",
+                "clé"
+            ]
+        }
     ]
 }

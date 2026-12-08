@@ -1,35 +1,238 @@
 [
-  {"id": "system/sound#output-device", "label": "Choose where to play sound", "label_fr": "Choisir où lire le son", "label_es": "Elegir dónde reproducir sonido", "label_de": "Wiedergabegerät auswählen", "label_pt": "Escolher onde reproduzir o som", "label_it": "Scegli dove riprodurre l'audio",
-   "keywords": ["output device", "speakers", "headphones", "hdmi audio", "default playback"],
-   "keywords_fr": ["périphérique de sortie", "haut-parleurs", "casque", "son hdmi", "lecture par défaut"]},
-  {"id": "system/sound#volume", "label": "Volume", "label_fr": "Volume", "label_es": "Volumen", "label_de": "Lautstärke", "label_pt": "Volume", "label_it": "Volume",
-   "keywords": ["loud", "quiet", "mute", "sound level"],
-   "keywords_fr": ["fort", "bas", "muet", "couper le son", "niveau sonore"]},
-  {"id": "system/sound#volume-sound", "label": "Play a sound when I change the volume", "label_fr": "Émettre un son quand je change le volume", "label_es": "Reproducir un sonido al cambiar el volumen", "label_de": "Beim Ändern der Lautstärke einen Ton wiedergeben", "label_pt": "Tocar um som quando eu alterar o volume", "label_it": "Riproduci un suono quando cambio il volume",
-   "keywords": ["volume beep", "volume click", "volume feedback", "chime"],
-   "keywords_fr": ["bip du volume", "clic du volume", "retour sonore", "carillon"]},
-  {"id": "system/sound#balance", "label": "Balance", "label_fr": "Balance", "label_es": "Balance", "label_de": "Balance", "label_pt": "Balanço", "label_it": "Bilanciamento",
-   "keywords": ["left right", "left speaker", "right speaker", "stereo"],
-   "keywords_fr": ["gauche droite", "haut-parleur gauche", "haut-parleur droit", "stéréo"]},
-  {"id": "system/sound#input-device", "label": "Choose a device for speaking or recording", "label_fr": "Choisir un périphérique pour parler ou enregistrer", "label_es": "Elegir un dispositivo para hablar o grabar", "label_de": "Gerät zum Sprechen oder Aufnehmen auswählen", "label_pt": "Escolher um dispositivo para falar ou gravar", "label_it": "Scegli un dispositivo per parlare o registrare",
-   "keywords": ["microphone", "mic", "input device", "recording", "headset mic"],
-   "keywords_fr": ["microphone", "micro", "périphérique d'entrée", "enregistrement"]},
-  {"id": "system/sound#input-volume", "label": "Microphone volume", "label_fr": "Volume du microphone", "label_es": "Volumen del micrófono", "label_de": "Mikrofonlautstärke", "label_pt": "Volume do microfone", "label_it": "Volume del microfono",
-   "keywords": ["mic level", "input level", "too quiet", "gain"],
-   "keywords_fr": ["niveau du micro", "niveau d'entrée", "trop faible", "gain"]},
-  {"id": "system/sound#test-microphone", "label": "Test your microphone", "label_fr": "Tester votre microphone", "label_es": "Probar el micrófono", "label_de": "Mikrofon testen", "label_pt": "Testar o microfone", "label_it": "Testa il microfono",
-   "keywords": ["mic test", "can't hear me", "microphone not working"],
-   "keywords_fr": ["test du micro", "on ne m'entend pas", "micro ne fonctionne pas"]},
-  {"id": "system/sound#all-sound-devices", "label": "All sound devices", "label_fr": "Tous les périphériques audio", "label_es": "Todos los dispositivos de sonido", "label_de": "Alle Audiogeräte", "label_pt": "Todos os dispositivos de som", "label_it": "Tutti i dispositivi audio",
-   "keywords": ["sound card", "disable device", "profile", "surround"],
-   "keywords_fr": ["carte son", "désactiver un périphérique", "profil", "son surround"]},
-  {"id": "system/sound#volume-mixer", "label": "Volume mixer", "label_fr": "Mélangeur de volume", "label_es": "Mezclador de volumen", "label_de": "Lautstärkemixer", "label_pt": "Mixer de volume", "label_it": "Mixer volume",
-   "keywords": ["app volume", "per app sound", "mixer"],
-   "keywords_fr": ["volume des applications", "son par application", "mélangeur"]},
-  {"id": "system/sound#troubleshoot-sound", "label": "Troubleshoot common sound problems", "label_fr": "Résoudre les problèmes de son courants", "label_es": "Solucionar problemas comunes de sonido", "label_de": "Häufige Audioprobleme behandeln", "label_pt": "Solucionar problemas comuns de som", "label_it": "Risolvi i problemi audio comuni",
-   "keywords": ["no sound", "sound not working", "fix audio"],
-   "keywords_fr": ["pas de son", "le son ne marche pas", "réparer l'audio"]},
-  {"id": "system/volume-mixer#system-volume", "label": "System volume", "label_fr": "Volume du système", "label_es": "Volumen del sistema", "label_de": "Systemlautstärke", "label_pt": "Volume do sistema", "label_it": "Volume di sistema",
-   "keywords": ["master volume", "overall volume"],
-   "keywords_fr": ["volume principal", "volume général"]}
+    {
+        "id": "system/sound#output-device",
+        "label": "Choose where to play sound",
+        "label_fr": "Choisir où lire le son",
+        "label_es": "Elegir dónde reproducir sonido",
+        "label_de": "Wiedergabegerät auswählen",
+        "label_pt": "Escolher onde reproduzir o som",
+        "label_it": "Scegli dove riprodurre l'audio",
+        "label_uk": "Вибір пристрою відтворення звуку",
+        "keywords": [
+            "output device",
+            "speakers",
+            "headphones",
+            "hdmi audio",
+            "default playback"
+        ],
+        "keywords_fr": [
+            "périphérique de sortie",
+            "haut-parleurs",
+            "casque",
+            "son hdmi",
+            "lecture par défaut"
+        ]
+    },
+    {
+        "id": "system/sound#volume",
+        "label": "Volume",
+        "label_fr": "Volume",
+        "label_es": "Volumen",
+        "label_de": "Lautstärke",
+        "label_pt": "Volume",
+        "label_it": "Volume",
+        "label_uk": "Гучність",
+        "keywords": [
+            "loud",
+            "quiet",
+            "mute",
+            "sound level"
+        ],
+        "keywords_fr": [
+            "fort",
+            "bas",
+            "muet",
+            "couper le son",
+            "niveau sonore"
+        ]
+    },
+    {
+        "id": "system/sound#volume-sound",
+        "label": "Play a sound when I change the volume",
+        "label_fr": "Émettre un son quand je change le volume",
+        "label_es": "Reproducir un sonido al cambiar el volumen",
+        "label_de": "Beim Ändern der Lautstärke einen Ton wiedergeben",
+        "label_pt": "Tocar um som quando eu alterar o volume",
+        "label_it": "Riproduci un suono quando cambio il volume",
+        "label_uk": "Відтворювати звук під час зміни гучності",
+        "keywords": [
+            "volume beep",
+            "volume click",
+            "volume feedback",
+            "chime"
+        ],
+        "keywords_fr": [
+            "bip du volume",
+            "clic du volume",
+            "retour sonore",
+            "carillon"
+        ]
+    },
+    {
+        "id": "system/sound#balance",
+        "label": "Balance",
+        "label_fr": "Balance",
+        "label_es": "Balance",
+        "label_de": "Balance",
+        "label_pt": "Balanço",
+        "label_it": "Bilanciamento",
+        "label_uk": "Баланс",
+        "keywords": [
+            "left right",
+            "left speaker",
+            "right speaker",
+            "stereo"
+        ],
+        "keywords_fr": [
+            "gauche droite",
+            "haut-parleur gauche",
+            "haut-parleur droit",
+            "stéréo"
+        ]
+    },
+    {
+        "id": "system/sound#input-device",
+        "label": "Choose a device for speaking or recording",
+        "label_fr": "Choisir un périphérique pour parler ou enregistrer",
+        "label_es": "Elegir un dispositivo para hablar o grabar",
+        "label_de": "Gerät zum Sprechen oder Aufnehmen auswählen",
+        "label_pt": "Escolher um dispositivo para falar ou gravar",
+        "label_it": "Scegli un dispositivo per parlare o registrare",
+        "label_uk": "Вибір пристрою для мовлення або запису",
+        "keywords": [
+            "microphone",
+            "mic",
+            "input device",
+            "recording",
+            "headset mic"
+        ],
+        "keywords_fr": [
+            "microphone",
+            "micro",
+            "périphérique d'entrée",
+            "enregistrement"
+        ]
+    },
+    {
+        "id": "system/sound#input-volume",
+        "label": "Microphone volume",
+        "label_fr": "Volume du microphone",
+        "label_es": "Volumen del micrófono",
+        "label_de": "Mikrofonlautstärke",
+        "label_pt": "Volume do microfone",
+        "label_it": "Volume del microfono",
+        "label_uk": "Гучність мікрофона",
+        "keywords": [
+            "mic level",
+            "input level",
+            "too quiet",
+            "gain"
+        ],
+        "keywords_fr": [
+            "niveau du micro",
+            "niveau d'entrée",
+            "trop faible",
+            "gain"
+        ]
+    },
+    {
+        "id": "system/sound#test-microphone",
+        "label": "Test your microphone",
+        "label_fr": "Tester votre microphone",
+        "label_es": "Probar el micrófono",
+        "label_de": "Mikrofon testen",
+        "label_pt": "Testar o microfone",
+        "label_it": "Testa il microfono",
+        "label_uk": "Перевірити мікрофон",
+        "keywords": [
+            "mic test",
+            "can't hear me",
+            "microphone not working"
+        ],
+        "keywords_fr": [
+            "test du micro",
+            "on ne m'entend pas",
+            "micro ne fonctionne pas"
+        ]
+    },
+    {
+        "id": "system/sound#all-sound-devices",
+        "label": "All sound devices",
+        "label_fr": "Tous les périphériques audio",
+        "label_es": "Todos los dispositivos de sonido",
+        "label_de": "Alle Audiogeräte",
+        "label_pt": "Todos os dispositivos de som",
+        "label_it": "Tutti i dispositivi audio",
+        "label_uk": "Усі звукові пристрої",
+        "keywords": [
+            "sound card",
+            "disable device",
+            "profile",
+            "surround"
+        ],
+        "keywords_fr": [
+            "carte son",
+            "désactiver un périphérique",
+            "profil",
+            "son surround"
+        ]
+    },
+    {
+        "id": "system/sound#volume-mixer",
+        "label": "Volume mixer",
+        "label_fr": "Mélangeur de volume",
+        "label_es": "Mezclador de volumen",
+        "label_de": "Lautstärkemixer",
+        "label_pt": "Mixer de volume",
+        "label_it": "Mixer volume",
+        "label_uk": "Мікшер гучності",
+        "keywords": [
+            "app volume",
+            "per app sound",
+            "mixer"
+        ],
+        "keywords_fr": [
+            "volume des applications",
+            "son par application",
+            "mélangeur"
+        ]
+    },
+    {
+        "id": "system/sound#troubleshoot-sound",
+        "label": "Troubleshoot common sound problems",
+        "label_fr": "Résoudre les problèmes de son courants",
+        "label_es": "Solucionar problemas comunes de sonido",
+        "label_de": "Häufige Audioprobleme behandeln",
+        "label_pt": "Solucionar problemas comuns de som",
+        "label_it": "Risolvi i problemi audio comuni",
+        "label_uk": "Усунення типових проблем зі звуком",
+        "keywords": [
+            "no sound",
+            "sound not working",
+            "fix audio"
+        ],
+        "keywords_fr": [
+            "pas de son",
+            "le son ne marche pas",
+            "réparer l'audio"
+        ]
+    },
+    {
+        "id": "system/volume-mixer#system-volume",
+        "label": "System volume",
+        "label_fr": "Volume du système",
+        "label_es": "Volumen del sistema",
+        "label_de": "Systemlautstärke",
+        "label_pt": "Volume do sistema",
+        "label_it": "Volume di sistema",
+        "label_uk": "Системна гучність",
+        "keywords": [
+            "master volume",
+            "overall volume"
+        ],
+        "keywords_fr": [
+            "volume principal",
+            "volume général"
+        ]
+    }
 ]

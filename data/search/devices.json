@@ -9,6 +9,7 @@
             "label_de": "Primäre Maustaste",
             "label_pt": "Botão principal do mouse",
             "label_it": "Pulsante principale del mouse",
+            "label_uk": "Основна кнопка миші",
             "keywords": [
                 "left handed",
                 "right handed",
@@ -28,6 +29,7 @@
             "label_de": "Zeigergeschwindigkeit der Maus",
             "label_pt": "Velocidade do ponteiro do mouse",
             "label_it": "Velocità del puntatore del mouse",
+            "label_uk": "Швидкість вказівника миші",
             "keywords": [
                 "cursor speed",
                 "sensitivity",
@@ -46,6 +48,7 @@
             "label_de": "Zeigerbeschleunigung",
             "label_pt": "Aprimorar a precisão do ponteiro",
             "label_it": "Migliora la precisione del puntatore",
+            "label_uk": "Підвищити точність вказівника",
             "keywords": [
                 "acceleration",
                 "mouse acceleration"
@@ -62,6 +65,7 @@
             "label_de": "Bildlaufgeschwindigkeit",
             "label_pt": "Velocidade de rolagem",
             "label_it": "Velocità di scorrimento",
+            "label_uk": "Швидкість прокручування",
             "keywords": [
                 "wheel",
                 "lines",
@@ -80,6 +84,7 @@
             "label_de": "Bildlaufrichtung",
             "label_pt": "Direção da rolagem",
             "label_it": "Direzione di scorrimento",
+            "label_uk": "Напрямок прокручування",
             "keywords": [
                 "natural scrolling",
                 "reverse scrolling"
@@ -97,6 +102,7 @@
             "label_de": "Touchpad",
             "label_pt": "Touchpad",
             "label_it": "Touchpad",
+            "label_uk": "Сенсорна панель",
             "keywords": [
                 "trackpad",
                 "turn off touchpad"
@@ -113,6 +119,7 @@
             "label_de": "Touchpad aktiviert lassen, wenn eine Maus angeschlossen ist",
             "label_pt": "Deixar o touchpad ativado quando um mouse estiver conectado",
             "label_it": "Lascia attivo il touchpad quando è collegato un mouse",
+            "label_uk": "Залишати сенсорну панель увімкненою, коли підключено мишу",
             "keywords": [
                 "mouse connected"
             ],
@@ -128,6 +135,7 @@
             "label_de": "Cursorgeschwindigkeit",
             "label_pt": "Velocidade do cursor",
             "label_it": "Velocità del cursore",
+            "label_uk": "Швидкість курсора",
             "keywords": [
                 "touchpad speed",
                 "sensitivity"
@@ -144,6 +152,7 @@
             "label_de": "Touchpad beim Tippen deaktivieren",
             "label_pt": "Desativar o touchpad enquanto digito",
             "label_it": "Disattiva il touchpad mentre digito",
+            "label_uk": "Вимикати сенсорну панель під час введення тексту",
             "keywords": [
                 "palm",
                 "typing"
@@ -161,6 +170,7 @@
             "label_de": "Mit einem Finger tippen, um zu klicken",
             "label_pt": "Tocar com um dedo para clicar",
             "label_it": "Tocca con un dito per fare clic",
+            "label_uk": "Торкання одним пальцем для клацання",
             "keywords": [
                 "tap",
                 "click"
@@ -178,6 +188,7 @@
             "label_de": "Mit zwei Fingern tippen",
             "label_pt": "Tocar com dois dedos",
             "label_it": "Tocca con due dita",
+            "label_uk": "Дотик двома пальцями",
             "keywords": [
                 "right click"
             ],
@@ -193,6 +204,7 @@
             "label_de": "Zweimal tippen und ziehen",
             "label_pt": "Tocar duas vezes e arrastar",
             "label_it": "Tocca due volte e trascina",
+            "label_uk": "Подвійний дотик і перетягування",
             "keywords": [
                 "drag",
                 "select"
@@ -210,6 +222,7 @@
             "label_de": "Bildlauf mit",
             "label_pt": "Rolar com",
             "label_it": "Scorri con",
+            "label_uk": "Прокручувати за допомогою",
             "keywords": [
                 "two fingers",
                 "edge scrolling"
@@ -227,6 +240,7 @@
             "label_de": "Bildlaufrichtung",
             "label_pt": "Direção da rolagem",
             "label_it": "Direzione di scorrimento",
+            "label_uk": "Напрямок прокручування",
             "keywords": [
                 "natural scrolling"
             ],
@@ -242,6 +256,7 @@
             "label_de": "Tableteinstellungen",
             "label_pt": "Configurações da mesa digitalizadora",
             "label_it": "Impostazioni della tavoletta",
+            "label_uk": "Параметри планшета",
             "keywords": [
                 "drawing tablet",
                 "pressure",
@@ -261,6 +276,7 @@
             "label_de": "Drucker hinzufügen",
             "label_pt": "Adicionar uma impressora",
             "label_it": "Aggiungi una stampante",
+            "label_uk": "Додати принтер",
             "keywords": [
                 "install printer",
                 "printer",
@@ -281,6 +297,7 @@
             "label_de": "Scannen",
             "label_pt": "Digitalizar",
             "label_it": "Scansione",
+            "label_uk": "Сканування",
             "keywords": [
                 "scanner",
                 "scan a document",
@@ -301,6 +318,7 @@
             "label_de": "Ihr Smartphone sieht diesen PC als",
             "label_pt": "Seu celular vê este PC como",
             "label_it": "Il telefono vede questo PC come",
+            "label_uk": "Ваш телефон бачить цей ПК як",
             "keywords": [
                 "pair phone",
                 "link phone",
@@ -313,6 +331,27 @@
                 "envoyer des fichiers"
             ]
         },
-        {"id": "devices/touchpad#corner-right-click", "label": "Press the lower right corner of the touchpad to right-click", "label_fr": "Appuyer dans le coin inférieur droit du pavé tactile pour cliquer avec le bouton droit", "label_es": "Presionar la esquina inferior derecha del panel táctil para hacer clic con el botón derecho", "label_de": "Untere rechte Ecke des Touchpads drücken, um einen Rechtsklick auszuführen", "label_pt": "Pressionar o canto inferior direito do touchpad para clicar com o botão direito", "label_it": "Premi l'angolo inferiore destro del touchpad per fare clic con il pulsante destro", "keywords": ["right click", "clickpad", "two finger click", "bottom right corner"], "keywords_fr": ["clic droit", "pavé cliquable", "clic à deux doigts", "coin inférieur droit"]}
+        {
+            "id": "devices/touchpad#corner-right-click",
+            "label": "Press the lower right corner of the touchpad to right-click",
+            "label_fr": "Appuyer dans le coin inférieur droit du pavé tactile pour cliquer avec le bouton droit",
+            "label_es": "Presionar la esquina inferior derecha del panel táctil para hacer clic con el botón derecho",
+            "label_de": "Untere rechte Ecke des Touchpads drücken, um einen Rechtsklick auszuführen",
+            "label_pt": "Pressionar o canto inferior direito do touchpad para clicar com o botão direito",
+            "label_it": "Premi l'angolo inferiore destro del touchpad per fare clic con il pulsante destro",
+            "label_uk": "Натискати нижній правий кут сенсорної панелі для правого клацання",
+            "keywords": [
+                "right click",
+                "clickpad",
+                "two finger click",
+                "bottom right corner"
+            ],
+            "keywords_fr": [
+                "clic droit",
+                "pavé cliquable",
+                "clic à deux doigts",
+                "coin inférieur droit"
+            ]
+        }
     ]
 }

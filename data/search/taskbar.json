@@ -1,24 +1,382 @@
 {
     "version": 1,
     "entries": [
-        {"id": "personalization/taskbar#taskbar-items", "label": "Taskbar items", "label_fr": "Éléments de la barre des tâches", "label_es": "Elementos de la barra de tareas", "label_de": "Taskleistenelemente", "label_pt": "Itens da barra de tarefas", "label_it": "Elementi della barra delle applicazioni", "keywords": ["taskbar buttons", "show or hide buttons"], "keywords_fr": ["boutons de la barre des tâches", "afficher ou masquer des boutons"]},
-        {"id": "personalization/taskbar#search", "label": "Search on the taskbar", "label_fr": "Recherche dans la barre des tâches", "label_es": "Búsqueda en la barra de tareas", "label_de": "Suche in der Taskleiste", "label_pt": "Pesquisa na barra de tarefas", "label_it": "Ricerca sulla barra delle applicazioni", "keywords": ["search icon", "search box", "hide search"], "keywords_fr": ["icône de recherche", "zone de recherche", "masquer la recherche"]},
-        {"id": "personalization/taskbar#task-view", "label": "Task view", "label_fr": "Affichage des tâches", "label_es": "Vista de tareas", "label_de": "Aktive Anwendungen", "label_pt": "Visão de Tarefas", "label_it": "Visualizzazione attività", "keywords": ["task view button", "overview", "open windows"], "keywords_fr": ["bouton affichage des tâches", "vue d'ensemble", "fenêtres ouvertes"]},
-        {"id": "personalization/taskbar#system-tray-icons", "label": "System tray icons", "label_fr": "Icônes de la zone de notification", "label_es": "Iconos de la bandeja del sistema", "label_de": "Symbole im Infobereich", "label_pt": "Ícones da bandeja do sistema", "label_it": "Icone dell'area di notifica", "keywords": ["tray", "notification area", "network icon", "volume icon", "battery icon"], "keywords_fr": ["zone de notification", "icône réseau", "icône du volume", "icône de la batterie"]},
-        {"id": "personalization/taskbar#other-tray-icons", "label": "Other system tray icons", "label_fr": "Autres icônes de la zone de notification", "label_es": "Otros iconos de la bandeja del sistema", "label_de": "Weitere Symbole im Infobereich", "label_pt": "Outros ícones da bandeja do sistema", "label_it": "Altre icone dell'area di notifica", "keywords": ["hidden icons", "overflow", "app icons in tray"], "keywords_fr": ["icônes cachées", "menu des icônes cachées", "icônes d'applications"]},
-        {"id": "personalization/taskbar#taskbar-behaviors", "label": "Taskbar behaviors", "label_fr": "Comportements de la barre des tâches", "label_es": "Comportamientos de la barra de tareas", "label_de": "Taskleistenverhalten", "label_pt": "Comportamentos da barra de tarefas", "label_it": "Comportamenti della barra delle applicazioni", "keywords": ["taskbar behavior", "taskbar options"], "keywords_fr": ["comportement de la barre des tâches", "options de la barre des tâches"]},
-        {"id": "personalization/taskbar#taskbar-alignment", "label": "Taskbar alignment", "label_fr": "Alignement de la barre des tâches", "label_es": "Alineación de la barra de tareas", "label_de": "Taskleistenausrichtung", "label_pt": "Alinhamento da barra de tarefas", "label_it": "Allineamento della barra delle applicazioni", "keywords": ["center", "centre", "left", "start button on the left", "windows 10 style"], "keywords_fr": ["centre", "gauche", "bouton démarrer à gauche", "style windows 10"]},
-        {"id": "personalization/taskbar#taskbar-position", "label": "Taskbar location on screen", "label_fr": "Emplacement de la barre des tâches à l'écran", "label_es": "Ubicación de la barra de tareas en la pantalla", "label_de": "Position der Taskleiste auf dem Bildschirm", "label_pt": "Local da barra de tarefas na tela", "label_it": "Posizione della barra delle applicazioni sullo schermo", "keywords": ["taskbar position", "taskbar on top", "taskbar on the left", "taskbar on the right", "vertical taskbar", "move taskbar"], "keywords_fr": ["position de la barre des tâches", "barre des tâches en haut", "barre des tâches à gauche", "barre des tâches à droite", "barre des tâches verticale", "déplacer la barre des tâches"]},
-        {"id": "personalization/taskbar#icon-size", "label": "Taskbar icon size", "label_fr": "Taille des icônes de la barre des tâches", "label_es": "Tamaño de los iconos de la barra de tareas", "label_de": "Größe der Taskleistensymbole", "label_pt": "Tamanho dos ícones da barra de tarefas", "label_it": "Dimensione delle icone della barra delle applicazioni", "keywords": ["icon size", "bigger icons", "smaller icons"], "keywords_fr": ["taille des icônes", "icônes plus grandes", "icônes plus petites"]},
-        {"id": "personalization/taskbar#bar-height", "label": "Taskbar height", "label_fr": "Hauteur de la barre des tâches", "label_es": "Altura de la barra de tareas", "label_de": "Höhe der Taskleiste", "label_pt": "Altura da barra de tarefas", "label_it": "Altezza della barra delle applicazioni", "keywords": ["taskbar size", "taller taskbar", "thinner taskbar"], "keywords_fr": ["taille de la barre des tâches", "barre plus haute", "barre plus fine"]},
-        {"id": "personalization/taskbar#auto-hide", "label": "Automatically hide the taskbar", "label_fr": "Masquer automatiquement la barre des tâches", "label_es": "Ocultar automáticamente la barra de tareas", "label_de": "Taskleiste automatisch ausblenden", "label_pt": "Ocultar automaticamente a barra de tarefas", "label_it": "Nascondi automaticamente la barra delle applicazioni", "keywords": ["auto hide", "hide taskbar"], "keywords_fr": ["masquage automatique", "masquer la barre des tâches"]},
-        {"id": "personalization/taskbar#badges", "label": "Show badges on taskbar apps", "label_fr": "Afficher les badges sur les applications de la barre des tâches", "label_es": "Mostrar distintivos en las aplicaciones de la barra de tareas", "label_de": "Signale für Taskleisten-Apps anzeigen", "label_pt": "Mostrar notificações nos aplicativos da barra de tarefas", "label_it": "Mostra badge sulle app della barra delle applicazioni", "keywords": ["badges", "unread count"], "keywords_fr": ["badges", "nombre de non lus"]},
-        {"id": "personalization/taskbar#flashing", "label": "Show flashing on taskbar apps", "label_fr": "Afficher le clignotement sur les applications de la barre des tâches", "label_es": "Mostrar parpadeo en las aplicaciones de la barra de tareas", "label_de": "Blinken bei Taskleisten-Apps anzeigen", "label_pt": "Mostrar piscadas nos aplicativos da barra de tarefas", "label_it": "Mostra lampeggiamento sulle app della barra delle applicazioni", "keywords": ["flashing", "attention"], "keywords_fr": ["clignotement", "attention"]},
-        {"id": "personalization/taskbar#all-displays", "label": "Show my taskbar on all displays", "label_fr": "Afficher ma barre des tâches sur tous les écrans", "label_es": "Mostrar mi barra de tareas en todas las pantallas", "label_de": "Taskleiste auf allen Bildschirmen anzeigen", "label_pt": "Mostrar minha barra de tarefas em todas as telas", "label_it": "Mostra la barra delle applicazioni su tutti gli schermi", "keywords": ["second monitor taskbar", "multiple displays"], "keywords_fr": ["barre des tâches sur le deuxième écran", "plusieurs écrans"]},
-        {"id": "personalization/taskbar#multi-display-apps", "label": "When using multiple displays, show my taskbar apps on", "label_fr": "Lors de l'utilisation de plusieurs écrans, afficher mes applications de barre des tâches sur", "label_es": "Al usar varias pantallas, mostrar las aplicaciones de la barra de tareas en", "label_de": "Bei Verwendung mehrerer Bildschirme Taskleisten-Apps anzeigen auf", "label_pt": "Ao usar várias telas, mostrar os aplicativos da barra de tarefas em", "label_it": "Con più schermi, mostra le app della barra delle applicazioni su", "keywords": ["taskbar buttons on other screen", "main taskbar"], "keywords_fr": ["boutons sur l'autre écran", "barre des tâches principale"]},
-        {"id": "personalization/taskbar#show-desktop-corner", "label": "Select the far corner of the taskbar to show the desktop", "label_fr": "Sélectionner le coin le plus éloigné de la barre des tâches pour afficher le bureau", "label_es": "Seleccionar la esquina más alejada de la barra de tareas para mostrar el escritorio", "label_de": "Äußerste Ecke der Taskleiste auswählen, um den Desktop anzuzeigen", "label_pt": "Selecionar o canto mais distante da barra de tarefas para mostrar a área de trabalho", "label_it": "Seleziona l'angolo più lontano della barra delle applicazioni per mostrare il desktop", "keywords": ["show desktop", "peek", "corner"], "keywords_fr": ["afficher le bureau", "coin"]},
-        {"id": "personalization/taskbar#combine", "label": "Combine taskbar buttons and hide labels", "label_fr": "Combiner les boutons de la barre des tâches et masquer les étiquettes", "label_es": "Combinar botones de la barra de tareas y ocultar etiquetas", "label_de": "Taskleistenschaltflächen gruppieren und Bezeichnungen ausblenden", "label_pt": "Combinar botões da barra de tarefas e ocultar rótulos", "label_it": "Combina i pulsanti della barra delle applicazioni e nascondi le etichette", "keywords": ["labels", "ungroup", "never combine", "group windows"], "keywords_fr": ["étiquettes", "dissocier", "ne jamais combiner", "regrouper les fenêtres"]},
-        {"id": "personalization/taskbar#small-buttons", "label": "Show smaller taskbar buttons", "label_fr": "Afficher des boutons de barre des tâches plus petits", "label_es": "Mostrar botones más pequeños en la barra de tareas", "label_de": "Kleinere Taskleistenschaltflächen anzeigen", "label_pt": "Mostrar botões menores na barra de tarefas", "label_it": "Mostra pulsanti più piccoli sulla barra delle applicazioni", "keywords": ["small icons", "compact taskbar", "smaller buttons"], "keywords_fr": ["petites icônes", "barre des tâches compacte", "boutons plus petits"]},
-        {"id": "personalization/taskbar#recent-searches", "label": "Show recent searches when I open search", "label_fr": "Afficher les recherches récentes à l'ouverture de la recherche", "label_es": "Mostrar las búsquedas recientes al abrir la búsqueda", "label_de": "Beim Öffnen der Suche die letzten Suchvorgänge anzeigen", "label_pt": "Mostrar as pesquisas recentes ao abrir a pesquisa", "label_it": "Mostra le ricerche recenti quando apro la ricerca", "keywords": ["search history", "recent searches"], "keywords_fr": ["historique de recherche", "recherches récentes"]}
+        {
+            "id": "personalization/taskbar#taskbar-items",
+            "label": "Taskbar items",
+            "label_fr": "Éléments de la barre des tâches",
+            "label_es": "Elementos de la barra de tareas",
+            "label_de": "Taskleistenelemente",
+            "label_pt": "Itens da barra de tarefas",
+            "label_it": "Elementi della barra delle applicazioni",
+            "label_uk": "Елементи панелі завдань",
+            "keywords": [
+                "taskbar buttons",
+                "show or hide buttons"
+            ],
+            "keywords_fr": [
+                "boutons de la barre des tâches",
+                "afficher ou masquer des boutons"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#search",
+            "label": "Search on the taskbar",
+            "label_fr": "Recherche dans la barre des tâches",
+            "label_es": "Búsqueda en la barra de tareas",
+            "label_de": "Suche in der Taskleiste",
+            "label_pt": "Pesquisa na barra de tarefas",
+            "label_it": "Ricerca sulla barra delle applicazioni",
+            "label_uk": "Пошук на панелі завдань",
+            "keywords": [
+                "search icon",
+                "search box",
+                "hide search"
+            ],
+            "keywords_fr": [
+                "icône de recherche",
+                "zone de recherche",
+                "masquer la recherche"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#task-view",
+            "label": "Task view",
+            "label_fr": "Affichage des tâches",
+            "label_es": "Vista de tareas",
+            "label_de": "Aktive Anwendungen",
+            "label_pt": "Visão de Tarefas",
+            "label_it": "Visualizzazione attività",
+            "label_uk": "Подання завдань",
+            "keywords": [
+                "task view button",
+                "overview",
+                "open windows"
+            ],
+            "keywords_fr": [
+                "bouton affichage des tâches",
+                "vue d'ensemble",
+                "fenêtres ouvertes"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#system-tray-icons",
+            "label": "System tray icons",
+            "label_fr": "Icônes de la zone de notification",
+            "label_es": "Iconos de la bandeja del sistema",
+            "label_de": "Symbole im Infobereich",
+            "label_pt": "Ícones da bandeja do sistema",
+            "label_it": "Icone dell'area di notifica",
+            "label_uk": "Значки області сповіщень",
+            "keywords": [
+                "tray",
+                "notification area",
+                "network icon",
+                "volume icon",
+                "battery icon"
+            ],
+            "keywords_fr": [
+                "zone de notification",
+                "icône réseau",
+                "icône du volume",
+                "icône de la batterie"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#other-tray-icons",
+            "label": "Other system tray icons",
+            "label_fr": "Autres icônes de la zone de notification",
+            "label_es": "Otros iconos de la bandeja del sistema",
+            "label_de": "Weitere Symbole im Infobereich",
+            "label_pt": "Outros ícones da bandeja do sistema",
+            "label_it": "Altre icone dell'area di notifica",
+            "label_uk": "Інші значки області сповіщень",
+            "keywords": [
+                "hidden icons",
+                "overflow",
+                "app icons in tray"
+            ],
+            "keywords_fr": [
+                "icônes cachées",
+                "menu des icônes cachées",
+                "icônes d'applications"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#taskbar-behaviors",
+            "label": "Taskbar behaviors",
+            "label_fr": "Comportements de la barre des tâches",
+            "label_es": "Comportamientos de la barra de tareas",
+            "label_de": "Taskleistenverhalten",
+            "label_pt": "Comportamentos da barra de tarefas",
+            "label_it": "Comportamenti della barra delle applicazioni",
+            "label_uk": "Поведінка панелі завдань",
+            "keywords": [
+                "taskbar behavior",
+                "taskbar options"
+            ],
+            "keywords_fr": [
+                "comportement de la barre des tâches",
+                "options de la barre des tâches"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#taskbar-alignment",
+            "label": "Taskbar alignment",
+            "label_fr": "Alignement de la barre des tâches",
+            "label_es": "Alineación de la barra de tareas",
+            "label_de": "Taskleistenausrichtung",
+            "label_pt": "Alinhamento da barra de tarefas",
+            "label_it": "Allineamento della barra delle applicazioni",
+            "label_uk": "Вирівнювання панелі завдань",
+            "keywords": [
+                "center",
+                "centre",
+                "left",
+                "start button on the left",
+                "windows 10 style"
+            ],
+            "keywords_fr": [
+                "centre",
+                "gauche",
+                "bouton démarrer à gauche",
+                "style windows 10"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#taskbar-position",
+            "label": "Taskbar location on screen",
+            "label_fr": "Emplacement de la barre des tâches à l'écran",
+            "label_es": "Ubicación de la barra de tareas en la pantalla",
+            "label_de": "Position der Taskleiste auf dem Bildschirm",
+            "label_pt": "Local da barra de tarefas na tela",
+            "label_it": "Posizione della barra delle applicazioni sullo schermo",
+            "label_uk": "Розташування панелі завдань на екрані",
+            "keywords": [
+                "taskbar position",
+                "taskbar on top",
+                "taskbar on the left",
+                "taskbar on the right",
+                "vertical taskbar",
+                "move taskbar"
+            ],
+            "keywords_fr": [
+                "position de la barre des tâches",
+                "barre des tâches en haut",
+                "barre des tâches à gauche",
+                "barre des tâches à droite",
+                "barre des tâches verticale",
+                "déplacer la barre des tâches"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#icon-size",
+            "label": "Taskbar icon size",
+            "label_fr": "Taille des icônes de la barre des tâches",
+            "label_es": "Tamaño de los iconos de la barra de tareas",
+            "label_de": "Größe der Taskleistensymbole",
+            "label_pt": "Tamanho dos ícones da barra de tarefas",
+            "label_it": "Dimensione delle icone della barra delle applicazioni",
+            "label_uk": "Розмір значків панелі завдань",
+            "keywords": [
+                "icon size",
+                "bigger icons",
+                "smaller icons"
+            ],
+            "keywords_fr": [
+                "taille des icônes",
+                "icônes plus grandes",
+                "icônes plus petites"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#bar-height",
+            "label": "Taskbar height",
+            "label_fr": "Hauteur de la barre des tâches",
+            "label_es": "Altura de la barra de tareas",
+            "label_de": "Höhe der Taskleiste",
+            "label_pt": "Altura da barra de tarefas",
+            "label_it": "Altezza della barra delle applicazioni",
+            "label_uk": "Висота панелі завдань",
+            "keywords": [
+                "taskbar size",
+                "taller taskbar",
+                "thinner taskbar"
+            ],
+            "keywords_fr": [
+                "taille de la barre des tâches",
+                "barre plus haute",
+                "barre plus fine"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#auto-hide",
+            "label": "Automatically hide the taskbar",
+            "label_fr": "Masquer automatiquement la barre des tâches",
+            "label_es": "Ocultar automáticamente la barra de tareas",
+            "label_de": "Taskleiste automatisch ausblenden",
+            "label_pt": "Ocultar automaticamente a barra de tarefas",
+            "label_it": "Nascondi automaticamente la barra delle applicazioni",
+            "label_uk": "Автоматично приховувати панель завдань",
+            "keywords": [
+                "auto hide",
+                "hide taskbar"
+            ],
+            "keywords_fr": [
+                "masquage automatique",
+                "masquer la barre des tâches"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#badges",
+            "label": "Show badges on taskbar apps",
+            "label_fr": "Afficher les badges sur les applications de la barre des tâches",
+            "label_es": "Mostrar distintivos en las aplicaciones de la barra de tareas",
+            "label_de": "Signale für Taskleisten-Apps anzeigen",
+            "label_pt": "Mostrar notificações nos aplicativos da barra de tarefas",
+            "label_it": "Mostra badge sulle app della barra delle applicazioni",
+            "label_uk": "Показувати індикатори на програмах панелі завдань",
+            "keywords": [
+                "badges",
+                "unread count"
+            ],
+            "keywords_fr": [
+                "badges",
+                "nombre de non lus"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#flashing",
+            "label": "Show flashing on taskbar apps",
+            "label_fr": "Afficher le clignotement sur les applications de la barre des tâches",
+            "label_es": "Mostrar parpadeo en las aplicaciones de la barra de tareas",
+            "label_de": "Blinken bei Taskleisten-Apps anzeigen",
+            "label_pt": "Mostrar piscadas nos aplicativos da barra de tarefas",
+            "label_it": "Mostra lampeggiamento sulle app della barra delle applicazioni",
+            "label_uk": "Показувати блимання кнопок програм на панелі завдань",
+            "keywords": [
+                "flashing",
+                "attention"
+            ],
+            "keywords_fr": [
+                "clignotement",
+                "attention"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#all-displays",
+            "label": "Show my taskbar on all displays",
+            "label_fr": "Afficher ma barre des tâches sur tous les écrans",
+            "label_es": "Mostrar mi barra de tareas en todas las pantallas",
+            "label_de": "Taskleiste auf allen Bildschirmen anzeigen",
+            "label_pt": "Mostrar minha barra de tarefas em todas as telas",
+            "label_it": "Mostra la barra delle applicazioni su tutti gli schermi",
+            "label_uk": "Показувати панель завдань на всіх дисплеях",
+            "keywords": [
+                "second monitor taskbar",
+                "multiple displays"
+            ],
+            "keywords_fr": [
+                "barre des tâches sur le deuxième écran",
+                "plusieurs écrans"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#multi-display-apps",
+            "label": "When using multiple displays, show my taskbar apps on",
+            "label_fr": "Lors de l'utilisation de plusieurs écrans, afficher mes applications de barre des tâches sur",
+            "label_es": "Al usar varias pantallas, mostrar las aplicaciones de la barra de tareas en",
+            "label_de": "Bei Verwendung mehrerer Bildschirme Taskleisten-Apps anzeigen auf",
+            "label_pt": "Ao usar várias telas, mostrar os aplicativos da barra de tarefas em",
+            "label_it": "Con più schermi, mostra le app della barra delle applicazioni su",
+            "label_uk": "Якщо використовується кілька дисплеїв, показувати програми панелі завдань на",
+            "keywords": [
+                "taskbar buttons on other screen",
+                "main taskbar"
+            ],
+            "keywords_fr": [
+                "boutons sur l'autre écran",
+                "barre des tâches principale"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#show-desktop-corner",
+            "label": "Select the far corner of the taskbar to show the desktop",
+            "label_fr": "Sélectionner le coin le plus éloigné de la barre des tâches pour afficher le bureau",
+            "label_es": "Seleccionar la esquina más alejada de la barra de tareas para mostrar el escritorio",
+            "label_de": "Äußerste Ecke der Taskleiste auswählen, um den Desktop anzuzeigen",
+            "label_pt": "Selecionar o canto mais distante da barra de tarefas para mostrar a área de trabalho",
+            "label_it": "Seleziona l'angolo più lontano della barra delle applicazioni per mostrare il desktop",
+            "label_uk": "Натиснути крайній кут панелі завдань, щоб показати робочий стіл",
+            "keywords": [
+                "show desktop",
+                "peek",
+                "corner"
+            ],
+            "keywords_fr": [
+                "afficher le bureau",
+                "coin"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#combine",
+            "label": "Combine taskbar buttons and hide labels",
+            "label_fr": "Combiner les boutons de la barre des tâches et masquer les étiquettes",
+            "label_es": "Combinar botones de la barra de tareas y ocultar etiquetas",
+            "label_de": "Taskleistenschaltflächen gruppieren und Bezeichnungen ausblenden",
+            "label_pt": "Combinar botões da barra de tarefas e ocultar rótulos",
+            "label_it": "Combina i pulsanti della barra delle applicazioni e nascondi le etichette",
+            "label_uk": "Групувати кнопки панелі завдань і приховувати підписи",
+            "keywords": [
+                "labels",
+                "ungroup",
+                "never combine",
+                "group windows"
+            ],
+            "keywords_fr": [
+                "étiquettes",
+                "dissocier",
+                "ne jamais combiner",
+                "regrouper les fenêtres"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#small-buttons",
+            "label": "Show smaller taskbar buttons",
+            "label_fr": "Afficher des boutons de barre des tâches plus petits",
+            "label_es": "Mostrar botones más pequeños en la barra de tareas",
+            "label_de": "Kleinere Taskleistenschaltflächen anzeigen",
+            "label_pt": "Mostrar botões menores na barra de tarefas",
+            "label_it": "Mostra pulsanti più piccoli sulla barra delle applicazioni",
+            "label_uk": "Показувати менші кнопки на панелі завдань",
+            "keywords": [
+                "small icons",
+                "compact taskbar",
+                "smaller buttons"
+            ],
+            "keywords_fr": [
+                "petites icônes",
+                "barre des tâches compacte",
+                "boutons plus petits"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#recent-searches",
+            "label": "Show recent searches when I open search",
+            "label_fr": "Afficher les recherches récentes à l'ouverture de la recherche",
+            "label_es": "Mostrar las búsquedas recientes al abrir la búsqueda",
+            "label_de": "Beim Öffnen der Suche die letzten Suchvorgänge anzeigen",
+            "label_pt": "Mostrar as pesquisas recentes ao abrir a pesquisa",
+            "label_it": "Mostra le ricerche recenti quando apro la ricerca",
+            "label_uk": "Показувати останні пошукові запити під час відкриття пошуку",
+            "keywords": [
+                "search history",
+                "recent searches"
+            ],
+            "keywords_fr": [
+                "historique de recherche",
+                "recherches récentes"
+            ]
+        }
     ]
 }

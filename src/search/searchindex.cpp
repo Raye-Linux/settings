@@ -32,7 +32,7 @@ constexpr int Fr = 1;
 const QStringList &localLanguages()
 {
     static const QStringList codes = {QStringLiteral("fr"), QStringLiteral("es"), QStringLiteral("de"),
-                                      QStringLiteral("pt"), QStringLiteral("it")};
+                                      QStringLiteral("pt"), QStringLiteral("it"), QStringLiteral("uk")};
     return codes;
 }
 
@@ -51,6 +51,7 @@ QString homeLabel(const QString &code)
     if (code == QLatin1String("de")) return QStringLiteral("Startseite");
     if (code == QLatin1String("pt")) return QStringLiteral("Início");
     if (code == QLatin1String("it")) return QStringLiteral("Home");
+    if (code == QLatin1String("uk")) return QStringLiteral("Головна");
     return QStringLiteral("Home");
 }
 
@@ -61,6 +62,7 @@ QString homeKeyword(const QString &code)
     if (code == QLatin1String("de")) return QStringLiteral("Startseite");
     if (code == QLatin1String("pt")) return QStringLiteral("página inicial");
     if (code == QLatin1String("it")) return QStringLiteral("pagina iniziale");
+    if (code == QLatin1String("uk")) return QStringLiteral("початкова сторінка");
     return QStringLiteral("start page");
 }
 

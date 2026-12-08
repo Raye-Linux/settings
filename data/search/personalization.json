@@ -1,46 +1,853 @@
 {
     "version": 1,
     "entries": [
-        {"id": "personalization/desktop#hyprland", "label": "Use Hyprland", "label_fr": "Utiliser Hyprland", "label_es": "Usar Hyprland", "label_de": "Hyprland verwenden", "label_pt": "Usar o Hyprland", "label_it": "Usa Hyprland", "keywords": ["install hyprland", "hyprland session", "tiling desktop"], "keywords_fr": ["installer hyprland", "session hyprland", "bureau en mosaïque"]},
-        {"id": "personalization/desktop#plasma", "label": "Use KDE Plasma", "label_fr": "Utiliser KDE Plasma", "label_es": "Usar KDE Plasma", "label_de": "KDE Plasma verwenden", "label_pt": "Usar o KDE Plasma", "label_it": "Usa KDE Plasma", "keywords": ["back to kde", "back to plasma", "raye desktop", "plasma session"], "keywords_fr": ["revenir à kde", "revenir à plasma", "bureau raye", "session plasma"]},
-        {"id": "personalization/desktop#dankmaterialshell", "label": "Use DankMaterialShell on Hyprland", "label_fr": "Utiliser DankMaterialShell sur Hyprland", "label_es": "Usar DankMaterialShell en Hyprland", "label_de": "DankMaterialShell unter Hyprland verwenden", "label_pt": "Usar o DankMaterialShell no Hyprland", "label_it": "Usa DankMaterialShell su Hyprland", "keywords": ["dms", "dank material shell", "dux modular shell", "quickshell", "hyprland bar", "hyprland shell"], "keywords_fr": ["dms", "barre hyprland", "shell hyprland"]},
-        {"id": "personalization/desktop#remove-hyprland", "label": "Remove Hyprland", "label_fr": "Supprimer Hyprland", "label_es": "Quitar Hyprland", "label_de": "Hyprland entfernen", "label_pt": "Remover o Hyprland", "label_it": "Rimuovi Hyprland", "keywords": ["uninstall hyprland", "delete hyprland"], "keywords_fr": ["désinstaller hyprland", "enlever hyprland"]},
-        {"id": "personalization#desktop-style", "label": "Desktop style", "label_fr": "Style du bureau", "label_es": "Estilo del escritorio", "label_de": "Desktopstil", "label_pt": "Estilo da área de trabalho", "label_it": "Stile del desktop", "keywords": ["windows 10 style", "windows 11 style", "windows 10 look", "classic start menu", "start menu with tiles", "live tiles", "square corners", "taskbar on the left"], "keywords_fr": ["style windows 10", "style windows 11", "apparence windows 10", "menu démarrer classique", "menu démarrer avec vignettes", "vignettes dynamiques", "coins carrés", "barre des tâches à gauche"]},
-        {"id": "personalization/background#background-type", "label": "Personalize your background", "label_fr": "Personnaliser votre arrière-plan", "label_es": "Personalizar el fondo", "label_de": "Hintergrund anpassen", "label_pt": "Personalizar sua tela de fundo", "label_it": "Personalizza lo sfondo", "keywords": ["wallpaper", "desktop background", "desktop picture", "change background"], "keywords_fr": ["fond d'écran", "arrière-plan du bureau", "image du bureau", "changer l'arrière-plan"]},
-        {"id": "personalization/background#recent-images", "label": "Recent images", "label_fr": "Images récentes", "label_es": "Imágenes recientes", "label_de": "Zuletzt verwendete Bilder", "label_pt": "Imagens recentes", "label_it": "Immagini recenti", "keywords": ["recent wallpapers", "raye wallpaper"], "keywords_fr": ["fonds d'écran récents", "fond d'écran raye"]},
-        {"id": "personalization/background#browse-photos", "label": "Browse photos", "label_fr": "Parcourir les photos", "label_es": "Examinar fotos", "label_de": "Fotos durchsuchen", "label_pt": "Procurar fotos", "label_it": "Sfoglia foto", "keywords": ["choose a photo", "my picture as background", "set as background"], "keywords_fr": ["choisir une photo", "ma photo en arrière-plan", "définir comme arrière-plan"]},
-        {"id": "personalization/background#fit", "label": "Choose a fit for your desktop image", "label_fr": "Choisir un ajustement pour l'image du bureau", "label_es": "Elige un ajuste para la imagen del escritorio", "label_de": "Anpassung für das Desktopbild auswählen", "label_pt": "Escolha um ajuste para a imagem da área de trabalho", "label_it": "Scegli l'adattamento dell'immagine del desktop", "keywords": ["fill", "fit", "stretch", "tile", "centre", "center", "wallpaper size"], "keywords_fr": ["remplir", "ajuster", "étirer", "mosaïque", "centrer", "taille du fond d'écran"]},
-        {"id": "personalization/background#background-colour", "label": "Solid color background", "label_fr": "Arrière-plan de couleur unie", "label_es": "Fondo de color sólido", "label_de": "Hintergrund in Volltonfarbe", "label_pt": "Tela de fundo de cor sólida", "label_it": "Sfondo a tinta unita", "keywords": ["plain background", "background color", "solid color", "black background"], "keywords_fr": ["fond uni", "couleur d'arrière-plan", "couleur unie", "fond noir"]},
-        {"id": "personalization/background#slideshow-folder", "label": "Slideshow", "label_fr": "Diaporama", "label_es": "Presentación", "label_de": "Diashow", "label_pt": "Apresentação de slides", "label_it": "Presentazione", "keywords": ["picture album", "changing wallpaper", "rotate wallpapers"], "keywords_fr": ["album photo", "fond d'écran changeant", "alterner les fonds d'écran"]},
-        {"id": "personalization/background#slideshow-interval", "label": "Change picture every", "label_fr": "Changer d'image toutes les", "label_es": "Cambiar imagen cada", "label_de": "Bild wechseln alle", "label_pt": "Alterar imagem a cada", "label_it": "Cambia immagine ogni", "keywords": ["slideshow interval", "how often"], "keywords_fr": ["intervalle du diaporama", "fréquence"]},
-        {"id": "personalization/background#shuffle", "label": "Shuffle the picture order", "label_fr": "Lire les images dans un ordre aléatoire", "label_es": "Orden aleatorio de las imágenes", "label_de": "Bildreihenfolge zufällig wiedergeben", "label_pt": "Ordem aleatória das imagens", "label_it": "Riproduzione casuale delle immagini", "keywords": ["random", "shuffle"], "keywords_fr": ["aléatoire", "mélanger"]},
-        {"id": "personalization/background#animated-backgrounds", "label": "Animated backgrounds", "label_fr": "Arrière-plans animés", "label_es": "Fondos animados", "label_de": "Animierte Hintergründe", "label_pt": "Telas de fundo animadas", "label_it": "Sfondi animati", "keywords": ["animated wallpaper", "live wallpaper", "moving background", "video wallpaper"], "keywords_fr": ["fond d'écran animé", "fond d'écran vidéo", "arrière-plan qui bouge"]},
-        {"id": "personalization/background#browse-animation", "label": "Choose a video or a GIF", "label_fr": "Choisir une vidéo ou un GIF", "label_es": "Elegir un vídeo o un GIF", "label_de": "Video oder GIF auswählen", "label_pt": "Escolher um vídeo ou um GIF", "label_it": "Scegli un video o una GIF", "keywords": ["gif wallpaper", "mp4", "webm", "video as background"], "keywords_fr": ["gif en fond d'écran", "mp4", "webm", "vidéo en arrière-plan"]},
-        {"id": "personalization/background#animated-pause-covered", "label": "Pause when a window fills the screen", "label_fr": "Mettre en pause quand une fenêtre remplit l'écran", "label_es": "Pausar cuando una ventana ocupa toda la pantalla", "label_de": "Anhalten, wenn ein Fenster den Bildschirm ausfüllt", "label_pt": "Pausar quando uma janela ocupar a tela inteira", "label_it": "Metti in pausa quando una finestra riempie lo schermo", "keywords": ["save power", "animated wallpaper pause"], "keywords_fr": ["économiser l'énergie", "pause du fond animé"]},
-        {"id": "personalization/background#animated-pause-battery", "label": "Pause on battery", "label_fr": "Mettre en pause sur batterie", "label_es": "Pausar con batería", "label_de": "Im Akkubetrieb anhalten", "label_pt": "Pausar na bateria", "label_it": "Metti in pausa con la batteria", "keywords": ["battery saver", "animated wallpaper battery"], "keywords_fr": ["économie de batterie", "fond animé sur batterie"]},
-        {"id": "personalization/colors#mode", "label": "Choose your mode", "label_fr": "Choisir votre mode", "label_es": "Elige el modo", "label_de": "Modus auswählen", "label_pt": "Escolha seu modo", "label_it": "Scegli la modalità", "keywords": ["dark mode", "light mode", "dark theme", "light theme", "night", "day", "raye night", "raye day"], "keywords_fr": ["mode sombre", "mode clair", "thème sombre", "thème clair", "nuit", "jour", "raye nuit", "raye jour"]},
-        {"id": "personalization/colors#transparency", "label": "Transparency effects", "label_fr": "Effets de transparence", "label_es": "Efectos de transparencia", "label_de": "Transparenzeffekte", "label_pt": "Efeitos de transparência", "label_it": "Effetti di trasparenza", "keywords": ["transparent", "blur", "acrylic", "translucent", "opaque"], "keywords_fr": ["transparent", "flou", "acrylique", "translucide", "opaque"]},
-        {"id": "personalization/colors#accent", "label": "Accent color", "label_fr": "Couleur d'accentuation", "label_es": "Color de énfasis", "label_de": "Akzentfarbe", "label_pt": "Cor de ênfase", "label_it": "Colore principale", "keywords": ["highlight colour", "theme colour", "violet", "purple", "automatic colour from wallpaper", "custom colour"], "keywords_fr": ["couleur de surbrillance", "couleur du thème", "violet", "mauve", "couleur automatique", "couleur personnalisée"]},
-        {"id": "personalization/colors#accent-borders", "label": "Show accent color on title bars and window borders", "label_fr": "Afficher la couleur d'accentuation sur les barres de titre et les bordures des fenêtres", "label_es": "Mostrar el color de énfasis en las barras de título y los bordes de las ventanas", "label_de": "Akzentfarbe auf Titelleisten und Fensterrahmen anzeigen", "label_pt": "Mostrar a cor de ênfase nas barras de título e nas bordas das janelas", "label_it": "Mostra il colore principale sulle barre del titolo e sui bordi delle finestre", "keywords": ["window border colour", "coloured title bars"], "keywords_fr": ["couleur des bordures", "barres de titre colorées"]},
-        {"id": "personalization/themes#change-theme", "label": "Change theme", "label_fr": "Changer de thème", "label_es": "Cambiar tema", "label_de": "Design ändern", "label_pt": "Alterar tema", "label_it": "Cambia tema", "keywords": ["raye night", "raye day", "look and feel", "global theme", "desktop theme"], "keywords_fr": ["raye nuit", "raye jour", "apparence", "thème global", "thème du bureau"]},
-        {"id": "personalization/fonts#add-fonts", "label": "Install fonts", "label_fr": "Installer des polices", "label_es": "Instalar fuentes", "label_de": "Schriftarten installieren", "label_pt": "Instalar fontes", "label_it": "Installa tipi di carattere", "keywords": ["add font", "ttf", "otf", "drag and drop fonts", "new font"], "keywords_fr": ["ajouter une police", "ttf", "otf", "glisser-déposer des polices", "nouvelle police"]},
-        {"id": "personalization/fonts#search-fonts", "label": "Search fonts", "label_fr": "Rechercher des polices", "label_es": "Buscar fuentes", "label_de": "Schriftarten suchen", "label_pt": "Pesquisar fontes", "label_it": "Cerca caratteri", "keywords": ["font list", "typefaces", "uninstall font"], "keywords_fr": ["liste des polices", "caractères", "désinstaller une police"]},
-        {"id": "personalization/fonts#font-settings", "label": "More font settings", "label_fr": "Plus de paramètres de police", "label_es": "Más opciones de fuentes", "label_de": "Weitere Schriftarteinstellungen", "label_pt": "Mais configurações de fonte", "label_it": "Altre impostazioni dei caratteri", "keywords": ["system font", "font size", "anti-aliasing", "font smoothing", "cleartype"], "keywords_fr": ["police du système", "taille de police", "anticrénelage", "lissage des polices", "cleartype"]},
-        {"id": "personalization/start#start-layout", "label": "Start layout", "label_fr": "Disposition de Démarrer", "label_es": "Diseño de Inicio", "label_de": "Startlayout", "label_pt": "Layout do Iniciar", "label_it": "Layout di Start", "keywords": ["more pins", "more recommendations", "start menu layout"], "keywords_fr": ["plus d'épingles", "plus de recommandations", "disposition du menu démarrer"]},
-        {"id": "personalization/start#start-icon-size", "label": "Start icon size", "label_fr": "Taille des icônes de Démarrer", "label_es": "Tamaño de los iconos de Inicio", "label_de": "Symbolgröße im Startmenü", "label_pt": "Tamanho dos ícones no Iniciar", "label_it": "Dimensione delle icone di Start", "keywords": ["bigger icons", "large icons", "pinned app icons"], "keywords_fr": ["grandes icônes", "icônes épinglées"]},
-        {"id": "personalization/start#start-recommended", "label": "Show new apps and recent files in Start", "label_fr": "Afficher les nouvelles applications et les fichiers récents dans Démarrer", "label_es": "Mostrar aplicaciones nuevas y archivos recientes en Inicio", "label_de": "Neue Apps und zuletzt verwendete Dateien im Startmenü anzeigen", "label_pt": "Mostrar novos aplicativos e arquivos recentes no Iniciar", "label_it": "Mostra le nuove app e i file recenti in Start", "keywords": ["recommended", "recent files", "hide recommended"], "keywords_fr": ["recommandé", "fichiers récents", "masquer recommandé"]},
-        {"id": "personalization/start#start-folders", "label": "Folders on Start", "label_fr": "Dossiers dans Démarrer", "label_es": "Carpetas en Inicio", "label_de": "Ordner im Startmenü", "label_pt": "Pastas no Iniciar", "label_it": "Cartelle in Start", "keywords": ["folders next to the power button"], "keywords_fr": ["dossiers à côté du bouton d'alimentation"]},
-        {"id": "personalization/start-folders#folders", "label": "Folders next to the power button", "label_fr": "Dossiers à côté du bouton d'alimentation", "label_es": "Carpetas junto al botón de encendido", "label_de": "Ordner neben der Ein/Aus-Taste", "label_pt": "Pastas ao lado do botão de energia", "label_it": "Cartelle accanto al pulsante di alimentazione", "keywords": ["documents on start", "downloads on start", "personal folder on start"], "keywords_fr": ["documents dans démarrer", "téléchargements dans démarrer", "dossier personnel dans démarrer"]},
-        {"id": "personalization/lock-screen#lock-picture", "label": "Lock screen picture", "label_fr": "Image de l'écran de verrouillage", "label_es": "Imagen de la pantalla de bloqueo", "label_de": "Bild des Sperrbildschirms", "label_pt": "Imagem da tela de bloqueio", "label_it": "Immagine della schermata di blocco", "keywords": ["lock wallpaper", "lock background", "personalize lock screen"], "keywords_fr": ["fond de l'écran de verrouillage", "personnaliser l'écran de verrouillage"]},
-        {"id": "personalization/lock-screen#sign-in-picture", "label": "Show the lock screen picture on the sign-in screen", "label_fr": "Afficher l'image de verrouillage sur l'écran de connexion", "label_es": "Mostrar la imagen de la pantalla de bloqueo en la pantalla de inicio de sesión", "label_de": "Bild des Sperrbildschirms auf dem Anmeldebildschirm anzeigen", "label_pt": "Mostrar a imagem da tela de bloqueio na tela de entrada", "label_it": "Mostra l'immagine della schermata di blocco nella schermata di accesso", "keywords": ["login background", "sign-in wallpaper", "login screen picture"], "keywords_fr": ["fond de connexion", "image de l'écran de connexion"]},
-        {"id": "personalization/lock-screen#lock-clock", "label": "Show the clock", "label_fr": "Afficher l’horloge", "label_es": "Mostrar el reloj", "label_de": "Uhr anzeigen", "label_pt": "Mostrar o relógio", "label_it": "Mostra l’orologio", "keywords": ["time", "lock screen clock"], "keywords_fr": ["heure", "horloge de verrouillage"]},
-        {"id": "personalization/lock-screen#lock-date", "label": "Show the date", "label_fr": "Afficher la date", "label_es": "Mostrar la fecha", "label_de": "Datum anzeigen", "label_pt": "Mostrar a data", "label_it": "Mostra la data", "keywords": ["date", "lock screen date"], "keywords_fr": ["date", "date de verrouillage"]},
-        {"id": "personalization/lock-screen#lock-media", "label": "Show the media card", "label_fr": "Afficher la carte multimédia", "label_es": "Mostrar la tarjeta multimedia", "label_de": "Medienkarte anzeigen", "label_pt": "Mostrar o cartão de mídia", "label_it": "Mostra la scheda multimediale", "keywords": ["music", "lock screen media controls"], "keywords_fr": ["musique", "commandes multimédias"]},
-        {"id": "personalization/lock-screen#screen-timeout", "label": "Screen timeout", "label_fr": "Mise en veille de l'écran", "label_es": "Tiempo de espera de la pantalla", "label_de": "Bildschirmtimeout", "label_pt": "Tempo limite da tela", "label_it": "Timeout dello schermo", "keywords": ["lock after", "when the screen locks"], "keywords_fr": ["verrouiller après", "quand l'écran se verrouille"]},
-        {"id": "personalization/text-input#on-screen-keyboard", "label": "On-screen keyboard", "label_fr": "Clavier visuel", "label_es": "Teclado en pantalla", "label_de": "Bildschirmtastatur", "label_pt": "Teclado virtual", "label_it": "Tastiera su schermo", "keywords": ["touch keyboard", "virtual keyboard", "tablet keyboard"], "keywords_fr": ["clavier tactile", "clavier virtuel", "clavier de tablette"]},
-        {"id": "personalization/text-input#typing", "label": "Typing", "label_fr": "Saisie", "label_es": "Escritura", "label_de": "Eingabe", "label_pt": "Digitação", "label_it": "Digitazione", "keywords": ["keyboard layouts"], "keywords_fr": ["dispositions de clavier"]},
-        {"id": "personalization/sounds#event-sounds", "label": "Play sounds for events", "label_fr": "Jouer des sons pour les événements", "label_es": "Reproducir sonidos para eventos", "label_de": "Sounds für Ereignisse wiedergeben", "label_pt": "Tocar sons para eventos", "label_it": "Riproduci suoni per gli eventi", "keywords": ["system sounds", "notification sounds", "mute alerts", "turn off sounds"], "keywords_fr": ["sons système", "sons des notifications", "couper les alertes", "désactiver les sons"]},
-        {"id": "personalization/sounds#sound-scheme", "label": "Sound scheme", "label_fr": "Modèle de sons", "label_es": "Combinación de sonidos", "label_de": "Soundschema", "label_pt": "Esquema de som", "label_it": "Schema audio", "keywords": ["sound theme", "sounds", "alert sound"], "keywords_fr": ["thème de sons", "sons", "son d'alerte"]},
-        {"id": "personalization/sounds#test-sound", "label": "Hear the sound scheme", "label_fr": "Écouter le modèle de sons", "label_es": "Escuchar la combinación de sonidos", "label_de": "Soundschema anhören", "label_pt": "Ouvir o esquema de som", "label_it": "Ascolta lo schema audio", "keywords": ["test sound", "play sound"], "keywords_fr": ["tester le son", "jouer un son"]}
+        {
+            "id": "personalization/desktop#hyprland",
+            "label": "Use Hyprland",
+            "label_fr": "Utiliser Hyprland",
+            "label_es": "Usar Hyprland",
+            "label_de": "Hyprland verwenden",
+            "label_pt": "Usar o Hyprland",
+            "label_it": "Usa Hyprland",
+            "label_uk": "Використовувати Hyprland",
+            "keywords": [
+                "install hyprland",
+                "hyprland session",
+                "tiling desktop"
+            ],
+            "keywords_fr": [
+                "installer hyprland",
+                "session hyprland",
+                "bureau en mosaïque"
+            ]
+        },
+        {
+            "id": "personalization/desktop#plasma",
+            "label": "Use KDE Plasma",
+            "label_fr": "Utiliser KDE Plasma",
+            "label_es": "Usar KDE Plasma",
+            "label_de": "KDE Plasma verwenden",
+            "label_pt": "Usar o KDE Plasma",
+            "label_it": "Usa KDE Plasma",
+            "label_uk": "Використовувати KDE Plasma",
+            "keywords": [
+                "back to kde",
+                "back to plasma",
+                "raye desktop",
+                "plasma session"
+            ],
+            "keywords_fr": [
+                "revenir à kde",
+                "revenir à plasma",
+                "bureau raye",
+                "session plasma"
+            ]
+        },
+        {
+            "id": "personalization/desktop#dankmaterialshell",
+            "label": "Use DankMaterialShell on Hyprland",
+            "label_fr": "Utiliser DankMaterialShell sur Hyprland",
+            "label_es": "Usar DankMaterialShell en Hyprland",
+            "label_de": "DankMaterialShell unter Hyprland verwenden",
+            "label_pt": "Usar o DankMaterialShell no Hyprland",
+            "label_it": "Usa DankMaterialShell su Hyprland",
+            "label_uk": "Використовувати DankMaterialShell у Hyprland",
+            "keywords": [
+                "dms",
+                "dank material shell",
+                "dux modular shell",
+                "quickshell",
+                "hyprland bar",
+                "hyprland shell"
+            ],
+            "keywords_fr": [
+                "dms",
+                "barre hyprland",
+                "shell hyprland"
+            ]
+        },
+        {
+            "id": "personalization/desktop#remove-hyprland",
+            "label": "Remove Hyprland",
+            "label_fr": "Supprimer Hyprland",
+            "label_es": "Quitar Hyprland",
+            "label_de": "Hyprland entfernen",
+            "label_pt": "Remover o Hyprland",
+            "label_it": "Rimuovi Hyprland",
+            "label_uk": "Видалити Hyprland",
+            "keywords": [
+                "uninstall hyprland",
+                "delete hyprland"
+            ],
+            "keywords_fr": [
+                "désinstaller hyprland",
+                "enlever hyprland"
+            ]
+        },
+        {
+            "id": "personalization#desktop-style",
+            "label": "Desktop style",
+            "label_fr": "Style du bureau",
+            "label_es": "Estilo del escritorio",
+            "label_de": "Desktopstil",
+            "label_pt": "Estilo da área de trabalho",
+            "label_it": "Stile del desktop",
+            "label_uk": "Стиль робочого столу",
+            "keywords": [
+                "windows 10 style",
+                "windows 11 style",
+                "windows 10 look",
+                "classic start menu",
+                "start menu with tiles",
+                "live tiles",
+                "square corners",
+                "taskbar on the left"
+            ],
+            "keywords_fr": [
+                "style windows 10",
+                "style windows 11",
+                "apparence windows 10",
+                "menu démarrer classique",
+                "menu démarrer avec vignettes",
+                "vignettes dynamiques",
+                "coins carrés",
+                "barre des tâches à gauche"
+            ]
+        },
+        {
+            "id": "personalization/background#background-type",
+            "label": "Personalize your background",
+            "label_fr": "Personnaliser votre arrière-plan",
+            "label_es": "Personalizar el fondo",
+            "label_de": "Hintergrund anpassen",
+            "label_pt": "Personalizar sua tela de fundo",
+            "label_it": "Personalizza lo sfondo",
+            "label_uk": "Персоналізуйте фон",
+            "keywords": [
+                "wallpaper",
+                "desktop background",
+                "desktop picture",
+                "change background"
+            ],
+            "keywords_fr": [
+                "fond d'écran",
+                "arrière-plan du bureau",
+                "image du bureau",
+                "changer l'arrière-plan"
+            ]
+        },
+        {
+            "id": "personalization/background#recent-images",
+            "label": "Recent images",
+            "label_fr": "Images récentes",
+            "label_es": "Imágenes recientes",
+            "label_de": "Zuletzt verwendete Bilder",
+            "label_pt": "Imagens recentes",
+            "label_it": "Immagini recenti",
+            "label_uk": "Останні зображення",
+            "keywords": [
+                "recent wallpapers",
+                "raye wallpaper"
+            ],
+            "keywords_fr": [
+                "fonds d'écran récents",
+                "fond d'écran raye"
+            ]
+        },
+        {
+            "id": "personalization/background#browse-photos",
+            "label": "Browse photos",
+            "label_fr": "Parcourir les photos",
+            "label_es": "Examinar fotos",
+            "label_de": "Fotos durchsuchen",
+            "label_pt": "Procurar fotos",
+            "label_it": "Sfoglia foto",
+            "label_uk": "Огляд фото",
+            "keywords": [
+                "choose a photo",
+                "my picture as background",
+                "set as background"
+            ],
+            "keywords_fr": [
+                "choisir une photo",
+                "ma photo en arrière-plan",
+                "définir comme arrière-plan"
+            ]
+        },
+        {
+            "id": "personalization/background#fit",
+            "label": "Choose a fit for your desktop image",
+            "label_fr": "Choisir un ajustement pour l'image du bureau",
+            "label_es": "Elige un ajuste para la imagen del escritorio",
+            "label_de": "Anpassung für das Desktopbild auswählen",
+            "label_pt": "Escolha um ajuste para a imagem da área de trabalho",
+            "label_it": "Scegli l'adattamento dell'immagine del desktop",
+            "label_uk": "Виберіть розташування для зображення робочого столу",
+            "keywords": [
+                "fill",
+                "fit",
+                "stretch",
+                "tile",
+                "centre",
+                "center",
+                "wallpaper size"
+            ],
+            "keywords_fr": [
+                "remplir",
+                "ajuster",
+                "étirer",
+                "mosaïque",
+                "centrer",
+                "taille du fond d'écran"
+            ]
+        },
+        {
+            "id": "personalization/background#background-colour",
+            "label": "Solid color background",
+            "label_fr": "Arrière-plan de couleur unie",
+            "label_es": "Fondo de color sólido",
+            "label_de": "Hintergrund in Volltonfarbe",
+            "label_pt": "Tela de fundo de cor sólida",
+            "label_it": "Sfondo a tinta unita",
+            "label_uk": "Суцільний колір тла",
+            "keywords": [
+                "plain background",
+                "background color",
+                "solid color",
+                "black background"
+            ],
+            "keywords_fr": [
+                "fond uni",
+                "couleur d'arrière-plan",
+                "couleur unie",
+                "fond noir"
+            ]
+        },
+        {
+            "id": "personalization/background#slideshow-folder",
+            "label": "Slideshow",
+            "label_fr": "Diaporama",
+            "label_es": "Presentación",
+            "label_de": "Diashow",
+            "label_pt": "Apresentação de slides",
+            "label_it": "Presentazione",
+            "label_uk": "Слайд-шоу",
+            "keywords": [
+                "picture album",
+                "changing wallpaper",
+                "rotate wallpapers"
+            ],
+            "keywords_fr": [
+                "album photo",
+                "fond d'écran changeant",
+                "alterner les fonds d'écran"
+            ]
+        },
+        {
+            "id": "personalization/background#slideshow-interval",
+            "label": "Change picture every",
+            "label_fr": "Changer d'image toutes les",
+            "label_es": "Cambiar imagen cada",
+            "label_de": "Bild wechseln alle",
+            "label_pt": "Alterar imagem a cada",
+            "label_it": "Cambia immagine ogni",
+            "label_uk": "Змінювати зображення кожні",
+            "keywords": [
+                "slideshow interval",
+                "how often"
+            ],
+            "keywords_fr": [
+                "intervalle du diaporama",
+                "fréquence"
+            ]
+        },
+        {
+            "id": "personalization/background#shuffle",
+            "label": "Shuffle the picture order",
+            "label_fr": "Lire les images dans un ordre aléatoire",
+            "label_es": "Orden aleatorio de las imágenes",
+            "label_de": "Bildreihenfolge zufällig wiedergeben",
+            "label_pt": "Ordem aleatória das imagens",
+            "label_it": "Riproduzione casuale delle immagini",
+            "label_uk": "Перемішати порядок зображень",
+            "keywords": [
+                "random",
+                "shuffle"
+            ],
+            "keywords_fr": [
+                "aléatoire",
+                "mélanger"
+            ]
+        },
+        {
+            "id": "personalization/background#animated-backgrounds",
+            "label": "Animated backgrounds",
+            "label_fr": "Arrière-plans animés",
+            "label_es": "Fondos animados",
+            "label_de": "Animierte Hintergründe",
+            "label_pt": "Telas de fundo animadas",
+            "label_it": "Sfondi animati",
+            "label_uk": "Анімовані фони",
+            "keywords": [
+                "animated wallpaper",
+                "live wallpaper",
+                "moving background",
+                "video wallpaper"
+            ],
+            "keywords_fr": [
+                "fond d'écran animé",
+                "fond d'écran vidéo",
+                "arrière-plan qui bouge"
+            ]
+        },
+        {
+            "id": "personalization/background#browse-animation",
+            "label": "Choose a video or a GIF",
+            "label_fr": "Choisir une vidéo ou un GIF",
+            "label_es": "Elegir un vídeo o un GIF",
+            "label_de": "Video oder GIF auswählen",
+            "label_pt": "Escolher um vídeo ou um GIF",
+            "label_it": "Scegli un video o una GIF",
+            "label_uk": "Вибрати відео або GIF",
+            "keywords": [
+                "gif wallpaper",
+                "mp4",
+                "webm",
+                "video as background"
+            ],
+            "keywords_fr": [
+                "gif en fond d'écran",
+                "mp4",
+                "webm",
+                "vidéo en arrière-plan"
+            ]
+        },
+        {
+            "id": "personalization/background#animated-pause-covered",
+            "label": "Pause when a window fills the screen",
+            "label_fr": "Mettre en pause quand une fenêtre remplit l'écran",
+            "label_es": "Pausar cuando una ventana ocupa toda la pantalla",
+            "label_de": "Anhalten, wenn ein Fenster den Bildschirm ausfüllt",
+            "label_pt": "Pausar quando uma janela ocupar a tela inteira",
+            "label_it": "Metti in pausa quando una finestra riempie lo schermo",
+            "label_uk": "Призупиняти, коли вікно заповнює екран",
+            "keywords": [
+                "save power",
+                "animated wallpaper pause"
+            ],
+            "keywords_fr": [
+                "économiser l'énergie",
+                "pause du fond animé"
+            ]
+        },
+        {
+            "id": "personalization/background#animated-pause-battery",
+            "label": "Pause on battery",
+            "label_fr": "Mettre en pause sur batterie",
+            "label_es": "Pausar con batería",
+            "label_de": "Im Akkubetrieb anhalten",
+            "label_pt": "Pausar na bateria",
+            "label_it": "Metti in pausa con la batteria",
+            "label_uk": "Призупиняти при роботі від батареї",
+            "keywords": [
+                "battery saver",
+                "animated wallpaper battery"
+            ],
+            "keywords_fr": [
+                "économie de batterie",
+                "fond animé sur batterie"
+            ]
+        },
+        {
+            "id": "personalization/colors#mode",
+            "label": "Choose your mode",
+            "label_fr": "Choisir votre mode",
+            "label_es": "Elige el modo",
+            "label_de": "Modus auswählen",
+            "label_pt": "Escolha seu modo",
+            "label_it": "Scegli la modalità",
+            "label_uk": "Виберіть режим",
+            "keywords": [
+                "dark mode",
+                "light mode",
+                "dark theme",
+                "light theme",
+                "night",
+                "day",
+                "raye night",
+                "raye day"
+            ],
+            "keywords_fr": [
+                "mode sombre",
+                "mode clair",
+                "thème sombre",
+                "thème clair",
+                "nuit",
+                "jour",
+                "raye nuit",
+                "raye jour"
+            ]
+        },
+        {
+            "id": "personalization/colors#transparency",
+            "label": "Transparency effects",
+            "label_fr": "Effets de transparence",
+            "label_es": "Efectos de transparencia",
+            "label_de": "Transparenzeffekte",
+            "label_pt": "Efeitos de transparência",
+            "label_it": "Effetti di trasparenza",
+            "label_uk": "Ефекти прозорості",
+            "keywords": [
+                "transparent",
+                "blur",
+                "acrylic",
+                "translucent",
+                "opaque"
+            ],
+            "keywords_fr": [
+                "transparent",
+                "flou",
+                "acrylique",
+                "translucide",
+                "opaque"
+            ]
+        },
+        {
+            "id": "personalization/colors#accent",
+            "label": "Accent color",
+            "label_fr": "Couleur d'accentuation",
+            "label_es": "Color de énfasis",
+            "label_de": "Akzentfarbe",
+            "label_pt": "Cor de ênfase",
+            "label_it": "Colore principale",
+            "label_uk": "Акцентний колір",
+            "keywords": [
+                "highlight colour",
+                "theme colour",
+                "violet",
+                "purple",
+                "automatic colour from wallpaper",
+                "custom colour"
+            ],
+            "keywords_fr": [
+                "couleur de surbrillance",
+                "couleur du thème",
+                "violet",
+                "mauve",
+                "couleur automatique",
+                "couleur personnalisée"
+            ]
+        },
+        {
+            "id": "personalization/colors#accent-borders",
+            "label": "Show accent color on title bars and window borders",
+            "label_fr": "Afficher la couleur d'accentuation sur les barres de titre et les bordures des fenêtres",
+            "label_es": "Mostrar el color de énfasis en las barras de título y los bordes de las ventanas",
+            "label_de": "Akzentfarbe auf Titelleisten und Fensterrahmen anzeigen",
+            "label_pt": "Mostrar a cor de ênfase nas barras de título e nas bordas das janelas",
+            "label_it": "Mostra il colore principale sulle barre del titolo e sui bordi delle finestre",
+            "label_uk": "Показувати акцентний колір на рядках заголовка та межах вікон",
+            "keywords": [
+                "window border colour",
+                "coloured title bars"
+            ],
+            "keywords_fr": [
+                "couleur des bordures",
+                "barres de titre colorées"
+            ]
+        },
+        {
+            "id": "personalization/themes#change-theme",
+            "label": "Change theme",
+            "label_fr": "Changer de thème",
+            "label_es": "Cambiar tema",
+            "label_de": "Design ändern",
+            "label_pt": "Alterar tema",
+            "label_it": "Cambia tema",
+            "label_uk": "Змінити тему",
+            "keywords": [
+                "raye night",
+                "raye day",
+                "look and feel",
+                "global theme",
+                "desktop theme"
+            ],
+            "keywords_fr": [
+                "raye nuit",
+                "raye jour",
+                "apparence",
+                "thème global",
+                "thème du bureau"
+            ]
+        },
+        {
+            "id": "personalization/fonts#add-fonts",
+            "label": "Install fonts",
+            "label_fr": "Installer des polices",
+            "label_es": "Instalar fuentes",
+            "label_de": "Schriftarten installieren",
+            "label_pt": "Instalar fontes",
+            "label_it": "Installa tipi di carattere",
+            "label_uk": "Інсталяція шрифтів",
+            "keywords": [
+                "add font",
+                "ttf",
+                "otf",
+                "drag and drop fonts",
+                "new font"
+            ],
+            "keywords_fr": [
+                "ajouter une police",
+                "ttf",
+                "otf",
+                "glisser-déposer des polices",
+                "nouvelle police"
+            ]
+        },
+        {
+            "id": "personalization/fonts#search-fonts",
+            "label": "Search fonts",
+            "label_fr": "Rechercher des polices",
+            "label_es": "Buscar fuentes",
+            "label_de": "Schriftarten suchen",
+            "label_pt": "Pesquisar fontes",
+            "label_it": "Cerca caratteri",
+            "label_uk": "Пошук шрифтів",
+            "keywords": [
+                "font list",
+                "typefaces",
+                "uninstall font"
+            ],
+            "keywords_fr": [
+                "liste des polices",
+                "caractères",
+                "désinstaller une police"
+            ]
+        },
+        {
+            "id": "personalization/fonts#font-settings",
+            "label": "More font settings",
+            "label_fr": "Plus de paramètres de police",
+            "label_es": "Más opciones de fuentes",
+            "label_de": "Weitere Schriftarteinstellungen",
+            "label_pt": "Mais configurações de fonte",
+            "label_it": "Altre impostazioni dei caratteri",
+            "label_uk": "Додаткові параметри шрифтів",
+            "keywords": [
+                "system font",
+                "font size",
+                "anti-aliasing",
+                "font smoothing",
+                "cleartype"
+            ],
+            "keywords_fr": [
+                "police du système",
+                "taille de police",
+                "anticrénelage",
+                "lissage des polices",
+                "cleartype"
+            ]
+        },
+        {
+            "id": "personalization/start#start-layout",
+            "label": "Start layout",
+            "label_fr": "Disposition de Démarrer",
+            "label_es": "Diseño de Inicio",
+            "label_de": "Startlayout",
+            "label_pt": "Layout do Iniciar",
+            "label_it": "Layout di Start",
+            "label_uk": "Макет меню «Пуск»",
+            "keywords": [
+                "more pins",
+                "more recommendations",
+                "start menu layout"
+            ],
+            "keywords_fr": [
+                "plus d'épingles",
+                "plus de recommandations",
+                "disposition du menu démarrer"
+            ]
+        },
+        {
+            "id": "personalization/start#start-icon-size",
+            "label": "Start icon size",
+            "label_fr": "Taille des icônes de Démarrer",
+            "label_es": "Tamaño de los iconos de Inicio",
+            "label_de": "Symbolgröße im Startmenü",
+            "label_pt": "Tamanho dos ícones no Iniciar",
+            "label_it": "Dimensione delle icone di Start",
+            "label_uk": "Розмір піктограм меню «Пуск»",
+            "keywords": [
+                "bigger icons",
+                "large icons",
+                "pinned app icons"
+            ],
+            "keywords_fr": [
+                "grandes icônes",
+                "icônes épinglées"
+            ]
+        },
+        {
+            "id": "personalization/start#start-recommended",
+            "label": "Show new apps and recent files in Start",
+            "label_fr": "Afficher les nouvelles applications et les fichiers récents dans Démarrer",
+            "label_es": "Mostrar aplicaciones nuevas y archivos recientes en Inicio",
+            "label_de": "Neue Apps und zuletzt verwendete Dateien im Startmenü anzeigen",
+            "label_pt": "Mostrar novos aplicativos e arquivos recentes no Iniciar",
+            "label_it": "Mostra le nuove app e i file recenti in Start",
+            "label_uk": "Показувати нові програми та останні файли в меню «Пуск»",
+            "keywords": [
+                "recommended",
+                "recent files",
+                "hide recommended"
+            ],
+            "keywords_fr": [
+                "recommandé",
+                "fichiers récents",
+                "masquer recommandé"
+            ]
+        },
+        {
+            "id": "personalization/start#start-folders",
+            "label": "Folders on Start",
+            "label_fr": "Dossiers dans Démarrer",
+            "label_es": "Carpetas en Inicio",
+            "label_de": "Ordner im Startmenü",
+            "label_pt": "Pastas no Iniciar",
+            "label_it": "Cartelle in Start",
+            "label_uk": "Папки в меню «Пуск»",
+            "keywords": [
+                "folders next to the power button"
+            ],
+            "keywords_fr": [
+                "dossiers à côté du bouton d'alimentation"
+            ]
+        },
+        {
+            "id": "personalization/start-folders#folders",
+            "label": "Folders next to the power button",
+            "label_fr": "Dossiers à côté du bouton d'alimentation",
+            "label_es": "Carpetas junto al botón de encendido",
+            "label_de": "Ordner neben der Ein/Aus-Taste",
+            "label_pt": "Pastas ao lado do botão de energia",
+            "label_it": "Cartelle accanto al pulsante di alimentazione",
+            "label_uk": "Папки поруч із кнопкою живлення",
+            "keywords": [
+                "documents on start",
+                "downloads on start",
+                "personal folder on start"
+            ],
+            "keywords_fr": [
+                "documents dans démarrer",
+                "téléchargements dans démarrer",
+                "dossier personnel dans démarrer"
+            ]
+        },
+        {
+            "id": "personalization/lock-screen#lock-picture",
+            "label": "Lock screen picture",
+            "label_fr": "Image de l'écran de verrouillage",
+            "label_es": "Imagen de la pantalla de bloqueo",
+            "label_de": "Bild des Sperrbildschirms",
+            "label_pt": "Imagem da tela de bloqueio",
+            "label_it": "Immagine della schermata di blocco",
+            "label_uk": "Зображення на екрані блокування",
+            "keywords": [
+                "lock wallpaper",
+                "lock background",
+                "personalize lock screen"
+            ],
+            "keywords_fr": [
+                "fond de l'écran de verrouillage",
+                "personnaliser l'écran de verrouillage"
+            ]
+        },
+        {
+            "id": "personalization/lock-screen#sign-in-picture",
+            "label": "Show the lock screen picture on the sign-in screen",
+            "label_fr": "Afficher l'image de verrouillage sur l'écran de connexion",
+            "label_es": "Mostrar la imagen de la pantalla de bloqueo en la pantalla de inicio de sesión",
+            "label_de": "Bild des Sperrbildschirms auf dem Anmeldebildschirm anzeigen",
+            "label_pt": "Mostrar a imagem da tela de bloqueio na tela de entrada",
+            "label_it": "Mostra l'immagine della schermata di blocco nella schermata di accesso",
+            "label_uk": "Показувати зображення екрана блокування на екрані входу",
+            "keywords": [
+                "login background",
+                "sign-in wallpaper",
+                "login screen picture"
+            ],
+            "keywords_fr": [
+                "fond de connexion",
+                "image de l'écran de connexion"
+            ]
+        },
+        {
+            "id": "personalization/lock-screen#lock-clock",
+            "label": "Show the clock",
+            "label_fr": "Afficher l’horloge",
+            "label_es": "Mostrar el reloj",
+            "label_de": "Uhr anzeigen",
+            "label_pt": "Mostrar o relógio",
+            "label_it": "Mostra l’orologio",
+            "label_uk": "Показувати годинник",
+            "keywords": [
+                "time",
+                "lock screen clock"
+            ],
+            "keywords_fr": [
+                "heure",
+                "horloge de verrouillage"
+            ]
+        },
+        {
+            "id": "personalization/lock-screen#lock-date",
+            "label": "Show the date",
+            "label_fr": "Afficher la date",
+            "label_es": "Mostrar la fecha",
+            "label_de": "Datum anzeigen",
+            "label_pt": "Mostrar a data",
+            "label_it": "Mostra la data",
+            "label_uk": "Показувати дату",
+            "keywords": [
+                "date",
+                "lock screen date"
+            ],
+            "keywords_fr": [
+                "date",
+                "date de verrouillage"
+            ]
+        },
+        {
+            "id": "personalization/lock-screen#lock-media",
+            "label": "Show the media card",
+            "label_fr": "Afficher la carte multimédia",
+            "label_es": "Mostrar la tarjeta multimedia",
+            "label_de": "Medienkarte anzeigen",
+            "label_pt": "Mostrar o cartão de mídia",
+            "label_it": "Mostra la scheda multimediale",
+            "label_uk": "Показувати картку медіа",
+            "keywords": [
+                "music",
+                "lock screen media controls"
+            ],
+            "keywords_fr": [
+                "musique",
+                "commandes multimédias"
+            ]
+        },
+        {
+            "id": "personalization/lock-screen#screen-timeout",
+            "label": "Screen timeout",
+            "label_fr": "Mise en veille de l'écran",
+            "label_es": "Tiempo de espera de la pantalla",
+            "label_de": "Bildschirmtimeout",
+            "label_pt": "Tempo limite da tela",
+            "label_it": "Timeout dello schermo",
+            "label_uk": "Тайм-аут екрана",
+            "keywords": [
+                "lock after",
+                "when the screen locks"
+            ],
+            "keywords_fr": [
+                "verrouiller après",
+                "quand l'écran se verrouille"
+            ]
+        },
+        {
+            "id": "personalization/text-input#on-screen-keyboard",
+            "label": "On-screen keyboard",
+            "label_fr": "Clavier visuel",
+            "label_es": "Teclado en pantalla",
+            "label_de": "Bildschirmtastatur",
+            "label_pt": "Teclado virtual",
+            "label_it": "Tastiera su schermo",
+            "label_uk": "Екранна клавіатура",
+            "keywords": [
+                "touch keyboard",
+                "virtual keyboard",
+                "tablet keyboard"
+            ],
+            "keywords_fr": [
+                "clavier tactile",
+                "clavier virtuel",
+                "clavier de tablette"
+            ]
+        },
+        {
+            "id": "personalization/text-input#typing",
+            "label": "Typing",
+            "label_fr": "Saisie",
+            "label_es": "Escritura",
+            "label_de": "Eingabe",
+            "label_pt": "Digitação",
+            "label_it": "Digitazione",
+            "label_uk": "Введення",
+            "keywords": [
+                "keyboard layouts"
+            ],
+            "keywords_fr": [
+                "dispositions de clavier"
+            ]
+        },
+        {
+            "id": "personalization/sounds#event-sounds",
+            "label": "Play sounds for events",
+            "label_fr": "Jouer des sons pour les événements",
+            "label_es": "Reproducir sonidos para eventos",
+            "label_de": "Sounds für Ereignisse wiedergeben",
+            "label_pt": "Tocar sons para eventos",
+            "label_it": "Riproduci suoni per gli eventi",
+            "label_uk": "Відтворювати звуки для подій",
+            "keywords": [
+                "system sounds",
+                "notification sounds",
+                "mute alerts",
+                "turn off sounds"
+            ],
+            "keywords_fr": [
+                "sons système",
+                "sons des notifications",
+                "couper les alertes",
+                "désactiver les sons"
+            ]
+        },
+        {
+            "id": "personalization/sounds#sound-scheme",
+            "label": "Sound scheme",
+            "label_fr": "Modèle de sons",
+            "label_es": "Combinación de sonidos",
+            "label_de": "Soundschema",
+            "label_pt": "Esquema de som",
+            "label_it": "Schema audio",
+            "label_uk": "Звукова схема",
+            "keywords": [
+                "sound theme",
+                "sounds",
+                "alert sound"
+            ],
+            "keywords_fr": [
+                "thème de sons",
+                "sons",
+                "son d'alerte"
+            ]
+        },
+        {
+            "id": "personalization/sounds#test-sound",
+            "label": "Hear the sound scheme",
+            "label_fr": "Écouter le modèle de sons",
+            "label_es": "Escuchar la combinación de sonidos",
+            "label_de": "Soundschema anhören",
+            "label_pt": "Ouvir o esquema de som",
+            "label_it": "Ascolta lo schema audio",
+            "label_uk": "Прослухати звукову схему",
+            "keywords": [
+                "test sound",
+                "play sound"
+            ],
+            "keywords_fr": [
+                "tester le son",
+                "jouer un son"
+            ]
+        }
     ]
 }
