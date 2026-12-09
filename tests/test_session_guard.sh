@@ -27,6 +27,7 @@ export RAYE_SYSTEMCTL=$dir/fake-systemctl RAYE_GUARD_WAIT_STEP=0
 cat > "$RAYE_SYSTEMCTL" <<'S'
 #!/bin/sh
 d=${0%/*}; echo "$*" >> "$d/systemctl-calls"
+case $* in *is-active*) ;; *) exit 0 ;; esac
 n=$(cat "$d/stopping" 2>/dev/null || echo 0)
 if [ "$n" -gt 0 ]; then echo $((n - 1)) > "$d/stopping"; echo deactivating; exit 3; fi
 echo inactive; exit 3
@@ -58,7 +59,8 @@ check "the timers stay private" test "$(stat -c %a "$RAYE_GUARD_RUN")" = 700
 : > "$dir/calls"; rm -rf "$RAYE_GUARD_RUN"; : > "$dir/systemctl-calls"; echo 3 > "$dir/stopping"
 pam open_session sddm wayland KDE 1100
 pam close_session sddm wayland KDE 1103
-check "it waits for the failed session's units to stop" test "$(grep -c graphical-session.target "$dir/systemctl-calls")" -eq 4
+check "it stops the failed session's graphical units" grep -q "stop graphical-session.target xdg-desktop-portal.service" "$dir/systemctl-calls"
+check "then waits until they are stopped" test "$(grep -c "is-active graphical-session.target" "$dir/systemctl-calls")" -eq 4
 check "it asks the account's own user manager" grep -q -- "--user -M $me@" "$dir/systemctl-calls"
 : > "$dir/calls"; rm -rf "$RAYE_GUARD_RUN"; : > "$dir/systemctl-calls"; echo 1000 > "$dir/stopping"
 pam open_session sddm wayland KDE 1200

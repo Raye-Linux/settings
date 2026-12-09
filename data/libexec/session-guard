@@ -33,12 +33,14 @@ plasma_wayland() {
     return 1
 }
 
-# The failed session is still stopping its units when this runs; Plasma
-# on X11 started before they are gone is refused ("Transaction for
-# plasma-workspace-x11.target/start is destructive"). SDDM shows the
-# sign-in screen once PAM is done: wait here until the account's graphical
-# session is stopped, at most $wait seconds.
+# The failed session leaves its units running (seen on Raye: KSMServer
+# and graphical-session.target stay active, the portal waits for a
+# compositor that is gone), and Plasma on X11 started then is refused
+# ("Transaction for plasma-workspace-x11.target/start is destructive").
+# SDDM shows the sign-in screen once PAM is done: stop the account's
+# graphical session here and wait until it is stopped, at most $wait s.
 settle() {
+    timeout "$wait" "$systemctl" --user -M "$1@" stop graphical-session.target xdg-desktop-portal.service >/dev/null 2>&1
     ticks=$(awk -v l="$wait" -v s="$step" 'BEGIN { n = (s > 0 ? int(l / s) : int(l)); print (n < 1 ? 1 : n) }')
     i=0
     while [ "$i" -lt "$ticks" ]; do
