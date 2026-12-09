@@ -1,0 +1,82 @@
+#!/bin/sh
+# Falls back to Plasma on X11 when Plasma on Wayland cannot start.
+#
+# When KWin cannot take the screen (a DRM or EGL failure, seen on NVIDIA and
+# hybrid laptops), the Wayland session ends a few seconds after sign-in and
+# the sign-in screen comes back: the PC looks broken. PAM runs this around
+# every sign-in made through SDDM:
+#
+#   session-guard pam      from pam_exec (PAM_TYPE, PAM_SERVICE, PAM_USER)
+#   session-guard notice   from the session's autostart, as the user
+#
+# A Plasma Wayland session that ends within 10 seconds makes the next
+# sign-in of that account open Plasma on X11 (desktop-session set
+# plasma-x11), once per boot so it can never loop. The failure is kept in
+# /var/lib (the account's /run/user goes away at sign-out); the X11 session
+# says why, once. A Wayland session that lives past 10 seconds clears it.
+# Whatever happens, PAM goes on: this always exits 0.
+set -u
+run=${RAYE_GUARD_RUN:-/run/raye-session-guard}
+state=${RAYE_GUARD_STATE:-/var/lib/raye-session-guard}
+helper=${RAYE_DESKTOP_SESSION:-/usr/libexec/raye-settings/desktop-session}
+notify=${RAYE_NOTIFY:-notify-send}
+quick=10
+
+now() { echo "${RAYE_GUARD_NOW:-$(date +%s)}"; }
+
+plasma_wayland() {
+    [ "${XDG_SESSION_TYPE:-}" = wayland ] || return 1
+    case ${XDG_SESSION_DESKTOP:-} in KDE|plasma|Plasma) return 0 ;; esac
+    return 1
+}
+
+pam() {
+    case ${PAM_SERVICE:-} in sddm|sddm-autologin) ;; *) return 0 ;; esac
+    user=${PAM_USER:-}
+    case $user in ''|*/*|.*) return 0 ;; esac
+    uid=$(id -u "$user" 2>/dev/null) || return 0
+    case ${PAM_TYPE:-} in
+    open_session)
+        # only Plasma on Wayland is timed; at close SDDM's PAM environment
+        # is not relied on: the time file says what the session was
+        rm -f "$run/$user.open"
+        plasma_wayland || return 0
+        mkdir -p -m 700 "$run" "$state" 2>/dev/null || return 0
+        now > "$run/$user.open"
+        ;;
+    close_session)
+        opened=$(cat "$run/$user.open" 2>/dev/null) || return 0
+        rm -f "$run/$user.open"
+        lived=$(( $(now) - opened ))
+        if [ "$lived" -ge "$quick" ]; then
+            rm -f "$state/$user"
+            return 0
+        fi
+        [ -e "$run/$user.switched" ] && return 0
+        : > "$run/$user.switched"
+        echo "$(now) $lived" > "$state/$user"
+        PKEXEC_UID=$uid "$helper" set plasma-x11 >/dev/null 2>&1
+        ;;
+    esac
+    return 0
+}
+
+notice() {
+    [ "${XDG_SESSION_TYPE:-}" = x11 ] || return 0
+    user=${USER:-$(id -un)}
+    failure=$(cat "$state/$user" 2>/dev/null) || return 0
+    seen=${XDG_STATE_HOME:-$HOME/.local/state}/raye/session-fallback
+    [ "$(cat "$seen" 2>/dev/null)" = "$failure" ] && return 0
+    mkdir -p "${seen%/*}" && echo "$failure" > "$seen"
+    "$notify" --app-name=Raye --icon=dialog-information \
+        "Raye started Plasma on X11" \
+        "Plasma on Wayland stopped right after sign-in on this PC, so Raye opened the X11 session instead. You can go back to Wayland from Settings > Personalization > Desktop environment." \
+        >/dev/null 2>&1
+    return 0
+}
+
+case ${1:-} in
+pam) pam ;;
+notice) notice ;;
+esac
+exit 0

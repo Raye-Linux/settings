@@ -210,6 +210,10 @@ endif()
 # automatic sign-in really ends when its file goes (desktop-session).
 install(FILES data/sddm/00-raye-autologin-defaults.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/sddm/sddm.conf.d)
 
+# PAM runs session-guard around SDDM sign-ins: Plasma on X11 when Plasma on
+# Wayland cannot start (pam-auth-update, from the package scripts).
+install(FILES data/pam-configs/raye-session-guard DESTINATION ${CMAKE_INSTALL_PREFIX}/share/pam-configs)
+
 # Removed at boot: a desktop switch's one automatic sign-in (desktop-session).
 file(GLOB RAYE_TMPFILES CONFIGURE_DEPENDS data/tmpfiles/*.conf)
 if(RAYE_TMPFILES)

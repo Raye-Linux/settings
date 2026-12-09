@@ -32,6 +32,8 @@
 set -u
 
 sessions=/usr/share/wayland-sessions
+# Plasma on X11: the fallback when Wayland cannot start (session-guard)
+xsessions=/usr/share/xsessions
 conf=/etc/sddm.conf.d
 main=/etc/sddm.conf
 system=/usr/lib/sddm/sddm.conf.d
@@ -39,6 +41,7 @@ sddm_home=$(getent passwd sddm | cut -d: -f6)
 # the tests point them at folders of their own; never under pkexec
 if [ -z "${PKEXEC_UID:-}" ]; then
     sessions=${RAYE_SESSION_DIR:-$sessions}
+    xsessions=${RAYE_XSESSION_DIR:-$xsessions}
     conf=${RAYE_SDDM_CONF_DIR:-$conf}
     main=${RAYE_SDDM_MAIN:-$main}
     system=${RAYE_SDDM_SYSTEM_DIR:-$system}
@@ -71,13 +74,18 @@ file_of() { # desktop key -> session file name
     case $1 in
     plasma) echo plasma.desktop ;;
     hyprland) echo raye-hyprland.desktop ;;
+    plasma-x11) echo plasmax11.desktop ;;
     *) return 1 ;;
     esac
+}
+dir_of() { # desktop key -> folder of its session file
+    case $1 in plasma-x11) echo "$xsessions" ;; *) echo "$sessions" ;; esac
 }
 key_of() { # session file name or path -> desktop key, "" for any other
     case ${1##*/} in
     plasma.desktop) echo plasma ;;
     raye-hyprland.desktop) echo hyprland ;;
+    plasmax11.desktop) echo plasma-x11 ;;
     esac
 }
 
@@ -226,8 +234,9 @@ case ${1:-} in
 set)
     [ $# -eq 2 ] || die 2 "usage: desktop-session set plasma|hyprland"
     file=$(file_of "$2") || die 2 "no desktop called $2"
+    sdir=$(dir_of "$2")
     login=$(caller) || exit $?
-    [ -f "$sessions/$file" ] || die 5 "$2 is not installed ($sessions/$file)"
+    [ -f "$sdir/$file" ] || die 5 "$2 is not installed ($sdir/$file)"
     [ -n "$sddm_home" ] && [ -d "$sddm_home" ] || die 1 "no home folder for the sign-in screen"
     [ -L "$sddm_home" ] && die 1 "$sddm_home is a link, not touched"
     sddm_owner=
@@ -258,7 +267,7 @@ set)
         if [ -f "$state" ]; then
             mode=$(stat -c %a "$state"); [ "$(id -u)" = 0 ] && owner=$(stat -c %u:%g "$state")
         fi
-        ini_set "$state" Last Session "$sessions/$file" "$mode" "$owner"
+        ini_set "$state" Last Session "$sdir/$file" "$mode" "$owner"
     fi
 
     # 3. automatic sign-in into this account opens the same desktop (Setup

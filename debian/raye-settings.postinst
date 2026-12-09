@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+# session-guard: PAM opens Plasma on X11 when Plasma on Wayland cannot start
+if [ "$1" = configure ] && command -v pam-auth-update >/dev/null; then
+    pam-auth-update --package
+fi
+#DEBHELPER#
+exit 0

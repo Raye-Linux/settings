@@ -1,0 +1,12 @@
+[Desktop Entry]
+# After Plasma on Wayland stopped right after sign-in and Raye opened the
+# X11 session instead (session-guard), says why, once. Exits at once on any
+# other sign-in.
+Type=Application
+Name=Why Plasma started on X11
+Name[fr]=Pourquoi Plasma a démarré en X11
+Exec=/usr/libexec/raye-settings/session-guard notice
+Icon=org.raye.settings
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
