@@ -116,7 +116,8 @@ class TestDesktopEnvironment : public QObject
             if (m_packagesWork) {
                 for (const QString &name : names) {
                     const QString file = name == QLatin1String("raye-hyprland") ? QStringLiteral("raye-hyprland.desktop")
-                                                                                : QStringLiteral("plasma.desktop");
+                                       : name == QLatin1String("raye-plasma-standard") ? QStringLiteral("raye-plasma-standard.desktop")
+                                                                                       : QStringLiteral("plasma.desktop");
                     if (operation == QLatin1String("install"))
                         touch(file);
                     else
@@ -203,6 +204,10 @@ private Q_SLOTS:
         QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("Hyprland")), QStringLiteral("hyprland"));
         QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("ubuntu:GNOME")), QString());
         QCOMPARE(DesktopEnvironment::desktopOf(QString()), QString());
+        // KDE Plasma (standard) is Plasma too: its session says so
+        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("KDE"), QStringLiteral("standard")), QStringLiteral("plasma-standard"));
+        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("KDE"), QStringLiteral("raye")), QStringLiteral("plasma"));
+        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("Hyprland"), QStringLiteral("standard")), QStringLiteral("hyprland"));
         // the session file's DesktopNames, as the theme ships it
         QFile session(QStringLiteral(SOURCE_DIR "/../theme/hyprland/session/raye-hyprland.desktop"));
         if (session.open(QIODevice::ReadOnly))
@@ -355,6 +360,32 @@ private Q_SLOTS:
         QVERIFY(d->plasmaInstalled());
     }
 
+    void standardPlasmaIsInstalledAndRemovedLikeHyprland()
+    {
+        touch(QStringLiteral("plasma.desktop"));
+        auto d = make(QStringLiteral("KDE"));
+        QVERIFY(!d->standardInstalled());
+        QCOMPARE(DesktopEnvironment::packageOf(QStringLiteral("plasma-standard")), QStringLiteral("raye-plasma-standard"));
+        QCOMPARE(DesktopEnvironment::sessionFileOf(QStringLiteral("plasma-standard")), QStringLiteral("raye-plasma-standard.desktop"));
+        QCOMPARE(DesktopEnvironment::signOutCommand(QStringLiteral("plasma-standard"), QString()),
+                 DesktopEnvironment::signOutCommand(QStringLiteral("plasma"), QString()));
+        touch(QStringLiteral("raye-plasma-standard.desktop"));
+        d->refresh();
+        QVERIFY(d->standardInstalled());
+        QVERIFY(d->installed(QStringLiteral("plasma-standard")));
+        // never the one in use, never plasma itself
+        auto inStandard = make(QStringLiteral("KDE"));
+        QVERIFY(!inStandard->canRemove(QStringLiteral("plasma")));
+        QVERIFY(d->canRemoveStandard());
+        QSignalSpy done(d.get(), &DesktopEnvironment::finished);
+        QVERIFY(d->remove(QStringLiteral("plasma-standard")));
+        QVERIFY(done.wait());
+        QCOMPARE(m_packageCalls, QStringList{QStringLiteral("remove raye-plasma-standard")});
+        QVERIFY(done.first().at(2).toBool());
+        QVERIFY(!d->standardInstalled());
+        QVERIFY(d->plasmaInstalled());
+    }
+
     void myHyprlandSettingsOpenThroughTheConfigTool()
     {
         // the button runs raye-hyprland-config open, which makes the file
@@ -410,7 +441,8 @@ private Q_SLOTS:
         const QJsonArray entries = QJsonDocument::fromJson(search.readAll()).object().value(QStringLiteral("entries")).toArray();
         for (const QJsonValue &v : entries)
             ids << v.toObject().value(QStringLiteral("id")).toString();
-        for (const char *id : {"personalization/desktop#plasma", "personalization/desktop#hyprland", "personalization/desktop#remove-hyprland"})
+        for (const char *id : {"personalization/desktop#plasma", "personalization/desktop#hyprland", "personalization/desktop#remove-hyprland",
+                               "personalization/desktop#plasma-standard", "personalization/desktop#remove-plasma-standard"})
             QVERIFY2(ids.contains(QLatin1String(id)), id);
         // the page itself is in the index from the layout; its words are synonyms
         QVERIFY(!ids.contains(QLatin1String("personalization/desktop")));

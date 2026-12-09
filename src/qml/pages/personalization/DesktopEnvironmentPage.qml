@@ -49,10 +49,13 @@ PageScaffold {
 
     function nameOf(desktop) {
         return desktop === "hyprland" ? i18nc("@title desktop environment", "Hyprland")
-                                      : i18nc("@title desktop environment", "KDE Plasma")
+             : desktop === "plasma-standard" ? i18nc("@title desktop environment", "KDE Plasma (standard)")
+             : i18nc("@title desktop environment", "KDE Plasma")
     }
     function installed(desktop) {
-        return desktop === "hyprland" ? desktops.hyprlandInstalled : desktop === "plasma" && desktops.plasmaInstalled
+        return desktop === "hyprland" ? desktops.hyprlandInstalled
+             : desktop === "plasma-standard" ? desktops.standardInstalled
+             : desktop === "plasma" && desktops.plasmaInstalled
     }
 
     // what a card says under its name
@@ -231,7 +234,7 @@ PageScaffold {
         spacing: Theme.s4
 
         Repeater {
-            model: ["plasma", "hyprland"]
+            model: ["plasma", "hyprland", "plasma-standard"]
             delegate: RadioCard {
                 id: card
                 required property string modelData
@@ -242,10 +245,12 @@ PageScaffold {
                 Layout.preferredWidth: 1
                 Layout.alignment: Qt.AlignTop
                 searchId: modelData
-                title: modelData === "hyprland" ? page.nameOf("hyprland")
-                                                : i18nc("@title desktop environment", "KDE Plasma (the Raye desktop)")
+                title: modelData === "plasma" ? i18nc("@title desktop environment", "KDE Plasma (the Raye desktop)")
+                                              : page.nameOf(modelData)
                 description: modelData === "hyprland"
                              ? i18nc("@info", "A tiling desktop: windows line up side by side on their own, and you do most things with the keyboard. For people who already know Hyprland.")
+                             : modelData === "plasma-standard"
+                             ? i18nc("@info", "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system. Your Raye desktop is kept as it is for when you come back.")
                              : i18nc("@info", "The full Raye desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap.")
                 checked: page.target === modelData
                 enabled: page.desktops.busy === ""
@@ -432,7 +437,7 @@ PageScaffold {
     }
 
     SectionHeader {
-        visible: removeCard.visible
+        visible: removeCard.visible || removeStandardCard.visible
         text: i18nc("@title:group", "Related")
     }
 
@@ -500,6 +505,22 @@ PageScaffold {
         onButtonClicked: removeDialog.open()
     }
 
+    ButtonCard {
+        id: removeStandardCard
+        objectName: "removeStandard"
+        Layout.fillWidth: true
+        visible: page.desktops.standardInstalled && (page.desktops.plasmaInstalled || page.desktops.hyprlandInstalled)
+        enabled: page.desktops.busy === "" && page.desktops.canRemoveStandard
+        iconName: "edit-delete"
+        title: i18nc("@title", "Remove KDE Plasma (standard)")
+        description: page.desktops.canRemoveStandard
+                     ? i18nc("@info", "The Raye desktop isn't touched, and you can install KDE Plasma (standard) again here.")
+                     : i18nc("@info", "Switch to the Raye desktop first: KDE Plasma (standard) is in use or opens at your next sign-in.")
+        searchId: "remove-plasma-standard"
+        buttonText: i18nc("@action:button", "Remove")
+        onButtonClicked: removeStandardDialog.open()
+    }
+
     ContentDialog {
         id: removeDialog
         objectName: "removeDialog"
@@ -507,5 +528,14 @@ PageScaffold {
         text: i18nc("@info", "Hyprland and what it brought are removed from this PC. KDE Plasma stays as it is.")
         primaryText: i18nc("@action:button", "Remove")
         onAccepted: page.desktops.removeHyprland()
+    }
+
+    ContentDialog {
+        id: removeStandardDialog
+        objectName: "removeStandardDialog"
+        title: i18nc("@title:window", "Remove KDE Plasma (standard)?")
+        text: i18nc("@info", "Its sign-in choice is removed from this PC. The Raye desktop stays as it is, with your settings.")
+        primaryText: i18nc("@action:button", "Remove")
+        onAccepted: page.desktops.remove("plasma-standard")
     }
 }

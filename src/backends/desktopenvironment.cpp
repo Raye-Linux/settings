@@ -39,6 +39,13 @@ constexpr int leaveSlowMs = 3000;
 constexpr int leaveGiveUpMs = 20000;
 const QString plasmaKey = QStringLiteral("plasma");
 const QString hyprlandKey = QStringLiteral("hyprland");
+// KDE Plasma as KDE ships it: the same Plasma, without Raye's look
+const QString standardKey = QStringLiteral("plasma-standard");
+
+bool isPlasma(const QString &desktop)
+{
+    return desktop == plasmaKey || desktop == standardKey;
+}
 const QString settingsId = QStringLiteral("org.raye.settings");
 const QString busName = QStringLiteral("org.raye.settings.DesktopSwitch");
 
@@ -130,7 +137,7 @@ DesktopEnvironment::DesktopEnvironment(const QString &sessionDir, const QStringL
     : QObject(parent)
     , m_sessionDir(sessionDir)
     , m_helper(helper)
-    , m_current(desktopOf(currentDesktop))
+    , m_current(desktopOf(currentDesktop, qEnvironmentVariable("RAYE_PROFILE")))
     , m_sessionId(sessionId)
     , m_config(KSharedConfig::openConfig(config))
     , m_packages(std::move(packages))
@@ -141,12 +148,12 @@ DesktopEnvironment::DesktopEnvironment(const QString &sessionDir, const QStringL
     refresh();
 }
 
-QString DesktopEnvironment::desktopOf(const QString &xdgCurrentDesktop)
+QString DesktopEnvironment::desktopOf(const QString &xdgCurrentDesktop, const QString &profile)
 {
     const QStringList names = xdgCurrentDesktop.split(QLatin1Char(':'), Qt::SkipEmptyParts);
     for (const QString &name : names) {
         if (name.compare(QLatin1String("KDE"), Qt::CaseInsensitive) == 0)
-            return plasmaKey;
+            return profile == QLatin1String("standard") ? standardKey : plasmaKey;
         if (name.compare(QLatin1String("Hyprland"), Qt::CaseInsensitive) == 0)
             return hyprlandKey;
     }
@@ -159,6 +166,8 @@ QString DesktopEnvironment::packageOf(const QString &desktop)
         return QStringLiteral("plasma-workspace");
     if (desktop == hyprlandKey)
         return QStringLiteral("raye-hyprland");
+    if (desktop == standardKey)
+        return QStringLiteral("raye-plasma-standard");
     return {};
 }
 
@@ -168,12 +177,14 @@ QString DesktopEnvironment::sessionFileOf(const QString &desktop)
         return QStringLiteral("plasma.desktop");
     if (desktop == hyprlandKey)
         return QStringLiteral("raye-hyprland.desktop");
+    if (desktop == standardKey)
+        return QStringLiteral("raye-plasma-standard.desktop");
     return {};
 }
 
 QStringList DesktopEnvironment::signOutCommand(const QString &desktop, const QString &sessionId)
 {
-    if (desktop == plasmaKey)
+    if (isPlasma(desktop))
         return {QStringLiteral("dbus:org.kde.Shutdown"), QStringLiteral("/Shutdown"), QStringLiteral("org.kde.Shutdown"),
                 QStringLiteral("logout")};
     if (desktop == hyprlandKey)
@@ -247,6 +258,8 @@ bool DesktopEnvironment::installed(const QString &desktop) const
         return m_plasma;
     if (desktop == hyprlandKey)
         return m_hyprland;
+    if (desktop == standardKey)
+        return m_standard;
     return false;
 }
 
@@ -268,15 +281,20 @@ bool DesktopEnvironment::signOutNeeded() const
     return !m_current.isEmpty() && !next().isEmpty() && next() != m_current;
 }
 
-bool DesktopEnvironment::canRemoveHyprland() const
+bool DesktopEnvironment::canRemove(const QString &desktop) const
 {
-    return m_plasma && m_hyprland && m_current != hyprlandKey && next() != hyprlandKey;
+    // never the desktop in use or opening next, never the last one left
+    if (desktop != hyprlandKey && desktop != standardKey)
+        return false;
+    const bool other = m_plasma || (desktop == standardKey && m_hyprland);
+    return other && installed(desktop) && m_current != desktop && next() != desktop;
 }
 
 void DesktopEnvironment::refresh()
 {
     m_plasma = QFileInfo::exists(m_sessionDir + QLatin1Char('/') + sessionFileOf(plasmaKey));
     m_hyprland = QFileInfo::exists(m_sessionDir + QLatin1Char('/') + sessionFileOf(hyprlandKey));
+    m_standard = QFileInfo::exists(m_sessionDir + QLatin1Char('/') + sessionFileOf(standardKey));
     Q_EMIT changed();
 }
 
@@ -550,24 +568,24 @@ void DesktopEnvironment::leave()
     m_stillHere.start(leaveGiveUpMs);
 }
 
-bool DesktopEnvironment::removeHyprland()
+bool DesktopEnvironment::remove(const QString &desktop)
 {
-    if (!m_busy.isEmpty() || !canRemoveHyprland() || !m_packages)
+    if (!m_busy.isEmpty() || !canRemove(desktop) || !m_packages)
         return false;
-    setBusy(QStringLiteral("removing"), hyprlandKey, 0);
+    setBusy(QStringLiteral("removing"), desktop, 0);
     QPointer<DesktopEnvironment> self(this);
     m_packages(
-        QStringLiteral("remove"), {packageOf(hyprlandKey)},
-        [self](int percent) {
+        QStringLiteral("remove"), {packageOf(desktop)},
+        [self, desktop](int percent) {
             if (self && self->m_busy == QLatin1String("removing") && percent != self->m_busyPercent)
-                self->setBusy(QStringLiteral("removing"), hyprlandKey, percent);
+                self->setBusy(QStringLiteral("removing"), desktop, percent);
         },
-        [self](bool ok, const QString &error) {
+        [self, desktop](bool ok, const QString &error) {
             if (!self)
                 return;
             self->refresh();
             self->setBusy({}, {});
-            Q_EMIT self->finished(QStringLiteral("remove"), hyprlandKey, ok && !self->m_hyprland, false, error);
+            Q_EMIT self->finished(QStringLiteral("remove"), desktop, ok && !self->installed(desktop), false, error);
         });
     return true;
 }
@@ -617,7 +635,7 @@ DesktopEnvironment::AppLister DesktopEnvironment::liveApps(DesktopEnvironment *s
             done(ids);
             return;
         }
-        if (desktop != plasmaKey) {
+        if (!isPlasma(desktop)) {
             done({});
             return;
         }
@@ -679,7 +697,7 @@ DesktopEnvironment::AppLister DesktopEnvironment::liveApps(DesktopEnvironment *s
 DesktopEnvironment::Leaver DesktopEnvironment::liveLeaver()
 {
     return [](const QString &desktop) {
-        if (desktop == plasmaKey) {
+        if (isPlasma(desktop)) {
             // Plasma asks every app to save and close, then ends the session
             QDBusConnection::sessionBus().send(QDBusMessage::createMethodCall(
                 QStringLiteral("org.kde.Shutdown"), QStringLiteral("/Shutdown"), QStringLiteral("org.kde.Shutdown"),

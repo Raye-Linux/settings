@@ -14,6 +14,13 @@ if [ "$RAYE_SETTINGS_KCMSHELL" = pass-through ]; then
     exit 1
 fi
 
+# KDE Plasma (standard) is KDE's own: its settings window is KDE's too,
+# under the name it was called by (kinfocenter or systemsettings)
+if [ "${RAYE_PROFILE:-}" = standard ] && [ -x "$real" ]; then
+    RAYE_SETTINGS_KCMSHELL=pass-through exec python3 -c \
+        'import os, sys; os.execv(sys.argv[1], [sys.argv[2]] + sys.argv[3:])' "$real" "${0##*/}" "$@"
+fi
+
 # kinfocenter is a link to systemsettings, and KDE's program becomes Info
 # Center by that name. Info Center with no page is Raye's About page, and
 # its System Monitor is Raye's Task Manager: KDE's Info Center, with its

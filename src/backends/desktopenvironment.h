@@ -64,9 +64,11 @@ class DesktopEnvironment : public QObject
     Q_PROPERTY(QString next READ next NOTIFY changed)
     Q_PROPERTY(bool plasmaInstalled READ plasmaInstalled NOTIFY changed)
     Q_PROPERTY(bool hyprlandInstalled READ hyprlandInstalled NOTIFY changed)
+    Q_PROPERTY(bool standardInstalled READ standardInstalled NOTIFY changed)
     // the next sign-in opens another desktop than this one
     Q_PROPERTY(bool signOutNeeded READ signOutNeeded NOTIFY changed)
     Q_PROPERTY(bool canRemoveHyprland READ canRemoveHyprland NOTIFY changed)
+    Q_PROPERTY(bool canRemoveStandard READ canRemoveStandard NOTIFY changed)
     // a switch right now can be offered: this session is Plasma or Hyprland
     Q_PROPERTY(bool canSwitchNow READ canSwitchNow NOTIFY changed)
     // "", "installing", "switching" (the next sign-in), "preparing" (a
@@ -103,8 +105,11 @@ public:
     QString next() const;
     bool plasmaInstalled() const { return m_plasma; }
     bool hyprlandInstalled() const { return m_hyprland; }
+    bool standardInstalled() const { return m_standard; }
     bool signOutNeeded() const;
-    bool canRemoveHyprland() const;
+    bool canRemoveHyprland() const { return canRemove(QStringLiteral("hyprland")); }
+    bool canRemoveStandard() const { return canRemove(QStringLiteral("plasma-standard")); }
+    bool canRemove(const QString &desktop) const;
     bool canSwitchNow() const { return !m_current.isEmpty(); }
     QString busy() const { return m_busy; }
     QString busyDesktop() const { return m_busyDesktop; }
@@ -127,7 +132,8 @@ public:
     // walletPassword: the person's password when walletAsks (else ignored)
     Q_INVOKABLE bool switchNow(const QString &desktop, const QString &walletPassword = QString());
     Q_INVOKABLE void leave();
-    Q_INVOKABLE bool removeHyprland();
+    Q_INVOKABLE bool removeHyprland() { return remove(QStringLiteral("hyprland")); }
+    Q_INVOKABLE bool remove(const QString &desktop);
     Q_INVOKABLE void signOut();
     // the person's own Hyprland settings file, in their editor
     Q_INVOKABLE void openHyprlandSettings();
@@ -135,7 +141,7 @@ public:
     Q_INVOKABLE void refreshOpenApps();
 
     // XDG_CURRENT_DESKTOP -> "plasma", "hyprland" or ""
-    static QString desktopOf(const QString &xdgCurrentDesktop);
+    static QString desktopOf(const QString &xdgCurrentDesktop, const QString &profile = {});
     static QString packageOf(const QString &desktop);
     static QString sessionFileOf(const QString &desktop);
     // how this desktop signs out: {program, arguments...}; "dbus:<service>
@@ -187,6 +193,7 @@ private:
     Leaver m_leaver;
     bool m_plasma = false;
     bool m_hyprland = false;
+    bool m_standard = false;
     QString m_busy;
     QString m_busyDesktop;
     int m_busyPercent = -1;

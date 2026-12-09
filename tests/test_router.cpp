@@ -95,6 +95,9 @@ public:
             && QFileInfo(m_dir.filePath(QStringLiteral("bin/raye-settings"))).isExecutable();
     }
 
+    // RAYE_PROFILE of the session the relay runs in ("" for none)
+    QString profile;
+
     // runs data/<relay> with these arguments, returns what got started
     QString run(const QString &relay, const QStringList &arguments, const QString &passThrough = {},
                 const QString &as = {})
@@ -112,6 +115,10 @@ public:
         env.insert(QStringLiteral("QT_QPA_PLATFORM"), QStringLiteral("offscreen"));
         if (!as.isEmpty())
             env.insert(QStringLiteral("RAYE_SETTINGS_AS"), as);
+        if (profile.isEmpty())
+            env.remove(QStringLiteral("RAYE_PROFILE"));
+        else
+            env.insert(QStringLiteral("RAYE_PROFILE"), profile);
         if (passThrough.isEmpty())
             env.remove(QStringLiteral("RAYE_SETTINGS_KCMSHELL"));
         else
@@ -709,6 +716,21 @@ private Q_SLOTS:
         // a page Raye has no answer for still opens KDE's Info Center
         QCOMPARE(relays.run(settings, {QStringLiteral("kcm_opengl")}, {}, QStringLiteral("kinfocenter")),
                  QStringLiteral("systemsettings|kcm_opengl|"));
+    }
+
+    // KDE Plasma (standard): KDE's own settings windows, never Raye's
+    void kdesOwnSettingsInStandardPlasma()
+    {
+        Relays relays;
+        QVERIFY(relays.ready());
+        relays.profile = QStringLiteral("standard");
+        QCOMPARE(relays.run(QStringLiteral("systemsettings"), {}), QStringLiteral("systemsettings|"));
+        QCOMPARE(relays.run(QStringLiteral("systemsettings"), {QStringLiteral("kcm_kscreen")}),
+                 QStringLiteral("systemsettings|kcm_kscreen|"));
+        QCOMPARE(relays.run(QStringLiteral("kcmshell6"), {QStringLiteral("kcm_kscreen")}), QStringLiteral("kcmshell|kcm_kscreen|"));
+        relays.profile = QStringLiteral("raye");
+        QCOMPARE(relays.run(QStringLiteral("systemsettings"), {QStringLiteral("kcm_kscreen")}),
+                 QStringLiteral("raye|--page|kcm_kscreen|"));
     }
 
     // today's window is handed the module that was asked for by name,

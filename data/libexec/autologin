@@ -58,7 +58,7 @@ session_of() {
         END { print v }
     ' "$sddm_home/.config/raye-signin.conf" 2>/dev/null)
     case $chosen in
-    raye-hyprland.desktop)
+    raye-hyprland.desktop|raye-plasma-standard.desktop)
         if [ -f "$sessions/$chosen" ]; then echo "$chosen"; return; fi ;;
     esac
     echo plasma

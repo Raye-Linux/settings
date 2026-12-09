@@ -67,6 +67,43 @@
             ]
         },
         {
+            "id": "personalization/desktop#plasma-standard",
+            "label": "KDE Plasma (standard)",
+            "label_fr": "KDE Plasma (standard)",
+            "label_es": "KDE Plasma (estándar)",
+            "label_de": "KDE Plasma (Standard)",
+            "label_pt": "KDE Plasma (padrão)",
+            "label_it": "KDE Plasma (versione standard)",
+            "label_uk": "KDE Plasma (стандартний)",
+            "keywords": [
+                "kde default",
+                "plain kde",
+                "vanilla plasma",
+                "kde without raye"
+            ],
+            "keywords_fr": [
+                "kde normal",
+                "kde par défaut",
+                "plasma sans raye"
+            ]
+        },
+        {
+            "id": "personalization/desktop#remove-plasma-standard",
+            "label": "Remove KDE Plasma (standard)",
+            "label_fr": "Supprimer KDE Plasma (standard)",
+            "label_es": "Quitar KDE Plasma (estándar)",
+            "label_de": "KDE Plasma (Standard) entfernen",
+            "label_pt": "Remover o KDE Plasma (padrão)",
+            "label_it": "Rimuovi KDE Plasma (versione standard)",
+            "label_uk": "Видалити KDE Plasma (стандартний)",
+            "keywords": [
+                "uninstall kde standard"
+            ],
+            "keywords_fr": [
+                "désinstaller kde normal"
+            ]
+        },
+        {
             "id": "personalization/desktop#remove-hyprland",
             "label": "Remove Hyprland",
             "label_fr": "Supprimer Hyprland",

@@ -86,6 +86,10 @@ check "opens Plasma, the desktop that is there" grep -qx 'Session=plasma' "$dir/
 touch "$dir/sessions/raye-hyprland.desktop"
 check "on with Hyprland chosen" sh "$helper" on
 check "opens Hyprland" grep -qx 'Session=raye-hyprland.desktop' "$dir/conf.d/zz-raye-autologin.conf"
+printf '[sessions]\n%s=raye-plasma-standard.desktop\n' "$me" > "$dir/sddm/.config/raye-signin.conf"
+touch "$dir/sessions/raye-plasma-standard.desktop"
+check "on with KDE Plasma (standard) chosen" sh "$helper" on
+check "opens KDE Plasma (standard)" grep -qx 'Session=raye-plasma-standard.desktop' "$dir/conf.d/zz-raye-autologin.conf"
 printf '[sessions]\nsomeoneelse=raye-hyprland.desktop\n' > "$dir/sddm/.config/raye-signin.conf"
 check "on with Hyprland chosen by someone else" sh "$helper" on
 check "opens my own desktop" grep -qx 'Session=plasma' "$dir/conf.d/zz-raye-autologin.conf"

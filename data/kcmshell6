@@ -11,7 +11,7 @@
 # installed; tests/test_router.cpp is what uses it.
 real=${RAYE_SETTINGS_KCMSHELL_REAL:-/usr/bin/kcmshell6.kde}
 
-if [ "$RAYE_SETTINGS_KCMSHELL" = pass-through ]; then
+if [ "$RAYE_SETTINGS_KCMSHELL" = pass-through ] || [ "${RAYE_PROFILE:-}" = standard ]; then
     [ -x "$real" ] && exec "$real" "$@"
     exit 1
 fi

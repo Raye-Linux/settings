@@ -89,7 +89,16 @@ check "set plasma, sddm.conf without automatic sign-in" sh "$helper" set plasma
 check "no automatic sign-in is added" sh -c "! grep -q Autologin '$dir/sddm.conf'"
 rm -f "$dir/sddm.conf"
 
-# only the caller, only these two desktops, never through a link
+# KDE Plasma (standard), once its package put its session there
+sh "$helper" set plasma-standard 2>/dev/null
+check "plasma-standard not installed is refused" test $? -eq 5
+touch "$dir/sessions/raye-plasma-standard.desktop"
+check "set plasma-standard" sh "$helper" set plasma-standard
+check "the sign-in screen remembers it" sh -c "awk '/^\[sessions\]/{s=1;next} /^\[/{s=0} s' '$memory' | grep -qx '$me=raye-plasma-standard.desktop'"
+check "--check says plasma-standard" sh -c "[ \"\$(sh '$helper' --check)\" = plasma-standard ]"
+sh "$helper" set plasma
+
+# only the caller, only these desktops, never through a link
 RAYE_TEST_UID=0 sh "$helper" set plasma 2>/dev/null
 check "never the root account" test $? -eq 2
 sh "$helper" set gnome 2>/dev/null

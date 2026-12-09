@@ -9,7 +9,7 @@ import org.raye.settings
 Rectangle {
     id: preview
 
-    // "plasma" or "hyprland"
+    // "plasma", "hyprland" or "plasma-standard"
     property string desktop: "plasma"
 
     implicitWidth: 240
@@ -62,7 +62,9 @@ Rectangle {
             height: parent.height * 0.13
             color: Theme.layer
             Row {
-                anchors.centerIn: parent
+                // KDE's own taskbar starts on the left, Raye's is centred
+                anchors.verticalCenter: parent.verticalCenter
+                x: preview.desktop === "plasma-standard" ? parent.height * 0.4 : (parent.width - width) / 2
                 spacing: parent.height * 0.3
                 Repeater {
                     model: 4

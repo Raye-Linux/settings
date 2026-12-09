@@ -1,10 +1,11 @@
 #!/bin/sh
-# Personalization > Desktop environment: makes KDE Plasma or Hyprland the
-# desktop this account signs in to next. Run through pkexec
+# Personalization > Desktop environment: makes KDE Plasma, Hyprland or KDE
+# Plasma (standard) the desktop this account signs in to next. Run through pkexec
 # (org.raye.settings.desktop), and only ever for the person who asked:
 # the account comes from PKEXEC_UID, never from the command line.
 #
-#   desktop-session set plasma|hyprland   the next sign-in opens this desktop
+#   desktop-session set plasma|hyprland|plasma-standard
+#                                         the next sign-in opens this desktop
 #   desktop-session switch DESKTOP SESSION  the same, and when SESSION (the
 #                                         caller's own, on the screen now)
 #                                         ends, sign the caller straight back
@@ -74,6 +75,7 @@ file_of() { # desktop key -> session file name
     case $1 in
     plasma) echo plasma.desktop ;;
     hyprland) echo raye-hyprland.desktop ;;
+    plasma-standard) echo raye-plasma-standard.desktop ;;
     plasma-x11) echo plasmax11.desktop ;;
     *) return 1 ;;
     esac
@@ -85,6 +87,7 @@ key_of() { # session file name or path -> desktop key, "" for any other
     case ${1##*/} in
     plasma.desktop) echo plasma ;;
     raye-hyprland.desktop) echo hyprland ;;
+    raye-plasma-standard.desktop) echo plasma-standard ;;
     plasmax11.desktop) echo plasma-x11 ;;
     esac
 }
@@ -250,7 +253,7 @@ caller() {
 
 case ${1:-} in
 set)
-    [ $# -eq 2 ] || die 2 "usage: desktop-session set plasma|hyprland"
+    [ $# -eq 2 ] || die 2 "usage: desktop-session set plasma|hyprland|plasma-standard"
     file=$(file_of "$2") || die 2 "no desktop called $2"
     sdir=$(dir_of "$2")
     login=$(caller) || exit $?
@@ -316,7 +319,7 @@ set)
     [ "$(next_of "$login")" = "$2" ] || die 4 "the sign-in screen would still open another desktop"
     ;;
 switch)
-    [ $# -eq 3 ] || die 2 "usage: desktop-session switch plasma|hyprland SESSION"
+    [ $# -eq 3 ] || die 2 "usage: desktop-session switch plasma|hyprland|plasma-standard SESSION"
     file=$(file_of "$2") || die 2 "no desktop called $2"
     login=$(caller) || exit $?
     uid=${PKEXEC_UID:-$RAYE_TEST_UID}
