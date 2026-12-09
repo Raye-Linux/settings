@@ -1,3 +1,11 @@
+raye-settings (1.0.16) resolute; urgency=medium
+
+  * Personalization > Desktop environment installs, picks and removes KDE
+    Plasma (standard).
+  * KDE Plasma (standard) opens KDE's own System Settings.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 18:31:34 +0000
+
 raye-settings (1.0.15) resolute; urgency=medium
 
   * When Plasma on Wayland stops right after sign-in (a graphics driver it
