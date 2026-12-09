@@ -2,6 +2,7 @@ raye-settings (1.0.15) resolute; urgency=medium
 
   * When Plasma on Wayland stops right after sign-in (a graphics driver it
     cannot use), the next sign-in opens Plasma on X11 and says why, once.
+  * Search finds the "Display to adjust" picker on the Display page.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 09:03:30 +0000
 

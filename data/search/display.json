@@ -151,6 +151,28 @@
         ]
     },
     {
+        "id": "system/display#display-target",
+        "label": "Display to adjust",
+        "label_fr": "Écran à régler",
+        "label_es": "Pantalla que ajustar",
+        "label_de": "Anzupassender Bildschirm",
+        "label_pt": "Tela a ajustar",
+        "label_it": "Schermo da regolare",
+        "label_uk": "Дисплей для налаштування",
+        "keywords": [
+            "choose screen",
+            "second monitor",
+            "which display",
+            "scale other screen"
+        ],
+        "keywords_fr": [
+            "choisir l'écran",
+            "deuxième moniteur",
+            "quel écran",
+            "échelle de l'autre écran"
+        ]
+    },
+    {
         "id": "system/display#scale",
         "label": "Scale",
         "label_fr": "Mise à l'échelle",
