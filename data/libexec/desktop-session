@@ -112,22 +112,40 @@ ini_set() { # file group key value mode [owner]
         [ -f "$f" ] && cat "$f"
         :
     } | awk -v g="[$2]" -v k="$3" -v v="$4" '
+        # the lines of the group are held until the key is found (replaced in
+        # place) or the group ends (added after its last line that is not
+        # blank): a blank line or a comment before the key is not its end.
+        # A second copy of the key in the group goes: SDDM reads the last one
         function put() { print k "=" v; done = 1 }
+        function flush(   i) { for (i = 1; i <= nb; i++) print buf[i]; nb = 0 }
+        function close_group(   i, last) {
+            last = 0
+            for (i = 1; i <= nb; i++) if (buf[i] !~ /^[ \t]*$/) last = i
+            for (i = 1; i <= last; i++) print buf[i]
+            put()
+            for (i = last + 1; i <= nb; i++) print buf[i]
+            nb = 0
+        }
         { sub(/\r$/, ""); line = $0; trimmed = line; gsub(/^[ \t]+|[ \t]+$/, "", trimmed) }
         trimmed ~ /^\[/ {
-            if (inside && !done) put()
+            if (inside && !done) close_group()
             inside = (trimmed == g); if (inside) seen = 1
             print line; next
         }
         inside && !done {
             n = index(trimmed, "=")
             if (n > 0) { name = substr(trimmed, 1, n - 1); gsub(/[ \t]+$/, "", name)
-                if (name == k) { put(); next } }
+                if (name == k) { flush(); put(); next } }
+            buf[++nb] = line; next
         }
-        inside && !done && trimmed == "" { put() }
+        inside && done {
+            n = index(trimmed, "=")
+            if (n > 0) { name = substr(trimmed, 1, n - 1); gsub(/[ \t]+$/, "", name)
+                if (name == k) next }
+        }
         { print line }
         END {
-            if (inside && !done) put()
+            if (inside && !done) close_group()
             else if (!seen) { if (NR > 0) print ""; print g; put() }
         }
     ' > "$tmp" || { rm -f "$tmp"; die 1 "cannot write $f"; }

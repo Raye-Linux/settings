@@ -58,6 +58,18 @@ check "and their name too" grep -qx 'User=someoneelse' "$state"
 printf '[Last]\nUser=%s\nSession=/usr/share/wayland-sessions/plasma.desktop\n' "$me" > "$state"
 check "set hyprland when I signed in last" sh "$helper" set hyprland
 check "my last session follows" grep -qx "Session=$dir/sessions/raye-hyprland.desktop" "$state"
+# SDDM writes its state with comments and blank lines between the keys:
+# the key further down is the one replaced, never a second one added
+printf '[Last]\n# Name of the last logged-in user.\nUser=%s\n\n\n# Name of the session for the last logged-in user.\nSession=/usr/share/wayland-sessions/plasma.desktop\n' "$me" > "$state"
+check "set hyprland with SDDM's own state file" sh "$helper" set hyprland
+check "one last session in it, not two" sh -c "[ \$(grep -c '^Session=' '$state') -eq 1 ]"
+check "and it is the one asked for" grep -qx "Session=$dir/sessions/raye-hyprland.desktop" "$state"
+check "its comments stay" grep -qx '# Name of the last logged-in user.' "$state"
+# a file that already holds the key twice (what the helper wrote before
+# 1.0.15): SDDM reads the last one, so only one may stay
+printf '[Last]\nUser=%s\nSession=/usr/share/xsessions/plasmax11.desktop\n\n\nSession=/usr/share/wayland-sessions/plasma.desktop\n' "$me" > "$state"
+check "set hyprland over a key written twice" sh "$helper" set hyprland
+check "the second copy goes too" sh -c "[ \$(grep -c '^Session=' '$state') -eq 1 ] && grep -qx 'Session=$dir/sessions/raye-hyprland.desktop' '$state'"
 
 # automatic sign-in opens the same desktop, only when it signs me in
 printf '[Autologin]\nUser=%s\nSession=plasma\nRelogin=false\n' "$me" > "$dir/conf.d/zz-raye-autologin.conf"
