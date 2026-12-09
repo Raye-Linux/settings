@@ -20,7 +20,10 @@ run=${RAYE_GUARD_RUN:-/run/raye-session-guard}
 state=${RAYE_GUARD_STATE:-/var/lib/raye-session-guard}
 helper=${RAYE_DESKTOP_SESSION:-/usr/libexec/raye-settings/desktop-session}
 notify=${RAYE_NOTIFY:-notify-send}
+systemctl=${RAYE_SYSTEMCTL:-systemctl}
 quick=10
+wait=${RAYE_GUARD_WAIT:-15}
+step=${RAYE_GUARD_WAIT_STEP:-0.5}
 
 now() { echo "${RAYE_GUARD_NOW:-$(date +%s)}"; }
 
@@ -28,6 +31,25 @@ plasma_wayland() {
     [ "${XDG_SESSION_TYPE:-}" = wayland ] || return 1
     case ${XDG_SESSION_DESKTOP:-} in KDE|plasma|Plasma) return 0 ;; esac
     return 1
+}
+
+# The failed session is still stopping its units when this runs; Plasma
+# on X11 started before they are gone is refused ("Transaction for
+# plasma-workspace-x11.target/start is destructive"). SDDM shows the
+# sign-in screen once PAM is done: wait here until the account's graphical
+# session is stopped, at most $wait seconds.
+settle() {
+    ticks=$(awk -v l="$wait" -v s="$step" 'BEGIN { n = (s > 0 ? int(l / s) : int(l)); print (n < 1 ? 1 : n) }')
+    i=0
+    while [ "$i" -lt "$ticks" ]; do
+        case $("$systemctl" --user -M "$1@" is-active graphical-session.target 2>/dev/null) in
+        active|activating|deactivating|reloading|refreshing) ;;
+        *) return 0 ;;
+        esac
+        sleep "$step"
+        i=$((i + 1))
+    done
+    return 0
 }
 
 pam() {
@@ -41,7 +63,9 @@ pam() {
         # is not relied on: the time file says what the session was
         rm -f "$run/$user.open"
         plasma_wayland || return 0
-        mkdir -p -m 700 "$run" "$state" 2>/dev/null || return 0
+        mkdir -p -m 700 "$run" 2>/dev/null || return 0
+        # the notice reads the failure as the account: a time and a duration
+        mkdir -p "$state" 2>/dev/null && chmod 755 "$state" 2>/dev/null || return 0
         now > "$run/$user.open"
         ;;
     close_session)
@@ -55,7 +79,9 @@ pam() {
         [ -e "$run/$user.switched" ] && return 0
         : > "$run/$user.switched"
         echo "$(now) $lived" > "$state/$user"
+        chmod 644 "$state/$user"
         PKEXEC_UID=$uid "$helper" set plasma-x11 >/dev/null 2>&1
+        settle "$user"
         ;;
     esac
     return 0

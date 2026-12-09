@@ -21,7 +21,17 @@ cat > "$RAYE_NOTIFY" <<'S'
 #!/bin/sh
 echo "$*" >> "${0%/*}/notices"
 S
-chmod +x "$RAYE_DESKTOP_SESSION" "$RAYE_NOTIFY"
+# a fake systemctl: says "deactivating" for graphical-session.target the
+# first $dir/stopping times it is asked, then "inactive"
+export RAYE_SYSTEMCTL=$dir/fake-systemctl RAYE_GUARD_WAIT_STEP=0
+cat > "$RAYE_SYSTEMCTL" <<'S'
+#!/bin/sh
+d=${0%/*}; echo "$*" >> "$d/systemctl-calls"
+n=$(cat "$d/stopping" 2>/dev/null || echo 0)
+if [ "$n" -gt 0 ]; then echo $((n - 1)) > "$d/stopping"; echo deactivating; exit 3; fi
+echo inactive; exit 3
+S
+chmod +x "$RAYE_DESKTOP_SESSION" "$RAYE_NOTIFY" "$RAYE_SYSTEMCTL"
 me=$(id -un); uid=$(id -u)
 
 pam() { # type service session-type desktop now
@@ -36,6 +46,25 @@ pam close_session sddm wayland KDE 1003
 check "a quick Wayland failure switches the next sign-in to X11" \
     test "$(calls)" = "uid=$uid set plasma-x11"
 check "the failure is recorded outside /run/user" test -f "$RAYE_GUARD_STATE/$me"
+# the notice runs as the account, not as root: it must be able to read it
+# (only a time and a duration are in it; the timer in /run stays private)
+check "the account can read its failure" sh -c "[ \$(( 0\$(stat -c %a '$RAYE_GUARD_STATE') & 05 )) -eq 5 ] && [ \$(( 0\$(stat -c %a '$RAYE_GUARD_STATE/$me') & 04 )) -eq 4 ]"
+check "the timers stay private" test "$(stat -c %a "$RAYE_GUARD_RUN")" = 700
+
+# the failed session is still stopping its units when the sign-in screen
+# comes back: X11 started then is refused ("Transaction for
+# plasma-workspace-x11.target/start is destructive"), so the guard waits
+# for the account's graphical session to be stopped, for a bounded time
+: > "$dir/calls"; rm -rf "$RAYE_GUARD_RUN"; : > "$dir/systemctl-calls"; echo 3 > "$dir/stopping"
+pam open_session sddm wayland KDE 1100
+pam close_session sddm wayland KDE 1103
+check "it waits for the failed session's units to stop" test "$(grep -c graphical-session.target "$dir/systemctl-calls")" -eq 4
+check "it asks the account's own user manager" grep -q -- "--user -M $me@" "$dir/systemctl-calls"
+: > "$dir/calls"; rm -rf "$RAYE_GUARD_RUN"; : > "$dir/systemctl-calls"; echo 1000 > "$dir/stopping"
+pam open_session sddm wayland KDE 1200
+RAYE_GUARD_WAIT=2 pam close_session sddm wayland KDE 1203
+check "but not forever, and the switch still happens" sh -c "[ \$(wc -l < '$dir/systemctl-calls') -le 6 ] && [ \"\$(cat '$dir/calls')\" = 'uid=$uid set plasma-x11' ]"
+echo 0 > "$dir/stopping"
 
 # the X11 session that follows says why, once
 check "X11 session shows the notice" sh -c "XDG_SESSION_TYPE=x11 USER=$me sh '$guard' notice && grep -q X11 '$dir/notices'"
@@ -48,8 +77,10 @@ pam close_session sddm wayland KDE 2002
 check "only one automatic switch per boot" test "$(calls | wc -l)" -eq 1
 
 # a Wayland session that lived: the failure is forgotten
+: > "$dir/systemctl-calls"
 pam open_session sddm wayland KDE 3000
 pam close_session sddm wayland KDE 3600
+check "an ordinary sign-out waits for nothing" test ! -s "$dir/systemctl-calls"
 check "a working Wayland session clears the failure" test ! -e "$RAYE_GUARD_STATE/$me"
 
 # other services, other sessions, other desktops: untouched
