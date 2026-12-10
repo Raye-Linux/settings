@@ -14,6 +14,7 @@
 
 #include <QObject>
 #include <QPointer>
+#include <QSize>
 #include <QQuickItem>
 #include <QVariantList>
 #include <QVariantMap>
@@ -87,6 +88,8 @@ class FrameSettings : public QObject
     Q_PROPERTY(QVariantMap device READ device NOTIFY deviceChanged)
     // Make it yours: [{ id, name, preview, current }]
     Q_PROPERTY(QVariantList looks READ looks NOTIFY looksChanged)
+    // the size the window asks for the first time (windowfit.h)
+    Q_PROPERTY(QSize defaultWindowSize READ defaultWindowSize CONSTANT)
 
 public:
     // `root` is where /proc, /sys and /usr/share are read (the tests
@@ -105,7 +108,9 @@ public:
     // Is this QML file of the module built in? ("pages/system/SystemPage.qml")
     Q_INVOKABLE bool hasComponent(const QString &component) const;
 
-    // The size the window had when it was closed, on this screen layout.
+    QSize defaultWindowSize() const;
+    // The size the window had when it was closed, on this screen layout,
+    // once the person chose it; else the size the page needs (windowfit.h).
     Q_INVOKABLE void restoreWindow(QWindow *window);
     Q_INVOKABLE void saveWindow(QWindow *window);
 

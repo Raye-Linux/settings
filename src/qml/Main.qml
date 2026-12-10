@@ -14,8 +14,8 @@ QQC2.ApplicationWindow {
     id: root
 
     title: i18n("Settings")
-    width: 1120
-    height: 760
+    width: FrameSettings.defaultWindowSize.width
+    height: FrameSettings.defaultWindowSize.height
     minimumWidth: 520
     minimumHeight: 480
     visible: true

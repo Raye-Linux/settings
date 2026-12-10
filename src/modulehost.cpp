@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "modulehost.h"
+#include "windowfit.h"
 
 #include <KConfigGroup>
 #include <KLocalizedString>
@@ -14,6 +15,7 @@
 #include <QProcess>
 #include <QQmlEngine>
 #include <QRegularExpression>
+#include <QScreen>
 #include <QStandardPaths>
 #include <QStorageInfo>
 #include <QWindow>
@@ -373,13 +375,27 @@ bool FrameSettings::hasComponent(const QString &component) const
     return QFile::exists(QStringLiteral(":/qt/qml/org/raye/settings/") + component);
 }
 
+QSize FrameSettings::defaultWindowSize() const
+{
+    return WindowSizing::preferred;
+}
+
 void FrameSettings::restoreWindow(QWindow *window)
 {
     if (!window)
         return;
     const KConfigGroup group = frameConfig()->group(QStringLiteral("Window"));
+    const QRect workArea = window->screen() ? window->screen()->availableGeometry() : QRect();
+    const WindowFit fitted = WindowSizing::fit(window->size(), window->minimumSize(), workArea);
+    window->resize(fitted.geometry.size());
     KWindowConfig::restoreWindowSize(window, group);
-    KWindowConfig::restoreWindowPosition(window, group);
+    const bool chosen = group.readEntry("SizeVersion", 0) >= WindowSizing::savedVersion;
+    const WindowFit opened = WindowSizing::settle(fitted, window->size(),
+                                                  window->windowStates() & Qt::WindowMaximized, chosen, workArea);
+    window->setGeometry(opened.geometry);
+    if (chosen)
+        KWindowConfig::restoreWindowPosition(window, group);
+    window->setWindowStates(opened.maximized ? Qt::WindowMaximized : Qt::WindowNoState);
 }
 
 void FrameSettings::saveWindow(QWindow *window)
@@ -389,5 +405,6 @@ void FrameSettings::saveWindow(QWindow *window)
     KConfigGroup group = frameConfig()->group(QStringLiteral("Window"));
     KWindowConfig::saveWindowSize(window, group);
     KWindowConfig::saveWindowPosition(window, group);
+    group.writeEntry("SizeVersion", WindowSizing::savedVersion);
     group.sync();
 }

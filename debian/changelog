@@ -1,3 +1,11 @@
+raye-settings (1.0.17) resolute; urgency=medium
+
+  * Settings opens at the size its home page needs, centred and inside the
+    screen's work area, maximized on a small screen. A size the person
+    chose is kept; a smaller size saved by an older Settings is dropped.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 15:37:24 +0000
+
 raye-settings (1.0.16) resolute; urgency=medium
 
   * Personalization > Desktop environment installs, picks and removes KDE

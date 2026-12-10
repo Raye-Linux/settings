@@ -12,6 +12,7 @@
 #include "updatestatus.h"
 #include "vpnimportrequest.h"
 #include "wallethandoff.h"
+#include "windowfit.h"
 #include "windowsimport.h"
 
 #include <KAboutData>
@@ -177,7 +178,7 @@ int showPreview(QQmlApplicationEngine &engine, Router &router, const QString &pa
             qCritical("%s", qPrintable(error.toString()));
         return 1;
     }
-    view->resize(1120, 760);
+    view->resize(WindowSizing::preferred);
     view->show();
     return QGuiApplication::exec();
 }
