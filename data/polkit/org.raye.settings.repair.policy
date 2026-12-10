@@ -10,12 +10,16 @@
     <description xml:lang="de">Raye reparieren</description>
     <description xml:lang="pt_BR">Reparar o Raye</description>
     <description xml:lang="it">Ripara Raye</description>
+    <description xml:lang="ru">Восстановить Raye</description>
+    <description xml:lang="uk">Відновити Raye</description>
     <message>Repairing Raye's system files needs root access</message>
     <message xml:lang="fr">La réparation des fichiers système de Raye demande l'accès root</message>
     <message xml:lang="es">Para reparar los archivos del sistema de Raye se necesita acceso root</message>
     <message xml:lang="de">Zum Reparieren der Systemdateien von Raye ist Root-Zugriff erforderlich</message>
     <message xml:lang="pt_BR">Reparar os arquivos do sistema do Raye exige acesso root</message>
     <message xml:lang="it">Per riparare i file di sistema di Raye serve l'accesso root</message>
+    <message xml:lang="ru">Для восстановления системных файлов Raye требуются права root</message>
+    <message xml:lang="uk">Для відновлення системних файлів Raye потрібні права root</message>
     <!-- the user's own password if they are a sudo user, asked once for a few minutes -->
     <defaults>
       <allow_any>auth_admin</allow_any>

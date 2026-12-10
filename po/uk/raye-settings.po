@@ -11739,3 +11739,24 @@ msgstr "Показувати дату"
 msgctxt "@title"
 msgid "Show the media card"
 msgstr "Показувати картку медіа"
+
+
+msgctxt "@info"
+msgid "Another kind of VPN? Use <a href=\"more\">More VPN options</a>."
+msgstr "Інший тип VPN? Скористайтеся розділом <a href=\"more\">Більше параметрів VPN</a>."
+
+msgctxt "@title DankMaterialShell is a product name"
+msgid "Use DankMaterialShell on Hyprland"
+msgstr "Використовувати DankMaterialShell у Hyprland"
+
+msgctxt "@info"
+msgid "Downloading and installing DankMaterialShell. This can take a few minutes."
+msgstr "Завантаження та встановлення DankMaterialShell. Це може тривати кілька хвилин."
+
+msgctxt "@info"
+msgid "DankMaterialShell couldn't be set up. Check that you're connected to the internet, then try again."
+msgstr "Не вдалося налаштувати DankMaterialShell. Перевірте підключення до інтернету та спробуйте ще раз."
+
+msgctxt "@info"
+msgid "A community bar, launcher and notifications instead of Raye's taskbar and Start, on Hyprland only. Raye downloads it from its makers (Dux Labs) the first time. Turn it off to get Raye's taskbar back."
+msgstr "Панель спільноти, засіб запуску та сповіщення замість панелі завдань і меню «Пуск» Raye лише в Hyprland. Raye завантажує її від розробників (Dux Labs) під час першого ввімкнення. Вимкніть, щоб повернути панель завдань Raye."

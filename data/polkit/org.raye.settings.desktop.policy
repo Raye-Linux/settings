@@ -10,12 +10,16 @@
     <description xml:lang="de">Desktop für die Anmeldung auswählen</description>
     <description xml:lang="pt_BR">Escolher a área de trabalho em que você entra</description>
     <description xml:lang="it">Scegli il desktop a cui accedere</description>
+    <description xml:lang="ru">Выбрать рабочий стол для входа</description>
+    <description xml:lang="uk">Вибрати робочий стіл для входу</description>
     <message>Changing the desktop you sign in to needs root access</message>
     <message xml:lang="fr">Changer le bureau de votre session demande l'accès root</message>
     <message xml:lang="es">Para cambiar el escritorio en el que inicias sesión se necesita acceso root</message>
     <message xml:lang="de">Zum Ändern des Desktops für die Anmeldung ist Root-Zugriff erforderlich</message>
     <message xml:lang="pt_BR">Alterar a área de trabalho em que você entra exige acesso root</message>
     <message xml:lang="it">Per cambiare il desktop a cui accedi serve l'accesso root</message>
+    <message xml:lang="ru">Для смены рабочего стола при входе требуются права root</message>
+    <message xml:lang="uk">Для зміни робочого столу під час входу потрібні права root</message>
     <!-- the person at the PC can already pick it on the sign-in screen,
          and the helper only ever changes their own account: no password -->
     <defaults>

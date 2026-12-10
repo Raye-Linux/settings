@@ -10,12 +10,16 @@
     <description xml:lang="de">Firewall aktivieren oder deaktivieren</description>
     <description xml:lang="pt_BR">Ativar ou desativar o firewall</description>
     <description xml:lang="it">Attiva o disattiva il firewall</description>
+    <description xml:lang="ru">Включить или отключить брандмауэр</description>
+    <description xml:lang="uk">Увімкнути або вимкнути брандмауер</description>
     <message>Changing the firewall needs your password</message>
     <message xml:lang="fr">Modifier le pare-feu demande votre mot de passe</message>
     <message xml:lang="es">Para cambiar el firewall se necesita tu contraseña</message>
     <message xml:lang="de">Zum Ändern der Firewall ist Ihr Kennwort erforderlich</message>
     <message xml:lang="pt_BR">Alterar o firewall exige sua senha</message>
     <message xml:lang="it">Per cambiare il firewall serve la tua password</message>
+    <message xml:lang="ru">Для изменения настроек брандмауэра требуется ваш пароль</message>
+    <message xml:lang="uk">Для зміни налаштувань брандмауэра потрібен ваш пароль</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

@@ -10,12 +10,16 @@
     <description xml:lang="de">Bild des Anmeldebildschirms ändern</description>
     <description xml:lang="pt_BR">Alterar a imagem da tela de entrada</description>
     <description xml:lang="it">Cambia l'immagine della schermata di accesso</description>
+    <description xml:lang="ru">Изменить изображение на экране входа</description>
+    <description xml:lang="uk">Змінити зображення на екрані входу</description>
     <message>Changing the picture on the sign-in screen needs root access</message>
     <message xml:lang="fr">Changer l'image de l'écran de connexion demande l'accès root</message>
     <message xml:lang="es">Para cambiar la imagen de la pantalla de inicio de sesión se necesita acceso root</message>
     <message xml:lang="de">Zum Ändern des Bilds auf dem Anmeldebildschirm ist Root-Zugriff erforderlich</message>
     <message xml:lang="pt_BR">Alterar a imagem da tela de entrada exige acesso root</message>
     <message xml:lang="it">Per cambiare l'immagine della schermata di accesso serve l'accesso root</message>
+    <message xml:lang="ru">Для изменения изображения на экране входа требуются права root</message>
+    <message xml:lang="uk">Для зміни зображення на екрані входу потрібні права root</message>
     <!-- the user's own password if they are a sudo user, asked once for a few minutes -->
     <defaults>
       <allow_any>auth_admin</allow_any>

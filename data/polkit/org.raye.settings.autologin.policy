@@ -10,12 +10,16 @@
     <description xml:lang="de">Automatisch anmelden</description>
     <description xml:lang="pt_BR">Entrar automaticamente</description>
     <description xml:lang="it">Accedi automaticamente</description>
+    <description xml:lang="ru">Входить автоматически</description>
+    <description xml:lang="uk">Входити автоматично</description>
     <message>Changing how this PC signs in needs your password</message>
     <message xml:lang="fr">Modifier la connexion de ce PC demande votre mot de passe</message>
     <message xml:lang="es">Para cambiar cómo inicia sesión este PC se necesita tu contraseña</message>
     <message xml:lang="de">Zum Ändern der Anmeldung an diesem PC ist Ihr Kennwort erforderlich</message>
     <message xml:lang="pt_BR">Alterar como este PC faz a entrada exige sua senha</message>
     <message xml:lang="it">Per cambiare il modo di accesso a questo PC serve la tua password</message>
+    <message xml:lang="ru">Для изменения способа входа на этот ПК требуется ваш пароль</message>
+    <message xml:lang="uk">Для зміни способу входу на цей ПК потрібен ваш пароль</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
