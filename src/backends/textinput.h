@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Text input: the on-screen keyboard. KWin starts the
-// program named in kwinrc [Wayland] InputMethod, and shows it when a text
-// field needs it on a touch screen.
+// program named in kwinrc [Wayland] InputMethod and shows it when a text
+// field gets the focus (raye-theme lets it do so without a touch screen);
+// the keyboard button of the taskbar opens and closes it.
 #pragma once
 
 #include <KSharedConfig>

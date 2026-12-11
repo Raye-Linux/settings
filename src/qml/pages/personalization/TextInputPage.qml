@@ -21,7 +21,7 @@ PageScaffold {
         iconFallback: "input-keyboard-virtual"
         title: i18nc("@title", "On-screen keyboard")
         description: input.available
-                     ? i18nc("@info", "Comes up on a touch screen when you tap a place to type")
+                     ? i18nc("@info", "Comes up when you tap or click a place to type. The keyboard button in the taskbar opens and closes it.")
                      : i18nc("@info", "Not installed on this PC")
         enabled: input.available
         checked: input.onScreenKeyboard

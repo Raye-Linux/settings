@@ -422,6 +422,21 @@ private Q_SLOTS:
         QCOMPARE(readConfig(QStringLiteral("kwinrc"), {QStringLiteral("Wayland")}, "InputMethod"), QString());
     }
 
+    // KWin keeps a keyboard turned off from Plasma's own tray item for good:
+    // the switch says so, and turning it on turns that back on too
+    void keyboardTurnedOffInKwinIsOnAgain()
+    {
+        writeFile(QStringLiteral("keyboard.desktop"), "[Desktop Entry]\n");
+        writeFile(QStringLiteral("config/kwinrc"),
+                  "[Wayland]\nInputMethod=" + path(QStringLiteral("keyboard.desktop")).toUtf8() + "\nVirtualKeyboardEnabled=false\n");
+        KSharedConfig::openConfig(QStringLiteral("kwinrc"))->reparseConfiguration();
+        TextInputSettings input(path(QStringLiteral("keyboard.desktop")));
+        QVERIFY(!input.onScreenKeyboard());
+        input.setOnScreenKeyboard(true);
+        QVERIFY(input.onScreenKeyboard());
+        QCOMPARE(readConfig(QStringLiteral("kwinrc"), {QStringLiteral("Wayland")}, "VirtualKeyboardEnabled"), QStringLiteral("true"));
+    }
+
     // --- the pages -------------------------------------------------------
     void pages_data()
     {

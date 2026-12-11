@@ -8797,8 +8797,8 @@ msgid "Close the program and try again."
 msgstr "Cierra el programa e inténtalo de nuevo."
 
 msgctxt "@info"
-msgid "Comes up on a touch screen when you tap a place to type"
-msgstr "Aparece en una pantalla táctil al pulsar un lugar para escribir"
+msgid "Comes up when you tap or click a place to type. The keyboard button in the taskbar opens and closes it."
+msgstr "Aparece al pulsar o hacer clic en un lugar para escribir. El botón de teclado de la barra de tareas lo abre y lo cierra."
 
 msgctxt "@info"
 msgid "Double-click a .exe or .msi file to open it. Each program gets its own space, listed here."

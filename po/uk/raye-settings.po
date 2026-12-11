@@ -8845,8 +8845,8 @@ msgid "Close the program and try again."
 msgstr "Закрийте програму та спробуйте ще раз."
 
 msgctxt "@info"
-msgid "Comes up on a touch screen when you tap a place to type"
-msgstr "З’являється на сенсорному екрані, коли ви торкаєтеся поля введення"
+msgid "Comes up when you tap or click a place to type. The keyboard button in the taskbar opens and closes it."
+msgstr "З’являється, коли ви торкаєтеся поля введення або клацаєте його. Кнопка клавіатури на панелі завдань відкриває та закриває її."
 
 msgctxt "@info"
 msgid "Double-click a .exe or .msi file to open it. Each program gets its own space, listed here."
