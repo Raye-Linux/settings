@@ -1,3 +1,11 @@
+raye-settings (2.0.5.1) resolute; urgency=medium
+
+  * Raye 3.0: the Game scheduler is off unless turned on, as Game Mode now
+    does in raye-base 1.0.39. A PC that never saved Game Mode shows it off,
+    and saving another Game Mode toggle keeps it off.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 18 Dec 2026 04:10:00 +0000
+
 raye-settings (2.0.5) resolute; urgency=medium
 
   * Russian is offered as plain Russian (Russia) in Language and in Regional
