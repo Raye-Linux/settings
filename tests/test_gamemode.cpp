@@ -119,7 +119,7 @@ private Q_SLOTS:
         GameModeSettings gm;
         QVERIFY(gm.enabled());
         QVERIFY(gm.effects());
-        QVERIFY(gm.scheduler());
+        QVERIFY(!gm.scheduler());   // opt-in (raye-base 1.0.39)
         QVERIFY(gm.power());
         QVERIFY(gm.games().isEmpty());
     }

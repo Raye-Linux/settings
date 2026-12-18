@@ -79,7 +79,9 @@ bool GameModeSettings::schedulerAvailable() const
 
 void GameModeSettings::read()
 {
-    m_enabled = m_effects = m_scheduler = m_power = true;
+    // the game scheduler (scx_lavd) is opt-in, as in raye-base 1.0.39
+    m_enabled = m_effects = m_power = true;
+    m_scheduler = false;
     m_on.clear();
     m_off.clear();
     QFile f(confFile());
@@ -94,7 +96,7 @@ void GameModeSettings::read()
             else if (key == QLatin1String("effects"))
                 m_effects = !no;
             else if (key == QLatin1String("scheduler"))
-                m_scheduler = !no;
+                m_scheduler = value == QLatin1String("true");
             else if (key == QLatin1String("power"))
                 m_power = !no;
             else if (key == QLatin1String("on") || key == QLatin1String("off")) {
