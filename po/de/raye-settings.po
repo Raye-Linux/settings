@@ -10983,6 +10983,9 @@ msgstr "Nie"
 msgid "Let me use a different keyboard layout for each app window"
 msgstr "Für jedes App-Fenster ein anderes Tastaturlayout zulassen"
 
+msgid "Switch keyboard layouts with the Grave (`) key (Thai keyboards)"
+msgstr "Tastaturlayout mit der Grave-Taste (`) wechseln (thailändische Tastaturen)"
+
 msgid "Spelling"
 msgstr "Rechtschreibung"
 

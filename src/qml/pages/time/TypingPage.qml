@@ -72,6 +72,15 @@ PageScaffold {
             }
         }
         ExpanderRow {
+            title: i18n("Switch keyboard layouts with the Grave (`) key (Thai keyboards)")
+            searchId: "grave-key-switch"
+            ToggleSwitch {
+                checked: keyboard.graveKeySwitch
+                Accessible.name: i18n("Switch keyboard layouts with the Grave (`) key (Thai keyboards)")
+                onToggled: keyboard.graveKeySwitch = checked
+            }
+        }
+        ExpanderRow {
             title: i18n("Change the shortcut to switch layouts, and more keyboard options")
             searchId: "layout-options"
             clickable: true

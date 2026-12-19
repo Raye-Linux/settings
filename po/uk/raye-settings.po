@@ -11045,6 +11045,9 @@ msgstr "Ніколи"
 msgid "Let me use a different keyboard layout for each app window"
 msgstr "Дозволити використовувати окрему розкладку клавіатури для кожного вікна програми"
 
+msgid "Switch keyboard layouts with the Grave (`) key (Thai keyboards)"
+msgstr "Перемикати розкладки клавіатури клавішею Grave (`) (тайські клавіатури)"
+
 msgid "Spelling"
 msgstr "Правопис"
 

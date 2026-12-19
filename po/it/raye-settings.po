@@ -10983,6 +10983,9 @@ msgstr "Mai"
 msgid "Let me use a different keyboard layout for each app window"
 msgstr "Consenti di usare un layout di tastiera diverso per ogni finestra dell'app"
 
+msgid "Switch keyboard layouts with the Grave (`) key (Thai keyboards)"
+msgstr "Cambiare layout di tastiera con il tasto Grave (`) (tastiere thailandesi)"
+
 msgid "Spelling"
 msgstr "Ortografia"
 

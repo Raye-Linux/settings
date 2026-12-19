@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Raye: Keyboard option grp:grave_toggle makes the Grave (`) key switch
+// layouts (for Thai keyboards). libxkbcommon appends rules/evdev.post
+// from the XKB extension directories to the system evdev rules.
+! option = symbols
+  grp:grave_toggle = +raye(grave_toggle)
+
+! layout[1] option = symbols
+  * grp:grave_toggle = +raye(grave_toggle):1
+
+! layout[2] option = symbols
+  * grp:grave_toggle = +raye(grave_toggle):2
+
+! layout[3] option = symbols
+  * grp:grave_toggle = +raye(grave_toggle):3
+
+! layout[4] option = symbols
+  * grp:grave_toggle = +raye(grave_toggle):4

@@ -1,3 +1,10 @@
+raye-settings (2.1.0~dev2) resolute; urgency=medium
+
+  * Time & language > Typing: a switch makes the Grave (`) key switch
+    keyboard layouts (grp:grave_toggle), for Thai keyboards.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Tue, 22 Dec 2026 15:00:00 +0000
+
 raye-settings (2.1.0~dev1) resolute; urgency=medium
 
   * First 4.0 build, for the Dev channel.
