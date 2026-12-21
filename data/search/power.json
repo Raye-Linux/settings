@@ -10,6 +10,8 @@
             "label_pt": "Economia de energia",
             "label_it": "Risparmio energia",
             "label_uk": "Заощадження енергії",
+            "label_hu": "Energiatakarékos mód",
+            "label_ru": "Экономия энергии",
             "keywords": [
                 "battery saver",
                 "power saver",
@@ -31,6 +33,8 @@
             "label_pt": "Ativar a economia de energia automaticamente em",
             "label_it": "Attiva automaticamente il risparmio energia al",
             "label_uk": "Умикати заощадження енергії автоматично при",
+            "label_hu": "Energiatakarékos mód automatikus bekapcsolása ekkor",
+            "label_ru": "Автоматически включать экономию энергии при уровне заряда",
             "keywords": [
                 "battery saver threshold",
                 "20 percent",
@@ -51,6 +55,8 @@
             "label_pt": "Diminuir o brilho da tela ao usar a economia de energia",
             "label_it": "Riduci la luminosità dello schermo con il risparmio energia",
             "label_uk": "Зменшувати яскравість екрана в режимі заощадження енергії",
+            "label_hu": "A képernyő fényerejének csökkentése energiatakarékos módban",
+            "label_ru": "Снижать яркость экрана при использовании экономии энергии",
             "keywords": [
                 "dim",
                 "brightness",
@@ -70,6 +76,8 @@
             "label_pt": "Uso da bateria",
             "label_it": "Utilizzo della batteria",
             "label_uk": "Використання батареї",
+            "label_hu": "Akkumulátor-használat",
+            "label_ru": "Использование батареи",
             "keywords": [
                 "battery level",
                 "battery history",
@@ -92,6 +100,8 @@
             "label_pt": "Tela e suspensão",
             "label_it": "Schermo e sospensione",
             "label_uk": "Екран і режим сну",
+            "label_hu": "Képernyő és alvó állapot",
+            "label_ru": "Экран и спящий режим",
             "keywords": [
                 "timeout",
                 "turn off screen",
@@ -125,6 +135,8 @@
             "label_pt": "Na bateria, desligar a tela após",
             "label_it": "Con alimentazione a batteria, spegni lo schermo dopo",
             "label_uk": "При живленні від батареї вимикати екран через",
+            "label_hu": "Akkumulátoros működésnél a képernyő kikapcsolása ennyi után",
+            "label_ru": "При питании от батареи отключать экран через",
             "keywords": [
                 "screen timeout",
                 "battery"
@@ -143,6 +155,8 @@
             "label_pt": "Desligar a tela após",
             "label_it": "Spegni lo schermo dopo",
             "label_uk": "Вимикати екран через",
+            "label_hu": "A képernyő kikapcsolása ennyi után",
+            "label_ru": "Отключать экран через",
             "keywords": [
                 "screen timeout",
                 "display off",
@@ -164,6 +178,8 @@
             "label_pt": "Na bateria, suspender o dispositivo após",
             "label_it": "Con alimentazione a batteria, sospendi il dispositivo dopo",
             "label_uk": "При живленні від батареї переводити пристрій у режим сну через",
+            "label_hu": "Akkumulátoros működésnél az alvó állapot ennyi után",
+            "label_ru": "При питании от батареи переводить устройство в спящий режим через",
             "keywords": [
                 "sleep",
                 "suspend",
@@ -184,6 +200,8 @@
             "label_pt": "Suspender o dispositivo após",
             "label_it": "Sospendi il dispositivo dopo",
             "label_uk": "Переводити пристрій у режим сну через",
+            "label_hu": "Alvó állapot ennyi után",
+            "label_ru": "Переводить устройство в спящий режим через",
             "keywords": [
                 "sleep",
                 "suspend",
@@ -205,6 +223,8 @@
             "label_pt": "Modo de energia",
             "label_it": "Modalità di alimentazione",
             "label_uk": "Режим живлення",
+            "label_hu": "Energiamód",
+            "label_ru": "Режим питания",
             "keywords": [
                 "performance",
                 "balanced",
@@ -230,6 +250,8 @@
             "label_pt": "Controles da tampa e do botão liga/desliga",
             "label_it": "Controlli del coperchio e del pulsante di alimentazione",
             "label_uk": "Дії кришки та кнопки живлення",
+            "label_hu": "Fedél és bekapcsológomb vezérlése",
+            "label_ru": "Действия кнопки питания и закрытия крышки",
             "keywords": [
                 "lid",
                 "power button",
@@ -252,6 +274,8 @@
             "label_pt": "Na bateria, pressionar o botão liga/desliga fará meu PC",
             "label_it": "Con alimentazione a batteria, premendo il pulsante di alimentazione il PC",
             "label_uk": "При живленні від батареї натискання кнопки живлення змусить ПК",
+            "label_hu": "Akkumulátoros működés közben a bekapcsológomb megnyomása a számítógépet ezt teszi",
+            "label_ru": "При питании от батареи нажатие кнопки питания переведёт ПК в действие:",
             "keywords": [
                 "power button",
                 "battery"
@@ -270,6 +294,8 @@
             "label_pt": "Pressionar o botão liga/desliga fará meu PC",
             "label_it": "Premendo il pulsante di alimentazione il PC",
             "label_uk": "Натискання кнопки живлення змусить ПК",
+            "label_hu": "A bekapcsológomb megnyomása a számítógépet ezt teszi",
+            "label_ru": "Нажатие кнопки питания переведёт ПК в действие:",
             "keywords": [
                 "power button",
                 "shut down button",
@@ -289,6 +315,8 @@
             "label_pt": "Na bateria, fechar a tampa fará meu PC",
             "label_it": "Con alimentazione a batteria, chiudendo il coperchio il PC",
             "label_uk": "При живленні від батареї закриття кришки змусить ПК",
+            "label_hu": "Akkumulátoros működésnél a fedél lecsukása a számítógépet ezt teszi",
+            "label_ru": "При питании от батареи закрытие крышки переведёт ПК в действие:",
             "keywords": [
                 "lid",
                 "close lid",
@@ -309,6 +337,8 @@
             "label_pt": "Na tomada, fechar a tampa fará meu PC",
             "label_it": "Con alimentazione da rete, chiudendo il coperchio il PC",
             "label_uk": "При підключенні до мережі закриття кришки змусить ПК",
+            "label_hu": "Csatlakoztatva a fedél lecsukása a számítógépet ezt teszi",
+            "label_ru": "При питании от сети закрытие крышки переведёт ПК в действие:",
             "keywords": [
                 "lid",
                 "close lid",
@@ -329,6 +359,8 @@
             "label_pt": "Mais opções de energia",
             "label_it": "Altre opzioni di risparmio energia",
             "label_uk": "Додаткові параметри живлення",
+            "label_hu": "További energiagazdálkodási beállítások",
+            "label_ru": "Дополнительные параметры питания",
             "keywords": [
                 "advanced power settings",
                 "dim screen",

@@ -10,6 +10,8 @@
             "label_pt": "Modo de Desenvolvedor",
             "label_it": "Modalità sviluppatore",
             "label_uk": "Режим розробника",
+            "label_hu": "Fejlesztői mód",
+            "label_ru": "Режим разработчика",
             "keywords": [
                 "developer mode",
                 "developer",
@@ -33,6 +35,8 @@
             "label_pt": "Portal de Dispositivos",
             "label_it": "Portale dispositivi",
             "label_uk": "Портал пристроїв",
+            "label_hu": "Eszközportál",
+            "label_ru": "Портал устройств",
             "keywords": [
                 "device portal",
                 "remote management",
@@ -57,6 +61,8 @@
             "label_pt": "Descoberta de dispositivos",
             "label_it": "Individuazione dei dispositivi",
             "label_uk": "Виявлення пристроїв",
+            "label_hu": "Eszközfelderítés",
+            "label_ru": "Обнаружение устройств",
             "keywords": [
                 "device discovery",
                 "mdns",
@@ -80,6 +86,8 @@
             "label_pt": "Mensagens de depuração dos programas do Windows",
             "label_it": "Messaggi di debug dei programmi Windows",
             "label_uk": "Повідомлення налагодження від програм Windows",
+            "label_hu": "Hibakeresési üzenetek a Windows-programoktól",
+            "label_ru": "Отладочные сообщения программ Windows",
             "keywords": [
                 "debug",
                 "debug messages",
@@ -107,6 +115,8 @@
             "label_pt": "Servidor OpenSSH",
             "label_it": "Server OpenSSH",
             "label_uk": "Сервер OpenSSH",
+            "label_hu": "OpenSSH-kiszolgáló",
+            "label_ru": "Сервер OpenSSH",
             "keywords": [
                 "ssh",
                 "openssh",
@@ -132,6 +142,8 @@
             "label_pt": "Desligar sozinho o Portal de Dispositivos",
             "label_it": "Spegnimento automatico del Portale dispositivi",
             "label_uk": "Автоматичне вимкнення Device Portal",
+            "label_hu": "Eszközportál automatikus kikapcsolása",
+            "label_ru": "Автоматически отключать портал устройства",
             "keywords": [
                 "auto off",
                 "turn off",
@@ -155,6 +167,8 @@
             "label_pt": "Ferramentas de desenvolvimento",
             "label_it": "Strumenti per sviluppatori",
             "label_uk": "Інструменти розробника",
+            "label_hu": "Fejlesztői eszközök",
+            "label_ru": "Инструменты разработчика",
             "keywords": [
                 "git",
                 "build-essential",
@@ -185,6 +199,8 @@
             "label_pt": "Logs do sistema",
             "label_it": "Log di sistema",
             "label_uk": "Системні журнали",
+            "label_hu": "Rendszernaplók",
+            "label_ru": "Системные журналы",
             "keywords": [
                 "logs",
                 "journal",
@@ -209,6 +225,8 @@
             "label_pt": "Inicialização Segura e assinaturas",
             "label_it": "Avvio protetto e firme",
             "label_uk": "Безпечне завантаження та підписи",
+            "label_hu": "Biztonságos rendszerindítás és aláírások",
+            "label_ru": "Secure Boot и цифровые подписи",
             "keywords": [
                 "secure boot",
                 "mok",

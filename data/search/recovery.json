@@ -8,6 +8,8 @@
         "label_pt": "Reiniciar no Windows",
         "label_it": "Riavvia in Windows",
         "label_uk": "Перезавантажити у Windows",
+        "label_hu": "Újraindítás a Windowsba",
+        "label_ru": "Перезагрузить в Windows",
         "keywords": [
             "dual boot",
             "boot windows",
@@ -29,6 +31,8 @@
         "label_pt": "Corrigir problemas sem redefinir o PC",
         "label_it": "Risolvi i problemi senza reimpostare il PC",
         "label_uk": "Виправлення проблем без скидання ПК",
+        "label_hu": "Problémák javítása a számítógép visszaállítása nélkül",
+        "label_ru": "Устранение неполадок без сброса ПК",
         "keywords": [
             "troubleshooter",
             "fix",
@@ -49,6 +53,8 @@
         "label_pt": "Reparar o Raye",
         "label_it": "Ripara Raye",
         "label_uk": "Відновити Raye",
+        "label_hu": "Raye javítása",
+        "label_ru": "Восстановить Raye",
         "keywords": [
             "reinstall system files",
             "fix system",
@@ -71,6 +77,8 @@
         "label_pt": "Voltar a um estado anterior",
         "label_it": "Torna a uno stato precedente",
         "label_uk": "Повернутися до попереднього стану",
+        "label_hu": "Visszatérés egy korábbi állapotba",
+        "label_ru": "Вернуться к предыдущему состоянию",
         "keywords": [
             "system restore",
             "restore point",
@@ -94,6 +102,8 @@
         "label_pt": "Redefinir suas configurações",
         "label_it": "Reimposta le impostazioni",
         "label_uk": "Скинути параметри",
+        "label_hu": "Beállítások visszaállítása",
+        "label_ru": "Сбросить параметры",
         "keywords": [
             "reset this pc",
             "default settings",
@@ -118,6 +128,8 @@
         "label_pt": "Desfazer a última redefinição",
         "label_it": "Annulla l'ultima reimpostazione",
         "label_uk": "Скасувати останнє скидання",
+        "label_hu": "Az utolsó visszaállítás visszavonása",
+        "label_ru": "Отменить последний сброс",
         "keywords": [
             "restore my settings",
             "put back settings"
@@ -136,6 +148,8 @@
         "label_pt": "Inicialização avançada",
         "label_it": "Avvio avanzato",
         "label_uk": "Розширений запуск",
+        "label_hu": "Speciális indítás",
+        "label_ru": "Особые варианты загрузки",
         "keywords": [
             "uefi",
             "bios",
@@ -160,6 +174,8 @@
         "label_pt": "Remover tudo e reinstalar",
         "label_it": "Rimuovi tutto e reinstalla",
         "label_uk": "Видалити все та перевстановити",
+        "label_hu": "Minden eltávolítása és újratelepítés",
+        "label_ru": "Удалить всё и переустановить",
         "keywords": [
             "reinstall raye",
             "start over",
@@ -182,6 +198,8 @@
         "label_pt": "Criar uma unidade de recuperação",
         "label_it": "Crea un'unità di ripristino",
         "label_uk": "Створити диск відновлення",
+        "label_hu": "Helyreállító meghajtó létrehozása",
+        "label_ru": "Создать диск восстановления",
         "keywords": [
             "usb stick",
             "rescue",

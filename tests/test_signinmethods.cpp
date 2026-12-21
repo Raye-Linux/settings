@@ -120,13 +120,16 @@ private Q_SLOTS:
         QCOMPARE(SignInMethods::pinProblem(pin, confirm), problem);
     }
 
-    void questionsReadInFrenchOrEnglish()
+    void questionsReadInTheUsersLanguage()
     {
-        const QVariantList fr = SignInMethods::readCatalog(catalog(), QStringLiteral("fr_CA"));
-        const QVariantList en = SignInMethods::readCatalog(catalog(), QStringLiteral("de"));
-        QCOMPARE(fr.size(), 8);
-        QVERIFY(fr.first().toMap().value(QStringLiteral("text")).toString().startsWith(QStringLiteral("Quel")));
-        QVERIFY(en.first().toMap().value(QStringLiteral("text")).toString().startsWith(QStringLiteral("What")));
+        const auto first = [this](const QString &language) {
+            return SignInMethods::readCatalog(catalog(), language).value(0).toMap().value(QStringLiteral("text")).toString();
+        };
+        QCOMPARE(SignInMethods::readCatalog(catalog(), QStringLiteral("fr_CA")).size(), 8);
+        QVERIFY(first(QStringLiteral("fr_CA")).startsWith(QStringLiteral("Quel")));
+        QVERIFY(first(QStringLiteral("de")).startsWith(QStringLiteral("Wie")));
+        QVERIFY(first(QStringLiteral("pt_PT")).startsWith(QStringLiteral("Qual")));
+        QVERIFY(first(QStringLiteral("ja")).startsWith(QStringLiteral("What")));
     }
 };
 

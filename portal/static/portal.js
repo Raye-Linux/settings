@@ -55,7 +55,8 @@ function number(n, digits) {
 function percent(n) { return `${number(n, 1)} %`; }
 
 function bytes(n) {
-    const units = LANG === "fr" ? ["o", "Ko", "Mo", "Go", "To"] : ["B", "KB", "MB", "GB", "TB"];
+    const units = { fr: ["o", "Ko", "Mo", "Go", "To"], ru: ["Б", "КБ", "МБ", "ГБ", "ТБ"], uk: ["Б", "КБ", "МБ", "ГБ", "ТБ"] }[LANG]
+        || ["B", "KB", "MB", "GB", "TB"];
     let i = 0;
     while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
     return `${number(n, i > 0 && n < 10 ? 1 : 0)} ${units[i]}`;

@@ -10,6 +10,8 @@
             "label_pt": "Recomendações de limpeza",
             "label_it": "Suggerimenti per la pulizia",
             "label_uk": "Рекомендації щодо очищення",
+            "label_hu": "Tisztítási javaslatok",
+            "label_ru": "Рекомендации по очистке",
             "keywords": [
                 "clean up",
                 "cleanup",
@@ -47,6 +49,8 @@
             "label_pt": "Sensor de Armazenamento",
             "label_it": "Sensore memoria",
             "label_uk": "Контроль пам’яті",
+            "label_hu": "Tárhely-érzékelő",
+            "label_ru": "Контроль памяти",
             "keywords": [
                 "automatic",
                 "empty trash",
@@ -71,6 +75,8 @@
             "label_pt": "Excluir arquivos da minha lixeira",
             "label_it": "Elimina i file nel cestino",
             "label_uk": "Видалення файлів із кошика",
+            "label_hu": "Fájlok törlése a Lomtárból",
+            "label_ru": "Удалить файлы из корзины",
             "keywords": [
                 "trash",
                 "recycle bin",
@@ -92,6 +98,8 @@
             "label_pt": "Limpar miniaturas que não vejo há 30 dias",
             "label_it": "Pulisci le miniature che non ho guardato da 30 giorni",
             "label_uk": "Очищати ескізи, які я не переглядав(ла) протягом 30 днів",
+            "label_hu": "A 30 napja meg nem tekintett bélyegképek tisztítása",
+            "label_ru": "Удалять миниатюры, которые не просматривались 30 дней",
             "keywords": [
                 "thumbnails",
                 "previews",
@@ -112,6 +120,8 @@
             "label_pt": "Executar o Sensor de Armazenamento agora",
             "label_it": "Esegui Sensore memoria ora",
             "label_uk": "Запустити Контроль пам’яті зараз",
+            "label_hu": "Tárhely-érzékelő futtatása most",
+            "label_ru": "Запустить контроль памяти сейчас",
             "keywords": [
                 "free up space now",
                 "clean now"
@@ -130,6 +140,8 @@
             "label_pt": "Armazenamento usado em outras unidades",
             "label_it": "Spazio usato su altre unità",
             "label_uk": "Сховище на інших дисках",
+            "label_hu": "Más meghajtókon használt tárhely",
+            "label_ru": "Использование памяти на других дисках",
             "keywords": [
                 "usb drive",
                 "external drive",
@@ -154,6 +166,8 @@
             "label_pt": "Discos e volumes",
             "label_it": "Dischi e volumi",
             "label_uk": "Диски та томи",
+            "label_hu": "Lemezek és kötetek",
+            "label_ru": "Диски и тома",
             "keywords": [
                 "partition",
                 "partitions",
@@ -178,6 +192,8 @@
             "label_pt": "Executar o Sensor de Armazenamento",
             "label_it": "Esegui Sensore memoria",
             "label_uk": "Запускати Контроль пам’яті",
+            "label_hu": "Tárhely-érzékelő futtatása",
+            "label_ru": "Запуск контроля памяти",
             "keywords": [
                 "every day",
                 "every week",
@@ -202,6 +218,8 @@
             "label_pt": "Excluir arquivos da minha pasta Downloads",
             "label_it": "Elimina i file nella cartella Download",
             "label_uk": "Видалення файлів із папки «Завантаження»",
+            "label_hu": "Fájlok törlése a Letöltések mappából",
+            "label_ru": "Удалить файлы из папки «Загрузки»",
             "keywords": [
                 "downloads",
                 "old downloads",

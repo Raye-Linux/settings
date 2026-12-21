@@ -10,6 +10,8 @@
             "label_pt": "Itens da barra de tarefas",
             "label_it": "Elementi della barra delle applicazioni",
             "label_uk": "Елементи панелі завдань",
+            "label_hu": "Tálcaelemek",
+            "label_ru": "Элементы панели задач",
             "keywords": [
                 "taskbar buttons",
                 "show or hide buttons"
@@ -28,6 +30,8 @@
             "label_pt": "Pesquisa na barra de tarefas",
             "label_it": "Ricerca sulla barra delle applicazioni",
             "label_uk": "Пошук на панелі завдань",
+            "label_hu": "Keresés a tálcán",
+            "label_ru": "Поиск на панели задач",
             "keywords": [
                 "search icon",
                 "search box",
@@ -48,6 +52,8 @@
             "label_pt": "Visão de Tarefas",
             "label_it": "Visualizzazione attività",
             "label_uk": "Подання завдань",
+            "label_hu": "Feladatnézet",
+            "label_ru": "Представление задач",
             "keywords": [
                 "task view button",
                 "overview",
@@ -68,6 +74,8 @@
             "label_pt": "Ícones da bandeja do sistema",
             "label_it": "Icone dell'area di notifica",
             "label_uk": "Значки області сповіщень",
+            "label_hu": "Értesítési terület ikonjai",
+            "label_ru": "Значки системного трея",
             "keywords": [
                 "tray",
                 "notification area",
@@ -91,6 +99,8 @@
             "label_pt": "Outros ícones da bandeja do sistema",
             "label_it": "Altre icone dell'area di notifica",
             "label_uk": "Інші значки області сповіщень",
+            "label_hu": "Egyéb értesítési terület ikonjai",
+            "label_ru": "Другие значки системного трея",
             "keywords": [
                 "hidden icons",
                 "overflow",
@@ -111,6 +121,8 @@
             "label_pt": "Comportamentos da barra de tarefas",
             "label_it": "Comportamenti della barra delle applicazioni",
             "label_uk": "Поведінка панелі завдань",
+            "label_hu": "Tálca viselkedése",
+            "label_ru": "Поведение панели задач",
             "keywords": [
                 "taskbar behavior",
                 "taskbar options"
@@ -129,6 +141,8 @@
             "label_pt": "Alinhamento da barra de tarefas",
             "label_it": "Allineamento della barra delle applicazioni",
             "label_uk": "Вирівнювання панелі завдань",
+            "label_hu": "Tálca igazítása",
+            "label_ru": "Выравнивание панели задач",
             "keywords": [
                 "center",
                 "centre",
@@ -152,6 +166,8 @@
             "label_pt": "Local da barra de tarefas na tela",
             "label_it": "Posizione della barra delle applicazioni sullo schermo",
             "label_uk": "Розташування панелі завдань на екрані",
+            "label_hu": "Tálca helye a képernyőn",
+            "label_ru": "Положение панели задач на экране",
             "keywords": [
                 "taskbar position",
                 "taskbar on top",
@@ -178,6 +194,8 @@
             "label_pt": "Tamanho dos ícones da barra de tarefas",
             "label_it": "Dimensione delle icone della barra delle applicazioni",
             "label_uk": "Розмір значків панелі завдань",
+            "label_hu": "Tálcaikonok mérete",
+            "label_ru": "Размер значков панели задач",
             "keywords": [
                 "icon size",
                 "bigger icons",
@@ -198,6 +216,8 @@
             "label_pt": "Altura da barra de tarefas",
             "label_it": "Altezza della barra delle applicazioni",
             "label_uk": "Висота панелі завдань",
+            "label_hu": "Tálca magassága",
+            "label_ru": "Высота панели задач",
             "keywords": [
                 "taskbar size",
                 "taller taskbar",
@@ -218,6 +238,8 @@
             "label_pt": "Ocultar automaticamente a barra de tarefas",
             "label_it": "Nascondi automaticamente la barra delle applicazioni",
             "label_uk": "Автоматично приховувати панель завдань",
+            "label_hu": "A tálca automatikus elrejtése",
+            "label_ru": "Автоматически скрывать панель задач",
             "keywords": [
                 "auto hide",
                 "hide taskbar"
@@ -236,6 +258,8 @@
             "label_pt": "Mostrar notificações nos aplicativos da barra de tarefas",
             "label_it": "Mostra badge sulle app della barra delle applicazioni",
             "label_uk": "Показувати індикатори на програмах панелі завдань",
+            "label_hu": "Jelvények megjelenítése a tálca alkalmazásain",
+            "label_ru": "Показывать значки уведомлений на приложениях панели задач",
             "keywords": [
                 "badges",
                 "unread count"
@@ -254,6 +278,8 @@
             "label_pt": "Mostrar piscadas nos aplicativos da barra de tarefas",
             "label_it": "Mostra lampeggiamento sulle app della barra delle applicazioni",
             "label_uk": "Показувати блимання кнопок програм на панелі завдань",
+            "label_hu": "Villogás megjelenítése a tálca alkalmazásain",
+            "label_ru": "Показывать мигание кнопок приложений на панели задач",
             "keywords": [
                 "flashing",
                 "attention"
@@ -272,6 +298,8 @@
             "label_pt": "Mostrar minha barra de tarefas em todas as telas",
             "label_it": "Mostra la barra delle applicazioni su tutti gli schermi",
             "label_uk": "Показувати панель завдань на всіх дисплеях",
+            "label_hu": "A tálca megjelenítése minden kijelzőn",
+            "label_ru": "Показывать панель задач на всех дисплеях",
             "keywords": [
                 "second monitor taskbar",
                 "multiple displays"
@@ -290,6 +318,8 @@
             "label_pt": "Ao usar várias telas, mostrar os aplicativos da barra de tarefas em",
             "label_it": "Con più schermi, mostra le app della barra delle applicazioni su",
             "label_uk": "Якщо використовується кілька дисплеїв, показувати програми панелі завдань на",
+            "label_hu": "Több kijelző használatakor a tálca alkalmazásai jelenjenek meg ezeken",
+            "label_ru": "При использовании нескольких дисплеев показывать приложения панели задач на",
             "keywords": [
                 "taskbar buttons on other screen",
                 "main taskbar"
@@ -308,6 +338,8 @@
             "label_pt": "Selecionar o canto mais distante da barra de tarefas para mostrar a área de trabalho",
             "label_it": "Seleziona l'angolo più lontano della barra delle applicazioni per mostrare il desktop",
             "label_uk": "Натиснути крайній кут панелі завдань, щоб показати робочий стіл",
+            "label_hu": "Az asztal megjelenítéséhez válassza a tálca távoli sarkát",
+            "label_ru": "Выбирать дальний угол панели задач для показа рабочего стола",
             "keywords": [
                 "show desktop",
                 "peek",
@@ -327,6 +359,8 @@
             "label_pt": "Combinar botões da barra de tarefas e ocultar rótulos",
             "label_it": "Combina i pulsanti della barra delle applicazioni e nascondi le etichette",
             "label_uk": "Групувати кнопки панелі завдань і приховувати підписи",
+            "label_hu": "Tálcagombok összevonása és feliratok elrejtése",
+            "label_ru": "Группировать кнопки панели задач и скрывать подписи",
             "keywords": [
                 "labels",
                 "ungroup",
@@ -349,6 +383,8 @@
             "label_pt": "Mostrar botões menores na barra de tarefas",
             "label_it": "Mostra pulsanti più piccoli sulla barra delle applicazioni",
             "label_uk": "Показувати менші кнопки на панелі завдань",
+            "label_hu": "Kisebb tálcagombok megjelenítése",
+            "label_ru": "Использовать маленькие значки панели задач",
             "keywords": [
                 "small icons",
                 "compact taskbar",
@@ -369,6 +405,8 @@
             "label_pt": "Mostrar as pesquisas recentes ao abrir a pesquisa",
             "label_it": "Mostra le ricerche recenti quando apro la ricerca",
             "label_uk": "Показувати останні пошукові запити під час відкриття пошуку",
+            "label_hu": "Legutóbbi keresések megjelenítése a keresés megnyitásakor",
+            "label_ru": "Показывать недавние запросы при открытии поиска",
             "keywords": [
                 "search history",
                 "recent searches"

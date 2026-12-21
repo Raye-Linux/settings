@@ -8,6 +8,8 @@
         "label_pt": "Inicialização Segura",
         "label_it": "Avvio protetto",
         "label_uk": "Безпечне завантаження",
+        "label_hu": "Biztonságos rendszerindítás",
+        "label_ru": "Безопасная загрузка (Secure Boot)",
         "keywords": [
             "uefi",
             "firmware",
@@ -32,6 +34,8 @@
         "label_pt": "Criptografia do disco",
         "label_it": "Crittografia del disco",
         "label_uk": "Шифрування диска",
+        "label_hu": "Lemeztitkosítás",
+        "label_ru": "Шифрование диска",
         "keywords": [
             "encryption",
             "encrypted",
@@ -56,6 +60,8 @@
         "label_pt": "Usar o chip de segurança novamente",
         "label_it": "Usa di nuovo il chip di sicurezza",
         "label_uk": "Знову використовувати модуль безпеки",
+        "label_hu": "Biztonsági chip újbóli használata",
+        "label_ru": "Снова использовать модуль безопасности",
         "keywords": [
             "tpm",
             "disk password",
@@ -80,6 +86,8 @@
         "label_pt": "Chip de segurança (TPM)",
         "label_it": "Chip di sicurezza (TPM)",
         "label_uk": "Модуль безпеки (TPM)",
+        "label_hu": "Biztonsági chip (TPM)",
+        "label_ru": "Модуль безопасности (TPM)",
         "keywords": [
             "tpm",
             "security processor",
@@ -100,6 +108,8 @@
         "label_pt": "Chave de recuperação",
         "label_it": "Chiave di ripristino",
         "label_uk": "Ключ відновлення",
+        "label_hu": "Helyreállítási kulcs",
+        "label_ru": "Ключ восстановления",
         "keywords": [
             "recovery key",
             "forgot disk password",
@@ -120,6 +130,8 @@
         "label_pt": "Firewall",
         "label_it": "Firewall",
         "label_uk": "Брандмауер",
+        "label_hu": "Tűzfal",
+        "label_ru": "Брандмауэр",
         "keywords": [
             "firewall",
             "ufw",
@@ -142,6 +154,8 @@
         "label_pt": "Permitir um aplicativo pelo firewall",
         "label_it": "Consenti un'app attraverso il firewall",
         "label_uk": "Дозволити програмі роботу через брандмауер",
+        "label_hu": "Alkalmazás engedélyezése a tűzfalon keresztül",
+        "label_ru": "Разрешить взаимодействие с приложением через брандмауэр",
         "keywords": [
             "firewall rules",
             "open port",
@@ -162,6 +176,8 @@
         "label_pt": "Permitir que os aplicativos usem a câmera",
         "label_it": "Consenti alle app di usare la fotocamera",
         "label_uk": "Дозволити програмам використовувати камеру",
+        "label_hu": "Alkalmazások kameradhasználatának engedélyezése",
+        "label_ru": "Разрешить приложениям использовать камеру",
         "keywords": [
             "camera",
             "webcam",
@@ -182,6 +198,8 @@
         "label_pt": "Permitir que os aplicativos usem o microfone",
         "label_it": "Consenti alle app di usare il microfono",
         "label_uk": "Дозволити програмам використовувати мікрофон",
+        "label_hu": "Alkalmazások mikrofon-használatának engedélyezése",
+        "label_ru": "Разрешить приложениям использовать микрофон",
         "keywords": [
             "microphone",
             "mic",
@@ -202,6 +220,8 @@
         "label_pt": "Permitir que os aplicativos saibam sua localização",
         "label_it": "Consenti alle app di conoscere la tua posizione",
         "label_uk": "Дозволити програмам знати ваше розташування",
+        "label_hu": "Alkalmazások tájékoztatása a tartózkodási helyéről",
+        "label_ru": "Разрешить приложениям определять ваше расположение",
         "keywords": [
             "location",
             "gps",
@@ -224,6 +244,8 @@
         "label_pt": "Permitir que os aplicativos façam capturas de tela",
         "label_it": "Consenti alle app di acquisire screenshot",
         "label_uk": "Дозволити програмам робити знімки екрана",
+        "label_hu": "Alkalmazások képernyőképkészítésének engedélyezése",
+        "label_ru": "Разрешить приложениям делать снимки экрана",
         "keywords": [
             "screenshot",
             "screen recording",
@@ -244,6 +266,8 @@
         "label_pt": "Permitir que os aplicativos sejam executados em segundo plano",
         "label_it": "Consenti alle app di essere eseguite in background",
         "label_uk": "Дозволити програмам працювати у фоновому режимі",
+        "label_hu": "Alkalmazások futtatása a háttérben",
+        "label_ru": "Разрешить приложениям работать в фоновом режиме",
         "keywords": [
             "background apps",
             "run in background",
@@ -264,6 +288,8 @@
         "label_pt": "Permitir que os aplicativos acessem todos os seus arquivos",
         "label_it": "Consenti alle app di raggiungere tutti i tuoi file",
         "label_uk": "Дозволити програмам доступ до всіх ваших файлів",
+        "label_hu": "Alkalmazások hozzáférésének engedélyezése minden fájlhoz",
+        "label_ru": "Разрешить приложениям доступ ко всем вашим файлам",
         "keywords": [
             "file system access",
             "documents",
@@ -286,6 +312,8 @@
         "label_pt": "O Raye não envia dados sobre você",
         "label_it": "Raye non invia dati su di te",
         "label_uk": "Raye не надсилає жодних даних про вас",
+        "label_hu": "A Raye nem küld adatot Önről",
+        "label_ru": "Raye не отправляет никаких данных о вас",
         "keywords": [
             "telemetry",
             "tracking",
@@ -308,6 +336,8 @@
         "label_pt": "Enviar estatísticas de uso anônimas",
         "label_it": "Invia statistiche di utilizzo anonime",
         "label_uk": "Надсилати анонімну статистику використання",
+        "label_hu": "Névtelen használati statisztikák küldése",
+        "label_ru": "Отправлять анонимную статистику использования",
         "keywords": [
             "telemetry",
             "feedback",
@@ -330,6 +360,8 @@
         "label_pt": "Lembrar os arquivos que eu abro",
         "label_it": "Ricorda i file che apro",
         "label_uk": "Запам’ятовувати відкриті файли",
+        "label_hu": "Megnyitott fájlok megjegyzése",
+        "label_ru": "Запоминать открытые мной файлы",
         "keywords": [
             "recent files",
             "recently opened",
@@ -352,6 +384,8 @@
         "label_pt": "Limpar histórico de atividades",
         "label_it": "Cancella cronologia attività",
         "label_uk": "Очистити журнал активності",
+        "label_hu": "Tevékenységtörténet törlése",
+        "label_ru": "Очистить журнал действий",
         "keywords": [
             "clear recent files",
             "delete history",
@@ -372,6 +406,8 @@
         "label_pt": "Indexar meus arquivos para a pesquisa",
         "label_it": "Indicizza i miei file per la ricerca",
         "label_uk": "Індексувати мої файли для пошуку",
+        "label_hu": "Fájlok indexelése kereséshez",
+        "label_ru": "Индексировать файлы для поиска",
         "keywords": [
             "indexing",
             "search index",
@@ -392,6 +428,8 @@
         "label_pt": "Excluir pastas da pesquisa",
         "label_it": "Escludi cartelle dalla ricerca",
         "label_uk": "Виключити папки з пошуку",
+        "label_hu": "Mappák kizárása a keresésből",
+        "label_ru": "Исключить папки из поиска",
         "keywords": [
             "exclude folder",
             "hide from search",
@@ -412,6 +450,8 @@
         "label_pt": "Mais opções de indexação",
         "label_it": "Altre opzioni di indicizzazione",
         "label_uk": "Додаткові параметри індексування",
+        "label_hu": "További indexelési beállítások",
+        "label_ru": "Дополнительные параметры индексирования",
         "keywords": [
             "indexing options",
             "hidden folders",
@@ -432,6 +472,8 @@
         "label_pt": "Firewall e proteção de rede",
         "label_it": "Firewall e protezione della rete",
         "label_uk": "Брандмауер і захист мережі",
+        "label_hu": "Tűzfal és hálózatvédelem",
+        "label_ru": "Брандмауэр и защита сети",
         "keywords": [
             "protection areas",
             "network protection",
@@ -452,6 +494,8 @@
         "label_pt": "Atualizações de segurança",
         "label_it": "Aggiornamenti di sicurezza",
         "label_uk": "Оновлення безпеки",
+        "label_hu": "Biztonsági frissítések",
+        "label_ru": "Обновления безопасности",
         "keywords": [
             "security fixes",
             "protection updates",
@@ -471,6 +515,8 @@
         "label_pt": "Proteção de aplicativos",
         "label_it": "Protezione delle app",
         "label_uk": "Захист програм",
+        "label_hu": "Alkalmazásvédelem",
+        "label_ru": "Защита приложений",
         "keywords": [
             "sandbox",
             "app isolation",
@@ -491,6 +537,8 @@
         "label_pt": "Proteção de programas do Windows",
         "label_it": "Protezione dei programmi Windows",
         "label_uk": "Захист програм Windows",
+        "label_hu": "Windows-programok védelme",
+        "label_ru": "Защита программ Windows",
         "keywords": [
             "exe safety",
             "windows programs space"

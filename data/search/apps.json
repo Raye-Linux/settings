@@ -10,6 +10,8 @@
             "label_pt": "Pesquisar aplicativos",
             "label_it": "Cerca app",
             "label_uk": "Пошук програм",
+            "label_hu": "Alkalmazások keresése",
+            "label_ru": "Поиск приложений",
             "keywords": [
                 "installed programs",
                 "programs and features",
@@ -45,6 +47,8 @@
             "label_pt": "Classificar aplicativos por nome, tamanho ou data de instalação",
             "label_it": "Ordina le app per nome, dimensioni o data di installazione",
             "label_uk": "Сортування програм за назвою, розміром або датою інсталяції",
+            "label_hu": "Alkalmazások rendezése név, méret vagy telepítési dátum szerint",
+            "label_ru": "Сортировка приложений по имени, размеру или дате установки",
             "keywords": [
                 "app size",
                 "biggest apps",
@@ -67,6 +71,8 @@
             "label_pt": "Mostrar aplicativos da Store, do sistema ou programas do Windows",
             "label_it": "Mostra app dello Store, app di sistema o programmi Windows",
             "label_uk": "Показувати програми Store, системні програми або програми Windows",
+            "label_hu": "Áruházbeli, rendszer- vagy Windows-alkalmazások megjelenítése",
+            "label_ru": "Показывать приложения из Магазина, системные или программы Windows",
             "keywords": [
                 "flatpak",
                 "store apps",
@@ -88,6 +94,8 @@
             "label_pt": "Navegador da web",
             "label_it": "Browser web",
             "label_uk": "Веббраузер",
+            "label_hu": "Webböngésző",
+            "label_ru": "Веб-браузер",
             "keywords": [
                 "default browser",
                 "internet",
@@ -111,6 +119,8 @@
             "label_pt": "Email",
             "label_it": "Posta elettronica",
             "label_uk": "Електронна пошта",
+            "label_hu": "E-mail",
+            "label_ru": "Электронная почта",
             "keywords": [
                 "default email",
                 "mail app",
@@ -132,6 +142,8 @@
             "label_pt": "Player de música",
             "label_it": "Lettore musicale",
             "label_uk": "Музичний плеєр",
+            "label_hu": "Zenelejátszó",
+            "label_ru": "Музыкальный проигрыватель",
             "keywords": [
                 "default music",
                 "mp3",
@@ -152,6 +164,8 @@
             "label_pt": "Player de vídeo",
             "label_it": "Lettore video",
             "label_uk": "Відеоплеєр",
+            "label_hu": "Videólejátszó",
+            "label_ru": "Видеопроигрыватель",
             "keywords": [
                 "default video",
                 "movies",
@@ -172,6 +186,8 @@
             "label_pt": "Visualizador de fotos",
             "label_it": "Visualizzatore foto",
             "label_uk": "Перегляд фотографій",
+            "label_hu": "Fényképnézegető",
+            "label_ru": "Просмотр фотографий",
             "keywords": [
                 "default photos",
                 "pictures",
@@ -195,6 +211,8 @@
             "label_pt": "Arquivos",
             "label_it": "File",
             "label_uk": "Файли",
+            "label_hu": "Fájlok",
+            "label_ru": "Файлы",
             "keywords": [
                 "file manager",
                 "file explorer",
@@ -215,6 +233,8 @@
             "label_pt": "Terminal",
             "label_it": "Terminale",
             "label_uk": "Термінал",
+            "label_hu": "Terminál",
+            "label_ru": "Терминал",
             "keywords": [
                 "command line",
                 "console",
@@ -234,6 +254,8 @@
             "label_pt": "Editor de texto",
             "label_it": "Editor di testo",
             "label_uk": "Текстовий редактор",
+            "label_hu": "Szövegszerkesztő",
+            "label_ru": "Текстовый редактор",
             "keywords": [
                 "notepad",
                 "txt",
@@ -254,6 +276,8 @@
             "label_pt": "Leitor de PDF",
             "label_it": "Lettore PDF",
             "label_uk": "Перегляд PDF",
+            "label_hu": "PDF-olvasó",
+            "label_ru": "Просмотр PDF",
             "keywords": [
                 "pdf",
                 "documents"
@@ -272,6 +296,8 @@
             "label_pt": "Mapas",
             "label_it": "Mappe",
             "label_uk": "Карти",
+            "label_hu": "Térképek",
+            "label_ru": "Карты",
             "keywords": [
                 "map app",
                 "geo"
@@ -290,6 +316,8 @@
             "label_pt": "Escolher padrões por tipo de arquivo ou de link",
             "label_it": "Scegli i valori predefiniti per tipo di file o di collegamento",
             "label_uk": "Вибрати значення за замовчуванням за типом файлу або посилання",
+            "label_hu": "Alapértelmezések kiválasztása fájltípus vagy hivatkozástípus szerint",
+            "label_ru": "Выбрать значения по умолчанию по типу файла или типу ссылки",
             "keywords": [
                 "open with",
                 "file association",
@@ -314,6 +342,8 @@
             "label_pt": "Classificar aplicativos de inicialização",
             "label_it": "Ordina le app di avvio",
             "label_uk": "Сортування програм автозапуску",
+            "label_hu": "Indítóalkalmazások rendezése",
+            "label_ru": "Сортировка приложений автозагрузки",
             "keywords": [
                 "startup apps",
                 "run at login"
@@ -332,6 +362,8 @@
             "label_pt": "Adicionar um aplicativo à inicialização",
             "label_it": "Aggiungi un'app all'avvio",
             "label_uk": "Додати програму до автозавантаження",
+            "label_hu": "Alkalmazás hozzáadása az indításhoz",
+            "label_ru": "Добавить приложение в автозагрузку",
             "keywords": [
                 "start app when I sign in",
                 "autostart",
@@ -353,6 +385,8 @@
             "label_pt": "Mais opções de inicialização",
             "label_it": "Altre opzioni di avvio",
             "label_uk": "Додаткові параметри автозавантаження",
+            "label_hu": "További indítási beállítások",
+            "label_ru": "Дополнительные параметры автозагрузки",
             "keywords": [
                 "login scripts",
                 "startup scripts",
@@ -373,6 +407,8 @@
             "label_pt": "Aplicativos de inicialização",
             "label_it": "App di avvio",
             "label_uk": "Програми автозавантаження",
+            "label_hu": "Induló alkalmazások",
+            "label_ru": "Приложения в автозагрузке",
             "keywords": [
                 "turn off apps at startup",
                 "disable startup apps",
@@ -397,6 +433,8 @@
             "label_pt": "Adicionar ou remover recursos opcionais",
             "label_it": "Aggiungi o rimuovi funzionalità facoltative",
             "label_uk": "Додавання або вилучення додаткових компонентів",
+            "label_hu": "Választható funkciók hozzáadása vagy eltávolítása",
+            "label_ru": "Добавление и удаление дополнительных компонентов",
             "keywords": [
                 "language pack",
                 "add a language",

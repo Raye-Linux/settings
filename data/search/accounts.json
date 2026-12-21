@@ -10,6 +10,8 @@
             "label_pt": "Alterar sua imagem",
             "label_it": "Modifica l'immagine",
             "label_uk": "Зміна вашого зображення",
+            "label_hu": "Kép módosítása",
+            "label_ru": "Изменить картинку профиля",
             "keywords": [
                 "avatar",
                 "profile picture",
@@ -29,6 +31,8 @@
             "label_pt": "Escolher uma imagem do Raye",
             "label_it": "Scegli un'immagine di Raye",
             "label_uk": "Вибір зображення Raye",
+            "label_hu": "Raye-kép választása",
+            "label_ru": "Выбрать картинку Raye",
             "keywords": [
                 "avatar"
             ],
@@ -45,6 +49,8 @@
             "label_pt": "Seu nome",
             "label_it": "Il tuo nome",
             "label_uk": "Ваше ім’я",
+            "label_hu": "Az Ön neve",
+            "label_ru": "Ваше имя",
             "keywords": [
                 "change name",
                 "full name",
@@ -64,6 +70,8 @@
             "label_pt": "Tipo de conta",
             "label_it": "Tipo di account",
             "label_uk": "Тип облікового запису",
+            "label_hu": "Fióktípus",
+            "label_ru": "Тип учётной записи",
             "keywords": [
                 "administrator",
                 "root",
@@ -86,6 +94,8 @@
             "label_pt": "Alterar sua senha",
             "label_it": "Modifica la password",
             "label_uk": "Зміна пароля",
+            "label_hu": "Jelszó módosítása",
+            "label_ru": "Изменение пароля",
             "keywords": [
                 "password",
                 "reset password"
@@ -103,6 +113,8 @@
             "label_pt": "Impressão digital",
             "label_it": "Impronta digitale",
             "label_uk": "Відбиток пальця",
+            "label_hu": "Ujjlenyomat",
+            "label_ru": "Отпечаток пальца",
             "keywords": [
                 "biometric",
                 "finger",
@@ -123,6 +135,8 @@
             "label_pt": "Entrar automaticamente",
             "label_it": "Accedi automaticamente",
             "label_uk": "Входити автоматично",
+            "label_hu": "Automatikus bejelentkezés",
+            "label_ru": "Автоматический вход",
             "keywords": [
                 "auto login",
                 "autologin",
@@ -142,6 +156,8 @@
             "label_pt": "Pedir para entrar novamente após ausência",
             "label_it": "Chiedi di accedere di nuovo dopo un'assenza",
             "label_uk": "Запитувати повторний вхід після відсутності",
+            "label_hu": "Bejelentkezés kérése távollét után",
+            "label_ru": "Запрашивать вход после отсутствия",
             "keywords": [
                 "lock screen",
                 "require password",
@@ -161,6 +177,8 @@
             "label_pt": "Contas online",
             "label_it": "Account online",
             "label_uk": "Онлайн-облікові записи",
+            "label_hu": "Online fiókok",
+            "label_ru": "Сетевые учётные записи",
             "keywords": [
                 "email",
                 "cloud",
@@ -180,6 +198,8 @@
             "label_pt": "Adicionar outra pessoa a este PC",
             "label_it": "Aggiungi un'altra persona a questo PC",
             "label_uk": "Додати іншу людину на цей ПК",
+            "label_hu": "Másik személy hozzáadása ehhez a számítógéphez",
+            "label_ru": "Добавить другого пользователя на этот ПК",
             "keywords": [
                 "new account",
                 "family",
@@ -202,6 +222,8 @@
             "label_pt": "Traga seus arquivos do Windows",
             "label_it": "Porta i tuoi file da Windows",
             "label_uk": "Перенесіть свої файли з Windows",
+            "label_hu": "Fájljainak áthozása a Windowsból",
+            "label_ru": "Перенесите свои файлы из Windows",
             "keywords": [
                 "transfer",
                 "migrate",
@@ -229,6 +251,8 @@
             "label_pt": "Copiar arquivos de uma unidade USB",
             "label_it": "Copia file da un'unità USB",
             "label_uk": "Копіювання файлів із USB-накопичувача",
+            "label_hu": "Fájlok másolása USB-meghajtóról",
+            "label_ru": "Копировать файлы с USB-накопителя",
             "keywords": [
                 "usb",
                 "external drive",
@@ -251,6 +275,8 @@
             "label_pt": "Salvar automaticamente meus aplicativos reinicializáveis e reiniciá-los quando eu entrar novamente",
             "label_it": "Salva automaticamente le app riavviabili e riavviale quando accedo di nuovo",
             "label_uk": "Автоматично зберігати програми з підтримкою перезапуску та перезапускати їх під час повторного входу",
+            "label_hu": "Az újraindítható alkalmazásaim automatikus mentése, és újraindítása a következő bejelentkezéskor",
+            "label_ru": "Автоматически сохранять перезапускаемые приложения и перезапускать их при повторном входе в систему",
             "keywords": [
                 "restore session",
                 "reopen apps",

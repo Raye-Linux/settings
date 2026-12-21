@@ -51,13 +51,16 @@ QVariantList readCatalog(const QString &path, const QString &language)
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly))
         return {};
-    const QString key = language.startsWith(QLatin1String("fr")) ? QStringLiteral("fr") : QStringLiteral("en");
+    // "hu_HU" -> "hu"; any Portuguese reads "pt_BR"
+    QString key = language.left(2).toLower();
+    if (key == QLatin1String("pt"))
+        key = QStringLiteral("pt_BR");
     QVariantList out;
     const QJsonArray questions = QJsonDocument::fromJson(file.readAll()).object().value(QLatin1String("questions")).toArray();
     for (const QJsonValue &q : questions) {
         const QJsonObject o = q.toObject();
         out.append(QVariantMap{{QStringLiteral("id"), o.value(QLatin1String("id")).toString()},
-                               {QStringLiteral("text"), o.value(key).toString()}});
+                               {QStringLiteral("text"), o.value(o.contains(key) ? key : QStringLiteral("en")).toString()}});
     }
     return out;
 }

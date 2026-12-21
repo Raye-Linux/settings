@@ -10,6 +10,8 @@
             "label_pt": "Modo de Jogo",
             "label_it": "Modalità gioco",
             "label_uk": "Ігровий режим",
+            "label_hu": "Játékmód",
+            "label_ru": "Игровой режим",
             "keywords": [
                 "performance while playing",
                 "gamemode",
@@ -29,6 +31,8 @@
             "label_pt": "Desativar os efeitos de transparência enquanto jogo",
             "label_it": "Disattiva gli effetti di trasparenza mentre gioco",
             "label_uk": "Вимикати ефекти прозорості під час гри",
+            "label_hu": "Átlátszósági effektek kikapcsolása játék közben",
+            "label_ru": "Отключать эффекты прозрачности во время игры",
             "keywords": [
                 "blur in games",
                 "advanced game mode",
@@ -49,6 +53,8 @@
             "label_pt": "Agendador de jogos",
             "label_it": "Pianificatore di gioco",
             "label_uk": "Ігровий планувальник",
+            "label_hu": "Játékütemező",
+            "label_ru": "Игровой планировщик",
             "keywords": [
                 "frame times",
                 "stutter",
@@ -70,6 +76,8 @@
             "label_pt": "Modo de energia Melhor desempenho enquanto joga",
             "label_it": "Modalità di alimentazione Prestazioni migliori durante il gioco",
             "label_uk": "Режим найкращої швидкодії під час гри",
+            "label_hu": "Legjobb teljesítmény energiaséma játék közben",
+            "label_ru": "Режим наилучшей производительности во время игры",
             "keywords": [
                 "power mode in games",
                 "performance profile",
@@ -90,6 +98,8 @@
             "label_pt": "Sobreposição da taxa de quadros",
             "label_it": "Sovrapposizione frequenza fotogrammi",
             "label_uk": "Накладення частоти кадрів",
+            "label_hu": "Képkockaszám-átfedés",
+            "label_ru": "Наложение частоты кадров",
             "keywords": [
                 "fps counter",
                 "frames per second",
@@ -112,6 +122,8 @@
             "label_pt": "Resolução esticada nos jogos",
             "label_it": "Risoluzione allungata nei giochi",
             "label_uk": "Розтягнута роздільність в іграх",
+            "label_hu": "Nyújtott felbontás játékokban",
+            "label_ru": "Растянутое разрешение в играх",
             "keywords": [
                 "stretched",
                 "low resolution",
@@ -144,6 +156,8 @@
             "label_pt": "Onde ficam as capturas de tela",
             "label_it": "Dove vanno gli screenshot",
             "label_uk": "Де зберігаються знімки екрана",
+            "label_hu": "Képernyőképek helye",
+            "label_ru": "Куда сохраняются снимки экрана",
             "keywords": [
                 "screenshots folder",
                 "save location",
@@ -164,6 +178,8 @@
             "label_pt": "Onde ficam as gravações de tela",
             "label_it": "Dove vanno le registrazioni dello schermo",
             "label_uk": "Де зберігаються записи екрана",
+            "label_hu": "Képernyőfelvételek helye",
+            "label_ru": "Куда сохраняются записи экрана",
             "keywords": [
                 "video captures",
                 "record screen",

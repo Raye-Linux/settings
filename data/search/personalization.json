@@ -10,6 +10,8 @@
             "label_pt": "Usar o Hyprland",
             "label_it": "Usa Hyprland",
             "label_uk": "Використовувати Hyprland",
+            "label_hu": "Hyprland használata",
+            "label_ru": "Использовать Hyprland",
             "keywords": [
                 "install hyprland",
                 "hyprland session",
@@ -30,6 +32,8 @@
             "label_pt": "Usar o KDE Plasma",
             "label_it": "Usa KDE Plasma",
             "label_uk": "Використовувати KDE Plasma",
+            "label_hu": "KDE Plasma használata",
+            "label_ru": "Использовать KDE Plasma",
             "keywords": [
                 "back to kde",
                 "back to plasma",
@@ -52,6 +56,8 @@
             "label_pt": "Usar o DankMaterialShell no Hyprland",
             "label_it": "Usa DankMaterialShell su Hyprland",
             "label_uk": "Використовувати DankMaterialShell у Hyprland",
+            "label_hu": "A DankMaterialShell használata Hyprlandon",
+            "label_ru": "Использовать DankMaterialShell в Hyprland",
             "keywords": [
                 "dms",
                 "dank material shell",
@@ -75,6 +81,8 @@
             "label_pt": "KDE Plasma (padrão)",
             "label_it": "KDE Plasma (versione standard)",
             "label_uk": "KDE Plasma (стандартний)",
+            "label_hu": "KDE Plasma (szabványos)",
+            "label_ru": "KDE Plasma (стандартная)",
             "keywords": [
                 "kde default",
                 "plain kde",
@@ -96,6 +104,8 @@
             "label_pt": "Remover o KDE Plasma (padrão)",
             "label_it": "Rimuovi KDE Plasma (versione standard)",
             "label_uk": "Видалити KDE Plasma (стандартний)",
+            "label_hu": "KDE Plasma (szabványos) eltávolítása",
+            "label_ru": "Удалить KDE Plasma (стандартная)",
             "keywords": [
                 "uninstall kde standard"
             ],
@@ -112,6 +122,8 @@
             "label_pt": "Remover o Hyprland",
             "label_it": "Rimuovi Hyprland",
             "label_uk": "Видалити Hyprland",
+            "label_hu": "Hyprland eltávolítása",
+            "label_ru": "Удалить Hyprland",
             "keywords": [
                 "uninstall hyprland",
                 "delete hyprland"
@@ -130,6 +142,8 @@
             "label_pt": "Estilo da área de trabalho",
             "label_it": "Stile del desktop",
             "label_uk": "Стиль робочого столу",
+            "label_hu": "Asztal stílusa",
+            "label_ru": "Стиль рабочего стола",
             "keywords": [
                 "windows 10 style",
                 "windows 11 style",
@@ -160,6 +174,8 @@
             "label_pt": "Personalizar sua tela de fundo",
             "label_it": "Personalizza lo sfondo",
             "label_uk": "Персоналізуйте фон",
+            "label_hu": "Háttér személyre szabása",
+            "label_ru": "Персонализация фона",
             "keywords": [
                 "wallpaper",
                 "desktop background",
@@ -182,6 +198,8 @@
             "label_pt": "Imagens recentes",
             "label_it": "Immagini recenti",
             "label_uk": "Останні зображення",
+            "label_hu": "Legutóbbi képek",
+            "label_ru": "Недавние изображения",
             "keywords": [
                 "recent wallpapers",
                 "raye wallpaper"
@@ -200,6 +218,8 @@
             "label_pt": "Procurar fotos",
             "label_it": "Sfoglia foto",
             "label_uk": "Огляд фото",
+            "label_hu": "Fényképek böngészése",
+            "label_ru": "Обзор фотографий",
             "keywords": [
                 "choose a photo",
                 "my picture as background",
@@ -220,6 +240,8 @@
             "label_pt": "Escolha um ajuste para a imagem da área de trabalho",
             "label_it": "Scegli l'adattamento dell'immagine del desktop",
             "label_uk": "Виберіть розташування для зображення робочого столу",
+            "label_hu": "Válasszon illesztési módot az asztali képhez",
+            "label_ru": "Выберите положение изображения на рабочем столе",
             "keywords": [
                 "fill",
                 "fit",
@@ -247,6 +269,8 @@
             "label_pt": "Tela de fundo de cor sólida",
             "label_it": "Sfondo a tinta unita",
             "label_uk": "Суцільний колір тла",
+            "label_hu": "Egyszínű háttér",
+            "label_ru": "Фон сплошного цвета",
             "keywords": [
                 "plain background",
                 "background color",
@@ -269,6 +293,8 @@
             "label_pt": "Apresentação de slides",
             "label_it": "Presentazione",
             "label_uk": "Слайд-шоу",
+            "label_hu": "Diavetítés",
+            "label_ru": "Слайд-шоу",
             "keywords": [
                 "picture album",
                 "changing wallpaper",
@@ -289,6 +315,8 @@
             "label_pt": "Alterar imagem a cada",
             "label_it": "Cambia immagine ogni",
             "label_uk": "Змінювати зображення кожні",
+            "label_hu": "Kép váltása ennyi időnként",
+            "label_ru": "Менять изображение каждые",
             "keywords": [
                 "slideshow interval",
                 "how often"
@@ -307,6 +335,8 @@
             "label_pt": "Ordem aleatória das imagens",
             "label_it": "Riproduzione casuale delle immagini",
             "label_uk": "Перемішати порядок зображень",
+            "label_hu": "A képek sorrendjének keverése",
+            "label_ru": "Перемешивать порядок изображений",
             "keywords": [
                 "random",
                 "shuffle"
@@ -325,6 +355,8 @@
             "label_pt": "Telas de fundo animadas",
             "label_it": "Sfondi animati",
             "label_uk": "Анімовані фони",
+            "label_hu": "Animált háttérképek",
+            "label_ru": "Анимированные фоны",
             "keywords": [
                 "animated wallpaper",
                 "live wallpaper",
@@ -346,6 +378,8 @@
             "label_pt": "Escolher um vídeo ou um GIF",
             "label_it": "Scegli un video o una GIF",
             "label_uk": "Вибрати відео або GIF",
+            "label_hu": "Videó vagy GIF kiválasztása",
+            "label_ru": "Выберите видео или GIF",
             "keywords": [
                 "gif wallpaper",
                 "mp4",
@@ -368,6 +402,8 @@
             "label_pt": "Pausar quando uma janela ocupar a tela inteira",
             "label_it": "Metti in pausa quando una finestra riempie lo schermo",
             "label_uk": "Призупиняти, коли вікно заповнює екран",
+            "label_hu": "Szüneteltetés, ha egy ablak kitölti a képernyőt",
+            "label_ru": "Приостанавливать, когда окно разворачивается на весь экран",
             "keywords": [
                 "save power",
                 "animated wallpaper pause"
@@ -386,6 +422,8 @@
             "label_pt": "Pausar na bateria",
             "label_it": "Metti in pausa con la batteria",
             "label_uk": "Призупиняти при роботі від батареї",
+            "label_hu": "Szüneteltetés akkumulátoros működés közben",
+            "label_ru": "Приостанавливать при работе от батареи",
             "keywords": [
                 "battery saver",
                 "animated wallpaper battery"
@@ -404,6 +442,8 @@
             "label_pt": "Escolha seu modo",
             "label_it": "Scegli la modalità",
             "label_uk": "Виберіть режим",
+            "label_hu": "Mód kiválasztása",
+            "label_ru": "Выберите режим",
             "keywords": [
                 "dark mode",
                 "light mode",
@@ -434,6 +474,8 @@
             "label_pt": "Efeitos de transparência",
             "label_it": "Effetti di trasparenza",
             "label_uk": "Ефекти прозорості",
+            "label_hu": "Átlátszósági effektek",
+            "label_ru": "Эффекты прозрачности",
             "keywords": [
                 "transparent",
                 "blur",
@@ -458,6 +500,8 @@
             "label_pt": "Cor de ênfase",
             "label_it": "Colore principale",
             "label_uk": "Акцентний колір",
+            "label_hu": "Kiemelőszín",
+            "label_ru": "Цвет элементов",
             "keywords": [
                 "highlight colour",
                 "theme colour",
@@ -484,6 +528,8 @@
             "label_pt": "Mostrar a cor de ênfase nas barras de título e nas bordas das janelas",
             "label_it": "Mostra il colore principale sulle barre del titolo e sui bordi delle finestre",
             "label_uk": "Показувати акцентний колір на рядках заголовка та межах вікон",
+            "label_hu": "Kiemelőszín megjelenítése a címsorokon és az ablakszegélyeken",
+            "label_ru": "Отображать цвет элементов в заголовках и границах окон",
             "keywords": [
                 "window border colour",
                 "coloured title bars"
@@ -502,6 +548,8 @@
             "label_pt": "Alterar tema",
             "label_it": "Cambia tema",
             "label_uk": "Змінити тему",
+            "label_hu": "Téma módosítása",
+            "label_ru": "Изменить тему",
             "keywords": [
                 "raye night",
                 "raye day",
@@ -526,6 +574,8 @@
             "label_pt": "Instalar fontes",
             "label_it": "Installa tipi di carattere",
             "label_uk": "Інсталяція шрифтів",
+            "label_hu": "Betűtípusok telepítése",
+            "label_ru": "Установить шрифты",
             "keywords": [
                 "add font",
                 "ttf",
@@ -550,6 +600,8 @@
             "label_pt": "Pesquisar fontes",
             "label_it": "Cerca caratteri",
             "label_uk": "Пошук шрифтів",
+            "label_hu": "Betűtípusok keresése",
+            "label_ru": "Поиск шрифтов",
             "keywords": [
                 "font list",
                 "typefaces",
@@ -570,6 +622,8 @@
             "label_pt": "Mais configurações de fonte",
             "label_it": "Altre impostazioni dei caratteri",
             "label_uk": "Додаткові параметри шрифтів",
+            "label_hu": "További betűtípus-beállítások",
+            "label_ru": "Дополнительные параметры шрифтов",
             "keywords": [
                 "system font",
                 "font size",
@@ -594,6 +648,8 @@
             "label_pt": "Layout do Iniciar",
             "label_it": "Layout di Start",
             "label_uk": "Макет меню «Пуск»",
+            "label_hu": "Start elrendezése",
+            "label_ru": "Макет меню «Пуск»",
             "keywords": [
                 "more pins",
                 "more recommendations",
@@ -614,6 +670,8 @@
             "label_pt": "Tamanho dos ícones no Iniciar",
             "label_it": "Dimensione delle icone di Start",
             "label_uk": "Розмір піктограм меню «Пуск»",
+            "label_hu": "A Start ikonjainak mérete",
+            "label_ru": "Размер значков в меню «Пуск»",
             "keywords": [
                 "bigger icons",
                 "large icons",
@@ -633,6 +691,8 @@
             "label_pt": "Mostrar novos aplicativos e arquivos recentes no Iniciar",
             "label_it": "Mostra le nuove app e i file recenti in Start",
             "label_uk": "Показувати нові програми та останні файли в меню «Пуск»",
+            "label_hu": "Új alkalmazások és legutóbbi fájlok megjelenítése a Startban",
+            "label_ru": "Показывать новые приложения и недавние файлы в меню «Пуск»",
             "keywords": [
                 "recommended",
                 "recent files",
@@ -653,6 +713,8 @@
             "label_pt": "Pastas no Iniciar",
             "label_it": "Cartelle in Start",
             "label_uk": "Папки в меню «Пуск»",
+            "label_hu": "Mappák a Start menüben",
+            "label_ru": "Папки в меню «Пуск»",
             "keywords": [
                 "folders next to the power button"
             ],
@@ -669,6 +731,8 @@
             "label_pt": "Pastas ao lado do botão de energia",
             "label_it": "Cartelle accanto al pulsante di alimentazione",
             "label_uk": "Папки поруч із кнопкою живлення",
+            "label_hu": "Mappák a bekapcsológomb mellett",
+            "label_ru": "Папки рядом с кнопкой питания",
             "keywords": [
                 "documents on start",
                 "downloads on start",
@@ -689,6 +753,8 @@
             "label_pt": "Imagem da tela de bloqueio",
             "label_it": "Immagine della schermata di blocco",
             "label_uk": "Зображення на екрані блокування",
+            "label_hu": "Zárolási képernyő képe",
+            "label_ru": "Картинка экрана блокировки",
             "keywords": [
                 "lock wallpaper",
                 "lock background",
@@ -708,6 +774,8 @@
             "label_pt": "Mostrar a imagem da tela de bloqueio na tela de entrada",
             "label_it": "Mostra l'immagine della schermata di blocco nella schermata di accesso",
             "label_uk": "Показувати зображення екрана блокування на екрані входу",
+            "label_hu": "A zárolási képernyő képének megjelenítése a bejelentkezési képernyőn",
+            "label_ru": "Показывать фоновое изображение экрана блокировки на экране входа",
             "keywords": [
                 "login background",
                 "sign-in wallpaper",
@@ -727,6 +795,8 @@
             "label_pt": "Mostrar o relógio",
             "label_it": "Mostra l’orologio",
             "label_uk": "Показувати годинник",
+            "label_hu": "Óra megjelenítése",
+            "label_ru": "Показывать часы",
             "keywords": [
                 "time",
                 "lock screen clock"
@@ -745,6 +815,8 @@
             "label_pt": "Mostrar a data",
             "label_it": "Mostra la data",
             "label_uk": "Показувати дату",
+            "label_hu": "Dátum megjelenítése",
+            "label_ru": "Показывать дату",
             "keywords": [
                 "date",
                 "lock screen date"
@@ -763,6 +835,8 @@
             "label_pt": "Mostrar o cartão de mídia",
             "label_it": "Mostra la scheda multimediale",
             "label_uk": "Показувати картку медіа",
+            "label_hu": "Médiakártya megjelenítése",
+            "label_ru": "Показывать карточку мультимедиа",
             "keywords": [
                 "music",
                 "lock screen media controls"
@@ -781,6 +855,8 @@
             "label_pt": "Tempo limite da tela",
             "label_it": "Timeout dello schermo",
             "label_uk": "Тайм-аут екрана",
+            "label_hu": "Képernyő időtúllépése",
+            "label_ru": "Время ожидания экрана",
             "keywords": [
                 "lock after",
                 "when the screen locks"
@@ -799,6 +875,8 @@
             "label_pt": "Teclado virtual",
             "label_it": "Tastiera su schermo",
             "label_uk": "Екранна клавіатура",
+            "label_hu": "Képernyő-billentyűzet",
+            "label_ru": "Экранная клавиатура",
             "keywords": [
                 "touch keyboard",
                 "virtual keyboard",
@@ -819,6 +897,8 @@
             "label_pt": "Digitação",
             "label_it": "Digitazione",
             "label_uk": "Введення",
+            "label_hu": "Gépelés",
+            "label_ru": "Ввод",
             "keywords": [
                 "keyboard layouts"
             ],
@@ -835,6 +915,8 @@
             "label_pt": "Tocar sons para eventos",
             "label_it": "Riproduci suoni per gli eventi",
             "label_uk": "Відтворювати звуки для подій",
+            "label_hu": "Hangok lejátszása eseményekhez",
+            "label_ru": "Воспроизводить звуки для событий",
             "keywords": [
                 "system sounds",
                 "notification sounds",
@@ -857,6 +939,8 @@
             "label_pt": "Esquema de som",
             "label_it": "Schema audio",
             "label_uk": "Звукова схема",
+            "label_hu": "Hangséma",
+            "label_ru": "Звуковая схема",
             "keywords": [
                 "sound theme",
                 "sounds",
@@ -877,6 +961,8 @@
             "label_pt": "Ouvir o esquema de som",
             "label_it": "Ascolta lo schema audio",
             "label_uk": "Прослухати звукову схему",
+            "label_hu": "A hangséma meghallgatása",
+            "label_ru": "Прослушать звуковую схему",
             "keywords": [
                 "test sound",
                 "play sound"

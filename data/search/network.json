@@ -10,6 +10,8 @@
             "label_pt": "Wi-Fi",
             "label_it": "Wi-Fi",
             "label_uk": "Wi-Fi",
+            "label_hu": "Wi-Fi",
+            "label_ru": "Wi-Fi",
             "keywords": [
                 "wireless",
                 "turn on wifi",
@@ -30,6 +32,8 @@
             "label_pt": "Mostrar redes disponíveis",
             "label_it": "Mostra reti disponibili",
             "label_uk": "Показати доступні мережі",
+            "label_hu": "Elérhető hálózatok megjelenítése",
+            "label_ru": "Показать доступные сети",
             "keywords": [
                 "connect",
                 "join",
@@ -53,6 +57,8 @@
             "label_pt": "Propriedades da rede Wi-Fi",
             "label_it": "Proprietà della rete Wi-Fi",
             "label_uk": "Властивості мережі Wi-Fi",
+            "label_hu": "Wi-Fi-hálózat tulajdonságai",
+            "label_ru": "Свойства сети Wi-Fi",
             "keywords": [
                 "metered",
                 "ip address",
@@ -87,6 +93,8 @@
             "label_pt": "Gerenciar redes conhecidas",
             "label_it": "Gestisci le reti conosciute",
             "label_uk": "Керування відомими мережами",
+            "label_hu": "Ismert hálózatok kezelése",
+            "label_ru": "Управление известными сетями",
             "keywords": [
                 "forget network",
                 "saved networks",
@@ -106,6 +114,8 @@
             "label_pt": "Propriedades do hardware Wi-Fi",
             "label_it": "Proprietà hardware Wi-Fi",
             "label_uk": "Властивості обладнання Wi-Fi",
+            "label_hu": "Wi-Fi-hardver tulajdonságai",
+            "label_ru": "Свойства оборудования Wi-Fi",
             "keywords": [
                 "mac address",
                 "adapter",
@@ -132,6 +142,8 @@
             "label_pt": "Endereços de hardware aleatórios",
             "label_it": "Indirizzi hardware casuali",
             "label_uk": "Випадкові апаратні адреси",
+            "label_hu": "Véletlenszerű hardvercímek",
+            "label_ru": "Случайные аппаратные адреса",
             "keywords": [
                 "mac randomization",
                 "privacy",
@@ -152,6 +164,8 @@
             "label_pt": "Conexão limitada",
             "label_it": "Connessione a consumo",
             "label_uk": "Лімітоване підключення",
+            "label_hu": "Mért kapcsolat",
+            "label_ru": "Лимитное подключение",
             "keywords": [
                 "data limit",
                 "data usage"
@@ -170,6 +184,8 @@
             "label_pt": "Atribuição de IP",
             "label_it": "Assegnazione IP",
             "label_uk": "Призначення IP",
+            "label_hu": "IP-cím kiosztása",
+            "label_ru": "Назначение IP",
             "keywords": [
                 "static ip",
                 "dhcp",
@@ -194,6 +210,8 @@
             "label_pt": "Atribuição de servidor DNS",
             "label_it": "Assegnazione server DNS",
             "label_uk": "Призначення DNS-сервера",
+            "label_hu": "DNS-kiszolgáló kiosztása",
+            "label_ru": "Назначение DNS-сервера",
             "keywords": [
                 "dns",
                 "name server",
@@ -222,6 +240,8 @@
             "label_pt": "Propriedades da Ethernet",
             "label_it": "Proprietà Ethernet",
             "label_uk": "Властивості Ethernet",
+            "label_hu": "Ethernet tulajdonságai",
+            "label_ru": "Свойства Ethernet",
             "keywords": [
                 "ip address",
                 "mac address",
@@ -244,6 +264,8 @@
             "label_pt": "Adicionar VPN",
             "label_it": "Aggiungi VPN",
             "label_uk": "Додати VPN",
+            "label_hu": "VPN hozzáadása",
+            "label_ru": "Добавить VPN",
             "keywords": [
                 "wireguard",
                 "openvpn",
@@ -266,6 +288,8 @@
             "label_pt": "Permitir VPN em redes limitadas",
             "label_it": "Consenti VPN su reti a consumo",
             "label_uk": "Дозволити VPN у лімітованих мережах",
+            "label_hu": "VPN engedélyezése mért hálózatokon",
+            "label_ru": "Разрешить VPN через лимитные сети",
             "keywords": [
                 "metered",
                 "data"
@@ -284,6 +308,8 @@
             "label_pt": "Hotspot móvel",
             "label_it": "Hotspot mobile",
             "label_uk": "Мобільна точка доступу",
+            "label_hu": "Mobilhotspot",
+            "label_ru": "Мобильная точка доступа",
             "keywords": [
                 "share internet",
                 "tethering",
@@ -303,6 +329,8 @@
             "label_pt": "Compartilhar minha conexão com a internet de",
             "label_it": "Condividi la mia connessione Internet da",
             "label_uk": "Ділитися підключенням до інтернету з",
+            "label_hu": "Internetkapcsolat megosztása innen",
+            "label_ru": "Раздавать интернет с подключения",
             "keywords": [
                 "hotspot source"
             ],
@@ -319,6 +347,8 @@
             "label_pt": "Nome e senha do hotspot",
             "label_it": "Nome e password dell'hotspot",
             "label_uk": "Назва та пароль точки доступу",
+            "label_hu": "Elérési pont neve és jelszava",
+            "label_ru": "Имя и пароль точки доступа",
             "keywords": [
                 "hotspot password",
                 "network name",
@@ -339,6 +369,8 @@
             "label_pt": "Editar as informações de rede do hotspot",
             "label_it": "Modifica le informazioni di rete dell'hotspot",
             "label_uk": "Редагування даних точки доступу",
+            "label_hu": "Elérési pont hálózati adatainak szerkesztése",
+            "label_ru": "Изменить сведения о сети точки доступа",
             "keywords": [
                 "change hotspot password",
                 "5 GHz"
@@ -357,6 +389,8 @@
             "label_pt": "Modo avião",
             "label_it": "Modalità aereo",
             "label_uk": "Режим польоту",
+            "label_hu": "Repülő üzemmód",
+            "label_ru": "Режим «В самолёте»",
             "keywords": [
                 "flight mode",
                 "radios off",
@@ -376,6 +410,8 @@
             "label_pt": "Wi-Fi no modo avião",
             "label_it": "Wi-Fi in modalità aereo",
             "label_uk": "Wi-Fi у режимі польоту",
+            "label_hu": "Wi-Fi repülőgép üzemmódban",
+            "label_ru": "Wi-Fi в режиме «в самолёте»",
             "requires": "wifi",
             "keywords": [
                 "airplane wifi"
@@ -393,6 +429,8 @@
             "label_pt": "Bluetooth no modo avião",
             "label_it": "Bluetooth in modalità aereo",
             "label_uk": "Bluetooth у режимі польоту",
+            "label_hu": "Bluetooth repülőgép üzemmódban",
+            "label_ru": "Bluetooth в режиме «в самолёте»",
             "requires": "bluetooth",
             "keywords": [
                 "airplane bluetooth"
@@ -410,6 +448,8 @@
             "label_pt": "Detectar configurações automaticamente",
             "label_it": "Rileva automaticamente le impostazioni",
             "label_uk": "Автоматичне визначення параметрів проксі",
+            "label_hu": "Proxybeállítások automatikus észlelése",
+            "label_ru": "Автоматически определять параметры прокси",
             "keywords": [
                 "wpad",
                 "proxy"
@@ -428,6 +468,8 @@
             "label_pt": "Usar script de configuração",
             "label_it": "Usa script di installazione",
             "label_uk": "Використовувати сценарій налаштування проксі",
+            "label_hu": "Proxytelepítő parancsfájl használata",
+            "label_ru": "Использовать сценарий настройки прокси",
             "keywords": [
                 "pac",
                 "auto config",
@@ -448,6 +490,8 @@
             "label_pt": "Usar um servidor proxy",
             "label_it": "Usa un server proxy",
             "label_uk": "Використовувати проксі-сервер",
+            "label_hu": "Proxykiszolgáló használata",
+            "label_ru": "Использовать прокси-сервер",
             "keywords": [
                 "proxy address",
                 "proxy port",
@@ -468,6 +512,8 @@
             "label_pt": "Mais opções de adaptador de rede",
             "label_it": "Altre opzioni della scheda di rete",
             "label_uk": "Додаткові параметри мережевого адаптера",
+            "label_hu": "További hálózati adapterbeállítások",
+            "label_ru": "Дополнительные параметры сетевого адаптера",
             "keywords": [
                 "network connections",
                 "bridge",
@@ -492,6 +538,8 @@
             "label_pt": "Redefinição de rede",
             "label_it": "Reimpostazione rete",
             "label_uk": "Скидання мережі",
+            "label_hu": "Hálózat visszaállítása",
+            "label_ru": "Сброс сети",
             "keywords": [
                 "reset network",
                 "forget all networks",

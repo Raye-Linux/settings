@@ -10,6 +10,8 @@
             "label_pt": "Definir horário automaticamente",
             "label_it": "Imposta ora automaticamente",
             "label_uk": "Установлювати час автоматично",
+            "label_hu": "Idő automatikus beállítása",
+            "label_ru": "Устанавливать время автоматически",
             "keywords": [
                 "clock",
                 "ntp",
@@ -36,6 +38,8 @@
             "label_pt": "Fuso horário",
             "label_it": "Fuso orario",
             "label_uk": "Часовий пояс",
+            "label_hu": "Időzóna",
+            "label_ru": "Часовой пояс",
             "keywords": [
                 "timezone",
                 "utc",
@@ -64,6 +68,8 @@
             "label_pt": "Definir data e hora manualmente",
             "label_it": "Imposta data e ora manualmente",
             "label_uk": "Установити дату й час вручну",
+            "label_hu": "Dátum és idő kézi beállítása",
+            "label_ru": "Установить дату и время вручную",
             "keywords": [
                 "change time",
                 "change date",
@@ -86,6 +92,8 @@
             "label_pt": "Sincronizar agora",
             "label_it": "Sincronizza ora",
             "label_uk": "Синхронізувати зараз",
+            "label_hu": "Szinkronizálás most",
+            "label_ru": "Синхронизировать",
             "keywords": [
                 "synchronize clock",
                 "time server",
@@ -108,6 +116,8 @@
             "label_pt": "Mostrar a data na bandeja do sistema",
             "label_it": "Mostra la data nell'area di notifica",
             "label_uk": "Показувати дату в системному лотку",
+            "label_hu": "Dátum megjelenítése a értesítési területen",
+            "label_ru": "Показывать дату в системном трее",
             "keywords": [
                 "taskbar clock",
                 "date on taskbar",
@@ -127,6 +137,8 @@
             "label_pt": "Mostrar os segundos no relógio da bandeja do sistema",
             "label_it": "Mostra i secondi nell'orologio dell'area di notifica",
             "label_uk": "Показувати секунди на годиннику в системному лотку",
+            "label_hu": "Másodpercek megjelenítése az értesítési terület óráján",
+            "label_ru": "Показывать секунды на часах в системном трее",
             "keywords": [
                 "seconds",
                 "taskbar clock",
@@ -146,6 +158,8 @@
             "label_pt": "Formato de hora",
             "label_it": "Formato dell'ora",
             "label_uk": "Формат часу",
+            "label_hu": "Időformátum",
+            "label_ru": "Формат времени",
             "keywords": [
                 "24 hour",
                 "12 hour",
@@ -169,6 +183,8 @@
             "label_pt": "Idioma de exibição",
             "label_it": "Lingua di visualizzazione",
             "label_uk": "Мова інтерфейсу",
+            "label_hu": "Megjelenítési nyelv",
+            "label_ru": "Язык интерфейса",
             "keywords": [
                 "language",
                 "change language",
@@ -195,6 +211,8 @@
             "label_pt": "Adicionar um idioma",
             "label_it": "Aggiungi una lingua",
             "label_uk": "Додати мову",
+            "label_hu": "Nyelv hozzáadása",
+            "label_ru": "Добавить язык",
             "keywords": [
                 "install language",
                 "language pack",
@@ -217,6 +235,8 @@
             "label_pt": "Formato regional",
             "label_it": "Formato internazionale",
             "label_uk": "Регіональний формат",
+            "label_hu": "Regionális formátum",
+            "label_ru": "Региональный формат",
             "keywords": [
                 "date format",
                 "number format",
@@ -246,6 +266,8 @@
             "label_pt": "Layouts de teclado",
             "label_it": "Layout di tastiera",
             "label_uk": "Розкладки клавіатури",
+            "label_hu": "Billentyűzetkiosztások",
+            "label_ru": "Раскладки клавиатуры",
             "keywords": [
                 "keyboard",
                 "layout",
@@ -272,6 +294,8 @@
             "label_pt": "Alterar o atalho para trocar de layout",
             "label_it": "Modifica la scelta rapida per cambiare layout",
             "label_uk": "Зміна поєднання клавіш для перемикання розкладок",
+            "label_hu": "Kiosztásváltó billentyűparancs módosítása",
+            "label_ru": "Изменить сочетание для переключения раскладки",
             "keywords": [
                 "switch keyboard",
                 "language bar",
@@ -297,6 +321,8 @@
             "label_pt": "Atraso da repetição",
             "label_it": "Ritardo di ripetizione",
             "label_uk": "Затримка перед повторенням",
+            "label_hu": "Ismétlési késleltetés",
+            "label_ru": "Задержка перед повтором",
             "keywords": [
                 "key repeat",
                 "hold key",
@@ -317,6 +343,8 @@
             "label_pt": "Taxa de repetição",
             "label_it": "Velocità di ripetizione",
             "label_uk": "Швидкість повторення",
+            "label_hu": "Ismétlési sebesség",
+            "label_ru": "Скорость повтора",
             "keywords": [
                 "key repeat",
                 "repeat speed",
@@ -336,6 +364,8 @@
             "label_pt": "Permitir que eu use um layout de teclado diferente para cada janela de aplicativo",
             "label_it": "Consenti di usare un layout di tastiera diverso per ogni finestra dell'app",
             "label_uk": "Дозволити використовувати окрему розкладку клавіатури для кожного вікна програми",
+            "label_hu": "Különböző billentyűzetkiosztás használata minden alkalmazásablakhoz",
+            "label_ru": "Использовать разные раскладки клавиатуры для каждого окна приложения",
             "keywords": [
                 "input method per window",
                 "layout per app",
@@ -356,6 +386,8 @@
             "label_pt": "Realçar palavras com erros ortográficos",
             "label_it": "Evidenzia le parole con errori di ortografia",
             "label_uk": "Підсвічувати слова з помилками",
+            "label_hu": "Helytelenül írt szavak kiemelése",
+            "label_ru": "Выделять слова с орфографическими ошибками",
             "keywords": [
                 "spell check",
                 "spelling",
@@ -378,6 +410,8 @@
             "label_pt": "Idioma da ortografia",
             "label_it": "Lingua per l'ortografia",
             "label_uk": "Мова перевірки правопису",
+            "label_hu": "Helyesírási nyelv",
+            "label_ru": "Язык проверки правописания",
             "keywords": [
                 "dictionary",
                 "spell check language"

@@ -324,7 +324,7 @@ class Handler(BaseHTTPRequestHandler):
         t = text.TEXT[self.lang()]
         e = html.escape
         body = f"""<!doctype html>
-<html lang="{self.lang()}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{self.lang().replace('_', '-')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t['title'])}</title><link rel="stylesheet" href="/static/portal.css"></head>
 <body class="sign-in"><main class="sign-in-card">
 {logo_tag(56)}
@@ -411,10 +411,10 @@ class Handler(BaseHTTPRequestHandler):
                       f'data-icon="{p}">{e(t[p])}</a>' for p in text.PAGES)
         strings = json.dumps(t).replace("<", "\\u003c")
         return f"""<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{lang.replace('_', '-')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf" content="{e(session['csrf'])}">
 <title>{e(t[page])} - {e(system.hostname())}</title><link rel="stylesheet" href="/static/portal.css"></head>
-<body data-page="{page}" data-lang="{lang}">
+<body data-page="{page}" data-lang="{lang.replace('_', '-')}">
 <script type="application/json" id="strings">{strings}</script>
 <header>{logo_tag(28)}
 <span class="host">{e(system.hostname())}</span><span class="product">{e(t['title'])}</span>
@@ -595,7 +595,7 @@ def system_lang():
     for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
         value = os.environ.get(var, "")
         if value:
-            return "fr" if value.lower().startswith("fr") else "en"
+            return text.code_for(value.split(":")[0]) or "en"
     return "en"
 
 

@@ -32,7 +32,8 @@ constexpr int Fr = 1;
 const QStringList &localLanguages()
 {
     static const QStringList codes = {QStringLiteral("fr"), QStringLiteral("es"), QStringLiteral("de"),
-                                      QStringLiteral("pt"), QStringLiteral("it"), QStringLiteral("uk")};
+                                      QStringLiteral("pt"), QStringLiteral("it"), QStringLiteral("uk"),
+                                      QStringLiteral("hu"), QStringLiteral("ru")};
     return codes;
 }
 
@@ -52,6 +53,8 @@ QString homeLabel(const QString &code)
     if (code == QLatin1String("pt")) return QStringLiteral("Início");
     if (code == QLatin1String("it")) return QStringLiteral("Home");
     if (code == QLatin1String("uk")) return QStringLiteral("Головна");
+    if (code == QLatin1String("hu")) return QStringLiteral("Kezdőlap");
+    if (code == QLatin1String("ru")) return QStringLiteral("Главная");
     return QStringLiteral("Home");
 }
 
@@ -63,6 +66,8 @@ QString homeKeyword(const QString &code)
     if (code == QLatin1String("pt")) return QStringLiteral("página inicial");
     if (code == QLatin1String("it")) return QStringLiteral("pagina iniziale");
     if (code == QLatin1String("uk")) return QStringLiteral("початкова сторінка");
+    if (code == QLatin1String("hu")) return QStringLiteral("kezdőlap");
+    if (code == QLatin1String("ru")) return QStringLiteral("начальная страница");
     return QStringLiteral("start page");
 }
 

@@ -10,6 +10,8 @@
             "label_pt": "Bluetooth",
             "label_it": "Bluetooth",
             "label_uk": "Bluetooth",
+            "label_hu": "Bluetooth",
+            "label_ru": "Bluetooth",
             "keywords": [
                 "turn on bluetooth",
                 "turn off bluetooth",
@@ -48,6 +50,8 @@
             "label_pt": "Adicionar dispositivo",
             "label_it": "Aggiungi dispositivo",
             "label_uk": "Додати пристрій",
+            "label_hu": "Eszköz hozzáadása",
+            "label_ru": "Добавить устройство",
             "keywords": [
                 "pair",
                 "pairing",

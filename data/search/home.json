@@ -8,6 +8,8 @@
         "label_pt": "Conta Raye",
         "label_it": "Account Raye",
         "label_uk": "Обліковий запис Raye",
+        "label_hu": "Raye-fiók",
+        "label_ru": "Учётная запись Raye",
         "keywords": [
             "account",
             "sign in",
@@ -30,6 +32,8 @@
         "label_pt": "Status do Raye Update",
         "label_it": "Stato di Raye Update",
         "label_uk": "Стан Raye Update",
+        "label_hu": "Raye Update állapota",
+        "label_ru": "Состояние Raye Update",
         "keywords": [
             "up to date",
             "last checked",
@@ -50,6 +54,8 @@
         "label_pt": "Seu dispositivo",
         "label_it": "Il tuo dispositivo",
         "label_uk": "Ваш пристрій",
+        "label_hu": "Az Ön eszköze",
+        "label_ru": "Ваше устройство",
         "keywords": [
             "this pc",
             "specs",
@@ -75,6 +81,8 @@
         "label_pt": "Dispositivos Bluetooth recentes",
         "label_it": "Dispositivi Bluetooth recenti",
         "label_uk": "Останні пристрої Bluetooth",
+        "label_hu": "Legutóbbi Bluetooth-eszközök",
+        "label_ru": "Недавние устройства Bluetooth",
         "keywords": [
             "headphones battery",
             "paired devices"
@@ -93,6 +101,8 @@
         "label_pt": "Deixe com a sua cara",
         "label_it": "Rendilo tuo",
         "label_uk": "Зробіть його своїм",
+        "label_hu": "Tegye sajátjává",
+        "label_ru": "Сделайте по-своему",
         "keywords": [
             "raye night",
             "raye day",

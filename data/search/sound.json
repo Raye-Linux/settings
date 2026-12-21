@@ -8,6 +8,8 @@
         "label_pt": "Escolher onde reproduzir o som",
         "label_it": "Scegli dove riprodurre l'audio",
         "label_uk": "Вибір пристрою відтворення звуку",
+        "label_hu": "Hanglejátszás helyének kiválasztása",
+        "label_ru": "Выбрать, где воспроизводить звук",
         "keywords": [
             "output device",
             "speakers",
@@ -32,6 +34,8 @@
         "label_pt": "Volume",
         "label_it": "Volume",
         "label_uk": "Гучність",
+        "label_hu": "Hangerő",
+        "label_ru": "Громкость",
         "keywords": [
             "loud",
             "quiet",
@@ -55,6 +59,8 @@
         "label_pt": "Tocar um som quando eu alterar o volume",
         "label_it": "Riproduci un suono quando cambio il volume",
         "label_uk": "Відтворювати звук під час зміни гучності",
+        "label_hu": "Hang lejátszása a hangerő módosításakor",
+        "label_ru": "Воспроизводить звук при изменении громкости",
         "keywords": [
             "volume beep",
             "volume click",
@@ -77,6 +83,8 @@
         "label_pt": "Balanço",
         "label_it": "Bilanciamento",
         "label_uk": "Баланс",
+        "label_hu": "Egyensúly",
+        "label_ru": "Баланс",
         "keywords": [
             "left right",
             "left speaker",
@@ -99,6 +107,8 @@
         "label_pt": "Escolher um dispositivo para falar ou gravar",
         "label_it": "Scegli un dispositivo per parlare o registrare",
         "label_uk": "Вибір пристрою для мовлення або запису",
+        "label_hu": "Beszédhez vagy felvételhez használt eszköz kiválasztása",
+        "label_ru": "Выбрать устройство для разговора или записи",
         "keywords": [
             "microphone",
             "mic",
@@ -122,6 +132,8 @@
         "label_pt": "Volume do microfone",
         "label_it": "Volume del microfono",
         "label_uk": "Гучність мікрофона",
+        "label_hu": "Mikrofon hangereje",
+        "label_ru": "Громкость микрофона",
         "keywords": [
             "mic level",
             "input level",
@@ -144,6 +156,8 @@
         "label_pt": "Testar o microfone",
         "label_it": "Testa il microfono",
         "label_uk": "Перевірити мікрофон",
+        "label_hu": "Mikrofon tesztelése",
+        "label_ru": "Проверка микрофона",
         "keywords": [
             "mic test",
             "can't hear me",
@@ -164,6 +178,8 @@
         "label_pt": "Todos os dispositivos de som",
         "label_it": "Tutti i dispositivi audio",
         "label_uk": "Усі звукові пристрої",
+        "label_hu": "Összes hangeszköz",
+        "label_ru": "Все звуковые устройства",
         "keywords": [
             "sound card",
             "disable device",
@@ -186,6 +202,8 @@
         "label_pt": "Mixer de volume",
         "label_it": "Mixer volume",
         "label_uk": "Мікшер гучності",
+        "label_hu": "Hangerőkeverő",
+        "label_ru": "Микшер громкости",
         "keywords": [
             "app volume",
             "per app sound",
@@ -206,6 +224,8 @@
         "label_pt": "Solucionar problemas comuns de som",
         "label_it": "Risolvi i problemi audio comuni",
         "label_uk": "Усунення типових проблем зі звуком",
+        "label_hu": "Gyakori hangproblémák hibaelhárítása",
+        "label_ru": "Устранение распространённых проблем со звуком",
         "keywords": [
             "no sound",
             "sound not working",
@@ -226,6 +246,8 @@
         "label_pt": "Volume do sistema",
         "label_it": "Volume di sistema",
         "label_uk": "Системна гучність",
+        "label_hu": "Rendszerhangerő",
+        "label_ru": "Системная громкость",
         "keywords": [
             "master volume",
             "overall volume"

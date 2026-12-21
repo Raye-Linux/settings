@@ -4,42 +4,98 @@
     {
       "id": "pet",
       "en": "What was the name of your first pet?",
-      "fr": "Quel était le nom de votre premier animal de compagnie ?"
+      "fr": "Quel était le nom de votre premier animal de compagnie ?",
+      "de": "Wie hieß Ihr erstes Haustier?",
+      "es": "¿Cómo se llamaba tu primera mascota?",
+      "hu": "Hogy hívták az első háziállatát?",
+      "it": "Come si chiamava il tuo primo animale domestico?",
+      "pt_BR": "Qual era o nome do seu primeiro animal de estimação?",
+      "ru": "Как звали вашего первого питомца?",
+      "uk": "Як звали вашого першого домашнього улюбленця?"
     },
     {
       "id": "city",
       "en": "In what city were you born?",
-      "fr": "Dans quelle ville êtes-vous né ou née ?"
+      "fr": "Dans quelle ville êtes-vous né ou née ?",
+      "de": "In welcher Stadt wurden Sie geboren?",
+      "es": "¿En qué ciudad naciste?",
+      "hu": "Melyik városban született?",
+      "it": "In quale città sei nato o nata?",
+      "pt_BR": "Em que cidade você nasceu?",
+      "ru": "В каком городе вы родились?",
+      "uk": "У якому місті ви народилися?"
     },
     {
       "id": "teacher",
       "en": "What was the name of your favorite teacher?",
-      "fr": "Quel était le nom de votre enseignant ou enseignante préféré ?"
+      "fr": "Quel était le nom de votre enseignant ou enseignante préféré ?",
+      "de": "Wie hieß Ihre Lieblingslehrkraft?",
+      "es": "¿Cómo se llamaba tu profesor favorito?",
+      "hu": "Hogy hívták a kedvenc tanárát?",
+      "it": "Come si chiamava il tuo insegnante preferito?",
+      "pt_BR": "Qual era o nome do seu professor favorito?",
+      "ru": "Как звали вашего любимого учителя?",
+      "uk": "Як звали вашого улюбленого вчителя?"
     },
     {
       "id": "street",
       "en": "What was the name of the street you grew up on?",
-      "fr": "Dans quelle rue avez-vous grandi ?"
+      "fr": "Dans quelle rue avez-vous grandi ?",
+      "de": "In welcher Straße sind Sie aufgewachsen?",
+      "es": "¿En qué calle creciste?",
+      "hu": "Mi volt a neve az utcának, ahol felnőtt?",
+      "it": "In quale via sei cresciuto o cresciuta?",
+      "pt_BR": "Em que rua você cresceu?",
+      "ru": "Как называлась улица, на которой вы выросли?",
+      "uk": "На якій вулиці ви виросли?"
     },
     {
       "id": "friend",
       "en": "What is the first name of your childhood best friend?",
-      "fr": "Quel est le prénom de votre meilleur ami ou meilleure amie d'enfance ?"
+      "fr": "Quel est le prénom de votre meilleur ami ou meilleure amie d'enfance ?",
+      "de": "Wie heißt Ihr bester Freund oder Ihre beste Freundin aus der Kindheit?",
+      "es": "¿Cuál es el nombre de tu mejor amigo de la infancia?",
+      "hu": "Mi a gyermekkori legjobb barátja keresztneve?",
+      "it": "Qual è il nome del tuo migliore amico d'infanzia?",
+      "pt_BR": "Qual é o primeiro nome do seu melhor amigo de infância?",
+      "ru": "Как зовут вашего лучшего друга детства?",
+      "uk": "Як звати вашого найкращого друга дитинства?"
     },
     {
       "id": "food",
       "en": "What was your favorite food as a child?",
-      "fr": "Quel était votre plat préféré quand vous étiez enfant ?"
+      "fr": "Quel était votre plat préféré quand vous étiez enfant ?",
+      "de": "Was war als Kind Ihr Lieblingsessen?",
+      "es": "¿Cuál era tu comida favorita de niño?",
+      "hu": "Mi volt a kedvenc étele gyerekkorában?",
+      "it": "Qual era il tuo cibo preferito da bambino?",
+      "pt_BR": "Qual era sua comida favorita quando criança?",
+      "ru": "Какое блюдо вы больше всего любили в детстве?",
+      "uk": "Яка їжа була вашою улюбленою в дитинстві?"
     },
     {
       "id": "car",
       "en": "What was the make of your first car?",
-      "fr": "Quelle était la marque de votre première voiture ?"
+      "fr": "Quelle était la marque de votre première voiture ?",
+      "de": "Welche Marke hatte Ihr erstes Auto?",
+      "es": "¿De qué marca era tu primer coche?",
+      "hu": "Milyen márkájú volt az első autója?",
+      "it": "Di che marca era la tua prima auto?",
+      "pt_BR": "Qual era a marca do seu primeiro carro?",
+      "ru": "Какой марки был ваш первый автомобиль?",
+      "uk": "Якої марки був ваш перший автомобіль?"
     },
     {
       "id": "school",
       "en": "What was the name of your first school?",
-      "fr": "Quel était le nom de votre première école ?"
+      "fr": "Quel était le nom de votre première école ?",
+      "de": "Wie hieß Ihre erste Schule?",
+      "es": "¿Cómo se llamaba tu primera escuela?",
+      "hu": "Mi volt az első iskolája neve?",
+      "it": "Come si chiamava la tua prima scuola?",
+      "pt_BR": "Qual era o nome da sua primeira escola?",
+      "ru": "Как называлась ваша первая школа?",
+      "uk": "Як називалася ваша перша школа?"
     }
   ]
 }

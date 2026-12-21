@@ -10,6 +10,8 @@
             "label_pt": "Renomear este PC",
             "label_it": "Rinomina questo PC",
             "label_uk": "Перейменувати цей ПК",
+            "label_hu": "Számítógép átnevezése",
+            "label_ru": "Переименовать этот ПК",
             "keywords": [
                 "pc name",
                 "computer name",
@@ -33,6 +35,8 @@
             "label_pt": "Especificações do dispositivo",
             "label_it": "Specifiche del dispositivo",
             "label_uk": "Характеристики пристрою",
+            "label_hu": "Eszközspecifikációk",
+            "label_ru": "Характеристики устройства",
             "keywords": [
                 "processor",
                 "cpu",
@@ -66,6 +70,8 @@
             "label_pt": "Especificações do Raye Linux",
             "label_it": "Specifiche di Raye Linux",
             "label_uk": "Характеристики Raye Linux",
+            "label_hu": "Raye Linux specifikációi",
+            "label_ru": "Характеристики Raye Linux",
             "keywords": [
                 "version",
                 "edition",
@@ -91,6 +97,8 @@
             "label_pt": "Detalhes do hardware",
             "label_it": "Dettagli hardware",
             "label_uk": "Відомості про обладнання",
+            "label_hu": "Hardveres részletek",
+            "label_ru": "Сведения об оборудовании",
             "keywords": [
                 "system information",
                 "device manager",
@@ -111,6 +119,8 @@
             "label_pt": "Sobre o Raye Linux",
             "label_it": "Informazioni su Raye Linux",
             "label_uk": "Про Raye Linux",
+            "label_hu": "A Raye Linux névjegye",
+            "label_ru": "О Raye Linux",
             "keywords": [
                 "winver",
                 "version",
@@ -132,6 +142,8 @@
             "label_pt": "O Raye Linux é software livre",
             "label_it": "Raye Linux è software libero",
             "label_uk": "Raye Linux — вільне програмне забезпечення",
+            "label_hu": "A Raye Linux szabad szoftver",
+            "label_ru": "Raye Linux — свободное ПО",
             "keywords": [
                 "license",
                 "licence",
@@ -157,6 +169,8 @@
             "label_pt": "Detalhes do processador",
             "label_it": "Dettagli del processore",
             "label_uk": "Відомості про процесор",
+            "label_hu": "Processzor részletei",
+            "label_ru": "Сведения о процессоре",
             "keywords": [
                 "cpu",
                 "cores",
@@ -178,6 +192,8 @@
             "label_pt": "Detalhes da memória",
             "label_it": "Dettagli della memoria",
             "label_uk": "Відомості про пам’ять",
+            "label_hu": "Memória részletei",
+            "label_ru": "Сведения о памяти",
             "keywords": [
                 "ram",
                 "memory usage"
@@ -196,6 +212,8 @@
             "label_pt": "Gráficos (Vulkan)",
             "label_it": "Grafica (Vulkan)",
             "label_uk": "Графіка (Vulkan)",
+            "label_hu": "Grafikus vezérlő (Vulkan)",
+            "label_ru": "Графика (Vulkan)",
             "keywords": [
                 "vulkan",
                 "gpu",
@@ -215,6 +233,8 @@
             "label_pt": "Gráficos (OpenGL)",
             "label_it": "Grafica (OpenGL)",
             "label_uk": "Графіка (OpenGL)",
+            "label_hu": "Grafikus vezérlő (OpenGL)",
+            "label_ru": "Графика (OpenGL)",
             "keywords": [
                 "opengl",
                 "egl",
@@ -234,6 +254,8 @@
             "label_pt": "Monitores",
             "label_it": "Monitor",
             "label_uk": "Монітори",
+            "label_hu": "Monitorok",
+            "label_ru": "Мониторы",
             "keywords": [
                 "edid",
                 "monitor model",
@@ -253,6 +275,8 @@
             "label_pt": "Integridade das unidades",
             "label_it": "Stato delle unità",
             "label_uk": "Стан дисків",
+            "label_hu": "Meghajtó állapota",
+            "label_ru": "Состояние дисков",
             "keywords": [
                 "smart",
                 "disk health",
@@ -274,6 +298,8 @@
             "label_pt": "Unidades e partições",
             "label_it": "Unità e partizioni",
             "label_uk": "Диски та розділи",
+            "label_hu": "Meghajtók és partíciók",
+            "label_ru": "Диски и разделы",
             "keywords": [
                 "partitions",
                 "block devices",
@@ -293,6 +319,8 @@
             "label_pt": "Dispositivos USB",
             "label_it": "Dispositivi USB",
             "label_uk": "Пристрої USB",
+            "label_hu": "USB-eszközök",
+            "label_ru": "Устройства USB",
             "keywords": [
                 "usb",
                 "plugged devices"
@@ -311,6 +339,8 @@
             "label_pt": "Dispositivos internos",
             "label_it": "Dispositivi interni",
             "label_uk": "Внутрішні пристрої",
+            "label_hu": "Belső eszközök",
+            "label_ru": "Внутренние устройства",
             "keywords": [
                 "pci",
                 "device manager",
@@ -331,6 +361,8 @@
             "label_pt": "Dispositivos de som",
             "label_it": "Dispositivi audio",
             "label_uk": "Аудіопристрої",
+            "label_hu": "Hangeszközök",
+            "label_ru": "Звуковые устройства",
             "keywords": [
                 "sound card",
                 "audio information"
@@ -349,6 +381,8 @@
             "label_pt": "Detalhes da bateria",
             "label_it": "Dettagli della batteria",
             "label_uk": "Відомості про акумулятор",
+            "label_hu": "Akkumulátor részletei",
+            "label_ru": "Сведения об аккумуляторе",
             "keywords": [
                 "battery health",
                 "battery capacity",
@@ -368,6 +402,8 @@
             "label_pt": "Segurança do firmware",
             "label_it": "Sicurezza del firmware",
             "label_uk": "Безпека прошивки",
+            "label_hu": "Firmware-biztonság",
+            "label_ru": "Безопасность микропрограммы",
             "keywords": [
                 "firmware",
                 "uefi",

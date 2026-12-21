@@ -10,6 +10,8 @@
             "label_pt": "Ajustar janelas",
             "label_it": "Ancoraggio finestre",
             "label_uk": "Прикріплення вікон",
+            "label_hu": "Ablakok igazítása",
+            "label_ru": "Прикрепление окон",
             "keywords": [
                 "snap",
                 "tile",
@@ -36,6 +38,8 @@
             "label_pt": "Mostrar layouts de ajuste ao passar o mouse sobre o botão Maximizar de uma janela",
             "label_it": "Mostra i layout di ancoraggio quando passo il mouse sul pulsante Ingrandisci di una finestra",
             "label_uk": "Показувати макети прикріплення при наведенні на кнопку розгортання вікна",
+            "label_hu": "Igazítási elrendezések megjelenítése, ha az ablak teljes méretre állítása gomb fölé viszi az egeret",
+            "label_ru": "Показывать макеты прикрепления при наведении на кнопку развёртывания окна",
             "keywords": [
                 "snap layouts",
                 "maximize button",
@@ -56,6 +60,8 @@
             "label_pt": "Mostrar layouts de ajuste ao arrastar uma janela para o topo da tela",
             "label_it": "Mostra i layout di ancoraggio quando trascino una finestra nella parte superiore dello schermo",
             "label_uk": "Показувати макети прикріплення під час перетягування вікна до верхнього краю екрана",
+            "label_hu": "Igazítási elrendezések megjelenítése, ha ablakot húz a képernyő tetejére",
+            "label_ru": "Показывать макеты прикрепления при перетаскивании окна к верхнему краю экрана",
             "keywords": [
                 "snap bar",
                 "drag to top",
@@ -75,6 +81,8 @@
             "label_pt": "Ao ajustar uma janela, sugerir o que posso ajustar ao lado dela",
             "label_it": "Quando ancoro una finestra, suggerisci cosa posso ancorare accanto",
             "label_uk": "Після прикріплення вікна пропонувати, що можна прикріпити поруч із ним",
+            "label_hu": "Ablak igazításakor javaslat a mellé igazítható ablakokra",
+            "label_ru": "При прикреплении окна предлагать, что можно прикрепить рядом с ним",
             "keywords": [
                 "snap assist",
                 "suggestions",
@@ -95,6 +103,8 @@
             "label_pt": "Áreas de trabalho",
             "label_it": "Desktop",
             "label_uk": "Робочі столи",
+            "label_hu": "Asztalok",
+            "label_ru": "Рабочие столы",
             "keywords": [
                 "virtual desktops",
                 "workspaces",
@@ -115,6 +125,8 @@
             "label_pt": "Na barra de tarefas, mostrar todas as janelas abertas",
             "label_it": "Sulla barra delle applicazioni, mostra tutte le finestre aperte",
             "label_uk": "На панелі завдань показувати всі відкриті вікна",
+            "label_hu": "A tálcán az összes megnyitott ablak megjelenítése",
+            "label_ru": "Показывать все открытые окна на панели задач",
             "keywords": [
                 "taskbar",
                 "all desktops",
@@ -136,6 +148,8 @@
             "label_pt": "Mostrar todas as janelas abertas ao pressionar Alt+Tab",
             "label_it": "Mostra tutte le finestre aperte quando premo Alt+Tab",
             "label_uk": "Показувати всі відкриті вікна при натисканні Alt+Tab",
+            "label_hu": "Az összes megnyitott ablak megjelenítése az Alt+Tab lenyomásakor",
+            "label_ru": "Показывать все открытые окна при нажатии Alt+Tab",
             "keywords": [
                 "alt tab",
                 "switch windows",
@@ -157,6 +171,8 @@
             "label_pt": "Alt+Tab",
             "label_it": "Alt+Tab",
             "label_uk": "Alt+Tab",
+            "label_hu": "Alt+Tab",
+            "label_ru": "Alt+Tab",
             "keywords": [
                 "alt tab",
                 "window switcher",
@@ -179,6 +195,8 @@
             "label_pt": "Adicionar e renomear áreas de trabalho",
             "label_it": "Aggiungi e rinomina desktop",
             "label_uk": "Додавання та перейменування робочих столів",
+            "label_hu": "Asztalok hozzáadása és átnevezése",
+            "label_ru": "Добавление и переименование рабочих столов",
             "keywords": [
                 "virtual desktops",
                 "new desktop",
@@ -200,6 +218,8 @@
             "label_pt": "Histórico da área de transferência",
             "label_it": "Cronologia degli Appunti",
             "label_uk": "Журнал буфера обміну",
+            "label_hu": "Vágólap-előzmények",
+            "label_ru": "Журнал буфера обмена",
             "keywords": [
                 "copy",
                 "paste",
@@ -223,6 +243,8 @@
             "label_pt": "Limpar dados da área de transferência",
             "label_it": "Cancella i dati degli Appunti",
             "label_uk": "Очистити дані буфера обміну",
+            "label_hu": "Vágólap adatainak törlése",
+            "label_ru": "Очистить данные буфера обмена",
             "keywords": [
                 "clear clipboard",
                 "delete copied",
@@ -244,6 +266,8 @@
             "label_pt": "Área de Trabalho Remota",
             "label_it": "Desktop remoto",
             "label_uk": "Віддалений робочий стіл",
+            "label_hu": "Távoli asztal",
+            "label_ru": "Удалённый рабочий стол",
             "keywords": [
                 "rdp",
                 "remote access",
@@ -269,6 +293,8 @@
             "label_pt": "Quem pode se conectar",
             "label_it": "Chi può connettersi",
             "label_uk": "Хто може підключатися",
+            "label_hu": "Ki csatlakozhat",
+            "label_ru": "Кто может подключаться",
             "keywords": [
                 "remote desktop users",
                 "remote password",
@@ -289,6 +315,8 @@
             "label_pt": "Endereço do PC para a Área de Trabalho Remota",
             "label_it": "Indirizzo del PC per Desktop remoto",
             "label_uk": "Адреса ПК для віддаленого робочого стола",
+            "label_hu": "A gép címe a távoli asztalhoz",
+            "label_ru": "Адрес ПК для удалённого рабочего стола",
             "keywords": [
                 "ip address",
                 "remote desktop port",
@@ -311,6 +339,8 @@
             "label_pt": "Mostrar extensões de arquivo",
             "label_it": "Mostra estensioni dei file",
             "label_uk": "Показувати розширення файлів",
+            "label_hu": "Fájlkiterjesztések megjelenítése",
+            "label_ru": "Показывать расширения файлов",
             "keywords": [
                 "file name extensions",
                 "known file types",
@@ -333,6 +363,8 @@
             "label_pt": "Mostrar arquivos ocultos e do sistema",
             "label_it": "Mostra file nascosti e di sistema",
             "label_uk": "Показувати приховані та системні файли",
+            "label_hu": "Rejtett és rendszerfájlok megjelenítése",
+            "label_ru": "Показывать скрытые и системные файлы",
             "keywords": [
                 "hidden files",
                 "hidden items",
@@ -354,6 +386,8 @@
             "label_pt": "Finalizar tarefa",
             "label_it": "Termina attività",
             "label_uk": "Завершити завдання",
+            "label_hu": "Feladat befejezése",
+            "label_ru": "Завершить задачу",
             "keywords": [
                 "end task",
                 "force quit",
@@ -377,6 +411,8 @@
             "label_pt": "Terminal",
             "label_it": "Terminale",
             "label_uk": "Термінал",
+            "label_hu": "Terminál",
+            "label_ru": "Терминал",
             "keywords": [
                 "terminal",
                 "console",
@@ -402,6 +438,8 @@
             "label_pt": "Solução de problemas de áudio",
             "label_it": "Risoluzione dei problemi audio",
             "label_uk": "Засіб усунення неполадок зі звуком",
+            "label_hu": "Hanghibaelhárító",
+            "label_ru": "Устранение неполадок звука",
             "keywords": [
                 "no sound",
                 "sound not working",
@@ -426,6 +464,8 @@
             "label_pt": "Solução de problemas de conexões com a Internet",
             "label_it": "Risoluzione dei problemi delle connessioni Internet",
             "label_uk": "Засіб усунення неполадок підключення до Інтернету",
+            "label_hu": "Internetkapcsolat hibaelhárítója",
+            "label_ru": "Устранение неполадок подключения к Интернету",
             "keywords": [
                 "no internet",
                 "network not working",
@@ -449,6 +489,8 @@
             "label_pt": "Solução de problemas de impressora",
             "label_it": "Risoluzione dei problemi della stampante",
             "label_uk": "Засіб усунення неполадок принтера",
+            "label_hu": "Nyomtató hibaelhárítója",
+            "label_ru": "Устранение неполадок принтера",
             "keywords": [
                 "printer not working",
                 "can't print",
@@ -470,6 +512,8 @@
             "label_pt": "Solução de problemas do Raye Update",
             "label_it": "Risoluzione dei problemi di Raye Update",
             "label_uk": "Засіб усунення неполадок Raye Update",
+            "label_hu": "Raye Update hibaelhárítója",
+            "label_ru": "Устранение неполадок Raye Update",
             "keywords": [
                 "updates not working",
                 "update failed",
@@ -491,6 +535,8 @@
             "label_pt": "Solução de problemas de Bluetooth",
             "label_it": "Risoluzione dei problemi Bluetooth",
             "label_uk": "Засіб усунення неполадок Bluetooth",
+            "label_hu": "Bluetooth hibaelhárítója",
+            "label_ru": "Устранение неполадок Bluetooth",
             "keywords": [
                 "bluetooth not working",
                 "can't pair",
@@ -511,6 +557,8 @@
             "label_pt": "Solução de problemas de tela",
             "label_it": "Risoluzione dei problemi dello schermo",
             "label_uk": "Засіб усунення неполадок дисплея",
+            "label_hu": "Kijelző hibaelhárítója",
+            "label_ru": "Устранение неполадок дисплея",
             "keywords": [
                 "black screen",
                 "second monitor",
@@ -534,6 +582,8 @@
             "label_pt": "Ajustar para obter o melhor desempenho",
             "label_it": "Regola per ottenere le prestazioni migliori",
             "label_uk": "Налаштувати для найкращої швидкодії",
+            "label_hu": "Beállítás a legjobb teljesítményre",
+            "label_ru": "Обеспечить наилучшее быстродействие",
             "keywords": [
                 "performance options",
                 "visual effects",
@@ -565,6 +615,8 @@
             "label_pt": "Animar controles e elementos dentro das janelas",
             "label_it": "Anima controlli ed elementi all'interno delle finestre",
             "label_uk": "Анімувати елементи керування та об’єкти всередині вікон",
+            "label_hu": "Az ablakokon belüli vezérlők és elemek animálása",
+            "label_ru": "Анимация элементов управления и элементов внутри окон",
             "keywords": [
                 "animations",
                 "turn off animations",
@@ -585,6 +637,8 @@
             "label_pt": "Animar as janelas ao abrir e fechar",
             "label_it": "Anima le finestre all'apertura e alla chiusura",
             "label_uk": "Анімувати вікна під час відкриття та закриття",
+            "label_hu": "Ablakok animálása nyitáskor és zárásakor",
+            "label_ru": "Анимация окон при открытии и закрытии",
             "keywords": [
                 "window animation",
                 "open animation",
@@ -605,6 +659,8 @@
             "label_pt": "Animar as janelas ao minimizar e maximizar",
             "label_it": "Anima le finestre quando vengono ridotte a icona e ingrandite",
             "label_uk": "Анімувати вікна під час згортання та розгортання",
+            "label_hu": "Ablakok animálása kis- és nagyméretre állításkor",
+            "label_ru": "Анимация окон при сворачивании и развёртывании",
             "keywords": [
                 "minimize animation",
                 "maximize animation",
@@ -624,6 +680,8 @@
             "label_pt": "Esmaecer ou deslizar menus e painéis suspensos ao aparecer",
             "label_it": "Mostra menu e riquadri a comparsa con dissolvenza o scorrimento",
             "label_uk": "Плавна поява або виїзд меню та спливних панелей",
+            "label_hu": "A menük és felugró panelek megjelenése elhalványulással vagy csúsztatással",
+            "label_ru": "Плавное появление или выезд меню и всплывающих панелей",
             "keywords": [
                 "menu animation",
                 "fade menus",
@@ -645,6 +703,8 @@
             "label_pt": "Deslizar ao trocar de área de trabalho",
             "label_it": "Scorri quando cambi desktop",
             "label_uk": "Ковзання під час перемикання робочих столів",
+            "label_hu": "Csúsztatás asztalváltáskor",
+            "label_ru": "Плавный сдвиг при переключении рабочих столов",
             "keywords": [
                 "desktop animation",
                 "virtual desktop slide",
@@ -665,6 +725,8 @@
             "label_pt": "Janelas gelatinosas",
             "label_it": "Finestre tremolanti",
             "label_uk": "Коливні вікна",
+            "label_hu": "Imbolygó ablakok",
+            "label_ru": "Колышущиеся окна",
             "keywords": [
                 "wobbly",
                 "jelly",
@@ -688,6 +750,8 @@
             "label_pt": "Efeitos de transparência",
             "label_it": "Effetti di trasparenza",
             "label_uk": "Ефекти прозорості",
+            "label_hu": "Átlátszósági effektek",
+            "label_ru": "Эффекты прозрачности",
             "keywords": [
                 "blur",
                 "transparent",
@@ -714,6 +778,8 @@
             "label_pt": "Mostrar sombras sob as janelas",
             "label_it": "Mostra le ombre sotto le finestre",
             "label_uk": "Показувати тіні під вікнами",
+            "label_hu": "Árnyékok megjelenítése az ablakok alatt",
+            "label_ru": "Отображение теней под окнами",
             "keywords": [
                 "window shadow",
                 "drop shadow",

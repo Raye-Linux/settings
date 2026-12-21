@@ -10,6 +10,8 @@
             "label_pt": "Botão principal do mouse",
             "label_it": "Pulsante principale del mouse",
             "label_uk": "Основна кнопка миші",
+            "label_hu": "Elsődleges egérgomb",
+            "label_ru": "Основная кнопка мыши",
             "keywords": [
                 "left handed",
                 "right handed",
@@ -30,6 +32,8 @@
             "label_pt": "Velocidade do ponteiro do mouse",
             "label_it": "Velocità del puntatore del mouse",
             "label_uk": "Швидкість вказівника миші",
+            "label_hu": "Egérmutató sebessége",
+            "label_ru": "Скорость указателя мыши",
             "keywords": [
                 "cursor speed",
                 "sensitivity",
@@ -49,6 +53,8 @@
             "label_pt": "Aprimorar a precisão do ponteiro",
             "label_it": "Migliora la precisione del puntatore",
             "label_uk": "Підвищити точність вказівника",
+            "label_hu": "Mutatópontosság javítása",
+            "label_ru": "Включить повышенную точность установки указателя",
             "keywords": [
                 "acceleration",
                 "mouse acceleration"
@@ -66,6 +72,8 @@
             "label_pt": "Velocidade de rolagem",
             "label_it": "Velocità di scorrimento",
             "label_uk": "Швидкість прокручування",
+            "label_hu": "Görgetési sebesség",
+            "label_ru": "Скорость прокрутки",
             "keywords": [
                 "wheel",
                 "lines",
@@ -85,6 +93,8 @@
             "label_pt": "Direção da rolagem",
             "label_it": "Direzione di scorrimento",
             "label_uk": "Напрямок прокручування",
+            "label_hu": "Görgetés iránya",
+            "label_ru": "Направление прокрутки",
             "keywords": [
                 "natural scrolling",
                 "reverse scrolling"
@@ -103,6 +113,8 @@
             "label_pt": "Touchpad",
             "label_it": "Touchpad",
             "label_uk": "Сенсорна панель",
+            "label_hu": "Érintőpad",
+            "label_ru": "Сенсорная панель",
             "keywords": [
                 "trackpad",
                 "turn off touchpad"
@@ -120,6 +132,8 @@
             "label_pt": "Deixar o touchpad ativado quando um mouse estiver conectado",
             "label_it": "Lascia attivo il touchpad quando è collegato un mouse",
             "label_uk": "Залишати сенсорну панель увімкненою, коли підключено мишу",
+            "label_hu": "Érintőpad bekapcsolva hagyása, ha egér van csatlakoztatva",
+            "label_ru": "Не отключать сенсорную панель при подключении мыши",
             "keywords": [
                 "mouse connected"
             ],
@@ -136,6 +150,8 @@
             "label_pt": "Velocidade do cursor",
             "label_it": "Velocità del cursore",
             "label_uk": "Швидкість курсора",
+            "label_hu": "Kurzor sebessége",
+            "label_ru": "Скорость курсора",
             "keywords": [
                 "touchpad speed",
                 "sensitivity"
@@ -153,6 +169,8 @@
             "label_pt": "Aceleração do touchpad",
             "label_it": "Accelerazione del touchpad",
             "label_uk": "Прискорення сенсорної панелі",
+            "label_hu": "Érintőpad gyorsítása",
+            "label_ru": "Ускорение сенсорной панели",
             "keywords": [
                 "acceleration",
                 "touchpad acceleration",
@@ -172,6 +190,8 @@
             "label_pt": "Desativar o touchpad enquanto digito",
             "label_it": "Disattiva il touchpad mentre digito",
             "label_uk": "Вимикати сенсорну панель під час введення тексту",
+            "label_hu": "Érintőpad kikapcsolása gépelés közben",
+            "label_ru": "Отключать сенсорную панель при вводе текста",
             "keywords": [
                 "palm",
                 "typing"
@@ -190,6 +210,8 @@
             "label_pt": "Tocar com um dedo para clicar",
             "label_it": "Tocca con un dito per fare clic",
             "label_uk": "Торкання одним пальцем для клацання",
+            "label_hu": "Kattintás egy ujjal történő koppintással",
+            "label_ru": "Касание одним пальцем для щелчка",
             "keywords": [
                 "tap",
                 "click"
@@ -208,6 +230,8 @@
             "label_pt": "Tocar com dois dedos",
             "label_it": "Tocca con due dita",
             "label_uk": "Дотик двома пальцями",
+            "label_hu": "Koppintás két ujjal",
+            "label_ru": "Касание двумя пальцами",
             "keywords": [
                 "right click"
             ],
@@ -224,6 +248,8 @@
             "label_pt": "Tocar duas vezes e arrastar",
             "label_it": "Tocca due volte e trascina",
             "label_uk": "Подвійний дотик і перетягування",
+            "label_hu": "Dupla koppintás és húzás",
+            "label_ru": "Двойное касание с перетаскиванием",
             "keywords": [
                 "drag",
                 "select"
@@ -242,6 +268,8 @@
             "label_pt": "Rolar com",
             "label_it": "Scorri con",
             "label_uk": "Прокручувати за допомогою",
+            "label_hu": "Görgetés ezzel",
+            "label_ru": "Прокручивать с помощью",
             "keywords": [
                 "two fingers",
                 "edge scrolling"
@@ -260,6 +288,8 @@
             "label_pt": "Direção da rolagem",
             "label_it": "Direzione di scorrimento",
             "label_uk": "Напрямок прокручування",
+            "label_hu": "Görgetés iránya",
+            "label_ru": "Направление прокрутки",
             "keywords": [
                 "natural scrolling"
             ],
@@ -276,6 +306,8 @@
             "label_pt": "Configurações da mesa digitalizadora",
             "label_it": "Impostazioni della tavoletta",
             "label_uk": "Параметри планшета",
+            "label_hu": "Táblagép-beállítások",
+            "label_ru": "Параметры планшета",
             "keywords": [
                 "drawing tablet",
                 "pressure",
@@ -296,6 +328,8 @@
             "label_pt": "Adicionar uma impressora",
             "label_it": "Aggiungi una stampante",
             "label_uk": "Додати принтер",
+            "label_hu": "Nyomtató hozzáadása",
+            "label_ru": "Добавить принтер",
             "keywords": [
                 "install printer",
                 "printer",
@@ -317,6 +351,8 @@
             "label_pt": "Digitalizar",
             "label_it": "Scansione",
             "label_uk": "Сканування",
+            "label_hu": "Szkennelés",
+            "label_ru": "Сканирование",
             "keywords": [
                 "scanner",
                 "scan a document",
@@ -338,6 +374,8 @@
             "label_pt": "Seu celular vê este PC como",
             "label_it": "Il telefono vede questo PC come",
             "label_uk": "Ваш телефон бачить цей ПК як",
+            "label_hu": "A telefonja ezt a számítógépet így látja",
+            "label_ru": "Ваш телефон видит этот ПК как",
             "keywords": [
                 "pair phone",
                 "link phone",
@@ -359,6 +397,8 @@
             "label_pt": "Pressionar o canto inferior direito do touchpad para clicar com o botão direito",
             "label_it": "Premi l'angolo inferiore destro del touchpad per fare clic con il pulsante destro",
             "label_uk": "Натискати нижній правий кут сенсорної панелі для правого клацання",
+            "label_hu": "Jobb gombos kattintás az érintőpad jobb alsó sarkának megnyomásával",
+            "label_ru": "Нажимать на правый нижний угол сенсорной панели для щелчка правой кнопкой мыши",
             "keywords": [
                 "right click",
                 "clickpad",

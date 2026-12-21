@@ -7,6 +7,13 @@
   <mime-type type="application/x-wireguard-config">
     <comment>WireGuard configuration</comment>
     <comment xml:lang="fr">Configuration WireGuard</comment>
+    <comment xml:lang="de">WireGuard-Konfiguration</comment>
+    <comment xml:lang="es">Configuración de WireGuard</comment>
+    <comment xml:lang="hu">WireGuard-konfiguráció</comment>
+    <comment xml:lang="it">Configurazione WireGuard</comment>
+    <comment xml:lang="pt_BR">Configuração do WireGuard</comment>
+    <comment xml:lang="ru">Конфигурация WireGuard</comment>
+    <comment xml:lang="uk">Конфігурація WireGuard</comment>
     <sub-class-of type="text/plain"/>
     <icon name="network-vpn"/>
     <magic priority="60">

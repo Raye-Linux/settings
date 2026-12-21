@@ -944,8 +944,26 @@ def collect_bookmarks(base_fd, account):
     return sections, failed
 
 
+# Machine translation (2026-12), please review. "pt" serves every Portuguese.
+BOOKMARKS_NAMES = {
+    "en": "Bookmarks from Windows",
+    "fr": "Favoris de Windows",
+    "de": "Lesezeichen aus Windows",
+    "es": "Marcadores de Windows",
+    "hu": "Windowsos könyvjelzők",
+    "it": "Segnalibri da Windows",
+    "pt": "Favoritos do Windows",
+    "ru": "Закладки из Windows",
+    "uk": "Закладки з Windows",
+}
+
+
+def bookmarks_name(lang):
+    return BOOKMARKS_NAMES.get(lang[:2].lower(), BOOKMARKS_NAMES["en"]) + ".html"
+
+
 def write_bookmarks(documents_fd, sections, lang):
-    name = "Favoris de Windows.html" if lang.startswith("fr") else "Bookmarks from Windows.html"
+    name = bookmarks_name(lang)
     final = free_name(documents_fd, name)
     fd = os.open(final, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
                  0o644, dir_fd=documents_fd)

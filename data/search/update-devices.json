@@ -10,6 +10,8 @@
             "label_pt": "Usar a Reprodução Automática para todas as mídias e dispositivos",
             "label_it": "Usa AutoPlay per tutti i supporti e dispositivi",
             "label_uk": "Використовувати автовідтворення для всіх носіїв і пристроїв",
+            "label_hu": "Automatikus lejátszás használata minden médiához és eszközhöz",
+            "label_ru": "Использовать автозапуск для всех носителей и устройств",
             "keywords": [
                 "autoplay",
                 "autorun",
@@ -34,6 +36,8 @@
             "label_pt": "Unidade removível",
             "label_it": "Unità rimovibile",
             "label_uk": "Знімний накопичувач",
+            "label_hu": "Cserélhető meghajtó",
+            "label_ru": "Съёмный диск",
             "keywords": [
                 "usb drive",
                 "usb key",
@@ -57,6 +61,8 @@
             "label_pt": "Cartão de memória",
             "label_it": "Scheda di memoria",
             "label_uk": "Карта пам’яті",
+            "label_hu": "Memóriakártya",
+            "label_ru": "Карта памяти",
             "keywords": [
                 "sd card",
                 "camera card",
@@ -77,6 +83,8 @@
             "label_pt": "Atualizações de drivers",
             "label_it": "Aggiornamenti dei driver",
             "label_uk": "Оновлення драйверів",
+            "label_hu": "Illesztőprogram-frissítések",
+            "label_ru": "Обновления драйверов",
             "keywords": [
                 "drivers",
                 "graphics driver",
@@ -105,6 +113,8 @@
             "label_pt": "Kernel do Raye (atualização opcional)",
             "label_it": "Kernel di Raye (aggiornamento facoltativo)",
             "label_uk": "Ядро Raye (додаткове оновлення)",
+            "label_hu": "Raye kernel (választható frissítés)",
+            "label_ru": "Ядро Raye (необязательное обновление)",
             "keywords": [
                 "kernel",
                 "crash screen"
