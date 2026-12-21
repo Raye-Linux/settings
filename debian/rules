@@ -27,3 +27,7 @@ override_dh_installsystemduser:
 # shlibs/symbols: its dependency is written by hand (libpam0g in control).
 override_dh_shlibdeps:
 	dh_shlibdeps -Xpam_raye_pin.so
+
+# Every language in the source must reach a package (3.0 shipped without some).
+execute_after_dh_install:
+	python3 -I -B tests/check_built_languages.py
