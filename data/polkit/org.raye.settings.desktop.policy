@@ -2,6 +2,7 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
+  <!-- Machine translation (2026-12), please review. -->
   <vendor>Raye Linux</vendor>
   <action id="org.raye.settings.desktop">
     <description>Choose the desktop you sign in to</description>
@@ -12,6 +13,7 @@
     <description xml:lang="it">Scegli il desktop a cui accedere</description>
     <description xml:lang="ru">Выбрать рабочий стол для входа</description>
     <description xml:lang="uk">Вибрати робочий стіл для входу</description>
+    <description xml:lang="hu">A bejelentkezéskor használt asztal kiválasztása</description>
     <message>Changing the desktop you sign in to needs root access</message>
     <message xml:lang="fr">Changer le bureau de votre session demande l'accès root</message>
     <message xml:lang="es">Para cambiar el escritorio en el que inicias sesión se necesita acceso root</message>
@@ -20,6 +22,7 @@
     <message xml:lang="it">Per cambiare il desktop a cui accedi serve l'accesso root</message>
     <message xml:lang="ru">Для смены рабочего стола при входе требуются права root</message>
     <message xml:lang="uk">Для зміни робочого столу під час входу потрібні права root</message>
+    <message xml:lang="hu">A bejelentkezéskor használt asztal módosításához root jogosultság szükséges</message>
     <!-- the person at the PC can already pick it on the sign-in screen,
          and the helper only ever changes their own account: no password -->
     <defaults>

@@ -2,8 +2,23 @@
 Type=Application
 Name=Task view
 Name[fr]=Affichage des tâches
+# Machine translation (2026-12), please review.
+Name[de]=Aktive Anwendungen
+Name[es]=Vista de tareas
+Name[hu]=Feladatnézet
+Name[it]=Visualizzazione attività
+Name[pt_BR]=Visão de Tarefas
+Name[ru]=Представление задач
+Name[uk]=Подання завдань
 Comment=See your open windows and desktops
 Comment[fr]=Voir vos fenêtres ouvertes et vos bureaux
+Comment[de]=Geöffnete Fenster und Desktops anzeigen
+Comment[es]=Ver tus ventanas y escritorios abiertos
+Comment[hu]=A megnyitott ablakok és asztalok megtekintése
+Comment[it]=Mostra le finestre e i desktop aperti
+Comment[pt_BR]=Veja suas janelas e áreas de trabalho abertas
+Comment[ru]=Открытые окна и рабочие столы
+Comment[uk]=Відкриті вікна й робочі столи
 Icon=org.raye.settings-multitasking
 # the taskbar's Task view button (Settings > Personalization > Taskbar)
 Exec=dbus-send --session --type=method_call --dest=org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut string:Overview

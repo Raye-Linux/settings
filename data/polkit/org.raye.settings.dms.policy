@@ -2,6 +2,7 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
+  <!-- Machine translation (2026-12), please review. -->
   <vendor>Raye Linux</vendor>
   <action id="org.raye.settings.dms">
     <description>Install DankMaterialShell</description>
@@ -12,6 +13,7 @@
     <description xml:lang="it">Installa DankMaterialShell</description>
     <description xml:lang="ru">Установить DankMaterialShell</description>
     <description xml:lang="uk">Установити DankMaterialShell</description>
+    <description xml:lang="hu">A DankMaterialShell telepítése</description>
     <message>Installing DankMaterialShell from its makers' software source needs your sudo password</message>
     <message xml:lang="fr">Installer DankMaterialShell depuis la source de logiciels de ses auteurs demande votre mot de passe sudo</message>
     <message xml:lang="es">Para instalar DankMaterialShell desde el origen de software de sus autores se necesita tu contraseña de sudo</message>
@@ -20,6 +22,7 @@
     <message xml:lang="it">Per installare DankMaterialShell dalla sorgente software dei suoi autori serve la tua password sudo</message>
     <message xml:lang="ru">Для установки DankMaterialShell из источника ПО его разработчиков требуется ваш пароль sudo</message>
     <message xml:lang="uk">Для встановлення DankMaterialShell із джерела ПЗ його розробників потрібен ваш пароль sudo</message>
+    <message xml:lang="hu">A DankMaterialShell telepítéséhez a készítői szoftverforrásából a sudo-jelszó szükséges</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

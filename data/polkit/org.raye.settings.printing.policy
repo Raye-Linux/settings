@@ -2,6 +2,7 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
+  <!-- Machine translation (2026-12), please review. -->
   <vendor>Raye Linux</vendor>
   <action id="org.raye.settings.printing">
     <description>Turn on printing</description>
@@ -12,6 +13,7 @@
     <description xml:lang="it">Attiva la stampa</description>
     <description xml:lang="ru">Включить печать</description>
     <description xml:lang="uk">Увімкнути друк</description>
+    <description xml:lang="hu">A nyomtatás bekapcsolása</description>
     <message>Turning on printing needs your password</message>
     <message xml:lang="fr">Activer l'impression demande votre mot de passe</message>
     <message xml:lang="es">Para activar la impresión se necesita tu contraseña</message>
@@ -20,6 +22,7 @@
     <message xml:lang="it">Per attivare la stampa serve la tua password</message>
     <message xml:lang="ru">Для включения печати требуется ваш пароль</message>
     <message xml:lang="uk">Для ввімкнення друку потрібен ваш пароль</message>
+    <message xml:lang="hu">A nyomtatás bekapcsolásához jelszó szükséges</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

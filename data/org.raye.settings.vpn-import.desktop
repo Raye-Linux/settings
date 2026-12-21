@@ -2,8 +2,23 @@
 Type=Application
 Name=Add VPN
 Name[fr]=Ajouter un VPN
+# Machine translation (2026-12), please review.
+Name[de]=VPN hinzufügen
+Name[es]=Agregar VPN
+Name[hu]=VPN hozzáadása
+Name[it]=Aggiungi VPN
+Name[pt_BR]=Adicionar VPN
+Name[ru]=Добавить VPN
+Name[uk]=Додати VPN
 Comment=Add the WireGuard VPN described by this file
 Comment[fr]=Ajouter le VPN WireGuard décrit par ce fichier
+Comment[de]=Das in dieser Datei beschriebene WireGuard-VPN hinzufügen
+Comment[es]=Agregar la VPN WireGuard descrita en este archivo
+Comment[hu]=Az ebben a fájlban leírt WireGuard VPN hozzáadása
+Comment[it]=Aggiungi la VPN WireGuard descritta da questo file
+Comment[pt_BR]=Adicionar a VPN WireGuard descrita neste arquivo
+Comment[ru]=Добавить VPN WireGuard, описанную в этом файле
+Comment[uk]=Додати VPN WireGuard, описану в цьому файлі
 Exec=raye-settings --import-vpn %f
 Icon=network-vpn
 Categories=Qt;KDE;Settings;

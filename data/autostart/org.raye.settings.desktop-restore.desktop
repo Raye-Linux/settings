@@ -5,6 +5,14 @@
 Type=Application
 Name=Apps from your other desktop
 Name[fr]=Applications de votre autre bureau
+# Machine translation (2026-12), please review.
+Name[de]=Apps von Ihrem anderen Desktop
+Name[es]=Aplicaciones de tu otro escritorio
+Name[hu]=Alkalmazások a másik asztali környezetből
+Name[it]=App dell'altro desktop
+Name[pt_BR]=Aplicativos da sua outra área de trabalho
+Name[ru]=Приложения из другой среды рабочего стола
+Name[uk]=Програми з іншого робочого середовища
 Exec=/usr/libexec/raye-settings/desktop-restore
 Icon=org.raye.settings
 NoDisplay=true

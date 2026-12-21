@@ -5,6 +5,7 @@
      (restart the network, Bluetooth or printing service, start paused
      printers, repair Raye Update). The helper refuses anything else. -->
 <policyconfig>
+  <!-- Machine translation (2026-12), please review. -->
   <vendor>Raye Linux</vendor>
   <action id="org.raye.settings.troubleshoot">
     <description>Fix problems found by a troubleshooter</description>
@@ -15,6 +16,7 @@
     <description xml:lang="it">Risolvi i problemi trovati da uno strumento di risoluzione</description>
     <description xml:lang="ru">Исправить проблемы, найденные средством устранения неполадок</description>
     <description xml:lang="uk">Виправити проблеми, знайдені засобом усунення несправностей</description>
+    <description xml:lang="hu">A hibaelhárító által talált problémák javítása</description>
     <message>Fixing these problems needs root access</message>
     <message xml:lang="fr">La résolution de ces problèmes demande l'accès root</message>
     <message xml:lang="es">Para solucionar estos problemas se necesita acceso root</message>
@@ -23,6 +25,7 @@
     <message xml:lang="it">Per risolvere questi problemi serve l'accesso root</message>
     <message xml:lang="ru">Для исправления этих проблем требуются права root</message>
     <message xml:lang="uk">Для виправлення цих проблем потрібні права root</message>
+    <message xml:lang="hu">E problémák javításához root jogosultság szükséges</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

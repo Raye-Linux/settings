@@ -2,6 +2,7 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
+  <!-- Machine translation (2026-12), please review. -->
   <vendor>Raye Linux</vendor>
   <action id="org.raye.settings.bootmenu">
     <description>Show the start-up menu at the next start</description>
@@ -12,6 +13,7 @@
     <description xml:lang="it">Mostra il menu di avvio al prossimo avvio</description>
     <description xml:lang="ru">Показать меню запуска при следующем запуске</description>
     <description xml:lang="uk">Показати меню запуску під час наступного запуску</description>
+    <description xml:lang="hu">Az indítómenü megjelenítése a következő indításkor</description>
     <message>Showing the start-up menu needs root access</message>
     <message xml:lang="fr">Afficher le menu de démarrage demande l'accès root</message>
     <message xml:lang="es">Para mostrar el menú de inicio se necesita acceso root</message>
@@ -20,6 +22,7 @@
     <message xml:lang="it">Per mostrare il menu di avvio serve l'accesso root</message>
     <message xml:lang="ru">Для показа меню запуска требуются права root</message>
     <message xml:lang="uk">Для показу меню запуску потрібні права root</message>
+    <message xml:lang="hu">Az indítómenü megjelenítéséhez root jogosultság szükséges</message>
     <!-- the user's own password if they are a sudo user, asked once for a few minutes -->
     <defaults>
       <allow_any>auth_admin</allow_any>

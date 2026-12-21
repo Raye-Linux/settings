@@ -6,6 +6,14 @@
 Type=Application
 Name=Files from Windows
 Name[fr]=Fichiers de Windows
+# Machine translation (2026-12), please review.
+Name[de]=Dateien aus Windows
+Name[es]=Archivos de Windows
+Name[hu]=Fájlok a Windowsból
+Name[it]=File da Windows
+Name[pt_BR]=Arquivos do Windows
+Name[ru]=Файлы из Windows
+Name[uk]=Файли з Windows
 Exec=raye-settings --offer-windows-import
 Icon=org.raye.settings
 NoDisplay=true

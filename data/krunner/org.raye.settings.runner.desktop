@@ -1,8 +1,23 @@
 [Desktop Entry]
 Name=Settings
 Name[fr]=Paramètres
+# Machine translation (2026-12), please review.
+Name[de]=Einstellungen
+Name[es]=Configuración
+Name[hu]=Beállítások
+Name[it]=Impostazioni
+Name[pt_BR]=Configurações
+Name[ru]=Параметры
+Name[uk]=Параметри
 Comment=Find a setting and open it
 Comment[fr]=Trouver un paramètre et l'ouvrir
+Comment[de]=Eine Einstellung finden und öffnen
+Comment[es]=Busca un ajuste y ábrelo
+Comment[hu]=Beállítás megkeresése és megnyitása
+Comment[it]=Trova un'impostazione e aprila
+Comment[pt_BR]=Encontre uma configuração e abra-a
+Comment[ru]=Найти параметр и открыть его
+Comment[uk]=Знайти параметр і відкрити його
 Type=Service
 Icon=org.raye.settings
 X-KDE-PluginInfo-Author=Raye Linux

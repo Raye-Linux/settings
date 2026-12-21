@@ -2,6 +2,7 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
+  <!-- Machine translation (2026-12), please review. -->
   <vendor>Raye Linux</vendor>
   <action id="org.raye.settings.fingerprint">
     <description>Sign in with a fingerprint</description>
@@ -12,6 +13,7 @@
     <description xml:lang="it">Accedi con un'impronta digitale</description>
     <description xml:lang="ru">Вход по отпечатку пальца</description>
     <description xml:lang="uk">Вхід за відбитком пальця</description>
+    <description xml:lang="hu">Bejelentkezés ujjlenyomattal</description>
     <message>Allowing sign-in with a fingerprint needs your password</message>
     <message xml:lang="fr">Autoriser la connexion par empreinte demande votre mot de passe</message>
     <message xml:lang="es">Para permitir el inicio de sesión con huella digital se necesita tu contraseña</message>
@@ -20,6 +22,7 @@
     <message xml:lang="it">Per consentire l'accesso con l'impronta digitale serve la tua password</message>
     <message xml:lang="ru">Для разрешения входа по отпечатку пальца требуется ваш пароль</message>
     <message xml:lang="uk">Для дозволу входу за відбитком пальця потрібен ваш пароль</message>
+    <message xml:lang="hu">Az ujjlenyomatos bejelentkezés engedélyezéséhez jelszó szükséges</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

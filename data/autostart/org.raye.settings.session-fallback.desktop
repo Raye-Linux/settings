@@ -5,6 +5,14 @@
 Type=Application
 Name=Why Plasma started on X11
 Name[fr]=Pourquoi Plasma a démarré en X11
+# Machine translation (2026-12), please review.
+Name[de]=Warum Plasma unter X11 gestartet ist
+Name[es]=Por qué Plasma se inició en X11
+Name[hu]=Miért X11-en indult a Plasma
+Name[it]=Perché Plasma è partito su X11
+Name[pt_BR]=Por que o Plasma iniciou no X11
+Name[ru]=Почему Plasma запустилась на X11
+Name[uk]=Чому Plasma запустилася на X11
 Exec=/usr/libexec/raye-settings/session-guard notice
 Icon=org.raye.settings
 NoDisplay=true
