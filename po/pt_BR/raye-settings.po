@@ -9004,13 +9004,15 @@ msgctxt "@title"
 msgid "Screenshots"
 msgstr "Capturas de tela"
 
+# Machine translation (2026-12), please review.
 msgctxt "@title"
 msgid "Add new apps to the desktop"
-msgstr ""
+msgstr "Adicionar novos aplicativos à área de trabalho"
 
+# Machine translation (2026-12), please review.
 msgctxt "@info"
 msgid "Apps you install get a shortcut on the desktop, and it goes when the app is removed"
-msgstr ""
+msgstr "Os aplicativos que você instala ganham um atalho na área de trabalho, que some quando o aplicativo é removido"
 
 msgctxt "@title"
 msgid "Show most used apps"
@@ -11696,564 +11698,779 @@ msgctxt "@info"
 msgid "A community bar, launcher and notifications instead of Raye's taskbar and Start, on Hyprland only. Raye downloads it from its makers (Dux Labs) the first time. Turn it off to get Raye's taskbar back."
 msgstr "Uma barra, um lançador e notificações da comunidade no lugar da barra de tarefas e do Iniciar do Raye, somente no Hyprland. O Raye baixa isso dos seus autores (Dux Labs) na primeira vez. Desative para ter a barra de tarefas do Raye de volta."
 
+# Machine translation (2026-12), please review.
 #: src/backends/bluetooth.cpp:317
 #, kde-format
-msgid ""
-"The device did not answer. Make sure it is on and close to this PC, and not "
-"connected to another device such as your phone. Earbuds must be out of their "
-"case."
-msgstr ""
+msgid "The device did not answer. Make sure it is on and close to this PC, and not connected to another device such as your phone. Earbuds must be out of their case."
+msgstr "O dispositivo não respondeu. Verifique se ele está ligado e perto deste PC, e se não está conectado a outro dispositivo, como seu telefone. Os fones devem estar fora do estojo."
 
+# Machine translation (2026-12), please review.
 #: src/backends/bluetooth.cpp:321
 #, kde-format
-msgid ""
-"The device does not know this PC any more. Remove it here, put it in pairing "
-"mode, then add it again."
-msgstr ""
+msgid "The device does not know this PC any more. Remove it here, put it in pairing mode, then add it again."
+msgstr "O dispositivo não reconhece mais este PC. Remova-o aqui, coloque-o no modo de emparelhamento e adicione-o novamente."
 
+# Machine translation (2026-12), please review.
 #: src/backends/bluetooth.cpp:324
 #, kde-format
-msgid ""
-"The device is paired, but the sound service did not take it. Restart the PC, "
-"then connect it again."
-msgstr ""
+msgid "The device is paired, but the sound service did not take it. Restart the PC, then connect it again."
+msgstr "O dispositivo está emparelhado, mas o serviço de som não o aceitou. Reinicie o PC e conecte-o novamente."
 
+# Machine translation (2026-12), please review.
 #: src/backends/bluetooth.cpp:327
 #, kde-format
 msgid "Bluetooth is busy. Wait a moment, then try again."
-msgstr ""
+msgstr "O Bluetooth está ocupado. Aguarde um momento e tente novamente."
 
+# Machine translation (2026-12), please review.
 #: src/backends/bluetooth.cpp:329
 #, kde-format
 msgid "That did not work: %1"
-msgstr ""
+msgstr "Não funcionou: %1"
 
+# Machine translation (2026-12), please review.
 #: src/backends/display.cpp:628
 #, kde-format
 msgid "That resolution can't be used. Nothing was changed."
-msgstr ""
+msgstr "Não é possível usar essa resolução. Nada foi alterado."
 
+# Machine translation (2026-12), please review.
 #: src/backends/display.cpp:636
 #, kde-format
 msgid "This screen does not list that resolution. Nothing was changed."
-msgstr ""
+msgstr "Esta tela não lista essa resolução. Nada foi alterado."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/gaming/WindowsProgramsPage.qml:43
 #, kde-format
 msgctxt "@info"
 msgid "Removing a Windows program deletes it and can delete its settings."
-msgstr ""
+msgstr "Remover um programa do Windows o exclui e pode excluir as configurações dele."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/gaming/WindowsProgramsPage.qml:90
 #, kde-format
-msgid ""
-"This runs the program’s uninstaller. Other programs in the same Windows "
-"space will close."
-msgstr ""
+msgid "This runs the program’s uninstaller. Other programs in the same Windows space will close."
+msgstr "Isso executa o desinstalador do programa. Outros programas no mesmo espaço do Windows serão fechados."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:52
 #, kde-format
 msgctxt "@title desktop environment"
 msgid "KDE Plasma (standard)"
-msgstr ""
+msgstr "KDE Plasma (padrão)"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:253
 #, kde-format
 msgctxt "@info"
-msgid ""
-"KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same "
-"fast Raye system. Your Raye desktop is kept as it is for when you come back."
-msgstr ""
+msgid "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system. Your Raye desktop is kept as it is for when you come back."
+msgstr "O KDE Plasma como o KDE o faz: visual, barra de tarefas e atalhos próprios, no mesmo sistema Raye rápido. Sua área de trabalho Raye é mantida como está para quando você voltar."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:515
 #, kde-format
 msgctxt "@title"
 msgid "Remove KDE Plasma (standard)"
-msgstr ""
+msgstr "Remover o KDE Plasma (padrão)"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:517
 #, kde-format
 msgctxt "@info"
-msgid ""
-"The Raye desktop isn't touched, and you can install KDE Plasma (standard) "
-"again here."
-msgstr ""
+msgid "The Raye desktop isn't touched, and you can install KDE Plasma (standard) again here."
+msgstr "A área de trabalho Raye não é alterada, e você pode instalar o KDE Plasma (padrão) novamente aqui."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:518
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Switch to the Raye desktop first: KDE Plasma (standard) is in use or opens "
-"at your next sign-in."
-msgstr ""
+msgid "Switch to the Raye desktop first: KDE Plasma (standard) is in use or opens at your next sign-in."
+msgstr "Mude primeiro para a área de trabalho Raye: o KDE Plasma (padrão) está em uso ou abrirá no seu próximo login."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:536
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove KDE Plasma (standard)?"
-msgstr ""
+msgstr "Remover o KDE Plasma (padrão)?"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:537
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Its sign-in choice is removed from this PC. The Raye desktop stays as it is, "
-"with your settings."
-msgstr ""
+msgid "Its sign-in choice is removed from this PC. The Raye desktop stays as it is, with your settings."
+msgstr "A opção de login dele é removida deste PC. A área de trabalho Raye permanece como está, com as suas configurações."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:93
 #, kde-format
 msgctxt "@title:window"
 msgid "Restart to add Raye's key?"
-msgstr ""
+msgstr "Reiniciar para adicionar a chave do Raye?"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:94
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Save your work before you restart. Have your code ready for the blue screen."
-msgstr ""
+msgid "Save your work before you restart. Have your code ready for the blue screen."
+msgstr "Salve seu trabalho antes de reiniciar. Tenha o código em mãos para a tela azul."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:192
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Off. Follow the steps below to stop harmful software from starting before "
-"Raye."
-msgstr ""
+msgid "Off. Follow the steps below to stop harmful software from starting before Raye."
+msgstr "Desativado. Siga os passos abaixo para impedir que softwares nocivos iniciem antes do Raye."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:209
 #, kde-format
 msgctxt "@label"
 msgid "Step 1: Add Raye's key"
-msgstr ""
+msgstr "Passo 1: adicionar a chave do Raye"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:212
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Write down the code before you restart. On the blue screen, select Enroll "
-"MOK → Continue → Yes, type the code, then select Reboot."
-msgstr ""
+msgid "Write down the code before you restart. On the blue screen, select Enroll MOK → Continue → Yes, type the code, then select Reboot."
+msgstr "Anote o código antes de reiniciar. Na tela azul, selecione Enroll MOK → Continue → Yes, digite o código e selecione Reboot."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:213
 #, kde-format
 msgctxt "@info"
-msgid ""
-"A key is waiting to be added. If you still have the code, select Enroll MOK "
-"→ Continue → Yes on the blue screen, type the code, then select Reboot. If "
-"you lost it, select Continue boot and try again here."
-msgstr ""
+msgid "A key is waiting to be added. If you still have the code, select Enroll MOK → Continue → Yes on the blue screen, type the code, then select Reboot. If you lost it, select Continue boot and try again here."
+msgstr "Há uma chave aguardando para ser adicionada. Se você ainda tem o código, selecione Enroll MOK → Continue → Yes na tela azul, digite o código e selecione Reboot. Se o perdeu, selecione Continue boot e tente novamente aqui."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:215
 #, kde-format
 msgctxt "@info"
 msgid "Raye's key couldn't be queued. Try again."
-msgstr ""
+msgstr "Não foi possível colocar a chave do Raye na fila. Tente novamente."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:216
 #, kde-format
 msgctxt "@info"
 msgid "Add Raye's key so this PC can start Raye with Secure Boot on."
-msgstr ""
+msgstr "Adicione a chave do Raye para que este PC possa iniciar o Raye com a Inicialização Segura ativada."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:220
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Raye's key"
-msgstr ""
+msgstr "Adicionar a chave do Raye"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:240
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy code"
-msgstr ""
+msgstr "Copiar código"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:255
 #, kde-format
 msgctxt "@label"
 msgid "Step 2: Turn on Secure Boot"
-msgstr ""
+msgstr "Passo 2: ativar a Inicialização Segura"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutPage.qml:149
 #, kde-format
 msgctxt "@title"
 msgid "About Raye Linux"
-msgstr ""
+msgstr "Sobre o Raye Linux"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutPage.qml:150
 #, kde-format
 msgctxt "@info"
 msgid "The version, edition and kernel in a small box"
-msgstr ""
+msgstr "A versão, a edição e o kernel em uma pequena caixa"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:16
 #, kde-format
 msgctxt "@title:window"
 msgid "About Raye Linux"
-msgstr ""
+msgstr "Sobre o Raye Linux"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:17
 #, kde-format
 msgctxt "@action:button"
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:49
 #, kde-format
 msgctxt "@info %1 version"
 msgid "Version %1"
-msgstr ""
+msgstr "Versão %1"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:52
 #, kde-format
 msgctxt "@info %1 kernel release"
 msgid "Kernel %1"
-msgstr ""
+msgstr "Kernel %1"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:53
 #, kde-format
 msgctxt "@info"
 msgid "Made by the Raye Linux contributors and the free software community."
-msgstr ""
+msgstr "Feito pelos colaboradores do Raye Linux e pela comunidade de software livre."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:54
 #, kde-format
 msgctxt "@info"
 msgid "Raye Linux is free software: no activation and no product key."
-msgstr ""
+msgstr "O Raye Linux é software livre: sem ativação e sem chave de produto."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayCustomDialog.qml:21
 #, kde-format
 msgctxt "@title:window"
 msgid "Custom resolution"
-msgstr ""
+msgstr "Resolução personalizada"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayCustomDialog.qml:22
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Use a resolution or refresh rate your screen does not list. You will have 15 "
-"seconds to keep it."
-msgstr ""
+msgid "Use a resolution or refresh rate your screen does not list. You will have 15 seconds to keep it."
+msgstr "Use uma resolução ou taxa de atualização que sua tela não lista. Você terá 15 segundos para mantê-la."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayCustomDialog.qml:40
 #, kde-format
 msgctxt "@label"
 msgid "Width in pixels"
-msgstr ""
+msgstr "Largura em pixels"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayCustomDialog.qml:47
 #, kde-format
 msgctxt "@label"
 msgid "Height in pixels"
-msgstr ""
+msgstr "Altura em pixels"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayCustomDialog.qml:54
 #, kde-format
 msgctxt "@label"
 msgid "Refresh rate in Hz"
-msgstr ""
+msgstr "Taxa de atualização em Hz"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayPage.qml:200
 #, kde-format
 msgid "Display to adjust"
-msgstr ""
+msgstr "Tela a ajustar"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayPage.qml:201
 #, kde-format
-msgid ""
-"Choose which screen the scale, resolution and refresh rate below apply to"
-msgstr ""
+msgid "Choose which screen the scale, resolution and refresh rate below apply to"
+msgstr "Escolha a qual tela se aplicam a escala, a resolução e a taxa de atualização abaixo"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayPage.qml:264
 #, kde-format
 msgid "Custom resolution"
-msgstr ""
+msgstr "Resolução personalizada"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayPage.qml:265
 #, kde-format
 msgid "Use a resolution or refresh rate your screen does not list"
-msgstr ""
+msgstr "Use uma resolução ou taxa de atualização que sua tela não lista"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/DriversPage.qml:85
 #, kde-format
 msgctxt "@info driver"
-msgid ""
-"Built into Raye · Older NVIDIA cards stay on the open-source driver (do not "
-"run NVIDIA's .run installer)"
-msgstr ""
+msgid "Built into Raye · Older NVIDIA cards stay on the open-source driver (do not run NVIDIA's .run installer)"
+msgstr "Integrado ao Raye · Placas NVIDIA mais antigas continuam com o driver de código aberto (não execute o instalador .run da NVIDIA)"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:100
 #, kde-format
 msgctxt "@info"
 msgid "An earlier update was interrupted. Raye Update is repairing it."
-msgstr ""
+msgstr "Uma atualização anterior foi interrompida. O Raye Update está reparando-a."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:102
 #, kde-format
 msgctxt "@info %1 is a package name"
-msgid ""
-"An earlier update was interrupted and %1 couldn't be repaired yet. We'll try "
-"again."
-msgstr ""
+msgid "An earlier update was interrupted and %1 couldn't be repaired yet. We'll try again."
+msgstr "Uma atualização anterior foi interrompida e ainda não foi possível reparar %1. Tentaremos novamente."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:103
 #, kde-format
 msgctxt "@info"
-msgid ""
-"An earlier update was interrupted and couldn't be repaired yet. We'll try "
-"again."
-msgstr ""
+msgid "An earlier update was interrupted and couldn't be repaired yet. We'll try again."
+msgstr "Uma atualização anterior foi interrompida e ainda não foi possível repará-la. Tentaremos novamente."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:105
 #, kde-format
 msgctxt "@info %1 is a package name"
 msgid "%1 couldn't be installed. We'll try again later."
-msgstr ""
+msgstr "Não foi possível instalar %1. Tentaremos novamente mais tarde."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:106
 #, kde-format
 msgctxt "@info"
 msgid "Updates couldn't be installed. We'll try again later."
-msgstr ""
+msgstr "Não foi possível instalar as atualizações. Tentaremos novamente mais tarde."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:249
 #, kde-format
 msgctxt "@title"
 msgid "Repairing an interrupted update"
-msgstr ""
+msgstr "Reparando uma atualização interrompida"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:268
 #, kde-format
 msgctxt "@info %1 is a date"
 msgid "Until %1. Nothing is downloaded or installed until then."
-msgstr ""
+msgstr "Até %1. Nada é baixado ou instalado até lá."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:284
 #, kde-format
 msgctxt "@info"
 msgid "An earlier update was interrupted. Repairing it… Keep your PC on."
-msgstr ""
+msgstr "Uma atualização anterior foi interrompida. Reparando… Mantenha o PC ligado."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:521
 #, kde-format
 msgctxt "@info"
 msgid "Nothing is checked, downloaded or installed while paused."
-msgstr ""
+msgstr "Nada é verificado, baixado ou instalado durante a pausa."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:28
 #, kde-format
 msgctxt "@info"
 msgid "Your PIN is ready. Use it on the sign-in and lock screens."
-msgstr ""
+msgstr "Seu PIN está pronto. Use-o nas telas de login e de bloqueio."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:29
 #, kde-format
 msgctxt "@info"
 msgid "Your PIN has been removed."
-msgstr ""
+msgstr "Seu PIN foi removido."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:30
 #, kde-format
 msgctxt "@info"
 msgid "Your security questions are saved."
-msgstr ""
+msgstr "Suas perguntas de segurança foram salvas."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:56
 #, kde-format
 msgctxt "@label %1 is 1, 2 or 3"
 msgid "Question %1"
-msgstr ""
+msgstr "Pergunta %1"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:63
 #, kde-format
 msgctxt "@label"
 msgid "Your answer"
-msgstr ""
+msgstr "Sua resposta"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:64
 #, kde-format
 msgctxt "@label %1 is 1, 2 or 3"
 msgid "Answer %1"
-msgstr ""
+msgstr "Resposta %1"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:71
 #, kde-format
 msgctxt "@info"
 msgid "That password isn't right."
-msgstr ""
+msgstr "Essa senha não está correta."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:72
 #, kde-format
 msgctxt "@info"
 msgid "A PIN has 4 to 12 digits."
-msgstr ""
+msgstr "Um PIN tem de 4 a 12 dígitos."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:73
 #, kde-format
 msgctxt "@info"
 msgid "A PIN has digits only."
-msgstr ""
+msgstr "Um PIN tem apenas dígitos."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:74
 #, kde-format
 msgctxt "@info"
 msgid "That PIN is too easy to guess. Avoid repeated or consecutive digits."
-msgstr ""
+msgstr "Esse PIN é fácil demais de adivinhar. Evite dígitos repetidos ou consecutivos."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:75
 #, kde-format
 msgctxt "@info"
 msgid "The two PINs don't match."
-msgstr ""
+msgstr "Os dois PINs não coincidem."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:76
 #, kde-format
 msgctxt "@info"
 msgid "Choose three different questions."
-msgstr ""
+msgstr "Escolha três perguntas diferentes."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:77
 #, kde-format
 msgctxt "@info"
 msgid "Answer all three questions."
-msgstr ""
+msgstr "Responda às três perguntas."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:78
 #, kde-format
 msgctxt "@info"
 msgid "Raye's sign-in service didn't answer. Try again in a moment."
-msgstr ""
+msgstr "O serviço de login do Raye não respondeu. Tente novamente em instantes."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:123
 #, kde-format
 msgctxt "@title"
 msgid "PIN"
-msgstr ""
+msgstr "PIN"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:125
 #, kde-format
 msgctxt "@info"
 msgid "You can sign in and unlock with your PIN or your password."
-msgstr ""
+msgstr "Você pode entrar e desbloquear com seu PIN ou sua senha."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:126
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Sign in and unlock with a short number. Your password keeps working, and "
-"it's still needed for administrator tasks."
-msgstr ""
+msgid "Sign in and unlock with a short number. Your password keeps working, and it's still needed for administrator tasks."
+msgstr "Entre e desbloqueie com um número curto. Sua senha continua funcionando e ainda é necessária para tarefas de administrador."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:148
 #, kde-format
 msgctxt "@title"
 msgid "Security questions"
-msgstr ""
+msgstr "Perguntas de segurança"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:150
 #, kde-format
 msgctxt "@info"
-msgid ""
-"If you forget your PIN or password, answer them on the sign-in or lock "
-"screen to set a new one."
-msgstr ""
+msgid "If you forget your PIN or password, answer them on the sign-in or lock screen to set a new one."
+msgstr "Se você esquecer o PIN ou a senha, responda a elas na tela de login ou de bloqueio para definir um novo."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:151
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Not set up. Without them, a forgotten password can only be reset by an "
-"administrator."
-msgstr ""
+msgid "Not set up. Without them, a forgotten password can only be reset by an administrator."
+msgstr "Não configuradas. Sem elas, uma senha esquecida só pode ser redefinida por um administrador."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:304
 #, kde-format
 msgctxt "@title:window"
 msgid "Change your PIN"
-msgstr ""
+msgstr "Alterar seu PIN"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:304
 #, kde-format
 msgctxt "@title:window"
 msgid "Set up a PIN"
-msgstr ""
+msgstr "Configurar um PIN"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:313
 #, kde-format
 msgctxt "@info"
-msgid ""
-"4 to 12 digits. Apps that keep passwords in KDE Wallet (Wi-Fi, browsers) ask "
-"for your password once after you sign in with a PIN."
-msgstr ""
+msgid "4 to 12 digits. Apps that keep passwords in KDE Wallet (Wi-Fi, browsers) ask for your password once after you sign in with a PIN."
+msgstr "De 4 a 12 dígitos. Aplicativos que guardam senhas no KDE Wallet (Wi-Fi, navegadores) pedem sua senha uma vez depois que você entra com um PIN."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:329
 #: src/qml/pages/accounts/SignInPage.qml:367
 #: src/qml/pages/accounts/SignInPage.qml:404
 #, kde-format
 msgctxt "@label"
 msgid "Your password"
-msgstr ""
+msgstr "Sua senha"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:336
 #, kde-format
 msgctxt "@label"
 msgid "New PIN"
-msgstr ""
+msgstr "Novo PIN"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:343
 #, kde-format
 msgctxt "@label"
 msgid "Confirm the PIN"
-msgstr ""
+msgstr "Confirmar o PIN"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:349
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove your PIN"
-msgstr ""
+msgstr "Remover seu PIN"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:373
 #, kde-format
 msgctxt "@title:window"
 msgid "Security questions"
-msgstr ""
+msgstr "Perguntas de segurança"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:384
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Pick three questions only you can answer. Answers ignore capitals, accents "
-"and punctuation. They're kept only as a scrambled check, never as text."
-msgstr ""
+msgid "Pick three questions only you can answer. Answers ignore capitals, accents and punctuation. They're kept only as a scrambled check, never as text."
+msgstr "Escolha três perguntas que só você saiba responder. As respostas ignoram maiúsculas, acentos e pontuação. Elas são guardadas apenas como uma verificação embaralhada, nunca como texto."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:385
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Anyone who knows these answers can set a new password on this PC, so choose "
-"answers others can't find out or guess."
-msgstr ""
+msgid "Anyone who knows these answers can set a new password on this PC, so choose answers others can't find out or guess."
+msgstr "Quem souber essas respostas pode definir uma nova senha neste PC, então escolha respostas que os outros não consigam descobrir ou adivinhar."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/MixerColumn.qml:40
 #, kde-format
 msgctxt "@label %1 is an app or a device"
 msgid "Volume of %1"
-msgstr ""
+msgstr "Volume de %1"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:126
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Sign in and unlock with a short number. Your password keeps working, and "
-"changes to the system (sudo) still ask for it."
-msgstr ""
+msgid "Sign in and unlock with a short number. Your password keeps working, and changes to the system (sudo) still ask for it."
+msgstr "Entre e desbloqueie com um número curto. Sua senha continua funcionando, e alterações no sistema (sudo) ainda a pedem."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:151
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Not set up. Without them, only someone with sudo rights can reset a "
-"forgotten password."
-msgstr ""
+msgid "Not set up. Without them, only someone with sudo rights can reset a forgotten password."
+msgstr "Não configuradas. Sem elas, só alguém com direitos de sudo pode redefinir uma senha esquecida."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Connecting… If your device shows a code or asks for a PIN, check the notification on this PC."
+msgstr "Conectando… Se o seu dispositivo mostrar um código ou pedir um PIN, veja a notificação neste PC."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Comes up on a touch screen when you tap a place to type"
+msgstr "Aparece em uma tela sensível ao toque quando você toca em um local para digitar"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC has a sound chip, but its driver or firmware did not start it. Install the updates in System > Raye Update and restart. If it stays silent, ask for help in Raye Community or on Discord."
+msgstr "Seu PC tem um chip de som, mas o driver ou o firmware não o iniciou. Instale as atualizações em Sistema > Raye Update e reinicie. Se continuar sem som, peça ajuda no Raye Community ou no Discord."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Stretched resolution"
+msgstr "Resolução esticada"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Play a game at a lower resolution stretched to your screen, smooth instead of pixelated, with the mouse pointer stretched too. In Steam, set the game's launch options to the line below."
+msgstr "Jogue em uma resolução menor esticada para a sua tela, suave em vez de pixelada, com o ponteiro do mouse também esticado. No Steam, defina a linha abaixo nas opções de inicialização do jogo."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Game resolution"
+msgstr "Resolução do jogo"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Fill the screen"
+msgstr "Preencher a tela"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Stretch to the whole screen"
+msgstr "Esticar para a tela inteira"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Keep the shape, with black bars"
+msgstr "Manter a proporção, com barras pretas"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Scaling"
+msgstr "Dimensionamento"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Smooth blends the pixels, Sharp keeps them square, FSR sharpens as it scales"
+msgstr "Suave mistura os pixels, Nítido os mantém quadrados, FSR aumenta a nitidez ao redimensionar"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "Smooth"
+msgstr "Suave"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "Sharp pixels"
+msgstr "Pixels nítidos"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "AMD FSR"
+msgstr "AMD FSR"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Steam › the game › Properties › Launch options. Put a resolution first to give one game its own: raye-stretch 1440x1080 %command%"
+msgstr "Steam › o jogo › Propriedades › Opções de inicialização. Coloque uma resolução antes para dar a um jogo a dele: raye-stretch 1440x1080 %command%"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Touchpad acceleration"
+msgstr "Aceleração do touchpad"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The pointer moves further the faster you move your finger"
+msgstr "O ponteiro se move mais longe quanto mais rápido você move o dedo"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 snapshot IDs"
+msgid "Restore points #%1 → #%2 saved"
+msgstr "Pontos de restauração #%1 → #%2 salvos"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 snapshot ID"
+msgid "Restore point #%1 created"
+msgstr "Ponto de restauração #%1 criado"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Updates need root access. Type the password of a sudo user to install them."
+msgstr "As atualizações precisam de acesso root. Digite a senha de um usuário sudo para instalá-las."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye Update can't ask for root access here. Sign in as a sudo user and try again."
+msgstr "O Raye Update não consegue pedir acesso root aqui. Entre como um usuário sudo e tente novamente."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Another package operation is still running. Try again in a moment."
+msgstr "Outra operação de pacotes ainda está em andamento. Tente novamente em instantes."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "No pre-update restore point is available to roll back to."
+msgstr "Não há ponto de restauração anterior à atualização para reverter."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Couldn't prepare the system rollback. Your current system was not changed."
+msgstr "Não foi possível preparar a reversão do sistema. Seu sistema atual não foi alterado."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Repair updates"
+msgstr "Reparar atualizações"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "One app update in Raye Store"
+msgid_plural "%1 app updates in Raye Store"
+msgstr[0] "Uma atualização de aplicativo na Raye Store"
+msgstr[1] "%1 atualizações de aplicativos na Raye Store"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Managed and installed by Raye Store"
+msgstr "Gerenciado e instalado pela Raye Store"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 versions"
+msgid "Raye Store · %1 → %2"
+msgstr "Raye Store · %1 → %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 version"
+msgid "Raye Store · %1"
+msgstr "Raye Store · %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "One Flatpak update available"
+msgid_plural "%1 Flatpak updates available"
+msgstr[0] "Uma atualização Flatpak disponível"
+msgstr[1] "%1 atualizações Flatpak disponíveis"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Optional — Raye Store handles app updates unless you include them here"
+msgstr "Opcional — a Raye Store cuida das atualizações de aplicativos, a menos que você as inclua aqui"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 origin, %2 version, %3 optional size"
+msgid "%1 · %2%3"
+msgstr "%1 · %2%3"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Include Flatpak updates now"
+msgstr "Incluir as atualizações Flatpak agora"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Installs live system updates together with the Flatpak updates listed above."
+msgstr "Instala as atualizações do sistema em uso junto com as atualizações Flatpak listadas acima."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Install with Flatpak"
+msgstr "Instalar com Flatpak"

@@ -9004,13 +9004,15 @@ msgctxt "@title"
 msgid "Screenshots"
 msgstr "Screenshots"
 
+# Machine translation (2026-12), please review.
 msgctxt "@title"
 msgid "Add new apps to the desktop"
-msgstr ""
+msgstr "Neue Apps zum Desktop hinzufügen"
 
+# Machine translation (2026-12), please review.
 msgctxt "@info"
 msgid "Apps you install get a shortcut on the desktop, and it goes when the app is removed"
-msgstr ""
+msgstr "Installierte Apps erhalten eine Verknüpfung auf dem Desktop, die mit der App wieder entfernt wird"
 
 msgctxt "@title"
 msgid "Show most used apps"
@@ -12257,3 +12259,181 @@ msgid ""
 "Not set up. Without them, only someone with sudo rights can reset a "
 "forgotten password."
 msgstr "Nicht eingerichtet. Ohne diese Fragen kann nur jemand mit sudo-Rechten ein vergessenes Kennwort zurücksetzen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Connecting… If your device shows a code or asks for a PIN, check the notification on this PC."
+msgstr "Verbinden … Wenn Ihr Gerät einen Code anzeigt oder nach einer PIN fragt, prüfen Sie die Benachrichtigung auf diesem PC."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Comes up on a touch screen when you tap a place to type"
+msgstr "Erscheint auf einem Touchscreen, wenn Sie auf ein Eingabefeld tippen"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC has a sound chip, but its driver or firmware did not start it. Install the updates in System > Raye Update and restart. If it stays silent, ask for help in Raye Community or on Discord."
+msgstr "Ihr PC hat einen Soundchip, aber sein Treiber oder seine Firmware hat ihn nicht gestartet. Installieren Sie die Updates unter System > Raye Update und starten Sie neu. Bleibt der Ton aus, fragen Sie in der Raye Community oder auf Discord um Hilfe."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Stretched resolution"
+msgstr "Gestreckte Auflösung"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Play a game at a lower resolution stretched to your screen, smooth instead of pixelated, with the mouse pointer stretched too. In Steam, set the game's launch options to the line below."
+msgstr "Ein Spiel in niedrigerer Auflösung spielen, auf Ihren Bildschirm gestreckt, weich statt verpixelt, auch der Mauszeiger wird gestreckt. Tragen Sie in Steam die folgende Zeile in die Startoptionen des Spiels ein."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Game resolution"
+msgstr "Spielauflösung"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Fill the screen"
+msgstr "Bildschirm ausfüllen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Stretch to the whole screen"
+msgstr "Auf den ganzen Bildschirm strecken"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Keep the shape, with black bars"
+msgstr "Seitenverhältnis beibehalten, mit schwarzen Balken"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Scaling"
+msgstr "Skalierung"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Smooth blends the pixels, Sharp keeps them square, FSR sharpens as it scales"
+msgstr "Weich verschmilzt die Pixel, Scharf hält sie eckig, FSR schärft beim Skalieren"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "Smooth"
+msgstr "Weich"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "Sharp pixels"
+msgstr "Scharfe Pixel"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "AMD FSR"
+msgstr "AMD FSR"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Steam › the game › Properties › Launch options. Put a resolution first to give one game its own: raye-stretch 1440x1080 %command%"
+msgstr "Steam › das Spiel › Eigenschaften › Startoptionen. Eine vorangestellte Auflösung gibt einem Spiel seine eigene: raye-stretch 1440x1080 %command%"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Touchpad acceleration"
+msgstr "Touchpad-Beschleunigung"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The pointer moves further the faster you move your finger"
+msgstr "Der Zeiger bewegt sich weiter, je schneller Sie den Finger bewegen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 snapshot IDs"
+msgid "Restore points #%1 → #%2 saved"
+msgstr "Wiederherstellungspunkte #%1 → #%2 gespeichert"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 snapshot ID"
+msgid "Restore point #%1 created"
+msgstr "Wiederherstellungspunkt #%1 erstellt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Updates need root access. Type the password of a sudo user to install them."
+msgstr "Updates benötigen Root-Rechte. Geben Sie das Kennwort eines sudo-Benutzers ein, um sie zu installieren."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye Update can't ask for root access here. Sign in as a sudo user and try again."
+msgstr "Raye Update kann hier keine Root-Rechte anfordern. Melden Sie sich als sudo-Benutzer an und versuchen Sie es erneut."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Another package operation is still running. Try again in a moment."
+msgstr "Ein anderer Paketvorgang läuft noch. Versuchen Sie es gleich noch einmal."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "No pre-update restore point is available to roll back to."
+msgstr "Es gibt keinen Wiederherstellungspunkt von vor dem Update, zu dem zurückgekehrt werden kann."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Couldn't prepare the system rollback. Your current system was not changed."
+msgstr "Die Systemwiederherstellung konnte nicht vorbereitet werden. Ihr aktuelles System wurde nicht verändert."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Repair updates"
+msgstr "Updates reparieren"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "One app update in Raye Store"
+msgid_plural "%1 app updates in Raye Store"
+msgstr[0] "Ein App-Update im Raye Store"
+msgstr[1] "%1 App-Updates im Raye Store"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Managed and installed by Raye Store"
+msgstr "Von Raye Store verwaltet und installiert"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 versions"
+msgid "Raye Store · %1 → %2"
+msgstr "Raye Store · %1 → %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 version"
+msgid "Raye Store · %1"
+msgstr "Raye Store · %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "One Flatpak update available"
+msgid_plural "%1 Flatpak updates available"
+msgstr[0] "Ein Flatpak-Update verfügbar"
+msgstr[1] "%1 Flatpak-Updates verfügbar"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Optional — Raye Store handles app updates unless you include them here"
+msgstr "Optional – Raye Store kümmert sich um App-Updates, sofern Sie sie hier nicht einschließen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 origin, %2 version, %3 optional size"
+msgid "%1 · %2%3"
+msgstr "%1 · %2%3"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Include Flatpak updates now"
+msgstr "Flatpak-Updates jetzt einschließen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Installs live system updates together with the Flatpak updates listed above."
+msgstr "Installiert die Updates des laufenden Systems zusammen mit den oben aufgeführten Flatpak-Updates."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Install with Flatpak"
+msgstr "Mit Flatpak installieren"

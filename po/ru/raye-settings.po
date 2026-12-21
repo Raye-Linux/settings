@@ -9052,13 +9052,15 @@ msgctxt "@title"
 msgid "Screenshots"
 msgstr "Снимки экрана"
 
+# Machine translation (2026-12), please review.
 msgctxt "@title"
 msgid "Add new apps to the desktop"
-msgstr ""
+msgstr "Добавлять новые приложения на рабочий стол"
 
+# Machine translation (2026-12), please review.
 msgctxt "@info"
 msgid "Apps you install get a shortcut on the desktop, and it goes when the app is removed"
-msgstr ""
+msgstr "Для устанавливаемых приложений на рабочем столе создаётся ярлык, который исчезает при удалении приложения"
 
 msgctxt "@title"
 msgid "Show most used apps"
@@ -12324,3 +12326,183 @@ msgid ""
 "Not set up. Without them, only someone with sudo rights can reset a "
 "forgotten password."
 msgstr "Не настроены. Без них забытый пароль сможет сбросить только пользователь с правами sudo."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Connecting… If your device shows a code or asks for a PIN, check the notification on this PC."
+msgstr "Подключение… Если устройство показывает код или запрашивает PIN-код, проверьте уведомление на этом ПК."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Comes up on a touch screen when you tap a place to type"
+msgstr "Появляется на сенсорном экране, когда вы касаетесь поля ввода"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC has a sound chip, but its driver or firmware did not start it. Install the updates in System > Raye Update and restart. If it stays silent, ask for help in Raye Community or on Discord."
+msgstr "В вашем ПК есть звуковой чип, но драйвер или прошивка не смогли его запустить. Установите обновления в разделе «Система» > «Центр обновления Raye» и перезагрузите компьютер. Если звука всё равно нет, обратитесь за помощью в Raye Community или Discord."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Stretched resolution"
+msgstr "Растянутое разрешение"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Play a game at a lower resolution stretched to your screen, smooth instead of pixelated, with the mouse pointer stretched too. In Steam, set the game's launch options to the line below."
+msgstr "Играйте в более низком разрешении, растянутом на весь экран, со сглаживанием вместо пикселей; указатель мыши тоже растягивается. В Steam укажите строку ниже в параметрах запуска игры."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Game resolution"
+msgstr "Разрешение игры"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Fill the screen"
+msgstr "Заполнение экрана"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Stretch to the whole screen"
+msgstr "Растянуть на весь экран"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Keep the shape, with black bars"
+msgstr "Сохранять пропорции, с чёрными полосами"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Scaling"
+msgstr "Масштабирование"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Smooth blends the pixels, Sharp keeps them square, FSR sharpens as it scales"
+msgstr "«Сглаживание» смешивает пиксели, «Чёткие пиксели» сохраняет их квадратными, FSR повышает резкость при масштабировании"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "Smooth"
+msgstr "Сглаживание"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "Sharp pixels"
+msgstr "Чёткие пиксели"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "AMD FSR"
+msgstr "AMD FSR"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Steam › the game › Properties › Launch options. Put a resolution first to give one game its own: raye-stretch 1440x1080 %command%"
+msgstr "Steam › игра › Свойства › Параметры запуска. Укажите сначала разрешение, чтобы задать игре своё: raye-stretch 1440x1080 %command%"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Touchpad acceleration"
+msgstr "Ускорение сенсорной панели"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The pointer moves further the faster you move your finger"
+msgstr "Чем быстрее движется палец, тем дальше перемещается указатель"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 snapshot IDs"
+msgid "Restore points #%1 → #%2 saved"
+msgstr "Точки восстановления №%1 → №%2 сохранены"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 snapshot ID"
+msgid "Restore point #%1 created"
+msgstr "Точка восстановления №%1 создана"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Updates need root access. Type the password of a sudo user to install them."
+msgstr "Для обновлений нужен доступ root. Введите пароль пользователя с правами sudo, чтобы установить их."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye Update can't ask for root access here. Sign in as a sudo user and try again."
+msgstr "Центр обновления Raye не может запросить здесь доступ root. Войдите как пользователь с правами sudo и повторите попытку."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Another package operation is still running. Try again in a moment."
+msgstr "Ещё выполняется другая операция с пакетами. Повторите попытку через некоторое время."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "No pre-update restore point is available to roll back to."
+msgstr "Нет точки восстановления, созданной до обновления, для отката."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Couldn't prepare the system rollback. Your current system was not changed."
+msgstr "Не удалось подготовить откат системы. Текущая система не изменена."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Repair updates"
+msgstr "Восстановить обновления"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "One app update in Raye Store"
+msgid_plural "%1 app updates in Raye Store"
+msgstr[0] "%1 обновление приложения в Raye Store"
+msgstr[1] "%1 обновления приложений в Raye Store"
+msgstr[2] "%1 обновлений приложений в Raye Store"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Managed and installed by Raye Store"
+msgstr "Управляется и устанавливается через Raye Store"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 versions"
+msgid "Raye Store · %1 → %2"
+msgstr "Raye Store · %1 → %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 version"
+msgid "Raye Store · %1"
+msgstr "Raye Store · %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "One Flatpak update available"
+msgid_plural "%1 Flatpak updates available"
+msgstr[0] "Доступно %1 обновление Flatpak"
+msgstr[1] "Доступно %1 обновления Flatpak"
+msgstr[2] "Доступно %1 обновлений Flatpak"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Optional — Raye Store handles app updates unless you include them here"
+msgstr "Необязательно: обновлениями приложений занимается Raye Store, если вы не включите их здесь"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 origin, %2 version, %3 optional size"
+msgid "%1 · %2%3"
+msgstr "%1 · %2%3"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Include Flatpak updates now"
+msgstr "Включить обновления Flatpak сейчас"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Installs live system updates together with the Flatpak updates listed above."
+msgstr "Устанавливает обновления работающей системы вместе с перечисленными выше обновлениями Flatpak."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Install with Flatpak"
+msgstr "Установить с Flatpak"

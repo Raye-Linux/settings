@@ -3314,10 +3314,6 @@ msgctxt "@action:button"
 msgid "Browse…"
 msgstr "Огляд…"
 
-msgctxt "@info"
-msgid "Another kind of VPN? Use <a href=\"more\">More VPN options&lt;/a&gt;."
-msgstr "Інший тип VPN? Скористайтеся пунктом <a href=\"more\">Додаткові параметри VPN&lt;/a&gt;."
-
 msgctxt "@title:window"
 msgid "Choose the VPN configuration file"
 msgstr "Виберіть файл конфігурації VPN"
@@ -9052,13 +9048,15 @@ msgctxt "@title"
 msgid "Screenshots"
 msgstr "Знімки екрана"
 
+# Machine translation (2026-12), please review.
 msgctxt "@title"
 msgid "Add new apps to the desktop"
-msgstr ""
+msgstr "Додавати нові програми на робочий стіл"
 
+# Machine translation (2026-12), please review.
 msgctxt "@info"
 msgid "Apps you install get a shortcut on the desktop, and it goes when the app is removed"
-msgstr ""
+msgstr "Встановлені програми отримують ярлик на робочому столі, який зникає після видалення програми"
 
 msgctxt "@title"
 msgid "Show most used apps"
@@ -12330,3 +12328,183 @@ msgid ""
 "Not set up. Without them, only someone with sudo rights can reset a "
 "forgotten password."
 msgstr "Не налаштовано. Без них забутий пароль зможе скинути лише користувач із правами sudo."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Connecting… If your device shows a code or asks for a PIN, check the notification on this PC."
+msgstr "Підключення… Якщо пристрій показує код або просить PIN-код, перегляньте сповіщення на цьому ПК."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Comes up on a touch screen when you tap a place to type"
+msgstr "З’являється на сенсорному екрані, коли ви торкаєтеся поля введення"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC has a sound chip, but its driver or firmware did not start it. Install the updates in System > Raye Update and restart. If it stays silent, ask for help in Raye Community or on Discord."
+msgstr "У вашому ПК є звуковий чип, але драйвер або мікропрограма не запустили його. Установіть оновлення в розділі «Система» > «Оновлення Raye» та перезавантажте комп’ютер. Якщо звуку все ще немає, попросіть допомоги в Raye Community або Discord."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Stretched resolution"
+msgstr "Розтягнута роздільна здатність"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Play a game at a lower resolution stretched to your screen, smooth instead of pixelated, with the mouse pointer stretched too. In Steam, set the game's launch options to the line below."
+msgstr "Грайте з нижчою роздільною здатністю, розтягнутою на ваш екран, із плавним зображенням замість пікселів; вказівник миші теж розтягується. У Steam укажіть наведений нижче рядок у параметрах запуску гри."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Game resolution"
+msgstr "Роздільна здатність гри"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Fill the screen"
+msgstr "Заповнення екрана"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Stretch to the whole screen"
+msgstr "Розтягнути на весь екран"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Keep the shape, with black bars"
+msgstr "Зберігати пропорції, з чорними смугами"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Scaling"
+msgstr "Масштабування"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Smooth blends the pixels, Sharp keeps them square, FSR sharpens as it scales"
+msgstr "«Плавно» змішує пікселі, «Чіткі пікселі» залишає їх квадратними, FSR підвищує різкість під час масштабування"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "Smooth"
+msgstr "Плавно"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "Sharp pixels"
+msgstr "Чіткі пікселі"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "AMD FSR"
+msgstr "AMD FSR"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Steam › the game › Properties › Launch options. Put a resolution first to give one game its own: raye-stretch 1440x1080 %command%"
+msgstr "Steam › гра › Властивості › Параметри запуску. Укажіть спочатку роздільну здатність, щоб задати грі власну: raye-stretch 1440x1080 %command%"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Touchpad acceleration"
+msgstr "Прискорення сенсорної панелі"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The pointer moves further the faster you move your finger"
+msgstr "Що швидше рухається палець, то далі переміщується вказівник"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 snapshot IDs"
+msgid "Restore points #%1 → #%2 saved"
+msgstr "Точки відновлення №%1 → №%2 збережено"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 snapshot ID"
+msgid "Restore point #%1 created"
+msgstr "Точку відновлення №%1 створено"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Updates need root access. Type the password of a sudo user to install them."
+msgstr "Для оновлень потрібен доступ root. Введіть пароль користувача з правами sudo, щоб установити їх."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye Update can't ask for root access here. Sign in as a sudo user and try again."
+msgstr "Оновлення Raye не може тут запросити доступ root. Увійдіть як користувач із правами sudo і повторіть спробу."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Another package operation is still running. Try again in a moment."
+msgstr "Ще виконується інша операція з пакунками. Повторіть спробу за мить."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "No pre-update restore point is available to roll back to."
+msgstr "Немає точки відновлення, створеної перед оновленням, для відкочування."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Couldn't prepare the system rollback. Your current system was not changed."
+msgstr "Не вдалося підготувати відкочування системи. Поточну систему не змінено."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Repair updates"
+msgstr "Виправити оновлення"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "One app update in Raye Store"
+msgid_plural "%1 app updates in Raye Store"
+msgstr[0] "%1 оновлення програми в Raye Store"
+msgstr[1] "%1 оновлення програм у Raye Store"
+msgstr[2] "%1 оновлень програм у Raye Store"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Managed and installed by Raye Store"
+msgstr "Керується та встановлюється через Raye Store"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 versions"
+msgid "Raye Store · %1 → %2"
+msgstr "Raye Store · %1 → %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 version"
+msgid "Raye Store · %1"
+msgstr "Raye Store · %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "One Flatpak update available"
+msgid_plural "%1 Flatpak updates available"
+msgstr[0] "Доступне %1 оновлення Flatpak"
+msgstr[1] "Доступні %1 оновлення Flatpak"
+msgstr[2] "Доступно %1 оновлень Flatpak"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Optional — Raye Store handles app updates unless you include them here"
+msgstr "Необов’язково: оновленнями програм займається Raye Store, якщо ви не включите їх тут"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 origin, %2 version, %3 optional size"
+msgid "%1 · %2%3"
+msgstr "%1 · %2%3"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Include Flatpak updates now"
+msgstr "Включити оновлення Flatpak зараз"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Installs live system updates together with the Flatpak updates listed above."
+msgstr "Установлює оновлення запущеної системи разом із наведеними вище оновленнями Flatpak."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Install with Flatpak"
+msgstr "Установити з Flatpak"

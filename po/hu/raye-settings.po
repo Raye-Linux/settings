@@ -8990,13 +8990,15 @@ msgctxt "@title"
 msgid "Screenshots"
 msgstr "Képernyőképek"
 
+# Machine translation (2026-12), please review.
 msgctxt "@title"
 msgid "Add new apps to the desktop"
-msgstr ""
+msgstr "Új alkalmazások felvétele az asztalra"
 
+# Machine translation (2026-12), please review.
 msgctxt "@info"
 msgid "Apps you install get a shortcut on the desktop, and it goes when the app is removed"
-msgstr ""
+msgstr "A telepített alkalmazások parancsikont kapnak az asztalon, amely az alkalmazás eltávolításakor eltűnik"
 
 msgctxt "@title"
 msgid "Show most used apps"
@@ -11719,564 +11721,769 @@ msgctxt "@info"
 msgid "A community bar, launcher and notifications instead of Raye's taskbar and Start, on Hyprland only. Raye downloads it from its makers (Dux Labs) the first time. Turn it off to get Raye's taskbar back."
 msgstr "Közösségi sáv, indító és értesítések a Raye tálcája és Start menüje helyett, csak Hyprlandon. A Raye az első alkalommal letölti a készítőitől (Dux Labs). Kapcsolja ki, hogy visszakapja a Raye tálcáját."
 
+# Machine translation (2026-12), please review.
 #: src/backends/bluetooth.cpp:317
 #, kde-format
-msgid ""
-"The device did not answer. Make sure it is on and close to this PC, and not "
-"connected to another device such as your phone. Earbuds must be out of their "
-"case."
-msgstr ""
+msgid "The device did not answer. Make sure it is on and close to this PC, and not connected to another device such as your phone. Earbuds must be out of their case."
+msgstr "Az eszköz nem válaszolt. Győződjön meg róla, hogy be van kapcsolva, közel van ehhez a számítógéphez, és nincs másik eszközhöz (például a telefonjához) csatlakoztatva. A fülhallgatóknak a tokon kívül kell lenniük."
 
+# Machine translation (2026-12), please review.
 #: src/backends/bluetooth.cpp:321
 #, kde-format
-msgid ""
-"The device does not know this PC any more. Remove it here, put it in pairing "
-"mode, then add it again."
-msgstr ""
+msgid "The device does not know this PC any more. Remove it here, put it in pairing mode, then add it again."
+msgstr "Az eszköz már nem ismeri ezt a számítógépet. Távolítsa el itt, kapcsolja párosítási módba, majd adja hozzá újra."
 
+# Machine translation (2026-12), please review.
 #: src/backends/bluetooth.cpp:324
 #, kde-format
-msgid ""
-"The device is paired, but the sound service did not take it. Restart the PC, "
-"then connect it again."
-msgstr ""
+msgid "The device is paired, but the sound service did not take it. Restart the PC, then connect it again."
+msgstr "Az eszköz párosítva van, de a hangszolgáltatás nem vette át. Indítsa újra a számítógépet, majd csatlakoztassa újra."
 
+# Machine translation (2026-12), please review.
 #: src/backends/bluetooth.cpp:327
 #, kde-format
 msgid "Bluetooth is busy. Wait a moment, then try again."
-msgstr ""
+msgstr "A Bluetooth foglalt. Várjon egy pillanatot, majd próbálja újra."
 
+# Machine translation (2026-12), please review.
 #: src/backends/bluetooth.cpp:329
 #, kde-format
 msgid "That did not work: %1"
-msgstr ""
+msgstr "Nem sikerült: %1"
 
+# Machine translation (2026-12), please review.
 #: src/backends/display.cpp:628
 #, kde-format
 msgid "That resolution can't be used. Nothing was changed."
-msgstr ""
+msgstr "Ez a felbontás nem használható. Semmi sem változott."
 
+# Machine translation (2026-12), please review.
 #: src/backends/display.cpp:636
 #, kde-format
 msgid "This screen does not list that resolution. Nothing was changed."
-msgstr ""
+msgstr "Ez a képernyő nem kínálja ezt a felbontást. Semmi sem változott."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/gaming/WindowsProgramsPage.qml:43
 #, kde-format
 msgctxt "@info"
 msgid "Removing a Windows program deletes it and can delete its settings."
-msgstr ""
+msgstr "A Windows-programok eltávolítása törli a programot, és törölheti a beállításait is."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/gaming/WindowsProgramsPage.qml:90
 #, kde-format
-msgid ""
-"This runs the program’s uninstaller. Other programs in the same Windows "
-"space will close."
-msgstr ""
+msgid "This runs the program’s uninstaller. Other programs in the same Windows space will close."
+msgstr "Ez a program saját eltávolítóját futtatja. Az ugyanabban a Windows-térben futó többi program bezárul."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:52
 #, kde-format
 msgctxt "@title desktop environment"
 msgid "KDE Plasma (standard)"
-msgstr ""
+msgstr "KDE Plasma (szabványos)"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:253
 #, kde-format
 msgctxt "@info"
-msgid ""
-"KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same "
-"fast Raye system. Your Raye desktop is kept as it is for when you come back."
-msgstr ""
+msgid "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system. Your Raye desktop is kept as it is for when you come back."
+msgstr "A KDE Plasma úgy, ahogy a KDE készíti: saját megjelenéssel, tálcával és billentyűparancsokkal, ugyanazon a gyors Raye rendszeren. A Raye asztala változatlanul megmarad, amíg vissza nem tér."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:515
 #, kde-format
 msgctxt "@title"
 msgid "Remove KDE Plasma (standard)"
-msgstr ""
+msgstr "KDE Plasma (szabványos) eltávolítása"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:517
 #, kde-format
 msgctxt "@info"
-msgid ""
-"The Raye desktop isn't touched, and you can install KDE Plasma (standard) "
-"again here."
-msgstr ""
+msgid "The Raye desktop isn't touched, and you can install KDE Plasma (standard) again here."
+msgstr "A Raye asztal nem változik, a KDE Plasma (szabványos) pedig itt újra telepíthető."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:518
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Switch to the Raye desktop first: KDE Plasma (standard) is in use or opens "
-"at your next sign-in."
-msgstr ""
+msgid "Switch to the Raye desktop first: KDE Plasma (standard) is in use or opens at your next sign-in."
+msgstr "Előbb váltson a Raye asztalra: a KDE Plasma (szabványos) használatban van, vagy a következő bejelentkezéskor nyílik meg."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:536
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove KDE Plasma (standard)?"
-msgstr ""
+msgstr "Eltávolítja a KDE Plasma (szabványos) asztalt?"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:537
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Its sign-in choice is removed from this PC. The Raye desktop stays as it is, "
-"with your settings."
-msgstr ""
+msgid "Its sign-in choice is removed from this PC. The Raye desktop stays as it is, with your settings."
+msgstr "A bejelentkezési választéka eltűnik erről a számítógépről. A Raye asztal a beállításaival együtt megmarad."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:93
 #, kde-format
 msgctxt "@title:window"
 msgid "Restart to add Raye's key?"
-msgstr ""
+msgstr "Újraindítja a Raye kulcsának hozzáadásához?"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:94
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Save your work before you restart. Have your code ready for the blue screen."
-msgstr ""
+msgid "Save your work before you restart. Have your code ready for the blue screen."
+msgstr "Mentse a munkáját az újraindítás előtt. Tartsa kéznél a kódot a kék képernyőhöz."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:192
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Off. Follow the steps below to stop harmful software from starting before "
-"Raye."
-msgstr ""
+msgid "Off. Follow the steps below to stop harmful software from starting before Raye."
+msgstr "Kikapcsolva. Kövesse az alábbi lépéseket, hogy a kártékony szoftverek ne indulhassanak el a Raye előtt."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:209
 #, kde-format
 msgctxt "@label"
 msgid "Step 1: Add Raye's key"
-msgstr ""
+msgstr "1. lépés: A Raye kulcsának hozzáadása"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:212
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Write down the code before you restart. On the blue screen, select Enroll "
-"MOK → Continue → Yes, type the code, then select Reboot."
-msgstr ""
+msgid "Write down the code before you restart. On the blue screen, select Enroll MOK → Continue → Yes, type the code, then select Reboot."
+msgstr "Írja fel a kódot az újraindítás előtt. A kék képernyőn válassza az Enroll MOK → Continue → Yes lehetőséget, írja be a kódot, majd válassza a Reboot lehetőséget."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:213
 #, kde-format
 msgctxt "@info"
-msgid ""
-"A key is waiting to be added. If you still have the code, select Enroll MOK "
-"→ Continue → Yes on the blue screen, type the code, then select Reboot. If "
-"you lost it, select Continue boot and try again here."
-msgstr ""
+msgid "A key is waiting to be added. If you still have the code, select Enroll MOK → Continue → Yes on the blue screen, type the code, then select Reboot. If you lost it, select Continue boot and try again here."
+msgstr "Egy kulcs hozzáadásra vár. Ha még megvan a kód, a kék képernyőn válassza az Enroll MOK → Continue → Yes lehetőséget, írja be a kódot, majd válassza a Reboot lehetőséget. Ha elvesztette, válassza a Continue boot lehetőséget, és próbálja újra itt."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:215
 #, kde-format
 msgctxt "@info"
 msgid "Raye's key couldn't be queued. Try again."
-msgstr ""
+msgstr "A Raye kulcsát nem sikerült sorba állítani. Próbálja újra."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:216
 #, kde-format
 msgctxt "@info"
 msgid "Add Raye's key so this PC can start Raye with Secure Boot on."
-msgstr ""
+msgstr "Adja hozzá a Raye kulcsát, hogy ez a számítógép bekapcsolt Biztonságos rendszerindítás mellett is el tudja indítani a Raye rendszert."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:220
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Raye's key"
-msgstr ""
+msgstr "Raye kulcsának hozzáadása"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:240
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy code"
-msgstr ""
+msgstr "Kód másolása"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/privacy/DeviceSecurityPage.qml:255
 #, kde-format
 msgctxt "@label"
 msgid "Step 2: Turn on Secure Boot"
-msgstr ""
+msgstr "2. lépés: A Biztonságos rendszerindítás bekapcsolása"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutPage.qml:149
 #, kde-format
 msgctxt "@title"
 msgid "About Raye Linux"
-msgstr ""
+msgstr "A Raye Linux névjegye"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutPage.qml:150
 #, kde-format
 msgctxt "@info"
 msgid "The version, edition and kernel in a small box"
-msgstr ""
+msgstr "A verzió, a kiadás és a kernel egy kis ablakban"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:16
 #, kde-format
 msgctxt "@title:window"
 msgid "About Raye Linux"
-msgstr ""
+msgstr "A Raye Linux névjegye"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:17
 #, kde-format
 msgctxt "@action:button"
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:49
 #, kde-format
 msgctxt "@info %1 version"
 msgid "Version %1"
-msgstr ""
+msgstr "%1. verzió"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:52
 #, kde-format
 msgctxt "@info %1 kernel release"
 msgid "Kernel %1"
-msgstr ""
+msgstr "%1 kernel"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:53
 #, kde-format
 msgctxt "@info"
 msgid "Made by the Raye Linux contributors and the free software community."
-msgstr ""
+msgstr "Készítették a Raye Linux közreműködői és a szabad szoftveres közösség."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:54
 #, kde-format
 msgctxt "@info"
 msgid "Raye Linux is free software: no activation and no product key."
-msgstr ""
+msgstr "A Raye Linux szabad szoftver: nincs aktiválás és nincs termékkulcs."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayCustomDialog.qml:21
 #, kde-format
 msgctxt "@title:window"
 msgid "Custom resolution"
-msgstr ""
+msgstr "Egyéni felbontás"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayCustomDialog.qml:22
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Use a resolution or refresh rate your screen does not list. You will have 15 "
-"seconds to keep it."
-msgstr ""
+msgid "Use a resolution or refresh rate your screen does not list. You will have 15 seconds to keep it."
+msgstr "Használjon olyan felbontást vagy frissítési gyakoriságot, amelyet a képernyő nem kínál fel. 15 másodperce lesz a megtartására."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayCustomDialog.qml:40
 #, kde-format
 msgctxt "@label"
 msgid "Width in pixels"
-msgstr ""
+msgstr "Szélesség képpontban"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayCustomDialog.qml:47
 #, kde-format
 msgctxt "@label"
 msgid "Height in pixels"
-msgstr ""
+msgstr "Magasság képpontban"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayCustomDialog.qml:54
 #, kde-format
 msgctxt "@label"
 msgid "Refresh rate in Hz"
-msgstr ""
+msgstr "Frissítési gyakoriság (Hz)"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayPage.qml:200
 #, kde-format
 msgid "Display to adjust"
-msgstr ""
+msgstr "Módosítandó kijelző"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayPage.qml:201
 #, kde-format
-msgid ""
-"Choose which screen the scale, resolution and refresh rate below apply to"
-msgstr ""
+msgid "Choose which screen the scale, resolution and refresh rate below apply to"
+msgstr "Válassza ki, melyik képernyőre vonatkozzon az alábbi méretezés, felbontás és frissítési gyakoriság"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayPage.qml:264
 #, kde-format
 msgid "Custom resolution"
-msgstr ""
+msgstr "Egyéni felbontás"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/DisplayPage.qml:265
 #, kde-format
 msgid "Use a resolution or refresh rate your screen does not list"
-msgstr ""
+msgstr "Olyan felbontás vagy frissítési gyakoriság használata, amelyet a képernyő nem kínál fel"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/DriversPage.qml:85
 #, kde-format
 msgctxt "@info driver"
-msgid ""
-"Built into Raye · Older NVIDIA cards stay on the open-source driver (do not "
-"run NVIDIA's .run installer)"
-msgstr ""
+msgid "Built into Raye · Older NVIDIA cards stay on the open-source driver (do not run NVIDIA's .run installer)"
+msgstr "A Raye része · A régebbi NVIDIA-kártyák a nyílt forráskódú illesztőprogramot használják (ne futtassa az NVIDIA .run telepítőjét)"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:100
 #, kde-format
 msgctxt "@info"
 msgid "An earlier update was interrupted. Raye Update is repairing it."
-msgstr ""
+msgstr "Egy korábbi frissítés megszakadt. A Raye Update javítja."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:102
 #, kde-format
 msgctxt "@info %1 is a package name"
-msgid ""
-"An earlier update was interrupted and %1 couldn't be repaired yet. We'll try "
-"again."
-msgstr ""
+msgid "An earlier update was interrupted and %1 couldn't be repaired yet. We'll try again."
+msgstr "Egy korábbi frissítés megszakadt, és a(z) %1 csomagot még nem sikerült javítani. Újra megpróbáljuk."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:103
 #, kde-format
 msgctxt "@info"
-msgid ""
-"An earlier update was interrupted and couldn't be repaired yet. We'll try "
-"again."
-msgstr ""
+msgid "An earlier update was interrupted and couldn't be repaired yet. We'll try again."
+msgstr "Egy korábbi frissítés megszakadt, és még nem sikerült javítani. Újra megpróbáljuk."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:105
 #, kde-format
 msgctxt "@info %1 is a package name"
 msgid "%1 couldn't be installed. We'll try again later."
-msgstr ""
+msgstr "A(z) %1 csomagot nem sikerült telepíteni. Később újra megpróbáljuk."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:106
 #, kde-format
 msgctxt "@info"
 msgid "Updates couldn't be installed. We'll try again later."
-msgstr ""
+msgstr "A frissítéseket nem sikerült telepíteni. Később újra megpróbáljuk."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:249
 #, kde-format
 msgctxt "@title"
 msgid "Repairing an interrupted update"
-msgstr ""
+msgstr "Megszakadt frissítés javítása"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:268
 #, kde-format
 msgctxt "@info %1 is a date"
 msgid "Until %1. Nothing is downloaded or installed until then."
-msgstr ""
+msgstr "Eddig: %1. Addig semmi sem töltődik le és nem települ."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:284
 #, kde-format
 msgctxt "@info"
 msgid "An earlier update was interrupted. Repairing it… Keep your PC on."
-msgstr ""
+msgstr "Egy korábbi frissítés megszakadt. Javítás folyamatban… Hagyja bekapcsolva a számítógépet."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/update/UpdatePage.qml:521
 #, kde-format
 msgctxt "@info"
 msgid "Nothing is checked, downloaded or installed while paused."
-msgstr ""
+msgstr "Szüneteltetés alatt nincs ellenőrzés, letöltés és telepítés."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:28
 #, kde-format
 msgctxt "@info"
 msgid "Your PIN is ready. Use it on the sign-in and lock screens."
-msgstr ""
+msgstr "A PIN-kód elkészült. Használja a bejelentkezési és a zárolási képernyőn."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:29
 #, kde-format
 msgctxt "@info"
 msgid "Your PIN has been removed."
-msgstr ""
+msgstr "A PIN-kód el lett távolítva."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:30
 #, kde-format
 msgctxt "@info"
 msgid "Your security questions are saved."
-msgstr ""
+msgstr "A biztonsági kérdések mentve."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:56
 #, kde-format
 msgctxt "@label %1 is 1, 2 or 3"
 msgid "Question %1"
-msgstr ""
+msgstr "%1. kérdés"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:63
 #, kde-format
 msgctxt "@label"
 msgid "Your answer"
-msgstr ""
+msgstr "Az Ön válasza"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:64
 #, kde-format
 msgctxt "@label %1 is 1, 2 or 3"
 msgid "Answer %1"
-msgstr ""
+msgstr "%1. válasz"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:71
 #, kde-format
 msgctxt "@info"
 msgid "That password isn't right."
-msgstr ""
+msgstr "Ez a jelszó nem megfelelő."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:72
 #, kde-format
 msgctxt "@info"
 msgid "A PIN has 4 to 12 digits."
-msgstr ""
+msgstr "A PIN-kód 4–12 számjegyből áll."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:73
 #, kde-format
 msgctxt "@info"
 msgid "A PIN has digits only."
-msgstr ""
+msgstr "A PIN-kód csak számjegyeket tartalmazhat."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:74
 #, kde-format
 msgctxt "@info"
 msgid "That PIN is too easy to guess. Avoid repeated or consecutive digits."
-msgstr ""
+msgstr "Ez a PIN-kód túl könnyen kitalálható. Kerülje az ismétlődő vagy egymást követő számjegyeket."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:75
 #, kde-format
 msgctxt "@info"
 msgid "The two PINs don't match."
-msgstr ""
+msgstr "A két PIN-kód nem egyezik."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:76
 #, kde-format
 msgctxt "@info"
 msgid "Choose three different questions."
-msgstr ""
+msgstr "Válasszon három különböző kérdést."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:77
 #, kde-format
 msgctxt "@info"
 msgid "Answer all three questions."
-msgstr ""
+msgstr "Válaszoljon mindhárom kérdésre."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:78
 #, kde-format
 msgctxt "@info"
 msgid "Raye's sign-in service didn't answer. Try again in a moment."
-msgstr ""
+msgstr "A Raye bejelentkezési szolgáltatása nem válaszolt. Próbálja újra egy pillanat múlva."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:123
 #, kde-format
 msgctxt "@title"
 msgid "PIN"
-msgstr ""
+msgstr "PIN-kód"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:125
 #, kde-format
 msgctxt "@info"
 msgid "You can sign in and unlock with your PIN or your password."
-msgstr ""
+msgstr "A PIN-kódjával vagy a jelszavával is bejelentkezhet és feloldhatja a zárolást."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:126
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Sign in and unlock with a short number. Your password keeps working, and "
-"it's still needed for administrator tasks."
-msgstr ""
+msgid "Sign in and unlock with a short number. Your password keeps working, and it's still needed for administrator tasks."
+msgstr "Jelentkezzen be és oldja fel a zárolást egy rövid számmal. A jelszava továbbra is működik, és a rendszergazdai feladatokhoz továbbra is szükség van rá."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:148
 #, kde-format
 msgctxt "@title"
 msgid "Security questions"
-msgstr ""
+msgstr "Biztonsági kérdések"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:150
 #, kde-format
 msgctxt "@info"
-msgid ""
-"If you forget your PIN or password, answer them on the sign-in or lock "
-"screen to set a new one."
-msgstr ""
+msgid "If you forget your PIN or password, answer them on the sign-in or lock screen to set a new one."
+msgstr "Ha elfelejti a PIN-kódját vagy jelszavát, a bejelentkezési vagy zárolási képernyőn ezek megválaszolásával állíthat be újat."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:151
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Not set up. Without them, a forgotten password can only be reset by an "
-"administrator."
-msgstr ""
+msgid "Not set up. Without them, a forgotten password can only be reset by an administrator."
+msgstr "Nincs beállítva. Enélkül az elfelejtett jelszót csak rendszergazda állíthatja vissza."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:304
 #, kde-format
 msgctxt "@title:window"
 msgid "Change your PIN"
-msgstr ""
+msgstr "PIN-kód módosítása"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:304
 #, kde-format
 msgctxt "@title:window"
 msgid "Set up a PIN"
-msgstr ""
+msgstr "PIN-kód beállítása"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:313
 #, kde-format
 msgctxt "@info"
-msgid ""
-"4 to 12 digits. Apps that keep passwords in KDE Wallet (Wi-Fi, browsers) ask "
-"for your password once after you sign in with a PIN."
-msgstr ""
+msgid "4 to 12 digits. Apps that keep passwords in KDE Wallet (Wi-Fi, browsers) ask for your password once after you sign in with a PIN."
+msgstr "4–12 számjegy. A jelszavakat a KDE Walletben tároló alkalmazások (Wi-Fi, böngészők) egyszer elkérik a jelszavát, miután PIN-kóddal jelentkezett be."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:329
 #: src/qml/pages/accounts/SignInPage.qml:367
 #: src/qml/pages/accounts/SignInPage.qml:404
 #, kde-format
 msgctxt "@label"
 msgid "Your password"
-msgstr ""
+msgstr "Az Ön jelszava"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:336
 #, kde-format
 msgctxt "@label"
 msgid "New PIN"
-msgstr ""
+msgstr "Új PIN-kód"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:343
 #, kde-format
 msgctxt "@label"
 msgid "Confirm the PIN"
-msgstr ""
+msgstr "PIN-kód megerősítése"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:349
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove your PIN"
-msgstr ""
+msgstr "PIN-kód eltávolítása"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:373
 #, kde-format
 msgctxt "@title:window"
 msgid "Security questions"
-msgstr ""
+msgstr "Biztonsági kérdések"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:384
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Pick three questions only you can answer. Answers ignore capitals, accents "
-"and punctuation. They're kept only as a scrambled check, never as text."
-msgstr ""
+msgid "Pick three questions only you can answer. Answers ignore capitals, accents and punctuation. They're kept only as a scrambled check, never as text."
+msgstr "Válasszon három kérdést, amelyre csak Ön tud válaszolni. A válaszoknál a kis- és nagybetűk, az ékezetek és az írásjelek nem számítanak. Csak egy összekevert ellenőrző értékként tárolódnak, szövegként soha."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:385
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Anyone who knows these answers can set a new password on this PC, so choose "
-"answers others can't find out or guess."
-msgstr ""
+msgid "Anyone who knows these answers can set a new password on this PC, so choose answers others can't find out or guess."
+msgstr "Aki ismeri ezeket a válaszokat, új jelszót állíthat be ezen a számítógépen, ezért olyan válaszokat válasszon, amelyeket mások nem tudhatnak meg és nem találhatnak ki."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/system/MixerColumn.qml:40
 #, kde-format
 msgctxt "@label %1 is an app or a device"
 msgid "Volume of %1"
-msgstr ""
+msgstr "%1 hangereje"
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:126
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Sign in and unlock with a short number. Your password keeps working, and "
-"changes to the system (sudo) still ask for it."
-msgstr ""
+msgid "Sign in and unlock with a short number. Your password keeps working, and changes to the system (sudo) still ask for it."
+msgstr "Jelentkezzen be és oldja fel a zárolást egy rövid számmal. A jelszava továbbra is működik, és a rendszer módosításaihoz (sudo) továbbra is szükség van rá."
 
+# Machine translation (2026-12), please review.
 #: src/qml/pages/accounts/SignInPage.qml:151
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Not set up. Without them, only someone with sudo rights can reset a "
-"forgotten password."
-msgstr ""
+msgid "Not set up. Without them, only someone with sudo rights can reset a forgotten password."
+msgstr "Nincs beállítva. Enélkül az elfelejtett jelszót csak sudo-jogosultsággal rendelkező személy állíthatja vissza."
+
+# Machine translation (2026-12), please review.
+msgid "Your PC has a sound chip, but its driver or firmware did not start it. Install the updates in System > Raye Update and restart. If it stays silent, ask for help in Raye Community or on Discord."
+msgstr "A számítógépében van hangchip, de az illesztőprogramja vagy firmware-e nem indította el. Telepítse a frissítéseket a Rendszer > Raye Update menüpontban, és indítsa újra a gépet. Ha továbbra is néma marad, kérjen segítséget a Raye közösségben vagy a Discordon."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Stretched resolution"
+msgstr "Nyújtott felbontás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Play a game at a lower resolution stretched to your screen, smooth instead of pixelated, with the mouse pointer stretched too. In Steam, set the game's launch options to the line below."
+msgstr "Játsszon alacsonyabb felbontáson, a képernyőre nyújtva, kockásodás helyett simán, a nyújtott egérmutatóval együtt. A Steamben állítsa be a játék indítási beállításaiként az alábbi sort."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Game resolution"
+msgstr "Játék felbontása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Fill the screen"
+msgstr "A képernyő kitöltése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Stretch to the whole screen"
+msgstr "Nyújtás a teljes képernyőre"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Keep the shape, with black bars"
+msgstr "Arány megtartása fekete sávokkal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Scaling"
+msgstr "Méretezés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Smooth blends the pixels, Sharp keeps them square, FSR sharpens as it scales"
+msgstr "A Sima összemossa a képpontokat, az Éles szögletesen hagyja őket, az FSR méretezés közben élesít"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "Smooth"
+msgstr "Sima"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "Sharp pixels"
+msgstr "Éles képpontok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox scaling filter"
+msgid "AMD FSR"
+msgstr "AMD FSR"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Steam › the game › Properties › Launch options. Put a resolution first to give one game its own: raye-stretch 1440x1080 %command%"
+msgstr "Steam › a játék › Tulajdonságok › Indítási beállítások. Ha elé ír egy felbontást, egy játék sajátot kap: raye-stretch 1440x1080 %command%"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Touchpad acceleration"
+msgstr "Érintőpad gyorsítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The pointer moves further the faster you move your finger"
+msgstr "Minél gyorsabban mozgatja az ujját, annál messzebb megy a mutató"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 snapshot IDs"
+msgid "Restore points #%1 → #%2 saved"
+msgstr "#%1 → #%2 visszaállítási pontok mentve"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 snapshot ID"
+msgid "Restore point #%1 created"
+msgstr "#%1 visszaállítási pont létrehozva"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Updates need root access. Type the password of a sudo user to install them."
+msgstr "A frissítésekhez root hozzáférés kell. Telepítésükhöz írja be egy sudo-felhasználó jelszavát."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye Update can't ask for root access here. Sign in as a sudo user and try again."
+msgstr "A Raye Update itt nem tud root hozzáférést kérni. Jelentkezzen be sudo-felhasználóként, és próbálja újra."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Another package operation is still running. Try again in a moment."
+msgstr "Még fut egy másik csomagművelet. Próbálja újra egy pillanat múlva."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "No pre-update restore point is available to roll back to."
+msgstr "Nincs frissítés előtti visszaállítási pont, amelyre vissza lehetne térni."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Couldn't prepare the system rollback. Your current system was not changed."
+msgstr "A rendszer visszaállítását nem sikerült előkészíteni. A jelenlegi rendszer nem változott."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Repair updates"
+msgstr "Frissítések javítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "One app update in Raye Store"
+msgid_plural "%1 app updates in Raye Store"
+msgstr[0] "Egy alkalmazásfrissítés a Raye Áruházban"
+msgstr[1] "%1 alkalmazásfrissítés a Raye Áruházban"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Managed and installed by Raye Store"
+msgstr "A Raye Áruház kezeli és telepíti"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 versions"
+msgid "Raye Store · %1 → %2"
+msgstr "Raye Áruház · %1 → %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 version"
+msgid "Raye Store · %1"
+msgstr "Raye Áruház · %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "One Flatpak update available"
+msgid_plural "%1 Flatpak updates available"
+msgstr[0] "Egy Flatpak-frissítés érhető el"
+msgstr[1] "%1 Flatpak-frissítés érhető el"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Optional — Raye Store handles app updates unless you include them here"
+msgstr "Nem kötelező — az alkalmazásfrissítéseket a Raye Áruház kezeli, hacsak itt fel nem veszi őket"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 origin, %2 version, %3 optional size"
+msgid "%1 · %2%3"
+msgstr "%1 · %2%3"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Include Flatpak updates now"
+msgstr "Flatpak-frissítések felvétele most"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Installs live system updates together with the Flatpak updates listed above."
+msgstr "A rendszer frissítéseit a fent felsorolt Flatpak-frissítésekkel együtt telepíti."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Install with Flatpak"
+msgstr "Telepítés Flatpakkal"
