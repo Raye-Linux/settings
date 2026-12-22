@@ -585,6 +585,17 @@ private Q_SLOTS:
         TaskbarSettings taskbar(shell.shell(), describe);
         QCOMPARE(taskbar.iconSize(), 24);
         QCOMPARE(taskbar.barHeight(), 48);
+        // the Windows 10 look has a lower bar until a height is chosen
+        KConfig look(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+        look.group(QStringLiteral("Appearance")).writeEntry("Look", "windows10");
+        look.group(QStringLiteral("Taskbar")).writeEntry("BarHeight", "auto");
+        look.sync();
+        taskbar.reload();
+        QCOMPARE(taskbar.barHeight(), 40);
+        look.group(QStringLiteral("Appearance")).deleteEntry("Look");
+        look.sync();
+        taskbar.reload();
+        QCOMPARE(taskbar.barHeight(), 48);
         taskbar.setIconSize(32);
         taskbar.setIconSize(500);
         QCOMPARE(taskbar.iconSize(), 40);

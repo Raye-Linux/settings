@@ -297,7 +297,12 @@ void TaskbarSettings::setIconSize(int pixels)
 
 int TaskbarSettings::barHeight() const
 {
-    return qBound(40, m_shellrc->group(taskbarGroup).readEntry("BarHeight", 48), 72);
+    // "auto", or no key: the look's own height, as the shell reads it
+    bool chosen = false;
+    const int pixels = shellValue("BarHeight", QString()).trimmed().toInt(&chosen);
+    if (!chosen)
+        return ShellLook::isWindows10(m_shellrc) ? 40 : 48;
+    return qBound(40, pixels, 72);
 }
 
 void TaskbarSettings::setBarHeight(int pixels)
