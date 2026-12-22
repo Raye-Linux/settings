@@ -282,6 +282,92 @@ private Q_SLOTS:
         QVERIFY(u->restarting()); // until the session goes away
     }
 
+    void writeStateFile(const QByteArray &json)
+    {
+        QFile f(path(QStringLiteral("state.json")));
+        QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        f.write(json);
+    }
+
+    // the timer's check began behind the "Restart now?" box: the PC
+    // restarted and installed none of the downloaded updates
+    void aCheckInTheBackgroundDoesNotSkipTheInstall_data()
+    {
+        QTest::addColumn<QByteArray>("phase");
+        QTest::newRow("checking") << QByteArray("checking");
+        QTest::newRow("waiting for apt") << QByteArray("waiting");
+    }
+
+    void aCheckInTheBackgroundDoesNotSkipTheInstall()
+    {
+        QFETCH(QByteArray, phase);
+        writeStateFile("{\"version\": 2, \"state\": \"" + phase + "\", \"phase\": \"" + phase
+                       + "\", \"count\": 42, \"needsRestart\": true, \"readyId\": \"abc\"}");
+        writeTool(0);
+        auto u = make();
+        u->restartAndInstall();
+        QVERIFY(QTest::qWaitFor([&] { return m_restarts > 0; }, 5000));
+        QCOMPARE(calls(), QByteArray("arm --then restart\n"));
+    }
+
+    void aRefusalDuringACheckIsSaid()
+    {
+        writeStateFile("{\"version\": 2, \"state\": \"checking\", \"phase\": \"checking\", \"count\": 42, \"needsRestart\": true, \"readyId\": \"abc\"}");
+        writeTool(3);
+        auto u = make();
+        QSignalSpy failed(u.get(), &UpdateStatus::restartFailed);
+        u->restartAndInstall();
+        QVERIFY(failed.wait(5000));
+        QCOMPARE(failed.first().first().toString(), QStringLiteral("failed"));
+        QCOMPARE(m_restarts, 0);
+    }
+
+    // newer updates were found and are not all there yet: a restart that
+    // installs nothing is not what the box offered
+    void noRestartWhileTheUpdatesStillDownload()
+    {
+        writeStateFile("{\"version\": 2, \"state\": \"downloading\", \"phase\": \"downloading\", \"count\": 42, \"readyId\": \"\"}");
+        writeTool(3);
+        auto u = make();
+        QSignalSpy failed(u.get(), &UpdateStatus::restartFailed);
+        u->restartAndInstall();
+        QVERIFY(failed.count() == 1 || failed.wait(5000));
+        QCOMPARE(failed.first().first().toString(), QStringLiteral("failed"));
+        QCOMPARE(m_restarts, 0);
+        QVERIFY(!u->restarting());
+    }
+
+    // the PC restarted in the middle of a check: nothing runs any more, and
+    // the page said "Checking for updates" without a button for half an hour
+    void aCheckTheRestartCutIsOver_data()
+    {
+        QTest::addColumn<QByteArray>("rest");
+        QTest::addColumn<QString>("phase");
+        QTest::addColumn<QString>("state");
+        QTest::newRow("downloaded set") << QByteArray(", \"count\": 42, \"needsRestart\": true, \"readyId\": \"abc\"")
+                                        << QStringLiteral("ready") << QStringLiteral("ready");
+        QTest::newRow("installs in use") << QByteArray(", \"count\": 2, \"needsRestart\": false, \"readyId\": \"abc\"")
+                                         << QStringLiteral("ready") << QStringLiteral("idle");
+        QTest::newRow("nothing") << QByteArray(", \"count\": 0, \"needsRestart\": false, \"readyId\": \"\"")
+                                 << QStringLiteral("idle") << QStringLiteral("idle");
+    }
+
+    void aCheckTheRestartCutIsOver()
+    {
+        QFETCH(QByteArray, rest);
+        QFETCH(QString, phase);
+        QFETCH(QString, state);
+        for (const QByteArray &cut : {QByteArray("checking"), QByteArray("downloading")}) {
+            writeStateFile("{\"version\": 2, \"state\": \"" + cut + "\", \"phase\": \"" + cut + "\"" + rest + "}");
+            auto u = make();
+            // written since this start-up: it runs
+            QCOMPARE(u->phase(), QString::fromUtf8(cut));
+            u->setStartedAt(QDateTime::currentSecsSinceEpoch() + 60);
+            QCOMPARE(u->phase(), phase);
+            QCOMPARE(u->state(), state);
+        }
+    }
+
     void failureIsSaidAndNothingRestarts_data()
     {
         QTest::addColumn<int>("code");

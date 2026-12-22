@@ -193,6 +193,7 @@ public:
     static constexpr int CheckPoll = 1000;          // ms, while a press waits
     // for the tests
     void setCheckStartTimeout(int ms) { m_checkStartTimeout = ms; }
+    void setStartedAt(qint64 seconds) { m_startedAt = seconds; reload(); }
 
 Q_SIGNALS:
     void changed();
@@ -214,6 +215,7 @@ private:
     void followCheck();
     void endCheck(const QString &problem);
     void applyStateObject(const QJsonObject &o);
+    void endCutRun(qint64 written);
     bool shouldUseRustIpc() const;
     bool ensureIpcRunning();
     bool sendIpcRequest(const QString &cmd, const QJsonObject &extra = {});
@@ -255,6 +257,8 @@ private:
     bool m_rebootRequired = false;
     QString m_phase = QStringLiteral("idle");
     bool m_needsRestart = false;
+    QString m_readyId;          // the downloaded set, empty when there is none
+    qint64 m_startedAt = 0;     // when this PC started, seconds since 1970
     int m_installPercent = 0;
     qint64 m_downloadedBytes = 0;
     qint64 m_totalBytes = 0;
