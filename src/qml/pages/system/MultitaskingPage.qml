@@ -55,6 +55,8 @@ PageScaffold {
         ExpanderRow {
             title: i18n("Show snap layouts when I hover over a window's maximize button")
             searchId: "snap-layouts-hover"
+            // Windows 10 has no layouts there
+            visible: !Theme.windows10
             enabled: settings.snapWindows
             ToggleSwitch {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
