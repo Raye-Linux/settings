@@ -52,11 +52,26 @@ void requestRestart(std::function<void(bool)> done)
     });
 }
 
+// When this PC started, seconds since 1970; 0 when it cannot be told.
+qint64 startTime()
+{
+    QFile f(QStringLiteral("/proc/stat"));
+    if (!f.open(QIODevice::ReadOnly))
+        return 0;
+    const QList<QByteArray> lines = f.readAll().split('\n');
+    for (const QByteArray &line : lines) {
+        if (line.startsWith("btime "))
+            return line.mid(6).trimmed().toLongLong();
+    }
+    return 0;
+}
+
 } // namespace
 
 UpdateStatus::UpdateStatus(const QString &path, QObject *parent)
     : QObject(parent)
     , m_path(path)
+    , m_startedAt(startTime())
     , m_restart(requestRestart)
 {
     // the file is replaced on every write, so watch the folder too
@@ -404,6 +419,7 @@ void UpdateStatus::applyStateObject(const QJsonObject &o)
     }
     // a file without the key had every downloaded set wait for a restart
     m_needsRestart = o.value(QStringLiteral("needsRestart")).toBool(m_state == QLatin1String("ready"));
+    m_readyId = o.value(QStringLiteral("readyId")).toString();
     m_installPercent = qBound(0, o.value(QStringLiteral("installPercent")).toInt(), 100);
     m_downloadedBytes = qint64(o.value(QStringLiteral("downloadedBytes")).toDouble());
     m_totalBytes = qint64(o.value(QStringLiteral("totalBytes")).toDouble());
@@ -427,6 +443,19 @@ void UpdateStatus::applyStateObject(const QJsonObject &o)
     m_autoRestart = o.value(QStringLiteral("autoRestart")).toBool();
 }
 
+// A check or a download the last restart cut leaves its phase in the file,
+// and nothing runs any more: what is downloaded stands, as raye-update reads
+// it at its next look.
+void UpdateStatus::endCutRun(qint64 written)
+{
+    if (written >= m_startedAt || (m_phase != QLatin1String("checking") && m_phase != QLatin1String("downloading")))
+        return;
+    const bool ready = !m_readyId.isEmpty();
+    m_phase = ready ? QStringLiteral("ready") : QStringLiteral("idle");
+    m_state = ready && m_needsRestart ? QStringLiteral("ready") : QStringLiteral("idle");
+    m_checkPercent = 0;
+}
+
 void UpdateStatus::reload()
 {
     reloadChannel();   // a check follows every change of channel
@@ -434,6 +463,7 @@ void UpdateStatus::reload()
     if (f.open(QIODevice::ReadOnly)) {
         const QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
         applyStateObject(o);
+        endCutRun(QFileInfo(f).lastModified().toSecsSinceEpoch());
         if (!m_watcher.files().contains(m_path))
             m_watcher.addPath(m_path);
     }
@@ -657,7 +687,16 @@ void UpdateStatus::restartAndInstall()
     m_restarting = true;
     Q_EMIT restartingChanged();
     reload();
-    if (m_state != QLatin1String("ready")) {
+    // the timer's check may have begun behind the question: the set is still
+    // on the disk
+    const bool looking = m_phase == QLatin1String("checking") || m_phase == QLatin1String("waiting");
+    const bool downloaded = m_state == QLatin1String("ready") || (looking && m_needsRestart && !m_readyId.isEmpty());
+    if (!downloaded) {
+        if (m_phase == QLatin1String("downloading") && m_count > 0 && !m_rebootRequired) {
+            // the updates are not all there: a restart would install none
+            finish(QStringLiteral("failed"));
+            return;
+        }
         // nothing downloaded to set up: a plain restart
         restart();
         return;
@@ -667,15 +706,21 @@ void UpdateStatus::restartAndInstall()
     p->setProgram(m_toolPath);
     p->setArguments({QStringLiteral("arm"), QStringLiteral("--then"), QStringLiteral("restart")});
     p->setProcessChannelMode(QProcess::ForwardedChannels);
-    connect(p, &QProcess::finished, this, [this, p](int code, QProcess::ExitStatus status) {
+    connect(p, &QProcess::finished, this, [this, p, looking](int code, QProcess::ExitStatus status) {
         p->deleteLater();
         if (status != QProcess::NormalExit) {
             finish(QStringLiteral("failed"));
             return;
         }
         switch (code) {
-        case 0: // armed
         case 3: // nothing downloaded after all: the restart is still wanted
+            if (looking) {  // a raye-update before 3.1 refuses during its own check
+                finish(QStringLiteral("failed"));
+                return;
+            }
+            restart();
+            return;
+        case 0: // armed
         case 4: // another tool already set an install up for the next start
             restart();
             return;
