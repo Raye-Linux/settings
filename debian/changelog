@@ -1,3 +1,14 @@
+raye-settings (2.1.0~dev3) resolute; urgency=medium
+
+  * "Restart now" installs the updates also when a check runs in the
+    background at that moment.
+  * Raye Update no longer stays on "Checking for updates" after a restart in
+    the middle of a check.
+  * Forgotten password accepts the answers that Setup saved without the last
+    letter.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 00:05:00 +0000
+
 raye-settings (2.1.0~dev2) resolute; urgency=medium
 
   * Windows 11 look: the first page keeps the list of categories on the left.
