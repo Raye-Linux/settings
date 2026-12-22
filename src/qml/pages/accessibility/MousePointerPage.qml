@@ -77,9 +77,12 @@ PageScaffold {
         iconName: "org.raye.settings-mouse-pointer"
         iconFallback: "cursor-arrow"
         title: i18n("Shake the mouse pointer to find it")
-        description: i18n("The pointer grows for a moment when you move the mouse quickly back and forth")
+        description: pointer.shakeSupported
+            ? i18n("The pointer grows for a moment when you move the mouse quickly back and forth")
+            : i18n("Needs graphics acceleration, which is off now (safe graphics, or no graphics driver).")
         searchId: "shake-to-find"
-        checked: pointer.shakeToFind
+        enabled: pointer.shakeSupported
+        checked: pointer.shakeSupported && pointer.shakeToFind
         onToggled: pointer.shakeToFind = checked
     }
 

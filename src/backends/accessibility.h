@@ -117,6 +117,7 @@ class PointerSettings : public QObject
     Q_PROPERTY(int size READ size WRITE setSize NOTIFY changed)
     Q_PROPERTY(bool shakeToFind READ shakeToFind WRITE setShakeToFind NOTIFY changed)
     // rings around the pointer while Ctrl is held (the trackmouse effect)
+    Q_PROPERTY(bool shakeSupported READ shakeSupported NOTIFY changed)
     Q_PROPERTY(bool ctrlToFind READ ctrlToFind WRITE setCtrlToFind NOTIFY changed)
     // a circle where a finger touches the screen (the touchpoints effect)
     Q_PROPERTY(bool touchIndicator READ touchIndicator WRITE setTouchIndicator NOTIFY changed)
@@ -140,6 +141,7 @@ public:
     int size() const;
     void setSize(int size);
     bool shakeToFind() const;
+    bool shakeSupported() const { return m_shakeSupported; }
     void setShakeToFind(bool on);
     bool ctrlToFind() const;
     void setCtrlToFind(bool on);
@@ -162,6 +164,7 @@ private:
     KSharedConfigPtr m_input;
     KSharedConfigPtr m_kwin;
     QList<Theme> m_themes;
+    bool m_shakeSupported = true;
 };
 
 // Accessibility > Magnifier: the window manager's zoom (full screen) or

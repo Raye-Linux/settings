@@ -21,6 +21,18 @@ Q_SIGNALS:
     void told(int type, int arg);
 };
 
+// A window manager without graphics acceleration, as in safe graphics.
+class PlainKWin : public QObject
+{
+    Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.kde.kwin.Effects")
+public Q_SLOTS:
+    bool isEffectSupported(const QString &effect)
+    {
+        return effect != QLatin1String("shakecursor");
+    }
+};
+
 class TestPointerLive : public QObject
 {
     Q_OBJECT
@@ -78,6 +90,18 @@ private Q_SLOTS:
         QFile f(m_dir.filePath(QStringLiteral("resources")));
         QVERIFY(f.open(QIODevice::ReadOnly));
         QVERIFY(f.readAll().contains("Xcursor.size: 64\n"));
+    }
+
+    void shakeNeedsAWindowManagerThatCan()
+    {
+        // nothing to ask: the switch stays usable
+        QVERIFY(PointerSettings().shakeSupported());
+        PlainKWin kwin;
+        QDBusConnection bus = QDBusConnection::sessionBus();
+        QVERIFY(bus.registerObject(QStringLiteral("/Effects"), &kwin, QDBusConnection::ExportAllSlots));
+        QVERIFY(bus.registerService(QStringLiteral("org.kde.KWin")));
+        QVERIFY(!PointerSettings().shakeSupported());
+        bus.unregisterService(QStringLiteral("org.kde.KWin"));
     }
 
     void cleanupTestCase()

@@ -10,6 +10,7 @@
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QDBusMessage>
+#include <QDBusReply>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QDBusVariant>
@@ -97,6 +98,17 @@ void tellPointerChanged()
                                                      QStringLiteral("notifyChange"));
     signal << 5 << 0;
     QDBusConnection::sessionBus().send(signal);
+}
+
+// Without graphics acceleration (safe graphics, a card with no driver)
+// the window manager cannot run some effects. No answer counts as yes.
+bool effectSupported(const QString &effect)
+{
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"),
+                                                       QStringLiteral("org.kde.kwin.Effects"), QStringLiteral("isEffectSupported"));
+    call << effect;
+    const QDBusReply<bool> reply = QDBusConnection::sessionBus().call(call, QDBus::Block, 2000);
+    return !reply.isValid() || reply.value();
 }
 
 double roundOne(double value)
@@ -270,6 +282,7 @@ PointerSettings::PointerSettings(QObject *parent)
     , m_input(KSharedConfig::openConfig(QStringLiteral("kcminputrc")))
     , m_kwin(KSharedConfig::openConfig(QStringLiteral("kwinrc")))
     , m_themes(findThemes())
+    , m_shakeSupported(effectSupported(QStringLiteral("shakecursor")))
 {
 }
 
