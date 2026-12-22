@@ -1,3 +1,13 @@
+raye-settings (2.1.0~dev2) resolute; urgency=medium
+
+  * Windows 11 look: the first page keeps the list of categories on the left.
+  * Windows 10 look: the snap layouts of the Maximize button are not offered.
+  * The taskbar height follows the look unless you chose one.
+  * The offer of Files from Windows starts only next to Windows, and not
+    again once it was made.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Tue, 22 Dec 2026 22:20:00 +0000
+
 raye-settings (2.1.0~dev1) resolute; urgency=medium
 
   * First 4.0 build, for the Dev channel.
