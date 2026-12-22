@@ -187,7 +187,7 @@ rm -f "$dir/sddm.conf"
 # the watcher: gone once the new session is there, or when time is up
 sh "$helper" switch hyprland 5
 printf '5 %s %s seat0\n' "$RAYE_TEST_UID" "$me" > "$dir/logind/list"
-( sh "$helper" watch "$RAYE_TEST_UID" 5 "$me" ) &
+( RAYE_SWITCH_WINDOW=60 sh "$helper" watch "$RAYE_TEST_UID" 5 "$me" ) &
 watcher=$!
 sleep 1
 check "the switch stays while my session is open" test -e "$switch"
