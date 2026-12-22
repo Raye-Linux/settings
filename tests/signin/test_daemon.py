@@ -181,6 +181,23 @@ def test_a_leftover_temporary_file_does_not_block_saving(w, tmp_path):
     assert w.ask(0, op="verify-pin", user="ana", pin="482916")["ok"] is True
 
 
+def test_answers_setup_cut_short_work_as_one_try_and_the_saved_ones_stay(w):
+    cut = core.hash_answers(["Rex", "Montréal", "Mme Ro"], FAST)
+    assert w.ask(1000, op="set-questions", user="ana", password="correct horse", ids=["pet", "city", "teacher"], verifier=cut)["ok"]
+    good = dict(op="recover", user="ana", answers=["rex", "montreal", "mme roy"], kind="pin", secret="530217")
+    assert w.ask(120, **dict(good, answers=["rex", "montreal", "mme ray"]))["error"] == "answers"
+    assert w.ask(120, **good)["ok"]
+    assert w.ask(120, op="status", user="ana")["wait"] == 0
+    assert w.ask(120, **good)["ok"]
+
+
+def test_a_letter_too_many_never_replaces_the_right_answers(w):
+    setup_ana(w)
+    typo = dict(op="recover", user="ana", answers=["rex", "montreal", "mme royy"], kind="pin", secret="530217")
+    assert w.ask(120, **typo)["ok"]
+    assert w.ask(120, **dict(typo, answers=["rex", "montreal", "mme roy"]))["ok"]
+
+
 def test_questions_stop_working_after_too_many_wrong_answers(w):
     setup_ana(w)
     bad = dict(op="recover", user="ana", answers=["x", "y", "z"], kind="pin", secret="530217")

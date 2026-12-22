@@ -53,6 +53,43 @@ def test_combined_answers_need_all_three_in_order():
     assert not core.verify_answers(h, ["rex", "montreal"])
 
 
+# Setup of Raye 3.0 saved the answer typed last without its last letter.
+@pytest.mark.parametrize("stored,typed", [
+    (["rex", "montreal", "lincol"], ["Rex", "Montréal", "Lincoln"]),
+    (["re", "montreal", "lincoln"], ["rex", "montreal", "lincoln"]),
+    (["rex", "montréa", "lincoln"], ["rex", "MONTREAL ", "lincoln"]),
+    (["rex", "montreal", "Mme Ro"], ["rex", "montreal", "Mme Roy."]),
+    (["rex", "montreal", "unit "], ["rex", "montreal", "unit b"]),
+    (["rex", "montreal", "서"], ["rex", "montreal", "서울"]),
+])
+def test_an_answer_saved_without_its_last_letter_is_accepted(stored, typed):
+    assert core.verify_answers(core.hash_answers(stored, FAST), typed)
+
+
+@pytest.mark.parametrize("stored,typed", [
+    (["rex", "montrea", "lincol"], ["rex", "montreal", "lincoln"]),   # two of them
+    (["rex", "montreal", "linco"], ["rex", "montreal", "lincoln"]),   # two letters
+    (["rex", "montreal", "lincoln"], ["rex", "montreal", "lincol"]),  # the other way round
+    (["rex", "montreal", "lincol"], ["rex", "montreal", "lincolm x"]),
+    (["rex", "montreal", "lincol"], ["rex", "montreal", ""]),
+    (["rex", "montreal", "lincol"], ["rex", "montreal"]),
+])
+def test_only_one_missing_last_letter_is_forgiven(stored, typed):
+    assert not core.verify_answers(core.hash_answers(stored, FAST), typed)
+
+
+@pytest.mark.parametrize("typed", [
+    ["rex", "montreal", "lincoln"], ["rex", "montreal", "lincolnx"], ["x", "y", "z"], ["", "", ""], ["x"], ["a", "b", "c"],
+])
+def test_every_check_takes_the_same_work(typed, monkeypatch):
+    h = core.hash_answers(["rex", "montreal", "lincoln"], FAST)
+    calls = []
+    real = core.verify_secret
+    monkeypatch.setattr(core, "verify_secret", lambda e, s: calls.append(s) or real(e, s))
+    core.verify_answers(h, typed)
+    assert len(calls) == 4
+
+
 def test_a_hash_with_huge_costs_is_refused_not_computed():
     evil = "$argon2id$v=19$m=4194304,t=3,p=1$c2FsdHNhbHRzYWx0c2FsdA$" + "A" * 43
     assert not core.verify_secret(evil, "1234")

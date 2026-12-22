@@ -112,11 +112,25 @@ def hash_answers(answers, cost=DEFAULT):
     return hash_secret(joined, cost)
 
 
+def _without_last_letter(answer):
+    text = unicodedata.normalize("NFC", str(answer))
+    while text and not normalize_answer(text[-1]):
+        text = text[:-1]
+    return text[:-1]
+
+
 def verify_answers(encoded, answers):
-    joined = _joined(list(answers))
-    # Same work either way, so a short or empty answer is not faster.
-    ok = verify_secret(encoded, joined if joined is not None else SEPARATOR)
-    return ok and joined is not None
+    """Setup of Raye 3.0 saved the answer typed last without its last letter,
+    so that is right too, for one of the three. The saved hash stays as it is:
+    which of the two is misspelled is not known here."""
+    answers = list(answers)
+    tries = [answers] + [
+        [_without_last_letter(a) if i == cut else a for i, a in enumerate(answers)]
+        for cut in range(ANSWER_COUNT)]
+    joined = [_joined(t) for t in tries]
+    # Same work either way, so the time does not tell what was right.
+    results = [verify_secret(encoded, j if j is not None else SEPARATOR) for j in joined]
+    return any(ok and j is not None for ok, j in zip(results, joined))
 
 
 def write_private(path, text):
