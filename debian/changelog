@@ -1,3 +1,12 @@
+raye-settings (2.0.23) resolute; urgency=medium
+
+  * "I forgot my password" accepts the right answers again on PCs where Setup
+    saved one of them without its last letter.
+  * "Restart now" installs the updates also when a check runs in the
+    background, and the page no longer stays on "Checking" after a restart.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Tue, 22 Dec 2026 23:45:00 +0000
+
 raye-settings (2.0.22) resolute; urgency=medium
 
   * A new pointer size shows at once, without signing out.
