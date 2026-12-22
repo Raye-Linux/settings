@@ -5,6 +5,7 @@
 // A second raye-settings hands its page to the window already open.
 
 #include "categorymodel.h"
+#include "graphicscard.h"
 #include "modulehost.h"
 #include "network.h"
 #include "router.h"
@@ -19,6 +20,7 @@
 #include <KDBusService>
 #include <KLocalizedContext>
 #include <KLocalizedString>
+#include <KWindowSystem>
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QDirIterator>
@@ -223,13 +225,17 @@ int main(int argc, char *argv[])
         }
     }
 
+    GraphicsCard::chooseRenderer();
     QApplication app(argc, argv);
 
     // used by the build tests: load the interface, report, quit
     if (app.arguments().contains(QStringLiteral("--check-qml")))
         return checkQml();
     KLocalizedString::setApplicationDomain("raye-settings");
-    QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("preferences-system")));
+    // On Wayland the taskbar takes the icon of the desktop file; this one
+    // would be drawn at every start and never shown.
+    if (!KWindowSystem::isPlatformWayland())
+        QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("preferences-system")));
 
     // /usr/bin/kcmshell6 is ours, and sends the module ids that have a
     // Raye page back to this window. Anything we start ourselves must

@@ -70,16 +70,26 @@ PageScaffold {
                             cameraDevice: row.modelData
                             active: true
                         }
-                        videoOutput: output
+                        videoOutput: output.item
                     }
                     Rectangle {
                         anchors.fill: parent
                         radius: Theme.radiusControl
                         color: "black"
                     }
-                    VideoOutput {
+                    Loader {
                         id: output
                         anchors.fill: parent
+                        // VideoOutput needs OpenGL
+                        sourceComponent: GraphicsInfo.api === GraphicsInfo.Software ? drawnVideo : videoOutput
+                    }
+                    Component {
+                        id: videoOutput
+                        VideoOutput {}
+                    }
+                    Component {
+                        id: drawnVideo
+                        DrawnVideo {}
                     }
                 }
             }
