@@ -14,6 +14,7 @@
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickView>
+#include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
 
@@ -71,7 +72,7 @@ class TestHomeHeader : public QObject
 
 private:
     // the launch screen in a window
-    static std::unique_ptr<QQuickView> home(Router &router, bool mirrored)
+    static std::unique_ptr<QQuickView> home(Router &router, bool mirrored, bool besidePane = false)
     {
         QFile layout(QStringLiteral(LAYOUT_FILE));
         if (!layout.open(QIODevice::ReadOnly))
@@ -85,11 +86,11 @@ private:
         view.setResizeMode(QQuickView::SizeRootObjectToView);
         view.resize(1280, 800);
         auto *component = new QQmlComponent(view.engine(), &view);
-        component->setData("import QtQuick\nItem { property bool mirrored: false\n"
+        component->setData("import QtQuick\nItem { property bool mirrored: false; property bool beside: false\n"
                            "LayoutMirroring.enabled: mirrored; LayoutMirroring.childrenInherit: true\n"
-                           "Loader { anchors.fill: parent; source: 'qrc:/qt/qml/org/raye/settings/frame/HomeView.qml' } }",
+                           "Loader { anchors.fill: parent; source: 'qrc:/qt/qml/org/raye/settings/frame/HomeView.qml'; onLoaded: item.besidePane = beside } }",
                            QUrl(u"qrc:/test.qml"_s));
-        QObject *root = component->createWithInitialProperties({{u"mirrored"_s, mirrored}});
+        QObject *root = component->createWithInitialProperties({{u"mirrored"_s, mirrored}, {u"beside"_s, besidePane}});
         if (!root) {
             qWarning() << component->errorString();
             return nullptr;
@@ -111,13 +112,15 @@ private Q_SLOTS:
         QTest::addColumn<bool>("signedIn");
         QTest::addColumn<bool>("mirrored");
         QTest::addColumn<QString>("link");
+        QTest::addColumn<bool>("besidePane");
         const QString longest = u"Управление учётной записью и устройствами"_s;
-        for (const bool in : {true, false})
-            for (const bool mirrored : {false, true})
-                for (const QString &link : {QString(), longest})
-                    QTest::addRow("%s, %s, %s", in ? "signed in" : "local", mirrored ? "right to left" : "left to right",
-                                  link.isEmpty() ? "English" : "long links")
-                        << in << mirrored << link;
+        for (const bool beside : {false, true})
+            for (const bool in : {true, false})
+                for (const bool mirrored : {false, true})
+                    for (const QString &link : {QString(), longest})
+                        QTest::addRow("%s, %s, %s, %s", beside ? "beside the pane" : "alone", in ? "signed in" : "local",
+                                      mirrored ? "right to left" : "left to right", link.isEmpty() ? "English" : "long links")
+                            << in << mirrored << link << beside;
     }
 
     void textStaysInItsCard()
@@ -125,9 +128,10 @@ private Q_SLOTS:
         QFETCH(bool, signedIn);
         QFETCH(bool, mirrored);
         QFETCH(QString, link);
+        QFETCH(bool, besidePane);
 
         Router router;
-        const auto shown = home(router, mirrored);
+        const auto shown = home(router, mirrored, besidePane);
         QVERIFY(shown);
         QQuickView &view = *shown;
 
@@ -141,17 +145,22 @@ private Q_SLOTS:
         const auto user = visibleOf(view.rootObject(), "UserCard");
         const auto raye = visibleOf(view.rootObject(), "RayeAccountCard");
         const auto update = visibleOf(view.rootObject(), "UpdateCard");
-        QCOMPARE(user.size(), 1);
+        QCOMPARE(user.size(), besidePane ? 0 : 1);
         QCOMPARE(raye.size(), 1);
         QCOMPARE(update.size(), 1);
 
-        QCOMPARE(user.first()->property("secondLine").toString().contains(u'@'), signedIn);
-        auto links = visibleOf(user.first(), "HyperlinkButton") + visibleOf(raye.first(), "HyperlinkButton");
+        auto links = visibleOf(raye.first(), "HyperlinkButton");
+        if (!besidePane) {
+            QCOMPARE(user.first()->property("secondLine").toString().contains(u'@'), signedIn);
+            links += visibleOf(user.first(), "HyperlinkButton");
+        }
         // "Manage your account" is offered once, and there is a link
+        // (beside the pane, a local account is managed from the pane's card)
         const auto manage = std::count_if(links.cbegin(), links.cend(), [](QQuickItem *l) {
             return l->property("text").toString() == u"Manage your account"_s;
         });
-        QCOMPARE(manage, 1);
+        QCOMPARE(manage, besidePane && !signedIn ? 0 : 1);
+        QVERIFY(!links.isEmpty());
         if (!link.isEmpty())
             for (QQuickItem *l : std::as_const(links))
                 l->setProperty("text", link);
@@ -159,11 +168,12 @@ private Q_SLOTS:
         for (const int width : {1280, 1000, 960, 912, 900, 800, 700, 640, 500, 420}) {
             view.resize(width, 800);
             QTest::qWait(30);
-            for (QQuickItem *card : {user.first(), raye.first(), update.first()}) {
+            for (QQuickItem *card : user + raye + update) {
                 const QString wrong = textOutside(card);
                 QVERIFY2(wrong.isEmpty(), qPrintable(u"%1 px: %2"_s.arg(width).arg(wrong)));
             }
-            QVERIFY2(!inScene(user.first()).intersects(inScene(raye.first())), qPrintable(QString::number(width)));
+            QVERIFY2(!inScene(besidePane ? update.first() : user.first()).intersects(inScene(raye.first())),
+                     qPrintable(QString::number(width)));
             for (QQuickItem *l : std::as_const(links))
                 QVERIFY2(l->width() >= 20 && l->height() >= 20, qPrintable(u"%1 px: the link is gone"_s.arg(width)));
         }
@@ -190,6 +200,27 @@ private Q_SLOTS:
         QCOMPARE(fields.first()->property("text").toString(), QString());
         press(Qt::Key_D, u"d"_s);
         QCOMPARE(fields.first()->property("text").toString(), u"d"_s);
+    }
+
+    // beside the pane the account, the search and the categories are over
+    // there: the page has its title and the cards, and hands typed keys on
+    void besideThePaneNothingShowsTwice()
+    {
+        Router router;
+        const auto view = home(router, false, true);
+        QVERIFY(view);
+        QVERIFY(QTest::qWaitForWindowExposed(view.get()));
+        QQuickItem *root = view->rootObject();
+        for (const char *type : {"SearchField", "CategoryTile", "UserCard"})
+            QCOMPARE(visibleOf(root, type).size(), 0);
+        QCOMPARE(visibleOf(root, "UpdateCard").size(), 1);
+        QQuickItem *page = root->childItems().first()->property("item").value<QQuickItem *>();
+        QVERIFY(page);
+        QSignalSpy typed(page, SIGNAL(typed(QString)));
+        QKeyEvent event(QEvent::KeyPress, Qt::Key_D, Qt::NoModifier, u"d"_s);
+        QCoreApplication::sendEvent(page, &event);
+        QCOMPARE(typed.size(), 1);
+        QCOMPARE(typed.first().first().toString(), u"d"_s);
     }
 };
 

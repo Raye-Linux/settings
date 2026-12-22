@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The Settings root. On the launch screen it is the launch screen
-// alone; anywhere else, the navigation pane on the left and the page on
+// alone (in the Windows 11 look, a page beside the pane while the pane
+// shows); anywhere else, the navigation pane on the left and the page on
 // the layer card beside it. Below 1008 px the pane shows its icons only,
 // below 641 px it hides behind a menu button and opens over the page.
 // The window itself is drawn over the blurred wallpaper when the
@@ -40,13 +41,16 @@ QQC2.ApplicationWindow {
     // the launch screen shows until a search asks for its results page
     readonly property bool showingHome: Router.atHome && content.searchQuery === ""
 
+    // the list of categories stays on the left on the first page too
+    readonly property bool homeBesidePane: Theme.look === "windows11" && paneMode !== "minimal"
+
     function showSearchResults(text) {
         overlayOpen = false
         content.searchQuery = text
     }
 
     function focusSearch(text) {
-        if (showingHome) {
+        if (showingHome && !homeBesidePane) {
             home.focusSearch(text)
         } else if (paneMode === "expanded") {
             pane.focusSearch(text)
@@ -126,9 +130,17 @@ QQC2.ApplicationWindow {
     }
 
     // --- the launch screen ------------------------------------------------
+    Item {
+        id: homePlace
+        anchors.fill: parent
+    }
     HomeView {
         id: home
+        parent: root.homeBesidePane ? layer : homePlace
         anchors.fill: parent
+        besidePane: root.homeBesidePane
+        z: 1
+        onTyped: (text) => root.focusSearch(text)
         visible: opacity > 0
         opacity: root.showingHome ? 1 : 0
         enabled: root.showingHome
@@ -142,8 +154,8 @@ QQC2.ApplicationWindow {
         id: twoColumns
         anchors.fill: parent
         visible: opacity > 0
-        opacity: root.showingHome ? 0 : 1
-        enabled: !root.showingHome
+        opacity: root.showingHome && !root.homeBesidePane ? 0 : 1
+        enabled: !root.showingHome || root.homeBesidePane
         Behavior on opacity { NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easingFast } }
 
         NavPane {
@@ -219,6 +231,7 @@ QQC2.ApplicationWindow {
                 id: content
                 anchors.fill: parent
                 clip: true
+                enabled: !root.showingHome
                 focus: !root.showingHome
             }
         }

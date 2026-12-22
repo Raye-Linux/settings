@@ -3,6 +3,9 @@
 // Update cards beside it, the "Find a setting" pill, the twelve tiles,
 // and the "For you" cards. Typing anywhere on it lands in the search.
 // The content is at most 1200 px wide, centred.
+// Beside the navigation pane (the Windows 11 look) it is a page like the
+// others: the pane has the account, the search and the categories, so
+// here are the title and the cards.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
@@ -13,11 +16,15 @@ FocusScope {
 
     // [{ target, name, summary, icon }] from the layout
     property var tiles: typeof categories !== "undefined" ? categories.tiles : []
+    property bool besidePane: false
+    // beside the pane: a key was typed, for the search over there
+    signal typed(string text)
     // Enter on the search text: the results page
     signal searchRequested(string text)
 
-    readonly property real margin: width >= 1200 ? 40 : 24
-    readonly property real contentWidth: Math.min(1200, width - 2 * margin)
+    // beside the pane: where the other pages have their title and cards
+    readonly property real margin: besidePane ? Theme.contentPadding : width >= 1200 ? 40 : 24
+    readonly property real contentWidth: Math.min(besidePane ? Theme.contentMaxWidth : 1200, width - 2 * margin)
     readonly property int tileColumns: width >= 1200 ? 4 : width >= 900 ? 3 : width >= 600 ? 2 : 1
 
     Accessible.role: Accessible.Pane
@@ -76,7 +83,10 @@ FocusScope {
     Keys.onPressed: (event) => {
         if (event.text.trim().length === 1 && event.text > " " && event.text !== "\x7f"
                 && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
-            search.startTyping(event.text)
+            if (home.besidePane)
+                home.typed(event.text)
+            else
+                search.startTyping(event.text)
             event.accepted = true
         }
     }
@@ -93,10 +103,24 @@ FocusScope {
 
         ColumnLayout {
             id: column
-            x: Math.round((home.width - width) / 2)
+            x: !home.besidePane ? Math.round((home.width - width) / 2)
+               : LayoutMirroring.enabled ? home.width - width - home.margin : home.margin
             y: Theme.s7
             width: home.contentWidth
             spacing: 0
+
+            Text {
+                objectName: "homeTitle"
+                visible: home.besidePane
+                Layout.fillWidth: true
+                Layout.bottomMargin: Theme.s6
+                text: i18nc("@title the launch screen of Settings", "Home")
+                font: Theme.title
+                color: Theme.text
+                elide: Text.ElideRight
+                horizontalAlignment: Text.AlignLeft
+                Accessible.role: Accessible.Heading
+            }
 
             // --- hero -----------------------------------------------------
             GridLayout {
@@ -108,6 +132,7 @@ FocusScope {
                 rowSpacing: Theme.s5
 
                 UserCard {
+                    visible: !home.besidePane
                     Layout.fillWidth: true
                     Layout.alignment: Qt.AlignVCenter
                     mode: "hero"
@@ -115,20 +140,20 @@ FocusScope {
                 // side by side, or one under the other on a phone-narrow window
                 GridLayout {
                     Layout.columnSpan: hero.wide ? 2 : 1
-                    Layout.fillWidth: !hero.wide
+                    Layout.fillWidth: !hero.wide || home.besidePane
                     columns: home.width >= 680 ? 2 : 1
                     columnSpacing: Theme.s4
                     rowSpacing: Theme.s4
                     RayeAccountCard {
                         id: accountCard
                         Layout.fillHeight: true
-                        Layout.fillWidth: !hero.wide
+                        Layout.fillWidth: !hero.wide || home.besidePane
                         Layout.preferredWidth: hero.wide ? 300 : -1
                     }
                     UpdateCard {
                         id: updateCard
                         Layout.fillHeight: true
-                        Layout.fillWidth: !hero.wide
+                        Layout.fillWidth: !hero.wide || home.besidePane
                         Layout.preferredWidth: hero.wide ? 300 : -1
                         onRestartRequested: restartDialog.open()
                     }
@@ -138,10 +163,11 @@ FocusScope {
             // --- search ---------------------------------------------------
             SearchField {
                 id: search
+                visible: !home.besidePane
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: Theme.s8
                 Layout.preferredWidth: Math.min(640, column.width)
-                focus: true
+                focus: !home.besidePane
                 onShowAllResults: (text) => home.searchRequested(text)
                 KeyNavigation.down: tileRepeater.count > 0 ? tileRepeater.itemAt(0) : null
             }
@@ -149,6 +175,7 @@ FocusScope {
             // --- tiles ----------------------------------------------------
             GridLayout {
                 id: grid
+                visible: !home.besidePane
                 Layout.fillWidth: true
                 Layout.topMargin: Theme.s8
                 columns: home.tileColumns
