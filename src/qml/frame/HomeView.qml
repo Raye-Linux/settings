@@ -71,9 +71,10 @@ FocusScope {
         }
     }
 
-    // a printable key that nothing else took starts a search
+    // a printable key that nothing else took starts a search (Escape and
+    // Delete carry a control character)
     Keys.onPressed: (event) => {
-        if (event.text.length === 1 && event.text.trim().length === 1
+        if (event.text.trim().length === 1 && event.text > " " && event.text !== "\x7f"
                 && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
             search.startTyping(event.text)
             event.accepted = true

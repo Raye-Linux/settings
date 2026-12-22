@@ -8,6 +8,7 @@
 #include <KLocalizedContext>
 #include <KLocalizedString>
 #include <QFile>
+#include <QKeyEvent>
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlEngine>
@@ -15,6 +16,8 @@
 #include <QQuickView>
 #include <QStandardPaths>
 #include <QTest>
+
+#include <memory>
 
 using namespace Qt::StringLiterals;
 
@@ -66,6 +69,36 @@ class TestHomeHeader : public QObject
 {
     Q_OBJECT
 
+private:
+    // the launch screen in a window
+    static std::unique_ptr<QQuickView> home(Router &router, bool mirrored)
+    {
+        QFile layout(QStringLiteral(LAYOUT_FILE));
+        if (!layout.open(QIODevice::ReadOnly))
+            return nullptr;
+        router.setLayout(parseLayout(layout.readAll(), u"en"_s));
+        router.requirements().set(u"raye-account"_s, true);
+        auto shown = std::make_unique<QQuickView>();
+        QQuickView &view = *shown;
+        view.engine()->addImportPath(QStringLiteral(SOURCE_DIR "/tests/account"));
+        view.engine()->rootContext()->setContextObject(new KLocalizedContext(view.engine()));
+        view.setResizeMode(QQuickView::SizeRootObjectToView);
+        view.resize(1280, 800);
+        auto *component = new QQmlComponent(view.engine(), &view);
+        component->setData("import QtQuick\nItem { property bool mirrored: false\n"
+                           "LayoutMirroring.enabled: mirrored; LayoutMirroring.childrenInherit: true\n"
+                           "Loader { anchors.fill: parent; source: 'qrc:/qt/qml/org/raye/settings/frame/HomeView.qml' } }",
+                           QUrl(u"qrc:/test.qml"_s));
+        QObject *root = component->createWithInitialProperties({{u"mirrored"_s, mirrored}});
+        if (!root) {
+            qWarning() << component->errorString();
+            return nullptr;
+        }
+        view.setContent(QUrl(), component, root);
+        view.show();
+        return shown;
+    }
+
 private Q_SLOTS:
     void initTestCase()
     {
@@ -94,24 +127,9 @@ private Q_SLOTS:
         QFETCH(QString, link);
 
         Router router;
-        QFile layout(QStringLiteral(LAYOUT_FILE));
-        QVERIFY(layout.open(QIODevice::ReadOnly));
-        router.setLayout(parseLayout(layout.readAll(), u"en"_s));
-        router.requirements().set(u"raye-account"_s, true);
-        QQuickView view;
-        view.engine()->addImportPath(QStringLiteral(SOURCE_DIR "/tests/account"));
-        view.engine()->rootContext()->setContextObject(new KLocalizedContext(view.engine()));
-        view.setResizeMode(QQuickView::SizeRootObjectToView);
-        view.resize(1280, 800);
-        auto *component = new QQmlComponent(view.engine(), &view);
-        component->setData("import QtQuick\nItem { property bool mirrored: false\n"
-                           "LayoutMirroring.enabled: mirrored; LayoutMirroring.childrenInherit: true\n"
-                           "Loader { anchors.fill: parent; source: 'qrc:/qt/qml/org/raye/settings/frame/HomeView.qml' } }",
-                           QUrl(u"qrc:/test.qml"_s));
-        QObject *root = component->createWithInitialProperties({{u"mirrored"_s, mirrored}});
-        QVERIFY2(root, qPrintable(component->errorString()));
-        view.setContent(QUrl(), component, root);
-        view.show();
+        const auto shown = home(router, mirrored);
+        QVERIFY(shown);
+        QQuickView &view = *shown;
 
         auto *account = view.engine()->singletonInstance<QObject *>("org.raye.account", "RayeAccount");
         QVERIFY(account);
@@ -149,6 +167,29 @@ private Q_SLOTS:
             for (QQuickItem *l : std::as_const(links))
                 QVERIFY2(l->width() >= 20 && l->height() >= 20, qPrintable(u"%1 px: the link is gone"_s.arg(width)));
         }
+    }
+
+    // typing on the launch screen searches; Escape and Delete are not text
+    void onlyTextStartsASearch()
+    {
+        Router router;
+        const auto view = home(router, false);
+        QVERIFY(view);
+        QVERIFY(QTest::qWaitForWindowExposed(view.get()));
+        const auto fields = visibleOf(view->rootObject(), "SearchField");
+        QCOMPARE(fields.size(), 1);
+        QQuickItem *page = view->rootObject()->childItems().first()->property("item").value<QQuickItem *>();
+        QVERIFY(page);
+        const auto press = [page](int key, const QString &text) {
+            QKeyEvent event(QEvent::KeyPress, key, Qt::NoModifier, text);
+            QCoreApplication::sendEvent(page, &event);
+        };
+        press(Qt::Key_Escape, u"\x1b"_s);
+        press(Qt::Key_Delete, u"\x7f"_s);
+        press(Qt::Key_Space, u" "_s);
+        QCOMPARE(fields.first()->property("text").toString(), QString());
+        press(Qt::Key_D, u"d"_s);
+        QCOMPARE(fields.first()->property("text").toString(), u"d"_s);
     }
 };
 
