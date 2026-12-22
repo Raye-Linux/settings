@@ -357,6 +357,7 @@ if(BUILD_TESTING)
     add_test(NAME pam-raye-pin COMMAND test-pam-raye-pin $<TARGET_FILE:pam_raye_pin> $<TARGET_FILE:pam-raye-pin-probe>)
     # the sign-in service, its PAM module's profile and the answer rules
     add_test(NAME data-languages COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_data_languages.py)
+    add_test(NAME signin-condition COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_signin_condition.py)
     add_test(NAME signin-service COMMAND python3 -B -m pytest -q -p no:cacheprovider ${CMAKE_CURRENT_SOURCE_DIR}/tests/signin)
     # the interface itself: every QML file of the module must load
     add_test(NAME qml COMMAND raye-settings --check-qml)

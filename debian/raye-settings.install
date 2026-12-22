@@ -1,0 +1,1 @@
+data/autostart/only-with-windows.conf usr/lib/systemd/user/app-org.raye.settings.windows\x2dimport@autostart.service.d
