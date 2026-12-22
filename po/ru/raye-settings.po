@@ -12506,3 +12506,7 @@ msgstr "Устанавливает обновления работающей с�
 msgctxt "@action:button"
 msgid "Install with Flatpak"
 msgstr "Установить с Flatpak"
+
+# Machine translation (2026-12), please review.
+msgid "With a date in the past, websites and updates may stop working."
+msgstr "Если дата установлена в прошлом, сайты и обновления могут перестать работать."

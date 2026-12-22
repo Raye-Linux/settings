@@ -12437,3 +12437,7 @@ msgstr "Installiert die Updates des laufenden Systems zusammen mit den oben aufg
 msgctxt "@action:button"
 msgid "Install with Flatpak"
 msgstr "Mit Flatpak installieren"
+
+# Machine translation (2026-12), please review.
+msgid "With a date in the past, websites and updates may stop working."
+msgstr "Mit einem Datum in der Vergangenheit funktionieren Websites und Updates möglicherweise nicht mehr."
