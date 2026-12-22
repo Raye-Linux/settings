@@ -63,6 +63,7 @@ PageScaffold {
         iconName: "org.raye.settings-mouse-pointer"
         iconFallback: "zoom-in"
         title: i18n("Size")
+        description: i18n("Some apps that are already open change size after you restart them.")
         searchId: "pointer-size"
         from: 24
         to: 96

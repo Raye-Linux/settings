@@ -76,6 +76,29 @@ void tellKwin(const QString &effect = QString())
     }
 }
 
+// Programs on X11 take the theme and size from the X resources.
+void tellX11Pointer(const QString &theme, int size)
+{
+    const QString xrdb = QStandardPaths::findExecutable(QStringLiteral("xrdb"));
+    if (xrdb.isEmpty())
+        return;
+    QProcess process;
+    process.start(xrdb, {QStringLiteral("-nocpp"), QStringLiteral("-merge")});
+    process.write("Xcursor.theme: " + theme.toUtf8() + "\nXcursor.size: " + QByteArray::number(size) + '\n');
+    process.closeWriteChannel();
+    process.waitForFinished(5000);
+}
+
+// The pointer's own signal: the window manager and running apps read the
+// theme and size again. 5 is KGlobalSettings::CursorChanged.
+void tellPointerChanged()
+{
+    QDBusMessage signal = QDBusMessage::createSignal(QStringLiteral("/KGlobalSettings"), QStringLiteral("org.kde.KGlobalSettings"),
+                                                     QStringLiteral("notifyChange"));
+    signal << 5 << 0;
+    QDBusConnection::sessionBus().send(signal);
+}
+
 double roundOne(double value)
 {
     return std::round(value * 10.0) / 10.0;
@@ -358,6 +381,12 @@ void PointerSettings::apply(const QString &theme, int size)
         g.writeEntry("cursorTheme", theme, KConfig::Notify);
         g.writeEntry("cursorSize", size, KConfig::Notify);
         m_input->sync();
+    }
+    // the tool does nothing when only the size changes, the theme being
+    // the current one already, so nothing else tells the desktop
+    if (sessionRunning()) {
+        tellX11Pointer(theme, size);
+        tellPointerChanged();
     }
     Q_EMIT changed();
 }
