@@ -301,7 +301,7 @@ int TaskbarSettings::barHeight() const
     bool chosen = false;
     const int pixels = shellValue("BarHeight", QString()).trimmed().toInt(&chosen);
     if (!chosen)
-        return ShellLook::isWindows10(m_shellrc) ? 40 : 48;
+        return ShellLook::isWindows10(m_shellrc) || ShellLook::isWindows7(m_shellrc) ? 40 : 48;
     return qBound(40, pixels, 72);
 }
 

@@ -592,6 +592,11 @@ private Q_SLOTS:
         look.sync();
         taskbar.reload();
         QCOMPARE(taskbar.barHeight(), 40);
+        // and so has the Windows 7 one
+        look.group(QStringLiteral("Appearance")).writeEntry("Look", "windows7");
+        look.sync();
+        taskbar.reload();
+        QCOMPARE(taskbar.barHeight(), 40);
         look.group(QStringLiteral("Appearance")).deleteEntry("Look");
         look.sync();
         taskbar.reload();

@@ -31,6 +31,7 @@ public:
     // win7...) become the word they stand for, anything else is "windows11"
     static QString normalize(const QString &value);
     static bool isWindows10(const KSharedConfigPtr &shellrc);
+    static bool isWindows7(const KSharedConfigPtr &shellrc);
 
 Q_SIGNALS:
     void changed();

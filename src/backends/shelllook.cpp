@@ -51,6 +51,11 @@ bool ShellLook::isWindows10(const KSharedConfigPtr &shellrc)
     return readLook(shellrc) == lookWindows10;
 }
 
+bool ShellLook::isWindows7(const KSharedConfigPtr &shellrc)
+{
+    return readLook(shellrc) == lookWindows7;
+}
+
 QString ShellLook::look() const
 {
     return readLook(m_config);
