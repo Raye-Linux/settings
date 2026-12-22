@@ -11758,7 +11758,7 @@ msgstr "Verrà eseguito il programma di disinstallazione. Gli altri programmi ne
 #, kde-format
 msgctxt "@title desktop environment"
 msgid "KDE Plasma (standard)"
-msgstr "KDE Plasma (standard)"
+msgstr "KDE Plasma (versione standard)"
 
 # Machine translation (2026-12), please review.
 #: src/qml/pages/personalization/DesktopEnvironmentPage.qml:253
