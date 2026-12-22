@@ -597,10 +597,19 @@ private Q_SLOTS:
         look.sync();
         taskbar.reload();
         QCOMPARE(taskbar.barHeight(), 40);
+        // its search is in Start: off on the bar until someone wants it
+        look.group(QStringLiteral("Taskbar")).writeEntry("Search", "auto");
+        look.group(QStringLiteral("Taskbar")).writeEntry("TaskView", "auto");
+        look.sync();
+        taskbar.reload();
+        QCOMPARE(taskbar.search(), QStringLiteral("hidden"));
+        QVERIFY(!taskbar.taskView());
         look.group(QStringLiteral("Appearance")).deleteEntry("Look");
         look.sync();
         taskbar.reload();
         QCOMPARE(taskbar.barHeight(), 48);
+        QCOMPARE(taskbar.search(), QStringLiteral("box"));
+        QVERIFY(taskbar.taskView());
         taskbar.setIconSize(32);
         taskbar.setIconSize(500);
         QCOMPARE(taskbar.iconSize(), 40);

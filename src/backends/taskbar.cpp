@@ -167,10 +167,23 @@ void TaskbarSettings::writeShell(const char *key, const QVariant &value)
     Q_EMIT changed();
 }
 
+// the user's value, or the look's own where the key says "auto" or nothing
+QString TaskbarSettings::shellOr(const char *key, const QString &looks) const
+{
+    const QString value = shellValue(key, QString()).trimmed();
+    return value.isEmpty() || value == QLatin1String("auto") ? looks : value;
+}
+
+// the Windows 7 look has search in Start and no Task view on the taskbar
+bool TaskbarSettings::offInWindows7() const
+{
+    return ShellLook::isWindows7(m_shellrc);
+}
+
 QString TaskbarSettings::search() const
 {
     if (rayeStart())
-        return shellSearch(shellValue("Search", QStringLiteral("box")));
+        return shellSearch(shellOr("Search", offInWindows7() ? QStringLiteral("hidden") : QStringLiteral("box")));
     const Panel *p = mainPanel(m_state);
     return p ? TaskbarLogic::search(*p) : QStringLiteral("hidden");
 }
@@ -188,7 +201,7 @@ void TaskbarSettings::setSearch(const QString &mode)
 bool TaskbarSettings::taskView() const
 {
     if (rayeStart())
-        return shellBool("TaskView", true);
+        return shellOr("TaskView", QString()).isEmpty() ? !offInWindows7() : shellBool("TaskView", true);
     const Panel *p = mainPanel(m_state);
     return p && TaskbarLogic::taskView(*p);
 }

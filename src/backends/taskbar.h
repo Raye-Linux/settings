@@ -291,6 +291,8 @@ private:
     void writeTaskbarrc(const QString &key, const QVariant &value);
     bool mainHas(const QString &plugin) const;
     QString shellValue(const char *key, const QString &fallback) const;
+    QString shellOr(const char *key, const QString &looks) const;
+    bool offInWindows7() const;
     bool shellBool(const char *key, bool fallback) const;
     void writeShell(const char *key, const QVariant &value);
     // runs raye-taskbar-sync `runs` times in a row, then reads the panels again
