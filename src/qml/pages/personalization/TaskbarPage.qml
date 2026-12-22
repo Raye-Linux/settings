@@ -24,7 +24,7 @@ PageScaffold {
         function onAnchorRequested(anchor) {
             if (["search", "task-view", "widgets"].indexOf(anchor) >= 0)
                 items.expanded = true
-            else if (["taskbar-alignment", "taskbar-position", "icon-size", "bar-height", "auto-hide", "badges", "battery-percent", "flashing", "all-displays",
+            else if (["taskbar-alignment", "taskbar-position", "icon-size", "bar-height", "auto-hide", "badges", "flashing", "all-displays",
                       "multi-display-apps", "show-desktop-corner", "combine"].indexOf(anchor) >= 0)
                 behaviours.expanded = true
         }
@@ -260,18 +260,6 @@ PageScaffold {
                 contentItem: Item {}
                 checked: !taskbar.rayeTasks || taskbar.badges
                 onCheckedChanged: if (taskbar.rayeTasks && checked !== taskbar.badges) taskbar.badges = checked
-            }
-        }
-        ExpanderRow {
-            searchId: "battery-percent"
-            visible: page.plasmaRows && Router.has("battery")
-            title: i18nc("@option:check", "Show the battery percentage on the taskbar")
-            enabled: taskbar.available
-            NotificationsCheckBox {
-                text: i18nc("@option:check", "Show the battery percentage on the taskbar")
-                contentItem: Item {}
-                checked: taskbar.batteryPercent
-                onCheckedChanged: if (checked !== taskbar.batteryPercent) taskbar.batteryPercent = checked
             }
         }
         ExpanderRow {

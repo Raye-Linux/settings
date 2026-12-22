@@ -246,25 +246,6 @@
             ]
         },
         {
-            "id": "personalization/taskbar#battery-percent",
-            "requires": "battery",
-            "label": "Show the battery percentage on the taskbar",
-            "label_fr": "Afficher le pourcentage de la batterie sur la barre des tâches",
-            "label_es": "Mostrar el porcentaje de batería en la barra de tareas",
-            "label_de": "Akkustand in Prozent in der Taskleiste anzeigen",
-            "label_pt": "Mostrar a porcentagem da bateria na barra de tarefas",
-            "label_it": "Mostra la percentuale della batteria sulla barra delle applicazioni",
-            "label_uk": "Показувати відсоток заряду акумулятора на панелі завдань",
-            "keywords": [
-                "battery percentage",
-                "battery level"
-            ],
-            "keywords_fr": [
-                "pourcentage de la batterie",
-                "niveau de batterie"
-            ]
-        },
-        {
             "id": "personalization/taskbar#flashing",
             "label": "Show flashing on taskbar apps",
             "label_fr": "Afficher le clignotement sur les applications de la barre des tâches",

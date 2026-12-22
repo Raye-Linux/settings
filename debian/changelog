@@ -1,9 +1,3 @@
-raye-settings (2.0.21) resolute; urgency=medium
-
-  * A switch for the battery percentage on the taskbar.
-
- -- techoraye <techoraye@users.noreply.github.com>  Tue, 22 Dec 2026 00:20:00 +0000
-
 raye-settings (2.0.20) resolute; urgency=medium
 
   * The top of the home page keeps its text in place, and offers

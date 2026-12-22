@@ -21,7 +21,7 @@
 // With Raye's own taskbar (org.raye.start, org.raye.taskbar, org.raye.clock
 // on the main panel) these settings are not panel changes but keys of
 // rayeshellrc [Taskbar], which those applets follow at once: Search,
-// TaskView, Alignment, Combine, Badges, BatteryPercent, Flashing, ShowDesktopCorner,
+// TaskView, Alignment, Combine, Badges, Flashing, ShowDesktopCorner,
 // MultiDisplayApps. Each part decides for itself: Search and Task view go
 // to rayeshellrc when Raye's Start is there, and so on.
 //
@@ -196,7 +196,6 @@ class TaskbarSettings : public QObject
     Q_PROPERTY(bool allDisplays READ allDisplays WRITE setAllDisplays NOTIFY changed)
     Q_PROPERTY(QString multiDisplayButtons READ multiDisplayButtons WRITE setMultiDisplayButtons NOTIFY changed)
     Q_PROPERTY(bool badges READ badges WRITE setBadges NOTIFY changed)
-    Q_PROPERTY(bool batteryPercent READ batteryPercent WRITE setBatteryPercent NOTIFY changed)
     Q_PROPERTY(bool flashing READ flashing WRITE setFlashing NOTIFY changed)
     // "never", "always" or "full" (when the taskbar is full)
     Q_PROPERTY(QString smallButtons READ smallButtons WRITE setSmallButtons NOTIFY changed)
@@ -252,8 +251,6 @@ public:
     void setMultiDisplayButtons(const QString &mode);
     bool badges() const;
     void setBadges(bool on);
-    bool batteryPercent() const;
-    void setBatteryPercent(bool on);
     bool flashing() const;
     void setFlashing(bool on);
     QString smallButtons() const;
