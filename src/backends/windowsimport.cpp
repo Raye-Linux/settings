@@ -42,12 +42,23 @@ QString libexec(const char *name)
     return QStringLiteral(RAYE_LIBEXECDIR "/") + QLatin1String(name);
 }
 
+QString stateHome()
+{
+    const QString base = qEnvironmentVariable("XDG_STATE_HOME");
+    return base.isEmpty() ? QDir::homePath() + QStringLiteral("/.local/state") : base;
+}
+
 void markOffered()
 {
     KConfig config(QStringLiteral("raye-settingsrc"), KConfig::SimpleConfig);
     KConfigGroup group = config.group(QStringLiteral("WindowsImport"));
     group.writeEntry("Offered", true);
     config.sync();
+    // the sign-in entry does not start any more (only-with-windows.conf)
+    const QString folder = stateHome() + QStringLiteral("/raye-settings");
+    QFile mark(folder + QStringLiteral("/windows-offered"));
+    if (!QDir().mkpath(folder) || !mark.open(QIODevice::WriteOnly))
+        qWarning("cannot write %s", qPrintable(mark.fileName()));
 }
 } // namespace
 
@@ -232,12 +243,7 @@ void WindowsImport::setStateHome(const QString &path)
 
 QString WindowsImport::stateDir() const
 {
-    QString base = m_stateHome;
-    if (base.isEmpty())
-        base = qEnvironmentVariable("XDG_STATE_HOME");
-    if (base.isEmpty())
-        base = QDir::homePath() + QStringLiteral("/.local/state");
-    return base + QStringLiteral("/raye-settings/windows-import");
+    return (m_stateHome.isEmpty() ? stateHome() : m_stateHome) + QStringLiteral("/raye-settings/windows-import");
 }
 
 QStringList WindowsImport::helperEnvironment() const
@@ -736,8 +742,10 @@ int WindowsImport::offerAtSignIn()
         return 0;
     {
         KConfig config(QStringLiteral("raye-settingsrc"), KConfig::SimpleConfig);
-        if (config.group(QStringLiteral("WindowsImport")).readEntry("Offered", false))
+        if (config.group(QStringLiteral("WindowsImport")).readEntry("Offered", false)) {
+            markOffered();
             return 0;
+        }
     }
     QProcess list;
     list.start(libexec("windows-import"), {QStringLiteral("volumes")});
