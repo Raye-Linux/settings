@@ -110,7 +110,7 @@ T.AbstractButton {
                 font: Theme.caption
                 color: Theme.textSecondary
                 wrapMode: Text.Wrap
-                maximumLineCount: 3
+                maximumLineCount: 8
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
                 horizontalAlignment: Text.AlignLeft
