@@ -12,6 +12,8 @@ T.TextField {
     // the eye that shows a password while it is down (PasswordField)
     property bool revealButtonEnabled: false
     property bool revealed: false
+    // a screen reader would say a shown password aloud: no eye then
+    readonly property bool _eye: revealButtonEnabled && !ReaderWatch.on
     // for the gallery: "hover" or "focus" shown at rest
     property string previewState: ""
 
@@ -20,7 +22,7 @@ T.TextField {
     readonly property bool _clearShown: clearButtonEnabled && !readOnly && enabled && length > 0 && activeFocus
     // right to left: the buttons go to the left end
     readonly property bool mirrored: LayoutMirroring.enabled || Qt.application.layoutDirection === Qt.RightToLeft
-    readonly property real _buttonsWidth: (_clearShown ? 28 : 0) + (revealButtonEnabled ? 28 : 0)
+    readonly property real _buttonsWidth: (_clearShown ? 28 : 0) + (_eye ? 28 : 0)
 
     implicitWidth: Math.max(Theme.controlMinWidth * 2, placeholder.implicitWidth + leftPadding + rightPadding)
     implicitHeight: Theme.controlHeight
@@ -38,11 +40,12 @@ T.TextField {
     selectionColor: Theme.accent
     selectedTextColor: Theme.textOnAccent
     placeholderTextColor: enabled ? Theme.textTertiary : Theme.textDisabled
-    echoMode: revealButtonEnabled && !revealed ? TextInput.Password : TextInput.Normal
+    echoMode: revealButtonEnabled && !(revealed && _eye) ? TextInput.Password : TextInput.Normal
 
     Accessible.role: Accessible.EditableText
     Accessible.name: placeholderText
-    Accessible.passwordEdit: revealButtonEnabled && !revealed
+    Accessible.passwordEdit: revealButtonEnabled
+    on_EyeChanged: if (!_eye) revealed = false
 
     Text {
         id: placeholder
@@ -74,7 +77,7 @@ T.TextField {
             }
         }
         FieldButton {
-            visible: control.revealButtonEnabled
+            visible: control._eye
             glyph: control.revealed ? "eye-off" : "eye"
             Accessible.name: control.revealed ? i18n("Hide password") : i18n("Show password")
             onClicked: control.revealed = !control.revealed
