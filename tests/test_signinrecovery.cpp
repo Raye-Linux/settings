@@ -91,6 +91,26 @@ private Q_SLOTS:
         QCOMPARE(sent.value(QLatin1String("answers")).toArray().size(), 3);
     }
 
+    void closedQuestionsAndAnEncryptedDiskAreSaid()
+    {
+        FakeService fake(path());
+        fake.answer = [](const QJsonObject &) {
+            QJsonObject s = status(false);
+            s.insert(QStringLiteral("blocked"), true);
+            s.insert(QStringLiteral("encrypted"), true);
+            return s;
+        };
+        SignInRecovery r;
+        prepare(r);
+        r.setUser(QStringLiteral("ana"));
+        QTRY_VERIFY(r.available());
+        QVERIFY(r.property("blocked").toBool());
+        QVERIFY(r.property("diskEncrypted").toBool());
+        r.setUser(QStringLiteral("bob"));
+        QVERIFY(!r.property("blocked").toBool());
+        QVERIFY(!r.property("diskEncrypted").toBool());
+    }
+
     void wrongAnswersCountDown()
     {
         FakeService fake(path());

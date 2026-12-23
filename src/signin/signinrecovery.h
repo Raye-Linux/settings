@@ -27,6 +27,10 @@ class SignInRecovery : public QObject
     // what the person wrote in Setup, for after a wrong password
     Q_PROPERTY(QString passwordHint READ passwordHint NOTIFY changed)
     Q_PROPERTY(QStringList questions READ questions NOTIFY changed)
+    // too many wrong answers: the questions are closed until saved again
+    Q_PROPERTY(bool blocked READ blocked NOTIFY changed)
+    // the disk has its own password, which this does not change
+    Q_PROPERTY(bool diskEncrypted READ diskEncrypted NOTIFY changed)
     // seconds before answers may be tried again, counting down
     Q_PROPERTY(int wait READ wait NOTIFY changed)
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
@@ -48,6 +52,8 @@ public:
     bool noQuestions() const { return m_noQuestions; }
     QString passwordHint() const { return m_passwordHint; }
     QStringList questions() const { return m_questions; }
+    bool blocked() const { return m_blocked; }
+    bool diskEncrypted() const { return m_diskEncrypted; }
     int wait() const { return m_wait; }
     bool busy() const { return m_busy; }
     QString error() const { return m_error; }
@@ -69,6 +75,8 @@ private:
     bool m_hasPin = false;
     bool m_noQuestions = false;
     QString m_passwordHint;
+    bool m_blocked = false;
+    bool m_diskEncrypted = false;
     QStringList m_questions;
     int m_wait = 0;
     bool m_busy = false;
