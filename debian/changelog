@@ -1,3 +1,16 @@
+raye-settings (2.1.0~dev6) resolute; urgency=medium
+
+  * System > Troubleshoot has "Check my PC": one click looks for common
+    problems and repairs them.
+  * Time & language > Typing: a switch lets the accent grave key switch
+    keyboard layouts, for Thai keyboards (by a7a.a).
+  * GeForce RTX 50 and newer cards are only offered NVIDIA's open driver.
+  * Buttons one below another have one width and one right edge on every page.
+  * The message about the Raye desktop coming back is short and stays on
+    screen.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 11:15:23 +0000
+
 raye-settings (2.1.0~dev5) resolute; urgency=medium
 
   * Personalization offers the Windows 7 style of the desktop, marked new.
