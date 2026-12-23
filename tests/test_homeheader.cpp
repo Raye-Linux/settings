@@ -179,6 +179,32 @@ private Q_SLOTS:
         }
     }
 
+    // a longer language gets a taller card, not "..." in the sentence
+    void aLongMessageIsReadWhole()
+    {
+        Router router;
+        const auto shown = home(router, false, true);
+        QVERIFY(shown);
+        QQuickView &view = *shown;
+        const auto cards = visibleOf(view.rootObject(), "RayeAccountCard");
+        QCOMPARE(cards.size(), 1);
+        const QString french = u"Connectez-vous pour garder les mêmes paramètres et la même image sur tous vos PC. "
+                               "Ce n'est pas nécessaire pour utiliser Raye."_s;
+        QVERIFY(cards.first()->setProperty("message", french));
+        for (const int width : {1280, 1000, 900, 800, 700, 640, 420}) {
+            view.resize(width, 800);
+            QTest::qWait(30);
+            const auto texts = visibleOf(cards.first(), "QQuickText");
+            const auto message = std::find_if(texts.cbegin(), texts.cend(), [&french](QQuickItem *text) {
+                return text->property("text").toString() == french;
+            });
+            QVERIFY(message != texts.cend());
+            QVERIFY2(!(*message)->property("truncated").toBool(), qPrintable(u"%1 px: the sentence is cut"_s.arg(width)));
+            const QString wrong = textOutside(cards.first());
+            QVERIFY2(wrong.isEmpty(), qPrintable(u"%1 px: %2"_s.arg(width).arg(wrong)));
+        }
+    }
+
     // typing on the launch screen searches; Escape and Delete are not text
     void onlyTextStartsASearch()
     {
