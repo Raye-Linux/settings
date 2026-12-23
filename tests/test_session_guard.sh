@@ -11,9 +11,9 @@ trap 'rm -rf "$dir"' EXIT
 failed=0
 check() { what=$1; shift; if "$@"; then echo "ok $what"; else echo "FAILED $what"; failed=1; fi; }
 
-export RAYE_GUARD_RUN=$dir/run RAYE_GUARD_STATE=$dir/state XDG_STATE_HOME=$dir/statehome
+export RAYE_SYSTEMD_RUN=true RAYE_GUARD_RUN=$dir/run RAYE_GUARD_STATE=$dir/state XDG_STATE_HOME=$dir/statehome
 export RAYE_DESKTOP_SESSION=$dir/fake-desktop-session RAYE_NOTIFY=$dir/fake-notify
-export RAYE_SETTINGS=$dir/fake-settings RAYE_GUARD_WAIT_NOTICE=1
+export RAYE_SETTINGS=$dir/fake-settings RAYE_GUARD_WAIT_NOTICE=1 RAYE_GUARD_TASKBAR_WAIT=0 RAYE_GDBUS=true
 printf '#!/bin/sh\necho "$*" >> "${0%%/*}/opened"\n' > "$RAYE_SETTINGS"; chmod +x "$RAYE_SETTINGS"
 cat > "$RAYE_DESKTOP_SESSION" <<'S'
 #!/bin/sh
@@ -31,7 +31,7 @@ export RAYE_SYSTEMCTL=$dir/fake-systemctl RAYE_GUARD_WAIT_STEP=0
 cat > "$RAYE_SYSTEMCTL" <<'S'
 #!/bin/sh
 d=${0%/*}; echo "$*" >> "$d/systemctl-calls"
-case $* in *is-active*) ;; *) exit 0 ;; esac
+case $* in *"-P Result"*) cat "$d/kwin" 2>/dev/null; exit 0 ;; *is-active*) ;; *) exit 0 ;; esac
 n=$(cat "$d/stopping" 2>/dev/null || echo 0)
 if [ "$n" -gt 0 ]; then echo $((n - 1)) > "$d/stopping"; echo deactivating; exit 3; fi
 echo inactive; exit 3
@@ -73,7 +73,7 @@ check "but not forever, and the switch still happens" sh -c "[ \$(wc -l < '$dir/
 echo 0 > "$dir/stopping"
 
 # the X11 session that follows says why, once
-check "X11 session shows the notice" sh -c "XDG_SESSION_TYPE=x11 USER=$me sh '$guard' notice && grep -q X11 '$dir/notices'"
+check "X11 session shows the notice" sh -c "XDG_SESSION_TYPE=x11 USER=$me sh '$guard' notice && grep -q 'another way' '$dir/notices'"
 XDG_SESSION_TYPE=x11 USER=$me sh "$guard" notice
 check "the notice shows only once" test "$(wc -l < "$dir/notices")" -eq 1
 
@@ -156,6 +156,56 @@ RAYE_DESKTOP_SESSION=$dir/refuse start Hyprland raye-hyprland 7000 3
 RAYE_DESKTOP_SESSION=$dir/refuse start Hyprland raye-hyprland 7100 3
 notice wayland plasma en
 check "no message about a change that did not happen" test ! -s "$dir/notices"
+
+# A plain page says it when nothing opens (systemd-run starts it)
+export RAYE_SYSTEMD_RUN=$dir/fake-run RAYE_LOGINCTL=$dir/fake-loginctl RAYE_CHVT=$dir/fake-chvt
+export RAYE_LOCALE_FILE=$dir/locale RAYE_ACTIVE_TTY=$dir/active RAYE_GUARD_PAGE_WAIT=0 RAYE_SETFONT=true
+printf '#!/bin/sh\nfor w; do last=$w; done; echo "$last" >> "${0%%/*}/pages"\n' > "$RAYE_SYSTEMD_RUN"
+printf '#!/bin/sh\necho "$*" >> "${0%%/*}/screens"\n' > "$RAYE_CHVT"
+cat > "$RAYE_LOGINCTL" <<'S'
+#!/bin/sh
+case $1 in
+list-sessions) echo "5 1000 me seat0 1 $(cat "${0%/*}/class" 2>/dev/null || echo greeter) tty2 no -" ;;
+*) echo "Type=wayland"; echo "Class=$(cat "${0%/*}/class" 2>/dev/null || echo greeter)" ;;
+esac
+S
+chmod +x "$RAYE_SYSTEMD_RUN" "$RAYE_LOGINCTL" "$RAYE_CHVT"; echo tty3 > "$dir/active"
+pages() { cat "$dir/pages" 2>/dev/null; }
+wl() { pam open_session sddm wayland KDE "$1"; pam close_session sddm wayland KDE $(($1 + $2)); }
+xs() { pam open_session sddm x11 KDE "$1"; pam close_session sddm x11 KDE $(($1 + $2)); }
+
+fresh; rm -f "$dir/pages"; wl 9000 3
+check "X11 comes next: no page yet" test -z "$(pages)"
+xs 9100 3
+check "X11 that ends as fast: the page" test "$(pages)" = session
+check "and Wayland is the choice again" test "$(calls | tail -n 1)" = "uid=$uid set plasma"
+check "with nothing left to say on a desktop" test ! -e "$RAYE_GUARD_STATE/$me"
+wl 9200 3
+check "Wayland that fails again: the page, not X11 again" test "$(pages | wc -l) $(calls | wc -l)" = "2 2"
+fresh; rm -f "$dir/pages"; wl 9000 3; xs 9100 600; wl 9900 3
+check "after an X11 that worked, it is opened again" test "$(calls | grep -c plasma-x11) $(pages | wc -l)" = "2 0"
+fresh; rm -f "$dir/pages"; RAYE_DESKTOP_SESSION=$dir/refuse wl 9000 3
+check "X11 that is not installed: the page" test "$(pages)" = session
+fresh; echo exit-code > "$dir/kwin"; wl 9000 40
+check "a slow PC whose KWin failed goes to X11 as well" test "$(calls)" = "uid=$uid set plasma-x11"
+fresh; wl 9000 90
+check "a KWin that crashed later does not change anything" test -z "$(calls)"
+fresh; echo success > "$dir/kwin"; wl 9000 40; rm "$dir/kwin"
+check "nor does a short session that ended well" test -z "$(calls)"
+fresh; rm -f "$dir/pages"; xs 9000 3
+check "a short X11 session the person chose is left alone" test -z "$(pages)"
+
+page() { : > "$dir/screens"; : > "$dir/systemctl-calls"; printf "$2" | sh "$guard" page "$1"; }
+echo 'LANG=en_CA.UTF-8' > "$dir/locale"
+check "the page says it in plain words" sh -c "printf '\\n' | sh '$guard' page session | grep -q 'Your files and apps are as before'"
+page session '\n' > /dev/null
+check "Enter goes back to the sign-in screen" test "$(tail -n 1 "$dir/screens")" = 3
+page session 'xr' > /dev/null
+check "R restarts the PC, another key does nothing" grep -qx reboot "$dir/systemctl-calls"
+echo 'LANG="fr_CA.UTF-8"' > "$dir/locale"; page greeter '\n' > "$dir/shown"
+check "in French too" grep -q "ne peut pas s'ouvrir pour l'instant" "$dir/shown"
+check "the sign-in screen is stopped, then tried again" test "$(head -n 1 "$dir/systemctl-calls"; tail -n 1 "$dir/systemctl-calls")" = "stop sddm.service
+--no-block start sddm.service"
 
 # desktop-session knows the X11 Plasma session
 # (it refuses root: as root, act for uid 1, as test_desktop_session.sh does)
