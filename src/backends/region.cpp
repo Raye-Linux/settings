@@ -693,7 +693,7 @@ void KeyboardLayouts::setLayoutPerWindow(bool on)
 
 bool KeyboardLayouts::graveKeySwitch() const
 {
-    return layoutOptionTokens(m_kxkb).contains(QStringLiteral("grp:grave_toggle"));
+    return layoutOptionTokens(m_kxkb).contains(QStringLiteral("raye:grave_toggle"));
 }
 
 void KeyboardLayouts::setGraveKeySwitch(bool on)
@@ -702,14 +702,16 @@ void KeyboardLayouts::setGraveKeySwitch(bool on)
         return;
     QStringList tokens = layoutOptionTokens(m_kxkb);
     if (on)
-        tokens << QStringLiteral("grp:grave_toggle");
+        tokens << QStringLiteral("raye:grave_toggle");
     else
-        tokens.removeAll(QStringLiteral("grp:grave_toggle"));
+        tokens.removeAll(QStringLiteral("raye:grave_toggle"));
     KConfigGroup g = m_kxkb->group(QStringLiteral("Layout"));
     if (tokens.isEmpty())
         g.deleteEntry("Options", KConfig::Notify);
     else
         g.writeEntry("Options", tokens.join(QLatin1Char(',')), KConfig::Notify);
+    // KWin only reads Options when this is set
+    g.writeEntry("ResetOldOptions", true, KConfig::Notify);
     m_kxkb->sync();
     // what the keyboard module sends: the window manager reads kxkbrc again
     QDBusConnection::sessionBus().send(

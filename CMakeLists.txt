@@ -195,10 +195,6 @@ endforeach()
 
 install(FILES data/layout.json DESTINATION ${KDE_INSTALL_DATADIR}/raye-settings)
 install(FILES data/apt/duxlabs-ppa.asc DESTINATION ${KDE_INSTALL_DATADIR}/raye-settings)
-# The Grave (`) key switches layouts: the XKB extension adds option
-# grp:grave_toggle to evdev and defines the key in symbols/raye.
-install(FILES data/xkb/rules/evdev.post DESTINATION ${KDE_INSTALL_DATADIR}/xkeyboard-config.d/raye/rules)
-install(FILES data/xkb/symbols/raye DESTINATION ${KDE_INSTALL_DATADIR}/xkeyboard-config.d/raye/symbols)
 # a WireGuard .conf is its own kind of file, and opens the Add VPN dialog
 install(FILES data/mime/raye-wireguard.xml DESTINATION ${KDE_INSTALL_DATADIR}/mime/packages)
 file(GLOB RAYE_DESKTOP_FILES CONFIGURE_DEPENDS data/*.desktop)

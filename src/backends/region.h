@@ -134,7 +134,7 @@ class KeyboardLayouts : public QObject
     Q_PROPERTY(int repeatRate READ repeatRate WRITE setRepeatRate NOTIFY changed)
     // kxkbrc [Layout] SwitchMode: each window keeps its own layout
     Q_PROPERTY(bool layoutPerWindow READ layoutPerWindow WRITE setLayoutPerWindow NOTIFY changed)
-    // kxkbrc [Layout] Options has grp:grave_toggle: the Grave (`) key
+    // kxkbrc [Layout] Options has raye:grave_toggle (from raye-desktop): the Grave (`) key
     // switches layouts (Thai keyboards)
     Q_PROPERTY(bool graveKeySwitch READ graveKeySwitch WRITE setGraveKeySwitch NOTIFY changed)
 

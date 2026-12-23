@@ -521,48 +521,33 @@ private Q_SLOTS:
         QCOMPARE(changed.count(), 1);
         QVERIFY(k.graveKeySwitch());
         QCOMPARE(entry(user(QStringLiteral("kxkbrc")), QStringLiteral("Layout"), QStringLiteral("Options")),
-                 QStringLiteral("compose:ralt,grp:win_space_toggle,grp:grave_toggle"));
+                 QStringLiteral("compose:ralt,grp:win_space_toggle,raye:grave_toggle"));
+        // without this line the window manager does not read Options at all
+        QCOMPARE(entry(user(QStringLiteral("kxkbrc")), QStringLiteral("Layout"), QStringLiteral("ResetOldOptions")),
+                 QStringLiteral("true"));
         KeyboardLayouts again;
         QVERIFY(again.graveKeySwitch());
         again.setGraveKeySwitch(true);
         QCOMPARE(entry(user(QStringLiteral("kxkbrc")), QStringLiteral("Layout"), QStringLiteral("Options")),
-                 QStringLiteral("compose:ralt,grp:win_space_toggle,grp:grave_toggle"));
+                 QStringLiteral("compose:ralt,grp:win_space_toggle,raye:grave_toggle"));
         again.setGraveKeySwitch(false);
         QVERIFY(!again.graveKeySwitch());
         QCOMPARE(entry(user(QStringLiteral("kxkbrc")), QStringLiteral("Layout"), QStringLiteral("Options")),
                  QStringLiteral("compose:ralt,grp:win_space_toggle"));
         // spaces around options do not keep ours from being found or removed
-        writeFile(user(QStringLiteral("kxkbrc")), "[Layout]\nOptions=grp:alt_shift_toggle, grp:grave_toggle\n");
+        writeFile(user(QStringLiteral("kxkbrc")), "[Layout]\nOptions=grp:alt_shift_toggle, raye:grave_toggle\n");
         again.reload();
         QVERIFY(again.graveKeySwitch());
         again.setGraveKeySwitch(false);
         QCOMPARE(entry(user(QStringLiteral("kxkbrc")), QStringLiteral("Layout"), QStringLiteral("Options")),
                  QStringLiteral("grp:alt_shift_toggle"));
         // no options left: no Options line
-        writeFile(user(QStringLiteral("kxkbrc")), "[Layout]\nOptions=grp:grave_toggle\n");
+        writeFile(user(QStringLiteral("kxkbrc")), "[Layout]\nOptions=raye:grave_toggle\n");
         again.reload();
         again.setGraveKeySwitch(false);
         QVERIFY(!again.graveKeySwitch());
         QCOMPARE(entry(user(QStringLiteral("kxkbrc")), QStringLiteral("Layout"), QStringLiteral("Options")),
                  QStringLiteral("<unset>"));
-    }
-
-    void graveKeyXkbFiles()
-    {
-        // the option Settings writes is the one the shipped XKB files define
-        QFile rules(QStringLiteral(SOURCE_DIR "/data/xkb/rules/evdev.post"));
-        QVERIFY(rules.open(QIODevice::ReadOnly));
-        const QString ruleText = QString::fromUtf8(rules.readAll());
-        QVERIFY(ruleText.contains(QStringLiteral("grp:grave_toggle")));
-        QVERIFY(ruleText.contains(QStringLiteral("+raye(grave_toggle)")));
-        for (int group = 1; group <= 4; ++group)
-            QVERIFY(ruleText.contains(QStringLiteral("+raye(grave_toggle):%1").arg(group)));
-        QFile symbols(QStringLiteral(SOURCE_DIR "/data/xkb/symbols/raye"));
-        QVERIFY(symbols.open(QIODevice::ReadOnly));
-        const QString symbolText = QString::fromUtf8(symbols.readAll());
-        QVERIFY(symbolText.contains(QStringLiteral("xkb_symbols \"grave_toggle\"")));
-        QVERIFY(symbolText.contains(QStringLiteral("<TLDE>")));
-        QVERIFY(symbolText.contains(QStringLiteral("ISO_Next_Group")));
     }
 };
 
