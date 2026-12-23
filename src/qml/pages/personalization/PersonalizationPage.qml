@@ -57,12 +57,13 @@ PageScaffold {
         iconName: "org.raye.settings-taskbar"
         iconFallback: "preferences-desktop"
         title: i18nc("@label:listbox", "Desktop style")
-        description: i18nc("@info", "The taskbar, Start and window corners, laid out like Windows 11 or Windows 10")
+        description: i18nc("@info", "The taskbar, Start and window corners, laid out like Windows 11, Windows 10 or Windows 7")
         searchId: "desktop-style"
         textRole: "text"
         valueRole: "value"
         model: [{ text: i18nc("@item:inlistbox desktop style", "Windows 11 style"), value: "windows11" },
-                { text: i18nc("@item:inlistbox desktop style", "Windows 10 style"), value: "windows10" }]
+                { text: i18nc("@item:inlistbox desktop style", "Windows 10 style"), value: "windows10" },
+                { text: i18nc("@item:inlistbox desktop style", "Windows 7 style (new)"), value: "windows7" }]
         currentIndex: Math.max(0, indexOfValue(shellLook.look))
         onActivated: (index) => {
             shellLook.look = model[index].value

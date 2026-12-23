@@ -3686,8 +3686,8 @@ msgid "Desktop style"
 msgstr "Стиль робочого столу"
 
 msgctxt "@info"
-msgid "The taskbar, Start and window corners, laid out like Windows 11 or Windows 10"
-msgstr "Панель завдань, меню «Пуск» і кути вікон, оформлені як у Windows 11 або Windows 10"
+msgid "The taskbar, Start and window corners, laid out like Windows 11, Windows 10 or Windows 7"
+msgstr "Панель завдань, меню «Пуск» і кути вікон, оформлені як у Windows 11, Windows 10 або Windows 7"
 
 msgctxt "@item:inlistbox desktop style"
 msgid "Windows 11 style"
@@ -3696,6 +3696,10 @@ msgstr "Стиль Windows 11"
 msgctxt "@item:inlistbox desktop style"
 msgid "Windows 10 style"
 msgstr "Стиль Windows 10"
+
+msgctxt "@item:inlistbox desktop style"
+msgid "Windows 7 style (new)"
+msgstr "Стиль Windows 7 (новий)"
 
 msgctxt "@label:listbox"
 msgid "Choose your mode"

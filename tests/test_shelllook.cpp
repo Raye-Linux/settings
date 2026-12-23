@@ -353,12 +353,15 @@ private Q_SLOTS:
             QCOMPARE(card->property("currentValue").toString(), QStringLiteral("windows10"));
             auto *combo = card->property("comboBox").value<QObject *>();
             QVERIFY(combo);
-            QCOMPARE(combo->property("count").toInt(), 2);
+            QCOMPARE(combo->property("count").toInt(), 3);
 
             // choosing in the list writes the key
             QVERIFY(QMetaObject::invokeMethod(card, "activated", Q_ARG(int, 0)));
             QCOMPARE(written("Appearance", "Look"), QStringLiteral("windows11"));
             QTRY_COMPARE(card->property("currentValue").toString(), QStringLiteral("windows11"));
+            QVERIFY(QMetaObject::invokeMethod(card, "activated", Q_ARG(int, 2)));
+            QCOMPARE(written("Appearance", "Look"), QStringLiteral("windows7"));
+            QTRY_COMPARE(card->property("currentValue").toString(), QStringLiteral("windows7"));
         }
         qInstallMessageHandler(previous);
         QVERIFY2(qmlWarnings.isEmpty(), qPrintable(qmlWarnings.join(QLatin1Char('\n'))));

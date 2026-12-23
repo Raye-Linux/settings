@@ -3670,8 +3670,8 @@ msgid "Desktop style"
 msgstr "Estilo da área de trabalho"
 
 msgctxt "@info"
-msgid "The taskbar, Start and window corners, laid out like Windows 11 or Windows 10"
-msgstr "A barra de tarefas, o Iniciar e os cantos das janelas, organizados como no Windows 11 ou Windows 10"
+msgid "The taskbar, Start and window corners, laid out like Windows 11, Windows 10 or Windows 7"
+msgstr "A barra de tarefas, o Iniciar e os cantos das janelas, organizados como no Windows 11, Windows 10 ou Windows 7"
 
 msgctxt "@item:inlistbox desktop style"
 msgid "Windows 11 style"
@@ -3680,6 +3680,10 @@ msgstr "Estilo do Windows 11"
 msgctxt "@item:inlistbox desktop style"
 msgid "Windows 10 style"
 msgstr "Estilo do Windows 10"
+
+msgctxt "@item:inlistbox desktop style"
+msgid "Windows 7 style (new)"
+msgstr "Estilo do Windows 7 (novo)"
 
 msgctxt "@label:listbox"
 msgid "Choose your mode"

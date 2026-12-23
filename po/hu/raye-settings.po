@@ -3662,8 +3662,8 @@ msgid "Desktop style"
 msgstr "Asztal stílusa"
 
 msgctxt "@info"
-msgid "The taskbar, Start and window corners, laid out like Windows 11 or Windows 10"
-msgstr "A tálca, a Start és az ablaksarkok a Windows 11 vagy a Windows 10 szerint elrendezve"
+msgid "The taskbar, Start and window corners, laid out like Windows 11, Windows 10 or Windows 7"
+msgstr "A tálca, a Start és az ablaksarkok a Windows 11, a Windows 10 vagy a Windows 7 szerint elrendezve"
 
 msgctxt "@item:inlistbox desktop style"
 msgid "Windows 11 style"
@@ -3672,6 +3672,10 @@ msgstr "Windows 11 stílus"
 msgctxt "@item:inlistbox desktop style"
 msgid "Windows 10 style"
 msgstr "Windows 10 stílus"
+
+msgctxt "@item:inlistbox desktop style"
+msgid "Windows 7 style (new)"
+msgstr "Windows 7 stílus (új)"
 
 msgctxt "@label:listbox"
 msgid "Choose your mode"
