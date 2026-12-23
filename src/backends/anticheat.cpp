@@ -22,9 +22,21 @@ AntiCheatCheck::AntiCheatCheck(QObject *parent)
     refresh();
 }
 
+AntiCheatCheck::~AntiCheatCheck()
+{
+    // the page closed before the answer came
+    if (!m_process)
+        return;
+    m_process->disconnect(this);
+    m_process->kill();
+    m_process->waitForFinished(1000);
+}
+
 bool AntiCheatCheck::installed() const
 {
-    return QFileInfo(tool()).isExecutable();
+    // for root, a file that is not there counts as executable too
+    const QFileInfo file(tool());
+    return file.isFile() && file.isExecutable();
 }
 
 bool AntiCheatCheck::legacy() const

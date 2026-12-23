@@ -27,6 +27,7 @@ class AntiCheatCheck : public QObject
 
 public:
     explicit AntiCheatCheck(QObject *parent = nullptr);
+    ~AntiCheatCheck() override;
 
     bool installed() const;
     bool busy() const { return m_process != nullptr; }
