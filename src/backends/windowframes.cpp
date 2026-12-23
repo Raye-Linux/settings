@@ -394,20 +394,6 @@ void WindowFrames::setCloseColor(const QColor &color)
         writeFrame("CloseColor", color.name(QColor::HexRgb));
 }
 
-void WindowFrames::reset()
-{
-    KConfigGroup buttons = m_kwinrc->group(decoration);
-    for (const char *key : {"ButtonsOnLeft", "ButtonsOnRight"})
-        buttons.revertToDefault(key, KConfig::Notify);
-    m_kwinrc->sync();
-    KConfigGroup g = m_rayerc->group(frames);
-    for (const char *key : {"ButtonStyle", "ButtonWidth", "ButtonHeight", "SignSize", "TitleBarHeight", "WideClose", "CloseColor", "OutlineWidth", "OutlineColor",
-                            "AccentBorder"})
-        g.revertToDefault(key, KConfig::Notify);
-    m_rayerc->sync();
-    applyNow();
-}
-
 int WindowFrames::borderWidth() const
 {
     return std::clamp(m_rayerc->group(frames).readEntry("OutlineWidth", 1), 0, widestBorder);

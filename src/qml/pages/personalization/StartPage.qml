@@ -16,6 +16,7 @@ PageScaffold {
              { text: i18nc("@title settings page", "Start") }]
 
     StartSettings { id: start }
+    MyLook { id: myLook }
 
     readonly property bool grid: start.style === "grid" || (start.style === "auto" && look.look === "windows11")
 
@@ -38,6 +39,7 @@ PageScaffold {
                 { text: i18nc("@item:inlistbox style of the Start menu", "Two columns"), value: "columns" }]
         currentIndex: Math.max(0, indexOfValue(start.style))
         onActivated: (index) => {
+            myLook.remember("start")
             start.style = model[index].value
             currentIndex = Qt.binding(() => Math.max(0, indexOfValue(start.style)))
         }
@@ -57,6 +59,7 @@ PageScaffold {
                 { text: i18nc("@item:inlistbox size of the Start menu", "Large"), value: "large" }]
         currentIndex: Math.max(0, indexOfValue(start.size))
         onActivated: (index) => {
+            myLook.remember("start")
             start.size = model[index].value
             currentIndex = Qt.binding(() => Math.max(0, indexOfValue(start.size)))
         }
@@ -85,6 +88,7 @@ PageScaffold {
                     text: modelData.text
                     checked: start.sections.includes(modelData.id)
                     onToggled: {
+                        myLook.remember("start")
                         start.showSection(modelData.id, checked)
                         checked = Qt.binding(() => start.sections.includes(modelData.id))
                     }
@@ -104,7 +108,10 @@ PageScaffold {
             names: ({ pinned: i18n("Pinned apps"), recommended: i18n("Recommended apps and files") })
             icons: ({ pinned: "org.raye.settings-apps", recommended: "org.raye.settings-activity-history" })
             order: start.sections.length === 2 ? start.sections : items
-            onMoved: order => start.sections = order
+            onMoved: order => {
+                myLook.remember("start")
+                start.sections = order
+            }
         }
     }
 
@@ -121,7 +128,10 @@ PageScaffold {
             title: i18nc("@item Start layout", "More pins")
             description: i18nc("@info Start layout", "Room for more apps")
             checked: start.layout === "pins"
-            onClicked: start.layout = "pins"
+            onClicked: {
+                myLook.remember("start")
+                start.layout = "pins"
+            }
             StartLayoutPreview { pinRows: 4; recommendedRows: 1 }
         }
         RadioCard {
@@ -130,7 +140,10 @@ PageScaffold {
             title: i18nc("@item Start layout", "Default")
             description: i18nc("@info Start layout", "Pins and recommendations")
             checked: start.layout === "default"
-            onClicked: start.layout = "default"
+            onClicked: {
+                myLook.remember("start")
+                start.layout = "default"
+            }
             StartLayoutPreview { pinRows: 3; recommendedRows: 2 }
         }
         RadioCard {
@@ -139,7 +152,10 @@ PageScaffold {
             title: i18nc("@item Start layout", "More recommendations")
             description: i18nc("@info Start layout", "Room for more recent items")
             checked: start.layout === "recommendations"
-            onClicked: start.layout = "recommendations"
+            onClicked: {
+                myLook.remember("start")
+                start.layout = "recommendations"
+            }
             StartLayoutPreview { pinRows: 2; recommendedRows: 3 }
         }
     }
@@ -158,14 +174,20 @@ PageScaffold {
             Layout.preferredWidth: 1
             title: i18nc("@item Start icon size", "Normal")
             checked: start.iconSize === "normal"
-            onClicked: start.iconSize = "normal"
+            onClicked: {
+                myLook.remember("start")
+                start.iconSize = "normal"
+            }
         }
         RadioCard {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             title: i18nc("@item Start icon size", "Large")
             checked: start.iconSize === "large"
-            onClicked: start.iconSize = "large"
+            onClicked: {
+                myLook.remember("start")
+                start.iconSize = "large"
+            }
         }
     }
 
@@ -178,7 +200,10 @@ PageScaffold {
         title: i18nc("@title", "Show new apps and recent files in Start")
         description: i18nc("@info", "The Recommended part of the menu")
         checked: start.recommended
-        onCheckedChanged: if (checked !== start.recommended) start.recommended = checked
+        onCheckedChanged: if (checked !== start.recommended) {
+            myLook.remember("start")
+            start.recommended = checked
+        }
     }
     ToggleCard {
         Layout.fillWidth: true
@@ -187,7 +212,10 @@ PageScaffold {
         iconFallback: "start-here"
         title: i18nc("@title", "Show recently added apps")
         checked: start.recentApps
-        onCheckedChanged: if (checked !== start.recentApps) start.recentApps = checked
+        onCheckedChanged: if (checked !== start.recentApps) {
+            myLook.remember("start")
+            start.recentApps = checked
+        }
     }
     ToggleCard {
         Layout.fillWidth: true
@@ -196,7 +224,10 @@ PageScaffold {
         iconFallback: "start-here"
         title: i18nc("@title", "Show most used apps")
         checked: start.mostUsed
-        onCheckedChanged: if (checked !== start.mostUsed) start.mostUsed = checked
+        onCheckedChanged: if (checked !== start.mostUsed) {
+            myLook.remember("start")
+            start.mostUsed = checked
+        }
     }
     ToggleCard {
         Layout.fillWidth: true
@@ -215,5 +246,12 @@ PageScaffold {
         title: i18nc("@title settings page", "Folders")
         description: i18nc("@info", "Choose which folders appear next to the power button")
         target: "personalization/start-folders"
+    }
+
+    LookUndoRow {
+        Layout.fillWidth: true
+        Layout.topMargin: Theme.s4
+        look: myLook
+        part: "start"
     }
 }

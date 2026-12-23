@@ -17,6 +17,7 @@ PageScaffold {
              { text: i18nc("@title settings page", "Taskbar") }]
 
     TaskbarSettings { id: taskbar }
+    MyLook { id: myLook }
 
     // a search result on a row inside a closed expander opens it first
     Connections {
@@ -76,7 +77,10 @@ PageScaffold {
                 model: [i18nc("@item taskbar style", "Attached"), i18nc("@item taskbar style", "Floating")]
                 currentIndex: Math.max(0, modes.indexOf(taskbar.style))
                 Accessible.name: i18n("Taskbar style") + ", " + displayText
-                onActivated: (index) => taskbar.style = modes[index]
+                onActivated: (index) => {
+                    myLook.remember("taskbar")
+                    taskbar.style = modes[index]
+                }
             }
         }
         ExpanderRow {
@@ -87,12 +91,15 @@ PageScaffold {
                 objectName: "logoChoice"
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                 readonly property var modes: ["eye", "triangle", "dots", "ring", "star"]
-                model: [i18nc("@item picture on the Start button", "Raye eye"), i18nc("@item picture on the Start button", "Triangle"),
+                model: [i18nc("@item picture on the Start button", "Raye logo"), i18nc("@item picture on the Start button", "Triangle"),
                         i18nc("@item picture on the Start button", "Dots"), i18nc("@item picture on the Start button", "Ring"),
                         i18nc("@item picture on the Start button", "Star")]
                 currentIndex: Math.max(0, modes.indexOf(taskbar.logo))
                 Accessible.name: i18n("Start button") + ", " + displayText
-                onActivated: (index) => taskbar.logo = modes[index]
+                onActivated: (index) => {
+                    myLook.remember("taskbar")
+                    taskbar.logo = modes[index]
+                }
             }
         }
         ExpanderRow {
@@ -117,7 +124,10 @@ PageScaffold {
             Layout.rightMargin: Theme.cardPadding
             Layout.bottomMargin: Theme.cardPadding
             order: taskbar.order
-            onMoved: order => taskbar.order = order
+            onMoved: order => {
+                myLook.remember("taskbar")
+                taskbar.order = order
+            }
         }
     }
 
@@ -148,7 +158,10 @@ PageScaffold {
                         today.toLocaleDateString(Qt.locale(), "yyyy-MM-dd")]
                 currentIndex: Math.max(0, modes.indexOf(taskbar.clockDate))
                 Accessible.name: i18n("Date format") + ", " + displayText
-                onActivated: (index) => taskbar.clockDate = modes[index]
+                onActivated: (index) => {
+                    myLook.remember("taskbar")
+                    taskbar.clockDate = modes[index]
+                }
             }
         }
         ExpanderRow {
@@ -158,7 +171,10 @@ PageScaffold {
                 text: i18nc("@option:check", "Date and time on one line")
                 contentItem: Item {}
                 checked: taskbar.clockOneLine
-                onCheckedChanged: if (checked !== taskbar.clockOneLine) taskbar.clockOneLine = checked
+                onCheckedChanged: if (checked !== taskbar.clockOneLine) {
+                    myLook.remember("taskbar")
+                    taskbar.clockOneLine = checked
+                }
             }
         }
     }
@@ -187,7 +203,10 @@ PageScaffold {
                         i18nc("@item search on the taskbar", "Search icon and label"), i18nc("@item search on the taskbar", "Search box")]
                 currentIndex: Math.max(0, modes.indexOf(taskbar.search))
                 Accessible.name: i18n("Search") + ", " + displayText
-                onActivated: (index) => taskbar.search = modes[index]
+                onActivated: (index) => {
+                    myLook.remember("taskbar")
+                    taskbar.search = modes[index]
+                }
             }
             ComboBox {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
@@ -196,7 +215,10 @@ PageScaffold {
                 model: [i18nc("@item search on the taskbar", "Hide"), i18nc("@item search on the taskbar", "Search icon only")]
                 currentIndex: Math.max(0, modes.indexOf(taskbar.search))
                 Accessible.name: i18n("Search") + ", " + displayText
-                onActivated: (index) => taskbar.search = modes[index]
+                onActivated: (index) => {
+                    myLook.remember("taskbar")
+                    taskbar.search = modes[index]
+                }
             }
         }
         ExpanderRow {
@@ -214,7 +236,10 @@ PageScaffold {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                 text: i18n("Task view")
                 checked: taskbar.taskView
-                onCheckedChanged: if (checked !== taskbar.taskView) taskbar.taskView = checked
+                onCheckedChanged: if (checked !== taskbar.taskView) {
+                    myLook.remember("taskbar")
+                    taskbar.taskView = checked
+                }
             }
         }
     }
@@ -296,7 +321,10 @@ PageScaffold {
                 model: [i18nc("@item taskbar alignment", "Center"), i18nc("@item taskbar alignment", "Left")]
                 currentIndex: Math.max(0, modes.indexOf(taskbar.alignment))
                 Accessible.name: i18n("Taskbar alignment") + ", " + displayText
-                onActivated: (index) => taskbar.alignment = modes[index]
+                onActivated: (index) => {
+                    myLook.remember("taskbar")
+                    taskbar.alignment = modes[index]
+                }
             }
         }
         ExpanderRow {
@@ -312,7 +340,10 @@ PageScaffold {
                         i18nc("@item taskbar location", "Left"), i18nc("@item taskbar location", "Right")]
                 currentIndex: Math.max(0, edges.indexOf(taskbar.position))
                 Accessible.name: i18n("Taskbar location on screen") + ", " + displayText
-                onActivated: (index) => taskbar.position = edges[index]
+                onActivated: (index) => {
+                    myLook.remember("taskbar")
+                    taskbar.position = edges[index]
+                }
             }
         }
         ExpanderRow {
@@ -330,7 +361,10 @@ PageScaffold {
                 snapMode: Slider.SnapAlways
                 value: taskbar.iconSize
                 Accessible.name: i18n("Taskbar icon size")
-                onMoved: taskbar.iconSize = Math.round(value)
+                onMoved: {
+                    myLook.remember("taskbar")
+                    taskbar.iconSize = Math.round(value)
+                }
             }
         }
         ExpanderRow {
@@ -348,7 +382,10 @@ PageScaffold {
                 snapMode: Slider.SnapAlways
                 value: taskbar.barHeight
                 Accessible.name: i18n("Taskbar height")
-                onMoved: taskbar.barHeight = Math.round(value)
+                onMoved: {
+                    myLook.remember("taskbar")
+                    taskbar.barHeight = Math.round(value)
+                }
             }
         }
         ExpanderRow {
@@ -359,7 +396,12 @@ PageScaffold {
                 text: i18nc("@option:check", "Automatically hide the taskbar")
                 contentItem: Item {}
                 checked: taskbar.autoHide
-                onCheckedChanged: if (checked !== taskbar.autoHide) taskbar.autoHide = checked
+                onCheckedChanged: if (checked !== taskbar.autoHide) {
+                    // on Plasma it is the panel's own, not one of the kept choices
+                    if (Router.onHyprland)
+                        myLook.remember("taskbar")
+                    taskbar.autoHide = checked
+                }
             }
         }
         ExpanderRow {
@@ -372,7 +414,10 @@ PageScaffold {
                 text: i18nc("@option:check", "Show badges on taskbar apps")
                 contentItem: Item {}
                 checked: !taskbar.rayeTasks || taskbar.badges
-                onCheckedChanged: if (taskbar.rayeTasks && checked !== taskbar.badges) taskbar.badges = checked
+                onCheckedChanged: if (taskbar.rayeTasks && checked !== taskbar.badges) {
+                    myLook.remember("taskbar")
+                    taskbar.badges = checked
+                }
             }
         }
         ExpanderRow {
@@ -384,7 +429,10 @@ PageScaffold {
                 text: i18nc("@option:check", "Show the battery percentage on the taskbar")
                 contentItem: Item {}
                 checked: taskbar.batteryPercent
-                onCheckedChanged: if (checked !== taskbar.batteryPercent) taskbar.batteryPercent = checked
+                onCheckedChanged: if (checked !== taskbar.batteryPercent) {
+                    myLook.remember("taskbar")
+                    taskbar.batteryPercent = checked
+                }
             }
         }
         ExpanderRow {
@@ -436,7 +484,10 @@ PageScaffold {
                 text: i18nc("@option:check", "Select the far corner of the taskbar to show the desktop")
                 contentItem: Item {}
                 checked: taskbar.showDesktopCorner
-                onCheckedChanged: if (checked !== taskbar.showDesktopCorner) taskbar.showDesktopCorner = checked
+                onCheckedChanged: if (checked !== taskbar.showDesktopCorner) {
+                    myLook.remember("taskbar")
+                    taskbar.showDesktopCorner = checked
+                }
             }
         }
         ExpanderRow {
@@ -452,7 +503,10 @@ PageScaffold {
                         i18nc("@item combine taskbar buttons", "Never")]
                 currentIndex: Math.max(0, modes.indexOf(taskbar.combine))
                 Accessible.name: i18n("Combine taskbar buttons and hide labels") + ", " + displayText
-                onActivated: (index) => taskbar.combine = modes[index]
+                onActivated: (index) => {
+                    myLook.remember("taskbar")
+                    taskbar.combine = modes[index]
+                }
             }
         }
         ExpanderRow {
@@ -469,7 +523,10 @@ PageScaffold {
                         i18nc("@item smaller taskbar buttons", "Never")]
                 currentIndex: Math.max(0, modes.indexOf(taskbar.smallButtons))
                 Accessible.name: i18n("Show smaller taskbar buttons") + ", " + displayText
-                onActivated: (index) => taskbar.smallButtons = modes[index]
+                onActivated: (index) => {
+                    myLook.remember("taskbar")
+                    taskbar.smallButtons = modes[index]
+                }
             }
         }
         ExpanderRow {
@@ -485,5 +542,12 @@ PageScaffold {
                 onCheckedChanged: if (taskbar.rayeStart && checked !== taskbar.recentSearches) taskbar.recentSearches = checked
             }
         }
+    }
+
+    LookUndoRow {
+        Layout.fillWidth: true
+        Layout.topMargin: Theme.s4
+        look: myLook
+        part: "taskbar"
     }
 }

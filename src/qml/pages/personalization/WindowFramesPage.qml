@@ -14,6 +14,7 @@ PageScaffold {
              { text: i18nc("@title settings page", "Title bars and borders") }]
 
     WindowFrames { id: frames }
+    MyLook { id: myLook }
     AppearanceSettings { id: appearance }
 
     PlasmaOnlyNote {}
@@ -35,6 +36,7 @@ PageScaffold {
                 { text: i18nc("@item:inlistbox side of the window", "Left"), value: "left" }]
         currentIndex: Math.max(0, indexOfValue(frames.side))
         onActivated: (index) => {
+            myLook.remember("windows")
             frames.side = model[index].value
             currentIndex = Qt.binding(() => Math.max(0, indexOfValue(frames.side)))
         }
@@ -67,7 +69,10 @@ PageScaffold {
             })
             icons: ({ minimize: "glyph:minus", maximize: "glyph:square", close: "glyph:close" })
             order: frames.order
-            onMoved: order => frames.order = order
+            onMoved: order => {
+                myLook.remember("windows")
+                frames.order = order
+            }
         }
         ExpanderRow {
             searchId: "show-minimize"
@@ -78,6 +83,7 @@ PageScaffold {
                 checked: frames.shownButtons.includes("minimize")
                 Accessible.name: i18n("Show Minimize")
                 onToggled: {
+                    myLook.remember("windows")
                     frames.showButton("minimize", checked)
                     checked = Qt.binding(() => frames.shownButtons.includes("minimize"))
                 }
@@ -92,6 +98,7 @@ PageScaffold {
                 checked: frames.shownButtons.includes("maximize")
                 Accessible.name: i18n("Show Maximize")
                 onToggled: {
+                    myLook.remember("windows")
                     frames.showButton("maximize", checked)
                     checked = Qt.binding(() => frames.shownButtons.includes("maximize"))
                 }
@@ -117,6 +124,7 @@ PageScaffold {
                 { text: i18nc("@item:inlistbox style of the window buttons", "Glass"), value: "glass" }]
         currentIndex: Math.max(0, indexOfValue(frames.buttonStyle))
         onActivated: (index) => {
+            myLook.remember("windows")
             frames.buttonStyle = model[index].value
             currentIndex = Qt.binding(() => Math.max(0, indexOfValue(frames.buttonStyle)))
         }
@@ -139,6 +147,7 @@ PageScaffold {
             .concat(frames.size === "custom" ? [{ text: i18nc("@item:inlistbox size of the window buttons", "My size"), value: "custom" }] : [])
         currentIndex: Math.max(0, model.findIndex(size => size.value === frames.size))
         onActivated: (index) => {
+            myLook.remember("windows")
             frames.size = model[index].value
             currentIndex = Qt.binding(() => Math.max(0, model.findIndex(size => size.value === frames.size)))
         }
@@ -182,7 +191,10 @@ PageScaffold {
             from: 16
             to: 80
             size: frames.buttonWidth
-            onChosen: size => frames.buttonWidth = size
+            onChosen: size => {
+                myLook.remember("windows")
+                frames.buttonWidth = size
+            }
         }
         SizeRow {
             searchId: "button-height"
@@ -190,7 +202,10 @@ PageScaffold {
             from: 10
             to: 48
             size: frames.buttonHeight
-            onChosen: size => frames.buttonHeight = size
+            onChosen: size => {
+                myLook.remember("windows")
+                frames.buttonHeight = size
+            }
         }
         SizeRow {
             searchId: "sign-size"
@@ -198,7 +213,10 @@ PageScaffold {
             from: 6
             to: 20
             size: frames.signSize
-            onChosen: size => frames.signSize = size
+            onChosen: size => {
+                myLook.remember("windows")
+                frames.signSize = size
+            }
         }
         SizeRow {
             searchId: "title-bar-height"
@@ -206,7 +224,10 @@ PageScaffold {
             from: 24
             to: 56
             size: frames.titleBarHeight
-            onChosen: size => frames.titleBarHeight = size
+            onChosen: size => {
+                myLook.remember("windows")
+                frames.titleBarHeight = size
+            }
         }
     }
 
@@ -229,6 +250,7 @@ PageScaffold {
                 checked: frames.wideClose
                 Accessible.name: i18n("Wider than the others")
                 onToggled: {
+                    myLook.remember("windows")
                     frames.wideClose = checked
                     checked = Qt.binding(() => frames.wideClose)
                 }
@@ -244,7 +266,10 @@ PageScaffold {
                         i18nc("@item:inlistbox color of the close button", "My color")]
                 currentIndex: frames.ownCloseColor ? 0 : 1
                 Accessible.name: i18n("Close button color") + ", " + displayText
-                onActivated: (index) => frames.ownCloseColor = index === 0
+                onActivated: (index) => {
+                    myLook.remember("windows")
+                    frames.ownCloseColor = index === 0
+                }
             }
         }
         ColumnLayout {
@@ -259,7 +284,10 @@ PageScaffold {
                 colors: appearance.swatches
                 current: frames.closeColor
                 columns: 12
-                onPicked: (c) => frames.closeColor = c
+                onPicked: (c) => {
+                    myLook.remember("windows")
+                    frames.closeColor = c
+                }
             }
             Button {
                 text: i18nc("@action:button", "View colors")
@@ -300,7 +328,10 @@ PageScaffold {
                 snapMode: Slider.SnapAlways
                 value: frames.borderWidth
                 Accessible.name: i18n("Border width")
-                onMoved: frames.borderWidth = Math.round(value)
+                onMoved: {
+                    myLook.remember("windows")
+                    frames.borderWidth = Math.round(value)
+                }
             }
         }
         ExpanderRow {
@@ -317,7 +348,10 @@ PageScaffold {
                         i18nc("@item:inlistbox color of the window border", "My color")]
                 currentIndex: Math.max(0, modes.indexOf(frames.borderColorMode))
                 Accessible.name: i18n("Border color") + ", " + displayText
-                onActivated: (index) => frames.borderColorMode = modes[index]
+                onActivated: (index) => {
+                    myLook.remember("windows")
+                    frames.borderColorMode = modes[index]
+                }
             }
         }
         ColumnLayout {
@@ -332,7 +366,10 @@ PageScaffold {
                 colors: appearance.swatches
                 current: frames.borderColor
                 columns: 12
-                onPicked: (c) => frames.borderColor = c
+                onPicked: (c) => {
+                    myLook.remember("windows")
+                    frames.borderColor = c
+                }
             }
             Button {
                 text: i18nc("@action:button", "View colors")
@@ -344,28 +381,28 @@ PageScaffold {
         }
     }
 
-    ButtonCard {
-        objectName: "resetFrames"
+    LookUndoRow {
         Layout.fillWidth: true
-        visible: !Router.onHyprland
-        searchId: "reset-window-frames"
-        iconName: "org.raye.settings-recovery"
-        iconFallback: "edit-undo"
-        title: i18n("Reset to the desktop style")
-        description: i18nc("@info", "The buttons, the title bar and the border as the desktop style has them")
-        buttonText: i18nc("@action:button", "Reset")
-        onButtonClicked: frames.reset()
+        Layout.topMargin: Theme.s4
+        look: myLook
+        part: "windows"
     }
 
     ColorDialog {
         id: closeDialog
         title: i18nc("@title:window", "Choose a color for Close")
-        onAccepted: frames.closeColor = selectedColor
+        onAccepted: {
+            myLook.remember("windows")
+            frames.closeColor = selectedColor
+        }
     }
 
     ColorDialog {
         id: borderDialog
         title: i18nc("@title:window", "Choose a border color")
-        onAccepted: frames.borderColor = selectedColor
+        onAccepted: {
+            myLook.remember("windows")
+            frames.borderColor = selectedColor
+        }
     }
 }

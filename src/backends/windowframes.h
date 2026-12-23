@@ -74,8 +74,6 @@ public:
     void setOwnCloseColor(bool own);
     QColor closeColor() const;
     void setCloseColor(const QColor &color);
-    // every choice of this page away: the desktop style's own again
-    Q_INVOKABLE void reset();
 
     int borderWidth() const;
     void setBorderWidth(int width);

@@ -314,25 +314,6 @@
             "keywords_fr": [
                 "fermer rouge"
             ]
-        },
-        {
-            "id": "personalization/window-frames#reset-window-frames",
-            "label": "Reset to the desktop style",
-            "label_fr": "Revenir au style du bureau",
-            "label_es": "Volver al estilo del escritorio",
-            "label_de": "Auf den Desktopstil zurücksetzen",
-            "label_pt": "Voltar ao estilo da área de trabalho",
-            "label_it": "Ripristina lo stile del desktop",
-            "label_uk": "Повернути до стилю стільниці",
-            "label_hu": "Visszaállítás az asztal stílusára",
-            "label_ru": "Вернуть как в стиле рабочего стола",
-            "keywords": [
-                "default window buttons",
-                "undo window buttons"
-            ],
-            "keywords_fr": [
-                "boutons par défaut"
-            ]
         }
     ]
 }

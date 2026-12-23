@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Title bars and borders: what is written in kwinrc and
 // rayerc, that buttons a person added stay, and the page as Settings shows it.
+#include "mylook.h"
 #include "windowframes.h"
 
 #include <KConfig>
@@ -180,7 +181,9 @@ private Q_SLOTS:
         QVERIFY(!frames.ownCloseColor());
         frames.setSide(QStringLiteral("left"));
 
-        frames.reset();
+        MyLook look;
+        QVERIFY(look.customized().contains(QStringLiteral("windows")));
+        QVERIFY(look.reset(QStringLiteral("windows")));
         for (const char *key : {"ButtonStyle", "ButtonWidth", "ButtonHeight", "SignSize", "TitleBarHeight", "WideClose", "CloseColor"})
             QCOMPARE(stored("rayerc", raye, key), QStringLiteral("<absent>"));
         QCOMPARE(stored("kwinrc", kwin, "ButtonsOnLeft"), QStringLiteral("<absent>"));
@@ -224,19 +227,16 @@ private Q_SLOTS:
             QCOMPARE(drawn.join(QLatin1Char(' ')), indexed.join(QLatin1Char(' ')));
 
             // Close dragged to the first place, with the mouse
-            auto *close = view.rootObject()->findChild<QQuickItem *>(QStringLiteral("orderItem-close"));
-            if (!close) {
-                std::function<QQuickItem *(QQuickItem *)> find = [&find](QQuickItem *item) -> QQuickItem * {
-                    if (item->objectName() == QLatin1String("orderItem-close"))
-                        return item;
-                    for (QQuickItem *child : item->childItems()) {
-                        if (QQuickItem *found = find(child))
-                            return found;
-                    }
-                    return nullptr;
-                };
-                close = find(view.rootObject());
-            }
+            std::function<QQuickItem *(QQuickItem *, const QString &)> find = [&find](QQuickItem *item, const QString &name) -> QQuickItem * {
+                if (item->objectName() == name)
+                    return item;
+                for (QQuickItem *child : item->childItems()) {
+                    if (QQuickItem *found = find(child, name))
+                        return found;
+                }
+                return nullptr;
+            };
+            QQuickItem *close = find(view.rootObject(), QStringLiteral("orderItem-close"));
             QVERIFY(close);
             const QPoint from = close->mapToScene(QPointF(close->width() / 2, close->height() / 2)).toPoint();
             const QPoint to = from - QPoint(int(close->width() * 2.2), 0);
@@ -248,6 +248,14 @@ private Q_SLOTS:
             // and one place to the right again with the keyboard
             QTest::keyClick(&view, Qt::Key_Right, Qt::ControlModifier);
             QTRY_COMPARE(stored("kwinrc", kwin, "ButtonsOnRight"), QStringLiteral("IXA"));
+
+            // the shared row at the end takes both moves back
+            QQuickItem *undo = find(view.rootObject(), QStringLiteral("undo"));
+            QVERIFY(undo);
+            QTRY_VERIFY(undo->isEnabled());
+            for (int i = 0; i < 2 && undo->isEnabled(); ++i)
+                QVERIFY(QMetaObject::invokeMethod(undo, "clicked"));
+            QTRY_COMPARE(stored("kwinrc", kwin, "ButtonsOnRight"), QStringLiteral("<absent>"));
         }
         qInstallMessageHandler(previous);
         QVERIFY2(qmlWarnings.isEmpty(), qPrintable(qmlWarnings.join(QLatin1Char('\n'))));
