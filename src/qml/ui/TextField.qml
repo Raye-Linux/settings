@@ -3,6 +3,7 @@
 // 2 px accent line along its bottom edge; an "x" clears what was typed.
 import QtQuick
 import QtQuick.Templates as T
+import org.raye.settings
 
 T.TextField {
     id: control

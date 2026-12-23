@@ -646,6 +646,7 @@ Slider { LayoutMirroring.enabled: true; width: 240; from: 0; to: 100; value: 70 
     void passwordField()
     {
         showPage(1);
+        QAccessible::setActive(false); // the eye is only there without a screen reader
         QQuickItem *field = item("passwordField");
         QCOMPARE(field->property("echoMode").toInt(), 2); // TextInput.Password
         field->setProperty("revealed", true);
@@ -658,6 +659,7 @@ Slider { LayoutMirroring.enabled: true; width: 240; from: 0; to: 100; value: 70 
         QCOMPARE(QGuiApplication::clipboard()->text(), QStringLiteral("before"));
         QCOMPARE(field->property("text").toString(), QStringLiteral("not a real one"));
         field->setProperty("revealed", false);
+        QAccessible::setActive(true);
     }
 
     // Copy puts the value on the clipboard and the button says Copied.
