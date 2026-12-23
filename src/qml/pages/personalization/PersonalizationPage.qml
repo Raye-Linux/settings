@@ -137,6 +137,14 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
+        iconName: "org.raye.settings-multitasking"
+        iconFallback: "preferences-system-windows"
+        title: i18nc("@title settings page", "Title bars and borders")
+        description: i18nc("@info", "Window buttons, border width and color")
+        target: "personalization/window-frames"
+    }
+    NavCard {
+        Layout.fillWidth: true
         iconName: "org.raye.settings-fonts"
         iconFallback: "preferences-desktop-font"
         title: i18nc("@title settings page", "Fonts")

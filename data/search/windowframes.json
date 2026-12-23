@@ -1,0 +1,338 @@
+{
+    "version": 1,
+    "entries": [
+        {
+            "id": "personalization/window-frames#button-side",
+            "label": "Side of the buttons",
+            "label_fr": "Côté des boutons",
+            "label_es": "Lado de los botones",
+            "label_de": "Seite der Schaltflächen",
+            "label_pt": "Lado dos botões",
+            "label_it": "Lato dei pulsanti",
+            "label_uk": "Бік кнопок",
+            "label_hu": "A gombok oldala",
+            "label_ru": "Сторона кнопок",
+            "keywords": [
+                "close button left",
+                "window buttons",
+                "buttons on the left"
+            ],
+            "keywords_fr": [
+                "bouton fermer à gauche",
+                "boutons des fenêtres"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#button-order",
+            "label": "Order of the buttons",
+            "label_fr": "Ordre des boutons",
+            "label_es": "Orden de los botones",
+            "label_de": "Reihenfolge der Schaltflächen",
+            "label_pt": "Ordem dos botões",
+            "label_it": "Ordine dei pulsanti",
+            "label_uk": "Порядок кнопок",
+            "label_hu": "A gombok sorrendje",
+            "label_ru": "Порядок кнопок",
+            "keywords": [
+                "minimize maximize close"
+            ],
+            "keywords_fr": [
+                "réduire agrandir fermer"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#button-style",
+            "label": "Button style",
+            "label_fr": "Style des boutons",
+            "label_es": "Estilo de los botones",
+            "label_de": "Stil der Schaltflächen",
+            "label_pt": "Estilo dos botões",
+            "label_it": "Stile dei pulsanti",
+            "label_uk": "Стиль кнопок",
+            "label_hu": "A gombok stílusa",
+            "label_ru": "Стиль кнопок",
+            "keywords": [
+                "round window buttons",
+                "title bar buttons"
+            ],
+            "keywords_fr": [
+                "boutons ronds",
+                "boutons de la barre de titre"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#window-border",
+            "label": "Border around windows",
+            "label_fr": "Bordure des fenêtres",
+            "label_es": "Borde de las ventanas",
+            "label_de": "Rahmen um Fenster",
+            "label_pt": "Borda das janelas",
+            "label_it": "Bordo delle finestre",
+            "label_uk": "Рамка навколо вікон",
+            "label_hu": "Szegély az ablakok körül",
+            "label_ru": "Рамка вокруг окон",
+            "keywords": [
+                "window outline"
+            ],
+            "keywords_fr": [
+                "contour des fenêtres"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#border-width",
+            "label": "Border width",
+            "label_fr": "Largeur de la bordure",
+            "label_es": "Ancho del borde",
+            "label_de": "Rahmenbreite",
+            "label_pt": "Largura da borda",
+            "label_it": "Larghezza del bordo",
+            "label_uk": "Ширина рамки",
+            "label_hu": "Szegély szélessége",
+            "label_ru": "Ширина рамки",
+            "keywords": [
+                "window border size"
+            ],
+            "keywords_fr": [
+                "taille de la bordure"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#border-color",
+            "label": "Border color",
+            "label_fr": "Couleur de la bordure",
+            "label_es": "Color del borde",
+            "label_de": "Rahmenfarbe",
+            "label_pt": "Cor da borda",
+            "label_it": "Colore del bordo",
+            "label_uk": "Колір рамки",
+            "label_hu": "Szegély színe",
+            "label_ru": "Цвет рамки",
+            "keywords": [
+                "window border color"
+            ],
+            "keywords_fr": [
+                "couleur du contour"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#show-minimize",
+            "label": "Show Minimize",
+            "label_fr": "Afficher Réduire",
+            "label_es": "Mostrar Minimizar",
+            "label_de": "Minimieren anzeigen",
+            "label_pt": "Mostrar Minimizar",
+            "label_it": "Mostra Riduci a icona",
+            "label_uk": "Показувати «Згорнути»",
+            "label_hu": "Kis méret megjelenítése",
+            "label_ru": "Показывать «Свернуть»",
+            "keywords": [
+                "hide minimize button"
+            ],
+            "keywords_fr": [
+                "masquer le bouton réduire"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#show-maximize",
+            "label": "Show Maximize",
+            "label_fr": "Afficher Agrandir",
+            "label_es": "Mostrar Maximizar",
+            "label_de": "Maximieren anzeigen",
+            "label_pt": "Mostrar Maximizar",
+            "label_it": "Mostra Ingrandisci",
+            "label_uk": "Показувати «Розгорнути»",
+            "label_hu": "Teljes méret megjelenítése",
+            "label_ru": "Показывать «Развернуть»",
+            "keywords": [
+                "hide maximize button"
+            ],
+            "keywords_fr": [
+                "masquer le bouton agrandir"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#button-size",
+            "label": "Size of the buttons",
+            "label_fr": "Taille des boutons",
+            "label_es": "Tamaño de los botones",
+            "label_de": "Größe der Schaltflächen",
+            "label_pt": "Tamanho dos botões",
+            "label_it": "Dimensione dei pulsanti",
+            "label_uk": "Розмір кнопок",
+            "label_hu": "A gombok mérete",
+            "label_ru": "Размер кнопок",
+            "keywords": [
+                "bigger window buttons",
+                "small title bar buttons"
+            ],
+            "keywords_fr": [
+                "boutons plus grands",
+                "petits boutons"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#exact-sizes",
+            "label": "Exact sizes",
+            "label_fr": "Tailles exactes",
+            "label_es": "Tamaños exactos",
+            "label_de": "Genaue Größen",
+            "label_pt": "Tamanhos exatos",
+            "label_it": "Dimensioni esatte",
+            "label_uk": "Точні розміри",
+            "label_hu": "Pontos méretek",
+            "label_ru": "Точные размеры",
+            "keywords": [
+                "window button dimensions"
+            ],
+            "keywords_fr": [
+                "dimensions des boutons"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#button-width",
+            "label": "Button width",
+            "label_fr": "Largeur des boutons",
+            "label_es": "Ancho de los botones",
+            "label_de": "Breite der Schaltflächen",
+            "label_pt": "Largura dos botões",
+            "label_it": "Larghezza dei pulsanti",
+            "label_uk": "Ширина кнопок",
+            "label_hu": "A gombok szélessége",
+            "label_ru": "Ширина кнопок",
+            "keywords": [
+                "wider window buttons"
+            ],
+            "keywords_fr": [
+                "boutons plus larges"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#button-height",
+            "label": "Button height",
+            "label_fr": "Hauteur des boutons",
+            "label_es": "Alto de los botones",
+            "label_de": "Höhe der Schaltflächen",
+            "label_pt": "Altura dos botões",
+            "label_it": "Altezza dei pulsanti",
+            "label_uk": "Висота кнопок",
+            "label_hu": "A gombok magassága",
+            "label_ru": "Высота кнопок",
+            "keywords": [
+                "taller window buttons"
+            ],
+            "keywords_fr": [
+                "boutons plus hauts"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#sign-size",
+            "label": "Size of the sign",
+            "label_fr": "Taille du symbole",
+            "label_es": "Tamaño del símbolo",
+            "label_de": "Größe des Symbols",
+            "label_pt": "Tamanho do símbolo",
+            "label_it": "Dimensione del simbolo",
+            "label_uk": "Розмір значка",
+            "label_hu": "A jel mérete",
+            "label_ru": "Размер значка",
+            "keywords": [
+                "window button icon size"
+            ],
+            "keywords_fr": [
+                "taille de la croix"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#title-bar-height",
+            "label": "Title bar height",
+            "label_fr": "Hauteur de la barre de titre",
+            "label_es": "Alto de la barra de título",
+            "label_de": "Höhe der Titelleiste",
+            "label_pt": "Altura da barra de título",
+            "label_it": "Altezza della barra del titolo",
+            "label_uk": "Висота рядка заголовка",
+            "label_hu": "A címsor magassága",
+            "label_ru": "Высота заголовка окна",
+            "keywords": [
+                "title bar size"
+            ],
+            "keywords_fr": [
+                "taille de la barre de titre"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#close-button",
+            "label": "Close button",
+            "label_fr": "Bouton Fermer",
+            "label_es": "Botón Cerrar",
+            "label_de": "Schaltfläche „Schließen“",
+            "label_pt": "Botão Fechar",
+            "label_it": "Pulsante Chiudi",
+            "label_uk": "Кнопка «Закрити»",
+            "label_hu": "Bezárás gomb",
+            "label_ru": "Кнопка «Закрыть»",
+            "keywords": [
+                "x button",
+                "window cross"
+            ],
+            "keywords_fr": [
+                "croix des fenêtres"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#wide-close",
+            "label": "Wider than the others",
+            "label_fr": "Plus large que les autres",
+            "label_es": "Más ancho que los demás",
+            "label_de": "Breiter als die anderen",
+            "label_pt": "Mais largo que os outros",
+            "label_it": "Più largo degli altri",
+            "label_uk": "Ширша за інші",
+            "label_hu": "Szélesebb a többinél",
+            "label_ru": "Шире остальных",
+            "keywords": [
+                "wide close button"
+            ],
+            "keywords_fr": [
+                "bouton fermer plus large"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#close-color",
+            "label": "Close button color",
+            "label_fr": "Couleur du bouton Fermer",
+            "label_es": "Color del botón Cerrar",
+            "label_de": "Farbe von „Schließen“",
+            "label_pt": "Cor do botão Fechar",
+            "label_it": "Colore del pulsante Chiudi",
+            "label_uk": "Колір кнопки «Закрити»",
+            "label_hu": "A Bezárás gomb színe",
+            "label_ru": "Цвет кнопки «Закрыть»",
+            "keywords": [
+                "red close button"
+            ],
+            "keywords_fr": [
+                "fermer rouge"
+            ]
+        },
+        {
+            "id": "personalization/window-frames#reset-window-frames",
+            "label": "Reset to the desktop style",
+            "label_fr": "Revenir au style du bureau",
+            "label_es": "Volver al estilo del escritorio",
+            "label_de": "Auf den Desktopstil zurücksetzen",
+            "label_pt": "Voltar ao estilo da área de trabalho",
+            "label_it": "Ripristina lo stile del desktop",
+            "label_uk": "Повернути до стилю стільниці",
+            "label_hu": "Visszaállítás az asztal stílusára",
+            "label_ru": "Вернуть как в стиле рабочего стола",
+            "keywords": [
+                "default window buttons",
+                "undo window buttons"
+            ],
+            "keywords_fr": [
+                "boutons par défaut"
+            ]
+        }
+    ]
+}
