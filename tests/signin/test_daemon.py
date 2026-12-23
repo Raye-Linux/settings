@@ -72,7 +72,8 @@ def test_wrong_pins_lock_the_pin_then_the_password_unlocks_it(w):
 def test_status_tells_the_greeter_only_what_it_shows(w):
     setup_ana(w)
     st = w.ask(120, op="status", user="ana")
-    assert st == {"ok": True, "pin": True, "questions": ["pet", "city", "teacher"], "wait": 0}
+    assert st == {"ok": True, "pin": True, "questions": ["pet", "city", "teacher"], "wait": 0,
+                  "blocked": False, "encrypted": False}
     assert w.ask(1001, op="status", user="ana")["ok"] is False
     assert w.ask(120, op="status", user="root")["ok"] is False
 
@@ -234,3 +235,48 @@ def test_a_password_the_system_refuses_is_said_and_costs_nothing(w):
 def test_a_name_with_a_trailing_newline_is_refused(w):
     setup_ana(w)
     assert w.ask(0, op="verify-pin", user="ana\n", pin="482916")["ok"] is False
+
+
+def _close_the_questions(w):
+    for _ in range(9):
+        w.ask(120, op="recover", user="ana", answers=["a", "b", "c"], kind="pin", secret="530217")
+        w.clock += 90000
+
+
+def test_a_restart_or_a_moved_clock_gives_no_new_tries(w, tmp_path):
+    setup_ana(w)
+    _close_the_questions(w)
+    again = World(tmp_path)
+    again.clock = w.clock + 10**9
+    r = again.ask(120, op="recover", user="ana", answers=["rex", "montreal", "mme roy"], kind="pin", secret="530217")
+    assert r == {"ok": False}
+
+
+def test_status_says_when_the_questions_are_closed(w):
+    setup_ana(w)
+    assert w.ask(120, op="status", user="ana")["blocked"] is False
+    _close_the_questions(w)
+    assert w.ask(120, op="status", user="ana")["blocked"] is True
+
+
+def test_status_says_when_the_disk_is_encrypted(w):
+    setup_ana(w)
+    w.svc.disk_encrypted = lambda: True
+    assert w.ask(120, op="status", user="ana")["encrypted"] is True
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("", False),
+    ("# raye\n\n", False),
+    ("cryptswap /dev/sda3 /dev/urandom swap,cipher=aes-xts-plain64\n", False),
+    ("luks-root UUID=1234 none luks,discard\n", True),
+    ("luks-root UUID=1234 /etc/key\n", True),
+])
+def test_an_encrypted_disk_is_read_from_crypttab(tmp_path, text, expected):
+    tab = tmp_path / "crypttab"
+    tab.write_text(text)
+    assert d.system_disk_encrypted(str(tab)) is expected
+
+
+def test_no_crypttab_means_not_encrypted(tmp_path):
+    assert d.system_disk_encrypted(str(tmp_path / "missing")) is False
