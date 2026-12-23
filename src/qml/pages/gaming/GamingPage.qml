@@ -250,6 +250,14 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
+        iconName: "org.raye.settings-device-security"
+        iconFallback: "security-high"
+        title: i18nc("@title settings page", "Online games with anti-cheat")
+        description: i18nc("@info", "What this PC has, and what is missing")
+        target: "gaming/anti-cheat"
+    }
+    NavCard {
+        Layout.fillWidth: true
         iconName: "org.raye.settings-windows-programs"
         iconFallback: "application-x-ms-dos-executable"
         title: i18nc("@title settings page", "Windows programs")

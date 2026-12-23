@@ -136,7 +136,7 @@ private Q_SLOTS:
                 QVERIFY2(QFile::exists(QStringLiteral(":/qt/qml/org/raye/settings/") + page.component), qPrintable(page.component));
             }
         }
-        QCOMPARE(found, 4);
+        QCOMPARE(found, 5);
         // and the old one is gone: a type is named after its file
         QVERIFY(!QFile::exists(QStringLiteral(":/qt/qml/org/raye/settings/GamingPage.qml")));
     }
@@ -148,6 +148,7 @@ private Q_SLOTS:
         QTest::newRow("Game Mode") << QStringLiteral("pages/gaming/GamingPage.qml") << QStringLiteral("gaming/game-mode");
         QTest::newRow("Captures") << QStringLiteral("pages/gaming/CapturesPage.qml") << QStringLiteral("gaming/captures");
         QTest::newRow("Controllers") << QStringLiteral("pages/gaming/ControllersPage.qml") << QString();
+        QTest::newRow("Anti-cheat") << QStringLiteral("pages/gaming/AntiCheatPage.qml") << QStringLiteral("gaming/anti-cheat");
         QTest::newRow("Windows programs") << QStringLiteral("pages/gaming/WindowsProgramsPage.qml") << QString();
     }
 
