@@ -19,6 +19,7 @@ PageScaffold {
 
     GameModeSettings { id: gameMode }
     StretchSettings { id: stretch }
+    SmoothGames { id: smooth }
 
     Expander {
         id: modeExpander
@@ -197,6 +198,19 @@ PageScaffold {
                 onClicked: stretch.copyLaunchOption()
             }
         }
+    }
+
+    ToggleCard {
+        Layout.fillWidth: true
+        visible: smooth.available
+        iconName: "org.raye.settings-display"
+        iconFallback: "video-display"
+        title: i18nc("@title", "Smoother full-screen games")
+        description: smooth.screenHasVrr
+                     ? i18nc("@info", "The screen follows the game's frame rate. A game that asks may also show frames at once, which can tear.")
+                     : i18nc("@info", "This screen has no variable refresh rate. A game that asks may still show frames at once, which can tear.")
+        checked: smooth.enabled
+        onToggled: smooth.enabled = checked
     }
 
     SectionHeader {
