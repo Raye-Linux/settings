@@ -45,3 +45,34 @@ StartupNotify=true
 SingleMainWindow=true
 # the keys KDE System Settings had, now that its own entry is moved aside
 X-KDE-Shortcuts=Tools,Meta+I
+Actions=Accessibility;About;
+
+# Win+U, as in Windows
+[Desktop Action Accessibility]
+Name=Accessibility
+Name[de]=Barrierefreiheit
+Name[es]=Accesibilidad
+Name[fr]=Accessibilité
+Name[hu]=Akadálymentesítés
+Name[it]=Accessibilità
+Name[pt_BR]=Acessibilidade
+Name[ru]=Специальные возможности
+Name[uk]=Спеціальні можливості
+Icon=preferences-system
+Exec=raye-settings settings:accessibility
+X-KDE-Shortcuts=Meta+U
+
+# Win+Pause, as in Windows
+[Desktop Action About]
+Name=About
+Name[de]=Info
+Name[es]=Información
+Name[fr]=Informations système
+Name[hu]=Névjegy
+Name[it]=Informazioni sul sistema
+Name[pt_BR]=Sobre
+Name[ru]=О системе
+Name[uk]=Про систему
+Icon=preferences-system
+Exec=raye-settings settings:system/about
+X-KDE-Shortcuts=Meta+Pause
