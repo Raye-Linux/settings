@@ -91,6 +91,34 @@ def test_the_hint_of_setup_reaches_the_greeter(w, tmp_path):
     assert w.ask(1001, op="status", user="bob")["hint"] == ""
 
 
+def test_a_hint_keeps_a_backslash_setup_did_not_double(w, tmp_path):
+    (tmp_path / "ana").write_text("[User]\nPasswordHint=C:\\dog\n")
+    assert d.password_hint("ana", tmp_path) == "C:\\dog"
+
+
+def test_the_hint_goes_with_the_password_it_was_for(w, tmp_path):
+    shadow = tmp_path / "shadow"
+    w.svc.hint_of = lambda user: "the dog"
+    w.svc.password_mark = lambda user: d.system_password_mark(user, shadow)
+    ask = lambda: w.ask(120, op="status", user="ana")["hint"]
+    shadow.write_text("root:*:1::\nana:$y$one:1::\n")
+    assert ask() == "the dog"
+    shadow.write_text("root:*:1::\nana:$y$one:2::\n")
+    assert ask() == "the dog"
+    shadow.write_text("root:*:1::\nana:$y$two:2::\n")
+    assert ask() == ""
+    shadow.unlink()
+    answer = w.ask(120, op="status", user="ana")
+    assert answer["ok"] is True and answer["hint"] == ""
+
+
+def test_a_new_account_with_an_old_uid_keeps_its_own_hint(w):
+    w.svc.hint_of, w.svc.password_mark = lambda user: "the dog", lambda user: user
+    assert w.ask(1000, op="status", user="ana")["hint"] == "the dog"
+    w.svc.uid_of = {"eve": 1000}.get
+    assert w.ask(1000, op="status", user="eve")["hint"] == "the dog"
+
+
 def test_recovery_sets_a_new_pin_with_the_right_answers(w):
     setup_ana(w)
     r = w.ask(120, op="recover", user="ana", answers=["rex", "MONTREAL", "mme roy"], kind="pin", secret="530217")
