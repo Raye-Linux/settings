@@ -21,14 +21,17 @@ class SmoothGames : public QObject
     Q_PROPERTY(bool screenHasVrr READ screenHasVrr NOTIFY changed)
 
 public:
-    using Apply = std::function<bool(const KScreen::ConfigPtr &)>;
+    // the screens as they are now, or null
+    using Read = std::function<void(std::function<void(const KScreen::ConfigPtr &)>)>;
+    // puts them in place and says whether that worked
+    using Apply = std::function<void(const KScreen::ConfigPtr &, std::function<void(bool)>)>;
 
     explicit SmoothGames(QObject *parent = nullptr);
     // for tests: these screens, this kwinrc
-    SmoothGames(const KScreen::ConfigPtr &config, Apply apply, const QString &kwinrc, QObject *parent = nullptr);
+    SmoothGames(Read read, Apply apply, const QString &kwinrc, QObject *parent = nullptr);
 
     bool available() const { return !m_config.isNull(); }
-    bool enabled() const;
+    bool enabled() const { return m_enabled; }
     bool screenHasVrr() const;
     void setEnabled(bool on);
 
@@ -36,7 +39,16 @@ Q_SIGNALS:
     void changed();
 
 private:
+    void load();
+    bool saved() const;
+    void change(const KScreen::ConfigPtr &now, bool on);
+    void finish(bool on, bool ok);
+
     KScreen::ConfigPtr m_config;
+    Read m_read;
     Apply m_apply;
     QString m_kwinrc;
+    // what the switch shows
+    bool m_enabled = true;
+    bool m_busy = false;
 };

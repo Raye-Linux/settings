@@ -9,6 +9,7 @@
 #include <KScreen/SetConfigOperation>
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QPointer>
 
 using KScreen::Output;
 
@@ -19,39 +20,57 @@ bool hasVrr(const KScreen::OutputPtr &o)
     return o->isConnected() && o->capabilities().testFlag(Output::Capability::Vrr);
 }
 
-bool applyThroughKScreen(const KScreen::ConfigPtr &config)
+void readThroughKScreen(std::function<void(const KScreen::ConfigPtr &)> done)
 {
-    if (!KScreen::Config::canBeApplied(config))
-        return false;
+    auto *operation = new KScreen::GetConfigOperation();
     // starts by itself and deletes itself after
-    new KScreen::SetConfigOperation(config);
-    return true;
+    QObject::connect(operation, &KScreen::ConfigOperation::finished, operation, [done](KScreen::ConfigOperation *op) {
+        done(op->hasError() ? KScreen::ConfigPtr() : qobject_cast<KScreen::GetConfigOperation *>(op)->config());
+    });
+}
+
+void applyThroughKScreen(const KScreen::ConfigPtr &config, std::function<void(bool)> done)
+{
+    if (!KScreen::Config::canBeApplied(config)) {
+        done(false);
+        return;
+    }
+    auto *operation = new KScreen::SetConfigOperation(config);
+    QObject::connect(operation, &KScreen::ConfigOperation::finished, operation, [done](KScreen::ConfigOperation *op) {
+        done(!op->hasError());
+    });
 }
 }
 
 SmoothGames::SmoothGames(QObject *parent)
     : QObject(parent)
+    , m_read(readThroughKScreen)
     , m_apply(applyThroughKScreen)
     , m_kwinrc(QStringLiteral("kwinrc"))
 {
     // Hyprland has its own settings file for this
-    if (!qEnvironmentVariable("XDG_CURRENT_DESKTOP").contains(QLatin1String("KDE")))
-        return;
-    auto *operation = new KScreen::GetConfigOperation();
-    connect(operation, &KScreen::ConfigOperation::finished, this, [this](KScreen::ConfigOperation *op) {
-        if (op->hasError())
-            return;
-        m_config = qobject_cast<KScreen::GetConfigOperation *>(op)->config();
-        Q_EMIT changed();
-    });
+    if (qEnvironmentVariable("XDG_CURRENT_DESKTOP").contains(QLatin1String("KDE")))
+        load();
 }
 
-SmoothGames::SmoothGames(const KScreen::ConfigPtr &config, Apply apply, const QString &kwinrc, QObject *parent)
+SmoothGames::SmoothGames(Read read, Apply apply, const QString &kwinrc, QObject *parent)
     : QObject(parent)
-    , m_config(config)
+    , m_read(std::move(read))
     , m_apply(std::move(apply))
     , m_kwinrc(kwinrc)
 {
+    load();
+}
+
+void SmoothGames::load()
+{
+    m_read([self = QPointer<SmoothGames>(this)](const KScreen::ConfigPtr &config) {
+        if (!self || !config)
+            return;
+        self->m_config = config;
+        self->m_enabled = self->saved();
+        Q_EMIT self->changed();
+    });
 }
 
 bool SmoothGames::screenHasVrr() const
@@ -64,32 +83,37 @@ bool SmoothGames::screenHasVrr() const
     return false;
 }
 
-bool SmoothGames::enabled() const
+bool SmoothGames::saved() const
 {
     const KConfig config(m_kwinrc);
     if (!config.group(QStringLiteral("Compositing")).readEntry("AllowTearing", true))
         return false;
-    if (m_config)
-        for (const auto &o : m_config->outputs())
-            if (hasVrr(o) && o->vrrPolicy() == Output::VrrPolicy::Never)
-                return false;
+    for (const auto &o : m_config->outputs())
+        if (hasVrr(o) && o->vrrPolicy() == Output::VrrPolicy::Never)
+            return false;
     return true;
 }
 
 void SmoothGames::setEnabled(bool on)
 {
-    if (!m_config || on == enabled())
+    if (!m_config || m_busy || on == m_enabled)
         return;
-    KConfig config(m_kwinrc);
-    KConfigGroup compositing = config.group(QStringLiteral("Compositing"));
-    if (on)
-        compositing.deleteEntry("AllowTearing");
-    else
-        compositing.writeEntry("AllowTearing", false);
-    config.sync();
+    m_busy = true;
+    m_enabled = on;
+    Q_EMIT changed();
+    // the screens as they are at this click: a resolution changed or a
+    // screen plugged in since the page opened must stay
+    m_read([self = QPointer<SmoothGames>(this), on](const KScreen::ConfigPtr &now) {
+        if (self)
+            now ? self->change(now, on) : self->finish(on, false);
+    });
+}
 
+void SmoothGames::change(const KScreen::ConfigPtr &now, bool on)
+{
+    m_config = now;
     bool screens = false;
-    for (const auto &o : m_config->outputs()) {
+    for (const auto &o : now->outputs()) {
         if (!hasVrr(o))
             continue;
         // "always", chosen on purpose, stays when the switch goes on
@@ -99,9 +123,33 @@ void SmoothGames::setEnabled(bool on)
             screens = true;
         }
     }
-    if (screens)
-        m_apply(m_config);
+    if (!screens) {
+        finish(on, true);
+        return;
+    }
+    m_apply(now, [self = QPointer<SmoothGames>(this), on](bool ok) {
+        if (self)
+            self->finish(on, ok);
+    });
+}
+
+void SmoothGames::finish(bool on, bool ok)
+{
+    m_busy = false;
+    if (!ok) {
+        // nothing is kept: show what was there, and read it again
+        m_enabled = !on;
+        Q_EMIT changed();
+        load();
+        return;
+    }
+    KConfig config(m_kwinrc);
+    KConfigGroup compositing = config.group(QStringLiteral("Compositing"));
+    if (on)
+        compositing.deleteEntry("AllowTearing");
+    else
+        compositing.writeEntry("AllowTearing", false);
+    config.sync();
     QDBusConnection::sessionBus().send(QDBusMessage::createMethodCall(
         QStringLiteral("org.kde.KWin"), QStringLiteral("/KWin"), QStringLiteral("org.kde.KWin"), QStringLiteral("reconfigure")));
-    Q_EMIT changed();
 }

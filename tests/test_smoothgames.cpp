@@ -5,6 +5,7 @@
 #include <KScreen/Config>
 #include <KScreen/Output>
 #include <QFile>
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -35,6 +36,20 @@ KScreen::ConfigPtr config(const QList<KScreen::OutputPtr> &screens)
 }
 }
 
+SmoothGames::Read now(const KScreen::ConfigPtr *current)
+{
+    return [current](std::function<void(const KScreen::ConfigPtr &)> done) { done(*current); };
+}
+
+SmoothGames::Apply answer(bool ok, QList<KScreen::ConfigPtr> *applied = nullptr)
+{
+    return [ok, applied](const KScreen::ConfigPtr &c, std::function<void(bool)> done) {
+        if (applied)
+            applied->append(c);
+        done(ok);
+    };
+}
+
 class TestSmoothGames : public QObject
 {
     Q_OBJECT
@@ -50,7 +65,8 @@ class TestSmoothGames : public QObject
 private Q_SLOTS:
     void onIsWhatPlasmaDoesByItself()
     {
-        SmoothGames s(config({screen(1, true), screen(2, false, Output::VrrPolicy::Never)}), {}, kwinrc("a"));
+        const auto c = config({screen(1, true), screen(2, false, Output::VrrPolicy::Never)});
+        SmoothGames s(now(&c), answer(true), kwinrc("a"));
         QVERIFY(s.enabled());
         QVERIFY(s.screenHasVrr());
     }
@@ -59,12 +75,13 @@ private Q_SLOTS:
     {
         auto capable = screen(1, true);
         auto plain = screen(2, false);
-        int applied = 0;
-        SmoothGames s(config({capable, plain}), [&applied](const KScreen::ConfigPtr &) { ++applied; return true; }, kwinrc("b"));
+        const auto c = config({capable, plain});
+        QList<KScreen::ConfigPtr> applied;
+        SmoothGames s(now(&c), answer(true, &applied), kwinrc("b"));
         s.setEnabled(false);
         QCOMPARE(capable->vrrPolicy(), Output::VrrPolicy::Never);
         QCOMPARE(plain->vrrPolicy(), Output::VrrPolicy::Automatic);
-        QCOMPARE(applied, 1);
+        QCOMPARE(applied.size(), 1);
         QVERIFY(read(kwinrc("b")).contains("AllowTearing=false"));
         QVERIFY(!s.enabled());
 
@@ -81,7 +98,8 @@ private Q_SLOTS:
         QVERIFY(f.open(QIODevice::WriteOnly));
         f.write("[Compositing]\nAllowTearing=false\n");
         f.close();
-        SmoothGames s(config({always}), [](const KScreen::ConfigPtr &) { return true; }, kwinrc("c"));
+        const auto c = config({always});
+        SmoothGames s(now(&c), answer(true), kwinrc("c"));
         QVERIFY(!s.enabled());
         s.setEnabled(true);
         QCOMPARE(always->vrrPolicy(), Output::VrrPolicy::Always);
@@ -90,12 +108,41 @@ private Q_SLOTS:
 
     void withoutSuchAScreenOnlyTearingChanges()
     {
-        int applied = 0;
-        SmoothGames s(config({screen(1, false)}), [&applied](const KScreen::ConfigPtr &) { ++applied; return true; }, kwinrc("d"));
+        const auto c = config({screen(1, false)});
+        QList<KScreen::ConfigPtr> applied;
+        SmoothGames s(now(&c), answer(true, &applied), kwinrc("d"));
         QVERIFY(!s.screenHasVrr());
         s.setEnabled(false);
-        QCOMPARE(applied, 0);
+        QVERIFY(applied.isEmpty());
         QVERIFY(!s.enabled());
+        QVERIFY(read(kwinrc("d")).contains("AllowTearing=false"));
+    }
+
+    void aLayoutChangedSinceThePageOpenedStays()
+    {
+        auto current = config({screen(1, true)});
+        QList<KScreen::ConfigPtr> applied;
+        SmoothGames s(now(&current), answer(true, &applied), kwinrc("e"));
+        // a second screen is plugged in, the first one moves
+        auto moved = screen(1, true);
+        moved->setPos(QPoint(1920, 0));
+        current = config({moved, screen(2, false)});
+        s.setEnabled(false);
+        QCOMPARE(applied.size(), 1);
+        QCOMPARE(applied.first(), current);
+        QCOMPARE(applied.first()->outputs().size(), 2);
+        QCOMPARE(moved->pos(), QPoint(1920, 0));
+    }
+
+    void aRefusedChangeIsNotShownNorSaved()
+    {
+        const auto c = config({screen(1, true)});
+        SmoothGames s(now(&c), answer(false), kwinrc("f"));
+        QSignalSpy changed(&s, &SmoothGames::changed);
+        s.setEnabled(false);
+        QVERIFY(!read(kwinrc("f")).contains("AllowTearing"));
+        // off, then back: the card on the page follows
+        QVERIFY(changed.count() >= 2);
     }
 };
 
