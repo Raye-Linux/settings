@@ -3,8 +3,10 @@
 // a place that says "do it" (Restart now, Save): the accent colour with
 // its lit top edge and a soft glow on hover.
 import QtQuick
+import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
+import "buttoncolumn.js" as Columns
 
 T.Button {
     id: control
@@ -16,8 +18,31 @@ T.Button {
     readonly property bool showHover: enabled && (hovered || previewState === "hover")
     readonly property bool showPressed: enabled && (down || previewState === "pressed")
 
-    implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
-                            implicitContentWidth + leftPadding + rightPadding, 80)
+    // what its own text needs
+    readonly property real naturalWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
+                                                  implicitContentWidth + leftPadding + rightPadding, 80)
+    // at the right of a card or a row it is part of the page's column
+    // (a layout inside the row may hold it)
+    readonly property Item slot: {
+        for (let up = parent; up; up = up.parent) {
+            if (up.beforeChevron !== undefined)
+                return up
+            if (!(up instanceof Row || up instanceof Column || up instanceof RowLayout || up instanceof ColumnLayout))
+                return null
+        }
+        return null
+    }
+    property QtObject buttonColumn: null
+    // 0 for the last button of its row
+    readonly property int place: {
+        if (!slot)
+            return 0
+        const all = Array.from(parent.children)
+        return all.slice(all.indexOf(control) + 1)
+                  .filter(item => item.visible && item.naturalWidth !== undefined).length
+    }
+
+    implicitWidth: buttonColumn ? Math.max(naturalWidth, buttonColumn.widths[place] ?? 0) : naturalWidth
     implicitHeight: Theme.controlHeight
     leftPadding: Theme.s4
     rightPadding: Theme.s4
@@ -28,6 +53,14 @@ T.Button {
     focusPolicy: Qt.StrongFocus
     icon.width: 16
     icon.height: 16
+
+    Component.onCompleted: {
+        if (slot)
+            buttonColumn = Columns.of(slot)
+        if (buttonColumn)
+            buttonColumn.join(control)
+    }
+    Component.onDestruction: if (buttonColumn) buttonColumn.leave(control)
 
     Accessible.role: Accessible.Button
     Accessible.name: text

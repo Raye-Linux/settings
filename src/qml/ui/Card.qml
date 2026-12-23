@@ -19,6 +19,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
+import "buttoncolumn.js" as Columns
 
 T.AbstractButton {
     id: card
@@ -55,6 +56,11 @@ T.AbstractButton {
     readonly property bool showPressed: clickable && enabled && (down || previewState === "pressed")
     readonly property real textLeft: hasIcon ? Theme.cardTextLeft : Theme.cardPadding
     readonly property real actionWidth: actionGlyph !== "" ? Theme.actionIconSize + Theme.cardActionGap : 0
+    property QtObject buttonColumn: null
+    // the room right of the control: its own chevron's, or the one the
+    // page's other rows have, so that every control ends at one edge
+    readonly property real controlInset: actionGlyph === "" && hasControl && buttonColumn ? buttonColumn.chevronRoom
+                                                                                          : actionWidth
     readonly property real controlWidth: hasControl ? Math.max(Theme.controlMinWidth, trailing.implicitWidth) : 0
 
     Layout.fillWidth: true
@@ -63,6 +69,8 @@ T.AbstractButton {
                              2 * Theme.cardPadding
                              + (wrapped ? header.implicitHeight + Theme.s3 + trailing.implicitHeight
                                         : Math.max(header.implicitHeight, trailing.implicitHeight)))
+
+    Component.onCompleted: buttonColumn = Columns.of(card)
 
     hoverEnabled: clickable
     focusPolicy: clickable ? Qt.StrongFocus : Qt.NoFocus
@@ -171,8 +179,8 @@ T.AbstractButton {
             x: card._place(textX, width, parent.width)
             y: card.wrapped ? 0 : Math.round((parent.height - height) / 2)
             width: Math.max(0, parent.width - textX
-                            - (card.wrapped ? 0 : card.controlWidth + (card.hasControl ? Theme.cardHeaderGap : 0))
-                            - card.actionWidth)
+                            - (card.wrapped ? card.actionWidth
+                               : card.controlWidth + (card.hasControl ? Theme.cardHeaderGap : 0) + card.controlInset))
 
             Text {
                 id: titleText
@@ -214,9 +222,10 @@ T.AbstractButton {
         // the control: right-aligned beside the text, or under it
         Row {
             id: trailing
+            readonly property bool beforeChevron: card.actionGlyph !== ""
             spacing: Theme.s3
             x: card.wrapped ? card._place(header.textX, width, parent.width)
-                            : card._place(parent.width - card.actionWidth - width, width, parent.width)
+                            : card._place(parent.width - card.controlInset - width, width, parent.width)
             y: card.wrapped ? header.height + Theme.s3 : Math.round((parent.height - height) / 2)
         }
 
