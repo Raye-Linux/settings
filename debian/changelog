@@ -1,3 +1,16 @@
+raye-settings (2.1.0~dev8) resolute; urgency=medium
+
+  * Personalization > Title bars and borders is new: side, order, style, size
+    and colours of the window buttons, and the border.
+  * Personalization > Taskbar: attached or floating, the order of the items by
+    dragging, a Start picture and the clock format.
+  * Personalization > Start: style, size and sections of Start.
+  * A sound set picked in Settings stays when the look of the desktop changes.
+  * The Controllers page is under Gaming; the entry of 2.1.0~dev7 named the
+    wrong place.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 20:23:09 +0000
+
 raye-settings (2.1.0~dev7) resolute; urgency=medium
 
   * Gaming has a page that says what this PC has for online games with anti-
