@@ -12322,12 +12322,12 @@ msgstr "Il PC ha un chip audio, ma il driver o il firmware non lo hanno avviato.
 # Machine translation (2026-12), please review.
 msgctxt "@title"
 msgid "Stretched resolution"
-msgstr "Risoluzione stirata"
+msgstr "Risoluzione allungata"
 
 # Machine translation (2026-12), please review.
 msgctxt "@info"
 msgid "Play a game at a lower resolution stretched to your screen, smooth instead of pixelated, with the mouse pointer stretched too. In Steam, set the game's launch options to the line below."
-msgstr "Gioca a una risoluzione più bassa stirata sullo schermo, morbida anziché sgranata, con anche il puntatore del mouse stirato. In Steam, imposta la riga qui sotto nelle opzioni di avvio del gioco."
+msgstr "Gioca a una risoluzione più bassa allungata sullo schermo, morbida anziché sgranata, con anche il puntatore del mouse allungato. In Steam, imposta la riga qui sotto nelle opzioni di avvio del gioco."
 
 # Machine translation (2026-12), please review.
 msgctxt "@label"
@@ -12342,7 +12342,7 @@ msgstr "Riempi lo schermo"
 # Machine translation (2026-12), please review.
 msgctxt "@item:inlistbox"
 msgid "Stretch to the whole screen"
-msgstr "Stira su tutto lo schermo"
+msgstr "Allunga su tutto lo schermo"
 
 # Machine translation (2026-12), please review.
 msgctxt "@item:inlistbox"
