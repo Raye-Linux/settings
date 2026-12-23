@@ -9,6 +9,7 @@
 #include <KConfigGroup>
 #include <KLocalizedContext>
 #include <KLocalizedString>
+#include <QAccessible>
 #include <QDir>
 #include <QFile>
 #include <QFont>
@@ -441,6 +442,40 @@ private Q_SLOTS:
     }
 
     // ---- the pages, loaded as the window loads them -----------------
+
+    // a screen reader would say a shown password aloud, letter by letter
+    void aReaderNeverGetsAPassword()
+    {
+        QQmlEngine engine;
+        engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+        QQuickView view(&engine, nullptr);
+        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/ui/PasswordField.qml")));
+        QCOMPARE(view.status(), QQuickView::Ready);
+        view.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&view));
+        QQuickItem *field = view.rootObject();
+        const auto shown = [field] { return field->property("displayText").toString(); };
+        const QString secret = QStringLiteral("hunter2");
+        field->setProperty("text", secret);
+        const bool before = QAccessible::isActive();
+
+        QAccessible::setActive(false);
+        field->setProperty("revealed", true);
+        QCOMPARE(shown(), secret); // the eye works for everybody else
+
+        QAccessible::setActive(true);
+        QVERIFY2(shown() != secret, "still readable when the reader starts");
+        QCOMPARE(field->property("revealed").toBool(), false);
+        field->setProperty("revealed", true);
+        QVERIFY2(shown() != secret, "the eye shows it to a running reader");
+        QAccessibleInterface *read = QAccessible::queryAccessibleInterface(field);
+        QVERIFY(read);
+        QVERIFY(read->state().passwordEdit);
+        QVERIFY(!read->text(QAccessible::Value).contains(secret));
+        if (QAccessibleTextInterface *text = read->textInterface())
+            QVERIFY(!text->text(0, secret.size()).contains(secret));
+        QAccessible::setActive(before);
+    }
 
     void pages_data()
     {
