@@ -207,6 +207,23 @@ check "in French too" grep -q "ne peut pas s'ouvrir pour l'instant" "$dir/shown"
 check "the sign-in screen is stopped, then tried again" test "$(head -n 1 "$dir/systemctl-calls"; tail -n 1 "$dir/systemctl-calls")" = "stop sddm.service
 --no-block start sddm.service"
 
+# The sign-in screen that ends again and again is stopped, with the page
+screen() { # times seconds-lived
+    i=0; while [ "$i" -lt "$1" ]; do
+        pam open_session sddm-greeter wayland "" 9000; pam close_session sddm-greeter wayland "" $((9000 + $2)); i=$((i + 1))
+    done
+}
+fresh; rm -f "$dir/pages"; screen 4 0
+check "four quick ends of the sign-in screen change nothing" test -z "$(pages)"
+wl 9100 800; screen 4 0
+check "a sign-in between them starts the count again" test -z "$(pages)"
+fresh; screen 4 0; screen 1 60; screen 4 0
+check "so does a sign-in screen that stays" test -z "$(pages)"
+fresh; echo user > "$dir/class"; screen 6 0; rm "$dir/class"
+check "never while somebody's desktop is open" test -z "$(pages)"
+fresh; screen 5 0
+check "five in a row: the page" test "$(pages)" = greeter
+
 # KWin that never started: the session that waits for it is ended
 cp "$(readlink -f /bin/sh)" "$dir/waits"
 ended() { # service result

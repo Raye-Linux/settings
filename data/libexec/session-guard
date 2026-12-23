@@ -20,7 +20,8 @@
 # says why, once. A Wayland session that lives past 10 seconds clears it.
 #
 # X11 that is missing or ends as fast: a plain page on a text screen says
-# so.
+# so. A sign-in screen that ends within 10 seconds five times in a row, with
+# nobody signed in to a desktop, is stopped and gets that page too.
 #
 #   session-guard page WHICH   the page, as a service of its own (tell)
 #   session-guard compositor   from plasma-kwin_wayland.service as it stops:
@@ -43,6 +44,8 @@ quick_failed=60
 strikes=2
 wait=${RAYE_GUARD_WAIT:-15}
 step=${RAYE_GUARD_WAIT_STEP:-0.5}
+# the sign-in screen in a row; SDDM starts it again at once
+greeter_strikes=5
 locale=${RAYE_LOCALE_FILE:-/etc/default/locale}
 # a text screen nobody else uses
 page_tty=8
@@ -145,6 +148,39 @@ other_failed() { # desktop
     settle "$user"
 }
 
+somebody_is_signed_in() {
+    for s in $("$loginctl" list-sessions --no-legend 2>/dev/null | awk '{print $1}'); do
+        info=$("$loginctl" show-session "$s" -p Class -p Type 2>/dev/null)
+        case $info in *Class=user*) ;; *) continue ;; esac
+        case $info in *Type=wayland*|*Type=x11*) return 0 ;; esac
+    done
+    return 1
+}
+
+greeter() {
+    fails=$run/greeter.fails
+    case ${PAM_TYPE:-} in
+    open_session)
+        mkdir -p -m 700 "$run" 2>/dev/null && now > "$run/greeter.open"
+        ;;
+    close_session)
+        read -r opened 2>/dev/null < "$run/greeter.open" || return 0
+        rm -f "$run/greeter.open"
+        if [ $(( $(now) - opened )) -ge "$quick" ]; then
+            rm -f "$fails"
+            return 0
+        fi
+        echo x >> "$fails"
+        [ "$(wc -l < "$fails")" -lt "$greeter_strikes" ] && return 0
+        # SDDM ends with every desktop it opened
+        somebody_is_signed_in && return 0
+        rm -f "$fails"
+        tell greeter
+        ;;
+    esac
+    return 0
+}
+
 # as the account; systemd says in SERVICE_RESULT how KWin ended
 compositor() {
     [ "${SERVICE_RESULT:-success}" != success ] || return 0
@@ -157,8 +193,11 @@ compositor() {
 pam() {
     case ${PAM_SERVICE:-} in
     sddm|sddm-autologin) ;;
+    sddm-greeter) greeter; return 0 ;;
     *) return 0 ;;
     esac
+    # somebody got through: the sign-in screen works
+    [ "${PAM_TYPE:-}" != open_session ] || rm -f "$run/greeter.fails"
     user=${PAM_USER:-}
     case $user in ''|*/*|.*) return 0 ;; esac
     uid=$(id -u "$user" 2>/dev/null) || return 0
