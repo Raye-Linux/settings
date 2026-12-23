@@ -47,7 +47,8 @@ private Q_SLOTS:
     {
         FakeService fake(path());
         fake.answer = [](const QJsonObject &) {
-            return QJsonObject{{QStringLiteral("ok"), true}, {QStringLiteral("pin"), true}, {QStringLiteral("questions"), QJsonArray{}}};
+            return QJsonObject{{QStringLiteral("ok"), true}, {QStringLiteral("pin"), true}, {QStringLiteral("questions"), QJsonArray{}},
+                               {QStringLiteral("hint"), QStringLiteral("the dog")}};
         };
         SignInRecovery r;
         prepare(r);
@@ -55,12 +56,17 @@ private Q_SLOTS:
         QTRY_COMPARE(fake.asked.size(), 1);
         QTest::qWait(50);
         QVERIFY(!r.available());
+        QVERIFY(r.noQuestions());
+        QCOMPARE(r.passwordHint(), QStringLiteral("the dog"));
+        r.setUser(QStringLiteral("bob"));
+        QVERIFY2(r.passwordHint().isEmpty(), "never the hint of the person before");
 
         SignInRecovery none;
         none.socketPath = dir.filePath(QStringLiteral("missing"));
         none.setUser(QStringLiteral("ana"));
         QTest::qWait(50);
         QVERIFY(!none.available());
+        QVERIFY2(!none.noQuestions(), "no answer is not \"nothing saved\"");
     }
 
     void rightAnswersSetTheNewSecret()

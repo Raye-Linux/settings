@@ -72,9 +72,22 @@ def test_wrong_pins_lock_the_pin_then_the_password_unlocks_it(w):
 def test_status_tells_the_greeter_only_what_it_shows(w):
     setup_ana(w)
     st = w.ask(120, op="status", user="ana")
-    assert st == {"ok": True, "pin": True, "questions": ["pet", "city", "teacher"], "wait": 0}
+    assert st == {"ok": True, "pin": True, "questions": ["pet", "city", "teacher"], "wait": 0, "hint": ""}
     assert w.ask(1001, op="status", user="ana")["ok"] is False
     assert w.ask(120, op="status", user="root")["ok"] is False
+
+
+def test_the_hint_of_setup_reaches_the_greeter(w, tmp_path):
+    w.svc.hint_of = lambda user: d.password_hint(user, tmp_path)
+    (tmp_path / "ana").write_text("[Other]\nPasswordHint=no\n\n[User]\nLanguage=fr\nPasswordHint=le chien\\sde \\\\ tante\n")
+    assert w.ask(120, op="status", user="ana")["hint"] == "le chien de \\ tante"
+    assert "hint" not in w.ask(1001, op="status", user="ana")  # nobody else's
+    (tmp_path / "ana").write_text("[User]\nPasswordHint=" + "x" * 500 + "\n")
+    assert len(w.ask(120, op="status", user="ana")["hint"]) == d.HINT_LENGTH
+    for broken in (b"[User]\nLanguage=fr\n", b"\xff\xfe", b""):
+        (tmp_path / "ana").write_bytes(broken)
+        assert w.ask(120, op="status", user="ana")["hint"] == ""
+    assert w.ask(1001, op="status", user="bob")["hint"] == ""
 
 
 def test_recovery_sets_a_new_pin_with_the_right_answers(w):

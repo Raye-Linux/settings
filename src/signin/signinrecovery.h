@@ -22,6 +22,10 @@ class SignInRecovery : public QObject
     // the service answered and this person has three questions
     Q_PROPERTY(bool available READ available NOTIFY changed)
     Q_PROPERTY(bool hasPin READ hasPin NOTIFY changed)
+    // the service answered: nothing is saved to get back in with
+    Q_PROPERTY(bool noQuestions READ noQuestions NOTIFY changed)
+    // what the person wrote in Setup, for after a wrong password
+    Q_PROPERTY(QString passwordHint READ passwordHint NOTIFY changed)
     Q_PROPERTY(QStringList questions READ questions NOTIFY changed)
     // seconds before answers may be tried again, counting down
     Q_PROPERTY(int wait READ wait NOTIFY changed)
@@ -41,6 +45,8 @@ public:
     void setUser(const QString &user);
     bool available() const { return m_available; }
     bool hasPin() const { return m_hasPin; }
+    bool noQuestions() const { return m_noQuestions; }
+    QString passwordHint() const { return m_passwordHint; }
     QStringList questions() const { return m_questions; }
     int wait() const { return m_wait; }
     bool busy() const { return m_busy; }
@@ -61,6 +67,8 @@ private:
     QString m_user;
     bool m_available = false;
     bool m_hasPin = false;
+    bool m_noQuestions = false;
+    QString m_passwordHint;
     QStringList m_questions;
     int m_wait = 0;
     bool m_busy = false;
