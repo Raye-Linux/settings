@@ -194,6 +194,11 @@ bool AppearanceSettings::transparency() const
     return globals()->group(QStringLiteral("Raye")).readEntry("TransparencyEffects", true);
 }
 
+bool AppearanceSettings::iconsFollowAccent() const
+{
+    return globals()->group(QStringLiteral("Raye")).readEntry("IconsFollowAccent", true);
+}
+
 bool AppearanceSettings::accentOnBorders() const
 {
     return KSharedConfig::openConfig(QStringLiteral("rayerc"))->group(QStringLiteral("Windeco")).readEntry("AccentBorder", false);
@@ -307,6 +312,15 @@ void AppearanceSettings::setTransparency(bool on)
 {
     PerformanceSettings::writeTransparency(on);
     reconfigureCompositor();
+    Q_EMIT changed();
+}
+
+void AppearanceSettings::setIconsFollowAccent(bool on)
+{
+    // raye-icons watches this file and draws the icons again
+    KConfigGroup g = globals()->group(QStringLiteral("Raye"));
+    g.writeEntry("IconsFollowAccent", on, KConfig::Notify);
+    globals()->sync();
     Q_EMIT changed();
 }
 

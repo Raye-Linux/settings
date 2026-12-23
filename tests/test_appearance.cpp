@@ -389,6 +389,11 @@ private Q_SLOTS:
         QVERIFY(!kwin2.group(QStringLiteral("Plugins")).hasKey("blurEnabled"));
         QVERIFY(a.transparency());
 
+        QVERIFY(a.iconsFollowAccent());
+        a.setIconsFollowAccent(false);
+        QVERIFY(!a.iconsFollowAccent());
+        QVERIFY(!AppearanceSettings().iconsFollowAccent());
+        a.setIconsFollowAccent(true);
         QVERIFY(!a.accentOnBorders());
         a.setAccentOnBorders(true);
         KConfig rayerc(m_config + QLatin1String("/rayerc"), KConfig::SimpleConfig);

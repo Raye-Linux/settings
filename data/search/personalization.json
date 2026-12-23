@@ -520,6 +520,28 @@
             ]
         },
         {
+            "id": "personalization/colors#accent-icons",
+            "label": "Raye icons follow my accent color",
+            "label_fr": "Les icônes de Raye suivent ma couleur d'accentuation",
+            "label_es": "Los iconos de Raye siguen mi color de énfasis",
+            "label_de": "Raye-Symbole folgen meiner Akzentfarbe",
+            "label_pt": "Os ícones do Raye seguem a minha cor de ênfase",
+            "label_it": "Le icone di Raye seguono il mio colore principale",
+            "label_uk": "Значки Raye мають мій акцентний колір",
+            "label_hu": "A Raye ikonjai követik a kiemelőszínemet",
+            "label_ru": "Значки Raye следуют моему цвету элементов",
+            "keywords": [
+                "icon colour",
+                "folder colour",
+                "coloured folders"
+            ],
+            "keywords_fr": [
+                "couleur des icônes",
+                "couleur des dossiers",
+                "dossiers colorés"
+            ]
+        },
+        {
             "id": "personalization/colors#accent-borders",
             "label": "Show accent color on title bars and window borders",
             "label_fr": "Afficher la couleur d'accentuation sur les barres de titre et les bordures des fenêtres",

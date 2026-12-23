@@ -41,6 +41,7 @@ class AppearanceSettings : public QObject
     Q_PROPERTY(QColor accentColor READ accentColor NOTIFY changed)
     Q_PROPERTY(bool accentFromWallpaper READ accentFromWallpaper WRITE setAccentFromWallpaper NOTIFY changed)
     Q_PROPERTY(bool transparency READ transparency WRITE setTransparency NOTIFY changed)
+    Q_PROPERTY(bool iconsFollowAccent READ iconsFollowAccent WRITE setIconsFollowAccent NOTIFY changed)
     Q_PROPERTY(bool accentOnBorders READ accentOnBorders WRITE setAccentOnBorders NOTIFY changed)
     // the window borders are Raye's (the accent border is theirs)
     Q_PROPERTY(bool rayeBorders READ rayeBorders NOTIFY changed)
@@ -60,6 +61,8 @@ public:
     void setAccentFromWallpaper(bool automatic);
     bool transparency() const;
     void setTransparency(bool on);
+    bool iconsFollowAccent() const;
+    void setIconsFollowAccent(bool on);
     bool accentOnBorders() const;
     void setAccentOnBorders(bool on);
     bool rayeBorders() const;

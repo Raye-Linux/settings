@@ -130,6 +130,15 @@ PageScaffold {
 
     ToggleCard {
         Layout.fillWidth: true
+        title: i18nc("@label", "Raye icons follow my accent color")
+        description: i18nc("@info", "Folders, the Start logo and the icons of Raye's own apps. Icons of other apps never change")
+        searchId: "accent-icons"
+        checked: appearance.iconsFollowAccent
+        onToggled: appearance.iconsFollowAccent = checked
+    }
+
+    ToggleCard {
+        Layout.fillWidth: true
         visible: appearance.rayeBorders
         title: i18nc("@label", "Show accent color on title bars and window borders")
         searchId: "accent-borders"
