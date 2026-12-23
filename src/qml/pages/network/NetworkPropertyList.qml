@@ -31,9 +31,12 @@ Rectangle {
 
     RowLayout {
         id: content
+        // its Copy button is one of the page's column
+        readonly property bool beforeChevron: false
         anchors.fill: parent
         anchors.margins: Theme.cardPadding
         anchors.leftMargin: Theme.cardTextLeft
+        anchors.rightMargin: Theme.cardPadding + (copyButton.buttonColumn?.chevronRoom ?? 0)
         spacing: Theme.cardHeaderGap
 
         GridLayout {

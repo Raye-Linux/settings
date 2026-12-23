@@ -119,6 +119,7 @@ T.AbstractButton {
         }
         Row {
             id: trailing
+            readonly property bool beforeChevron: true
             spacing: Theme.s3
             // under the title; further left when even that line is too short for it
             x: row._place(row.stacked ? Math.max(0, Math.min(Theme.cardTextLeft, parent.width - Theme.cardPadding - width))

@@ -34,6 +34,9 @@ Item {
     signal crumbActivated(string target)
     signal backClicked()
 
+    // the buttons of the rows, one below another
+    readonly property ButtonColumn buttonColumn: ButtonColumn {}
+
     readonly property var _crumbs: crumbs.length > 0 ? crumbs : [{ text: title }]
 
     Accessible.role: Accessible.Pane
