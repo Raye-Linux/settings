@@ -447,6 +447,7 @@ private Q_SLOTS:
         QTest::newRow("themes") << QStringLiteral("pages/personalization/ThemesPage.qml") << QStringLiteral("personalization/themes");
         QTest::newRow("fonts") << QStringLiteral("pages/personalization/FontsPage.qml") << QStringLiteral("personalization/fonts");
         QTest::newRow("shapes") << QStringLiteral("pages/personalization/ShapesPage.qml") << QStringLiteral("personalization/shapes");
+        QTest::newRow("icons") << QStringLiteral("pages/personalization/IconsPage.qml") << QStringLiteral("personalization/icons");
         QTest::newRow("my look") << QStringLiteral("pages/personalization/MyLookPage.qml") << QStringLiteral("personalization/my-look");
         QTest::newRow("sounds") << QStringLiteral("pages/personalization/SoundsPage.qml") << QString();
     }

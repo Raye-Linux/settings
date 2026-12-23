@@ -114,6 +114,14 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         iconName: "org.raye.settings-personalization"
+        iconFallback: "preferences-desktop-icons"
+        title: i18nc("@title settings page", "Icons")
+        description: i18nc("@info", "Your own picture for an app")
+        target: "personalization/icons"
+    }
+    NavCard {
+        Layout.fillWidth: true
+        iconName: "org.raye.settings-personalization"
         iconFallback: "preferences-desktop-theme"
         title: i18nc("@title settings page", "My look")
         description: i18nc("@info", "Save, share or reset the whole look")

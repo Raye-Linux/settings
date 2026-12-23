@@ -1150,6 +1150,71 @@
             ]
         },
         {
+            "id": "personalization/icons#icon-pack",
+            "label": "Add an icon pack",
+            "label_fr": "Ajouter un pack d'icônes",
+            "label_es": "Añadir un paquete de iconos",
+            "label_de": "Symbolpaket hinzufügen",
+            "label_pt": "Adicionar um pacote de ícones",
+            "label_it": "Aggiungi un pacchetto di icone",
+            "label_uk": "Додати набір значків",
+            "label_hu": "Ikoncsomag hozzáadása",
+            "label_ru": "Добавить набор значков",
+            "keywords": [
+                "icon theme",
+                "icon pack",
+                "change icons"
+            ],
+            "keywords_fr": [
+                "thème d'icônes",
+                "pack d'icônes",
+                "changer les icônes"
+            ]
+        },
+        {
+            "id": "personalization/icons#app-pictures",
+            "label": "Change the icon of an app",
+            "label_fr": "Changer l'icône d'une application",
+            "label_es": "Cambiar el icono de una aplicación",
+            "label_de": "Symbol einer App ändern",
+            "label_pt": "Mudar o ícone de um aplicativo",
+            "label_it": "Cambia l'icona di un'app",
+            "label_uk": "Змінити значок програми",
+            "label_hu": "Alkalmazás ikonjának módosítása",
+            "label_ru": "Изменить значок приложения",
+            "keywords": [
+                "app icon",
+                "custom icon",
+                "own picture",
+                "icon picture"
+            ],
+            "keywords_fr": [
+                "icône personnalisée",
+                "image d'application",
+                "icône d'app"
+            ]
+        },
+        {
+            "id": "personalization/icons#reset-app-pictures",
+            "label": "Reset the icons of apps",
+            "label_fr": "Réinitialiser les icônes des applications",
+            "label_es": "Restablecer los iconos de las aplicaciones",
+            "label_de": "App-Symbole zurücksetzen",
+            "label_pt": "Redefinir os ícones dos aplicativos",
+            "label_it": "Ripristina le icone delle app",
+            "label_uk": "Скинути значки програм",
+            "label_hu": "Alkalmazásikonok visszaállítása",
+            "label_ru": "Сбросить значки приложений",
+            "keywords": [
+                "original icons",
+                "restore icons"
+            ],
+            "keywords_fr": [
+                "icônes d'origine",
+                "rétablir les icônes"
+            ]
+        },
+        {
             "id": "personalization/my-look#save-look",
             "label": "Save my look",
             "label_fr": "Enregistrer mon apparence",
