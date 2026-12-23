@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Raye's own words exist in Spanish, German, Brazilian Portuguese and
-Italian, as well as French, and each translation keeps what the program
+"""Raye's own words exist in Spanish, German, Portuguese, Italian,
+Hungarian, Russian, Ukrainian and French, and each translation keeps what the program
 fills in.
 
 For every French catalogue below, each language must have a catalogue
@@ -22,7 +22,7 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGUAGES = ["es", "de", "pt_BR", "it"]
+LANGUAGES = ["es", "de", "pt_BR", "it", "hu", "ru", "uk"]
 CATALOGUES = ["po/fr/raye-settings.po"]
 
 PLACEHOLDER = re.compile(r"%\d+|%n|%[sdi]|\{[A-Za-z_][A-Za-z0-9_]*\}|</?[A-Za-z][A-Za-z0-9]*[^>]*>")
