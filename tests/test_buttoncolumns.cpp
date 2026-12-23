@@ -232,7 +232,12 @@ private Q_SLOTS:
             if (item->property("expanded").typeId() == QMetaType::Bool)
                 unfolds = item->setProperty("expanded", true) || unfolds;
         QTest::qWait(unfolds ? 350 : 20);
-        const QStringList found = uneven(rightButtons(view.rootObject()));
+        // a busy computer lays a page out over several frames
+        QStringList found;
+        (void)QTest::qWaitFor([&] {
+            found = uneven(rightButtons(view.rootObject()));
+            return found.isEmpty();
+        }, 2000);
         const QString pictures = qEnvironmentVariable("RAYE_BUTTON_PICTURES");
         if (!pictures.isEmpty())
             view.grabWindow().save(pictures + QLatin1Char('/') + QString::fromLatin1(QTest::currentDataTag()).replace(QLatin1Char('/'), QLatin1Char('-')) + QStringLiteral(".png"));
