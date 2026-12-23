@@ -74,8 +74,7 @@ bool GameModeSettings::installed() const
 bool GameModeSettings::schedulerAvailable() const
 {
     return QFileInfo(env("RAYE_GAME_SYS", QStringLiteral("/sys")) + QStringLiteral("/kernel/sched_ext")).isDir()
-        && (QFile::exists(env("RAYE_GAME_SCX", QStringLiteral("/usr/bin/scx_lavd")))
-            || QFile::exists(env("RAYE_GAME_SCXCTL", QStringLiteral("/usr/bin/scxctl"))));
+        && QFile::exists(env("RAYE_GAME_SCX", QStringLiteral("/usr/bin/scx_lavd")));
 }
 
 void GameModeSettings::read()
