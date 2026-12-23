@@ -23,6 +23,9 @@
 # so.
 #
 #   session-guard page WHICH   the page, as a service of its own (tell)
+#   session-guard compositor   from plasma-kwin_wayland.service as it stops:
+#                              KWin that never started leaves a session that
+#                              waits for it for ever, on a black screen
 #
 # Whatever happens, PAM goes on: this always exits 0.
 set -u
@@ -140,6 +143,15 @@ other_failed() { # desktop
     echo "$(now) $1" > "$state/$user.back"
     chmod 644 "$state/$user.back"
     settle "$user"
+}
+
+# as the account; systemd says in SERVICE_RESULT how KWin ended
+compositor() {
+    [ "${SERVICE_RESULT:-success}" != success ] || return 0
+    # KWin that did start and then died ends the session by itself
+    sleep "${RAYE_GUARD_COMPOSITOR_WAIT:-2}"
+    pkill -TERM -u "$(id -u)" -f "^${RAYE_STARTPLASMA:-/usr/bin/startplasma-wayland}"
+    return 0
 }
 
 pam() {
@@ -329,6 +341,7 @@ notice() {
 case ${1:-} in
 pam) pam ;;
 notice) notice ;;
+compositor) compositor ;;
 page) page "${2:-session}" ;;
 esac
 exit 0

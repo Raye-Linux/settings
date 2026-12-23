@@ -207,6 +207,17 @@ check "in French too" grep -q "ne peut pas s'ouvrir pour l'instant" "$dir/shown"
 check "the sign-in screen is stopped, then tried again" test "$(head -n 1 "$dir/systemctl-calls"; tail -n 1 "$dir/systemctl-calls")" = "stop sddm.service
 --no-block start sddm.service"
 
+# KWin that never started: the session that waits for it is ended
+cp "$(readlink -f /bin/sh)" "$dir/waits"
+ended() { # service result
+    "$dir/waits" -c "sleep 3; :" & p=$!
+    SERVICE_RESULT=$1 RAYE_GUARD_COMPOSITOR_WAIT=0 RAYE_STARTPLASMA="$dir/waits" sh "$guard" compositor
+    sleep 0.3; if kill -0 "$p" 2>/dev/null; then kill "$p"; wait "$p" 2>/dev/null; return 1; fi
+    wait "$p" 2>/dev/null; return 0
+}
+check "a KWin that failed ends the session" ended exit-code
+check "an ordinary end of KWin does not" sh -c "! false" && ! ended success && echo "ok nothing is ended after success" || failed=1
+
 # desktop-session knows the X11 Plasma session
 # (it refuses root: as root, act for uid 1, as test_desktop_session.sh does)
 huid=$uid; [ "$huid" != 0 ] || huid=1
