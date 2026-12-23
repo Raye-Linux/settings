@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gamecontrollers.h"
 
+#include <KLocalizedString>
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QFileSystemWatcher>
 #include <QRegularExpression>
-#include <QSocketNotifier>
+#include <QTimer>
 
-#include <cerrno>
-#include <fcntl.h>
-#include <linux/joystick.h>
-#include <sys/ioctl.h>
-#include <unistd.h>
+#include <algorithm>
+#include <chrono>
+
+using namespace std::chrono_literals;
 
 GameControllers::GameControllers(QObject *parent)
     // RAYE_CONTROLLERS_PREVIEW: another devices file, to draw the page with controllers
@@ -19,6 +21,10 @@ GameControllers::GameControllers(QObject *parent)
     // /dev/input gains and loses a jsN node when a controller comes and goes
     m_watcher = new QFileSystemWatcher({QStringLiteral("/dev/input")}, this);
     connect(m_watcher, &QFileSystemWatcher::directoryChanged, this, &GameControllers::refresh);
+    // nothing tells when a battery goes down
+    auto *timer = new QTimer(this);
+    connect(timer, &QTimer::timeout, this, &GameControllers::refresh);
+    timer->start(30s);
 }
 
 GameControllers::GameControllers(const QString &devicesFile, QObject *parent)
@@ -41,13 +47,50 @@ bool hasGameButtons(const QString &keys)
     return words.size() > word && (words.at(words.size() - 1 - word).toULongLong(nullptr, 16) & gameButtons);
 }
 
+QString readLine(const QString &path)
+{
+    QFile f(path);
+    return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readLine()).trimmed() : QString();
+}
+
+QString levelText(const QString &level)
+{
+    if (level == QLatin1String("Critical"))
+        return i18nc("@info battery of a game controller", "Battery: almost empty");
+    if (level == QLatin1String("Low"))
+        return i18nc("@info battery of a game controller", "Battery: low");
+    if (level == QLatin1String("Normal"))
+        return i18nc("@info battery of a game controller", "Battery: OK");
+    if (level == QLatin1String("High") || level == QLatin1String("Full"))
+        return i18nc("@info battery of a game controller", "Battery: full");
+    return {};
+}
+
 } // namespace
+
+QString GameControllers::batteryOf(const QString &device, const QString &sys)
+{
+    // jsN / its input device / the controller itself, which owns the battery
+    const QString base = sys + QStringLiteral("/class/input/") + QFileInfo(device).fileName() + QStringLiteral("/device/device/power_supply");
+    const QStringList supplies = QDir(base).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    if (supplies.isEmpty())
+        return {};
+    const QString supply = base + QLatin1Char('/') + supplies.first() + QLatin1Char('/');
+    bool known = false;
+    const int percent = readLine(supply + QStringLiteral("capacity")).toInt(&known);
+    if (!known)
+        return levelText(readLine(supply + QStringLiteral("capacity_level")));
+    if (readLine(supply + QStringLiteral("status")) == QLatin1String("Charging"))
+        return i18nc("@info battery of a game controller, %1 a number", "Battery: %1%, charging", percent);
+    return i18nc("@info battery of a game controller, %1 a number", "Battery: %1%", percent);
+}
 
 QList<Controller> GameControllers::parse(const QByteArray &devices)
 {
     static const QRegularExpression name(QStringLiteral("^N: Name=\"(.*)\"$"));
     static const QRegularExpression bus(QStringLiteral("^I: Bus=([0-9a-fA-F]{4})"));
     static const QRegularExpression handler(QStringLiteral("\\bjs([0-9]+)\\b"));
+    static const QRegularExpression event(QStringLiteral("\\b(event[0-9]+)\\b"));
     static const QRegularExpression mouse(QStringLiteral("\\bmouse[0-9]+\\b"));
     QList<Controller> list;
     const QList<QByteArray> blocks = devices.split('\n');
@@ -77,6 +120,8 @@ QList<Controller> GameControllers::parse(const QByteArray &devices)
             gameButtons = hasGameButtons(line.mid(7));
         } else if (line.startsWith(QLatin1String("H: Handlers="))) {
             isPointer = mouse.match(line).hasMatch();
+            if (auto m = event.match(line); m.hasMatch())
+                current.event = QStringLiteral("/dev/input/") + m.captured(1);
             if (auto m = handler.match(line); m.hasMatch()) {
                 isJoystick = true;
                 current.device = QStringLiteral("/dev/input/js") + m.captured(1);
@@ -90,8 +135,20 @@ QList<Controller> GameControllers::parse(const QByteArray &devices)
 void GameControllers::refresh()
 {
     QFile f(m_file);
-    const QList<Controller> list = f.open(QIODevice::ReadOnly) ? parse(f.readAll()) : QList<Controller>{};
-    const int before = m_list.size();
+    QList<Controller> list = f.open(QIODevice::ReadOnly) ? parse(f.readAll()) : QList<Controller>{};
+    for (Controller &controller : list)
+        controller.battery = batteryOf(controller.device);
+    const bool sameControllers = std::equal(list.cbegin(), list.cend(), m_list.cbegin(), m_list.cend(), [](const auto &a, const auto &b) {
+        return a.device == b.device && a.event == b.event && a.name == b.name && a.bus == b.bus;
+    });
+    if (sameControllers) {
+        // a reset would close the controller the person is trying
+        m_list = list;
+        if (!list.isEmpty())
+            Q_EMIT dataChanged(index(0), index(int(list.size()) - 1), {BatteryRole});
+        return;
+    }
+    const auto before = m_list.size();
     beginResetModel();
     m_list = list;
     endResetModel();
@@ -115,109 +172,17 @@ QVariant GameControllers::data(const QModelIndex &index, int role) const
         return c.name;
     case DeviceRole:
         return c.device;
+    case EventRole:
+        return c.event;
     case BusRole:
         return c.bus;
+    case BatteryRole:
+        return c.battery;
     }
     return {};
 }
 
 QHash<int, QByteArray> GameControllers::roleNames() const
 {
-    return {{NameRole, "name"}, {DeviceRole, "device"}, {BusRole, "bus"}};
-}
-
-ControllerTester::ControllerTester(QObject *parent)
-    : QObject(parent)
-{
-}
-
-ControllerTester::~ControllerTester()
-{
-    close();
-}
-
-void ControllerTester::close()
-{
-    delete m_notifier;
-    m_notifier = nullptr;
-    if (m_fd >= 0)
-        ::close(m_fd);
-    m_fd = -1;
-}
-
-void ControllerTester::setDevice(const QString &device)
-{
-    if (device == m_device)
-        return;
-    close();
-    m_device = device;
-    m_buttons.clear();
-    m_axes.clear();
-    if (!device.isEmpty()) {
-        m_fd = ::open(QFile::encodeName(device).constData(), O_RDONLY | O_NONBLOCK | O_CLOEXEC);
-        if (m_fd >= 0) {
-            unsigned char buttons = 0;
-            unsigned char axes = 0;
-            ioctl(m_fd, JSIOCGBUTTONS, &buttons);
-            ioctl(m_fd, JSIOCGAXES, &axes);
-            resize(buttons, axes);
-            m_notifier = new QSocketNotifier(m_fd, QSocketNotifier::Read, this);
-            connect(m_notifier, &QSocketNotifier::activated, this, &ControllerTester::readEvents);
-        }
-    }
-    Q_EMIT deviceChanged();
-    Q_EMIT stateChanged();
-}
-
-void ControllerTester::resize(int buttons, int axes)
-{
-    m_buttons = QList<bool>(buttons, false);
-    m_axes = QList<qreal>(axes, 0.0);
-}
-
-void ControllerTester::readEvents()
-{
-    js_event event;
-    bool any = false;
-    while (::read(m_fd, &event, sizeof event) == sizeof event) {
-        apply(event.type, event.number, event.value);
-        any = true;
-    }
-    if (errno == ENODEV) {
-        // unplugged while the page was open
-        close();
-        Q_EMIT deviceChanged();
-    }
-    if (any)
-        Q_EMIT stateChanged();
-}
-
-void ControllerTester::apply(quint8 type, quint8 number, qint16 value)
-{
-    type &= ~JS_EVENT_INIT;
-    if (type == JS_EVENT_BUTTON) {
-        if (number >= m_buttons.size())
-            m_buttons.resize(number + 1, false);
-        m_buttons[number] = value != 0;
-    } else if (type == JS_EVENT_AXIS) {
-        if (number >= m_axes.size())
-            m_axes.resize(number + 1, 0.0);
-        m_axes[number] = qBound(-1.0, value / 32767.0, 1.0);
-    }
-}
-
-QVariantList ControllerTester::buttons() const
-{
-    QVariantList list;
-    for (bool b : m_buttons)
-        list.append(b);
-    return list;
-}
-
-QVariantList ControllerTester::axes() const
-{
-    QVariantList list;
-    for (qreal a : m_axes)
-        list.append(a);
-    return list;
+    return {{NameRole, "name"}, {DeviceRole, "device"}, {EventRole, "event"}, {BusRole, "bus"}, {BatteryRole, "battery"}};
 }

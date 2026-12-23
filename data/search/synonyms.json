@@ -83,7 +83,7 @@
         {"id": "personalization/lock-screen", "terms": ["lock screen picture", "image de l'écran de verrouillage", "sign-in screen", "écran de connexion"]},
         {"id": "gaming/windows-programs", "terms": [".exe", "exe", "windows apps", "windows app", "applications windows", "programmes windows", "run windows programs"]},
         {"id": "gaming/game-mode", "terms": ["game mode", "gaming performance", "performances en jeu", "fps"]},
-        {"id": "gaming/controllers", "terms": ["gamepad", "joystick", "xbox controller", "playstation controller", "manette"]},
+        {"id": "gaming/controllers", "terms": ["gamepad", "joystick", "xbox controller", "playstation controller", "manette", "controller test", "controller vibration", "rumble", "controller battery", "stick drift", "tester la manette", "batterie de la manette"]},
         {"id": "update/raye-update", "terms": ["check for updates", "rechercher des mises à jour", "software update", "windows update"]},
         {"id": "update/drivers", "terms": ["nvidia", "amd driver", "graphics driver", "pilote graphique", "optional updates"]},
         {"id": "update/firmware", "terms": ["bios update", "uefi update", "fwupd", "mise à jour du bios"]},
