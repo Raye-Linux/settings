@@ -190,6 +190,30 @@
                 "enregistrer l'écran",
                 "dossier des enregistrements"
             ]
+        },
+        {
+            "id": "gaming/anti-cheat#anti-cheat",
+            "label": "Online games with anti-cheat",
+            "label_fr": "Jeux en ligne avec anti-triche",
+            "label_es": "Juegos en línea con antitrampas",
+            "label_de": "Online-Spiele mit Anti-Cheat",
+            "label_pt": "Jogos on-line com antitrapaça",
+            "label_it": "Giochi online con anti-cheat",
+            "label_uk": "Онлайн-ігри з античитом",
+            "label_hu": "Online játékok csalásvédelemmel",
+            "label_ru": "Онлайн-игры с античитом",
+            "keywords": [
+                "fortnite",
+                "easy anti-cheat",
+                "eac",
+                "anti-cheat",
+                "battleye"
+            ],
+            "keywords_fr": [
+                "fortnite",
+                "anti-triche",
+                "jeu refuse de démarrer"
+            ]
         }
     ]
 }
