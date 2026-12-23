@@ -1053,6 +1053,168 @@
                 "tester le son",
                 "jouer un son"
             ]
+        },
+        {
+            "id": "personalization/shapes#corners",
+            "label": "Corners",
+            "label_fr": "Coins",
+            "label_es": "Esquinas",
+            "label_de": "Ecken",
+            "label_pt": "Cantos",
+            "label_it": "Angoli",
+            "label_uk": "Кути",
+            "label_hu": "Sarkok",
+            "label_ru": "Углы",
+            "keywords": [
+                "round corners",
+                "rounded",
+                "square corners",
+                "radius"
+            ],
+            "keywords_fr": [
+                "coins arrondis",
+                "arrondi",
+                "coins carrés"
+            ]
+        },
+        {
+            "id": "personalization/shapes#transparency-level",
+            "label": "Transparency",
+            "label_fr": "Transparence",
+            "label_es": "Transparencia",
+            "label_de": "Transparenz",
+            "label_pt": "Transparência",
+            "label_it": "Trasparenza",
+            "label_uk": "Прозорість",
+            "label_hu": "Átlátszóság",
+            "label_ru": "Прозрачность",
+            "keywords": [
+                "opacity",
+                "see through",
+                "glass",
+                "taskbar transparency"
+            ],
+            "keywords_fr": [
+                "opacité",
+                "voir à travers",
+                "verre",
+                "transparence de la barre des tâches"
+            ]
+        },
+        {
+            "id": "personalization/shapes#density",
+            "label": "Density",
+            "label_fr": "Densité",
+            "label_es": "Densidad",
+            "label_de": "Dichte",
+            "label_pt": "Densidade",
+            "label_it": "Densità",
+            "label_uk": "Щільність",
+            "label_hu": "Sűrűség",
+            "label_ru": "Плотность",
+            "keywords": [
+                "compact",
+                "spacing",
+                "row height",
+                "roomy"
+            ],
+            "keywords_fr": [
+                "compact",
+                "espacement",
+                "hauteur des lignes",
+                "aéré"
+            ]
+        },
+        {
+            "id": "personalization/shapes#animation-speed",
+            "label": "Animation speed",
+            "label_fr": "Vitesse des animations",
+            "label_es": "Velocidad de las animaciones",
+            "label_de": "Geschwindigkeit der Animationen",
+            "label_pt": "Velocidade das animações",
+            "label_it": "Velocità delle animazioni",
+            "label_uk": "Швидкість анімації",
+            "label_hu": "Animációk sebessége",
+            "label_ru": "Скорость анимации",
+            "keywords": [
+                "faster animations",
+                "slow animations",
+                "speed",
+                "motion"
+            ],
+            "keywords_fr": [
+                "animations plus rapides",
+                "animations lentes",
+                "vitesse",
+                "mouvement"
+            ]
+        },
+        {
+            "id": "personalization/my-look#save-look",
+            "label": "Save my look",
+            "label_fr": "Enregistrer mon apparence",
+            "label_es": "Guardar mi aspecto",
+            "label_de": "Mein Aussehen speichern",
+            "label_pt": "Salvar meu visual",
+            "label_it": "Salva il mio aspetto",
+            "label_uk": "Зберегти мій вигляд",
+            "label_hu": "Megjelenés mentése",
+            "label_ru": "Сохранить моё оформление",
+            "keywords": [
+                "save theme",
+                "keep my look",
+                "backup look",
+                "share theme"
+            ],
+            "keywords_fr": [
+                "enregistrer le thème",
+                "garder mon apparence",
+                "partager le thème"
+            ]
+        },
+        {
+            "id": "personalization/my-look#import-look",
+            "label": "Add a look from a file",
+            "label_fr": "Ajouter une apparence depuis un fichier",
+            "label_es": "Añadir un aspecto desde un archivo",
+            "label_de": "Aussehen aus einer Datei hinzufügen",
+            "label_pt": "Adicionar um visual de um arquivo",
+            "label_it": "Aggiungi un aspetto da un file",
+            "label_uk": "Додати вигляд із файлу",
+            "label_hu": "Megjelenés hozzáadása fájlból",
+            "label_ru": "Добавить оформление из файла",
+            "keywords": [
+                "import theme",
+                "rayelook",
+                "open a look"
+            ],
+            "keywords_fr": [
+                "importer un thème",
+                "rayelook",
+                "ouvrir une apparence"
+            ]
+        },
+        {
+            "id": "personalization/my-look#reset-look",
+            "label": "Go back to Raye's own look",
+            "label_fr": "Revenir à l'apparence d'origine de Raye",
+            "label_es": "Volver al aspecto original de Raye",
+            "label_de": "Zum ursprünglichen Aussehen von Raye zurückkehren",
+            "label_pt": "Voltar ao visual original do Raye",
+            "label_it": "Torna all'aspetto originale di Raye",
+            "label_uk": "Повернути початковий вигляд Raye",
+            "label_hu": "Vissza a Raye eredeti megjelenéséhez",
+            "label_ru": "Вернуть исходное оформление Raye",
+            "keywords": [
+                "reset theme",
+                "default look",
+                "reset personalization"
+            ],
+            "keywords_fr": [
+                "réinitialiser le thème",
+                "apparence par défaut",
+                "réinitialiser la personnalisation"
+            ]
         }
     ]
 }

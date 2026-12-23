@@ -60,7 +60,7 @@ QtObject {
     // --- surfaces ------------------------------------------------------
     // The window: bg.base, see-through over the blurred wallpaper when
     // the window gets blur (90 % Night, 88 % Day), opaque otherwise.
-    readonly property color backdrop: night ? "#e6141318" : "#e0f5f4f7"
+    readonly property color backdrop: _shapes.ownOpacity ? Qt.alpha(backdropSolid, 0.5 + _shapes.opacity / 200) : night ? "#e6141318" : "#e0f5f4f7"
     readonly property color backdropSolid: night ? "#141318" : "#f5f4f7"
     // nav pane and side areas
     readonly property color paneSolid: night ? "#100f13" : "#eeedf1"
@@ -155,17 +155,26 @@ QtObject {
                                  : forceLook !== "" ? "windows11" : _shellLook.look
     readonly property bool windows10: look === "windows10"
 
-    readonly property real radiusControl: windows10 ? 0 : 6   // buttons, fields, cards, info bars
-    readonly property real radiusOverlay: windows10 ? 0 : 8   // popups, dialogs, tiles
-    readonly property real radiusSmall: windows10 ? 0 : 2     // progress, slider rails
+    // the person's own shapes (Personalization > Shapes) go over the look
+    readonly property ShapesSettings _shapes: ShapesSettings {}
+    function rounded(standard, look) {
+        return _shapes.ownCorners ? Math.round(standard * _shapes.corners / 100) : look
+    }
+    function sized(usual, compact, roomy) {
+        return _shapes.density === "compact" ? compact : _shapes.density === "roomy" ? roomy : usual
+    }
 
-    readonly property int controlHeight: 32
+    readonly property real radiusControl: rounded(6, windows10 ? 0 : 6)   // buttons, fields, cards, info bars
+    readonly property real radiusOverlay: rounded(8, windows10 ? 0 : 8)   // popups, dialogs, tiles
+    readonly property real radiusSmall: rounded(2, windows10 ? 0 : 2)     // progress, slider rails
+
+    readonly property int controlHeight: sized(32, 28, 36)
     readonly property int controlMinWidth: 120     // the right side of a card
     readonly property int iconSize: 20             // card and nav icons
     readonly property int actionIconSize: 13       // chevron, open-elsewhere
     readonly property int cardPadding: 16
-    readonly property int cardMinHeight: 68        // a row with a description
-    readonly property int cardMinHeightCompact: 64 // a row without one
+    readonly property int cardMinHeight: sized(68, 56, 80)        // a row with a description
+    readonly property int cardMinHeightCompact: sized(64, 50, 74) // a row without one
     readonly property int cardIconLeft: 18         // padding 16 + 2
     readonly property int cardTextLeft: 58         // where every row's text starts
     readonly property int cardHeaderGap: 24        // header block to its control
@@ -173,7 +182,7 @@ QtObject {
     readonly property int cardWrapWidth: 476       // below this the control goes under
     readonly property int cardWrapWidthNoIcon: 286
     readonly property int cardSpacing: 4
-    readonly property int expanderRowHeight: 52
+    readonly property int expanderRowHeight: sized(52, 44, 60)
     readonly property int sectionHeaderTop: 28
     readonly property int sectionHeaderBottom: 8
     readonly property int toggleWidth: 40
@@ -193,7 +202,7 @@ QtObject {
     readonly property int tileIconSize: 40
     readonly property int dialogMinWidth: 320
     readonly property int dialogMaxWidth: 548
-    readonly property int popupItemHeight: 32
+    readonly property int popupItemHeight: sized(32, 26, 38)
     readonly property int focusRingOffset: 3       // outer 2 + inner 1, outside the control
 
     // --- motion ------------------------------------------------------

@@ -97,11 +97,27 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
+        iconName: "org.raye.settings-multitasking"
+        iconFallback: "preferences-desktop-theme"
+        title: i18nc("@title settings page", "Shapes")
+        description: i18nc("@info", "Corners, transparency, density, animation speed")
+        target: "personalization/shapes"
+    }
+    NavCard {
+        Layout.fillWidth: true
         iconName: "org.raye.settings-themes"
         iconFallback: "preferences-desktop-theme-global"
         title: i18nc("@title settings page", "Themes")
         description: i18nc("@info", "Raye Night, Raye Day and other themes")
         target: "personalization/themes"
+    }
+    NavCard {
+        Layout.fillWidth: true
+        iconName: "org.raye.settings-personalization"
+        iconFallback: "preferences-desktop-theme"
+        title: i18nc("@title settings page", "My look")
+        description: i18nc("@info", "Save, share or reset the whole look")
+        target: "personalization/my-look"
     }
     NavCard {
         Layout.fillWidth: true

@@ -403,7 +403,16 @@ private Q_SLOTS:
         a.setAccentColor(QColor(QStringLiteral("#2672d9")));
         QCOMPARE(a.accentColor(), QColor(QStringLiteral("#2672d9")));
         QVERIFY(!a.accentFromWallpaper());
+        // the looks read this: a chosen accent wins over theirs
+        const auto chosen = [] {
+            const KConfig shell(QStringLiteral("rayeshellrc"));
+            return shell.group(QStringLiteral("Appearance")).readEntry("AccentChosen", false);
+        };
+        QVERIFY(chosen());
+        AppearanceSettings::setAccentChosen(false);
+        QVERIFY(!chosen());
         a.setAccentFromWallpaper(true);
+        QVERIFY(chosen());
         QVERIFY(a.accentFromWallpaper());
         a.setAccentFromWallpaper(false);
         QVERIFY(!a.accentFromWallpaper());
@@ -437,6 +446,8 @@ private Q_SLOTS:
         QTest::newRow("colors") << QStringLiteral("pages/personalization/ColorsPage.qml") << QStringLiteral("personalization/colors");
         QTest::newRow("themes") << QStringLiteral("pages/personalization/ThemesPage.qml") << QStringLiteral("personalization/themes");
         QTest::newRow("fonts") << QStringLiteral("pages/personalization/FontsPage.qml") << QStringLiteral("personalization/fonts");
+        QTest::newRow("shapes") << QStringLiteral("pages/personalization/ShapesPage.qml") << QStringLiteral("personalization/shapes");
+        QTest::newRow("my look") << QStringLiteral("pages/personalization/MyLookPage.qml") << QStringLiteral("personalization/my-look");
         QTest::newRow("sounds") << QStringLiteral("pages/personalization/SoundsPage.qml") << QString();
     }
 
