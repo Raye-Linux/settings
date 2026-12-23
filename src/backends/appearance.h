@@ -78,6 +78,8 @@ public:
 
     // --- the parts the tests drive ---
     static QStringList swatchColors();
+    // the person's own accent wins over the colour of the look; off with a reset
+    static void setAccentChosen(bool chosen);
     static QVariantList scanThemes(const QStringList &folders, const QString &current);
     // "dark" or "light" for a colour scheme name and its window colour
     static QString modeOf(const QString &scheme, const QColor &window);
@@ -94,4 +96,7 @@ private:
 
     QVariantList m_themes;
     bool m_applying = false;
+    // one accent at a time: the last colour asked for meanwhile comes next
+    bool m_accentRuns = false;
+    QColor m_nextAccent;
 };

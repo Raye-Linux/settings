@@ -21,6 +21,8 @@
 
 #include <algorithm>
 
+#include <utility>
+
 namespace {
 
 const QString night = QStringLiteral("org.raye.night.desktop");
@@ -273,15 +275,27 @@ void AppearanceSettings::applyAccent(const QColor &color)
         Q_EMIT changed();
         return;
     }
+    if (m_accentRuns) {
+        m_nextAccent = color;
+        return;
+    }
+    m_accentRuns = true;
     auto *process = new QProcess(this);
-    connect(process, &QProcess::finished, this, [this, process] {
+    const auto done = [this, process] {
         process->deleteLater();
+        m_accentRuns = false;
+        const QColor next = std::exchange(m_nextAccent, QColor());
+        if (next.isValid()) {
+            applyAccent(next);
+            return;
+        }
         globals()->reparseConfiguration();
         Q_EMIT changed();
-    });
-    connect(process, &QProcess::errorOccurred, process, [process](QProcess::ProcessError error) {
+    };
+    connect(process, &QProcess::finished, this, done);
+    connect(process, &QProcess::errorOccurred, this, [done](QProcess::ProcessError error) {
         if (error == QProcess::FailedToStart)
-            process->deleteLater();
+            done();
     });
     process->start(tool, arguments);
 }
@@ -293,6 +307,7 @@ void AppearanceSettings::setAccentColor(const QColor &color)
     KConfigGroup g = globals()->group(QStringLiteral("General"));
     g.writeEntry("accentColorFromWallpaper", false, KConfig::Notify);
     globals()->sync();
+    setAccentChosen(true);
     applyAccent(color);
     Q_EMIT changed();
 }
@@ -302,10 +317,24 @@ void AppearanceSettings::setAccentFromWallpaper(bool automatic)
     KConfigGroup g = globals()->group(QStringLiteral("General"));
     g.writeEntry("accentColorFromWallpaper", automatic, KConfig::Notify);
     globals()->sync();
+    setAccentChosen(true);
     // back to manual: the colour shown now stays
     if (!automatic)
         applyAccent(accentColor());
     Q_EMIT changed();
+}
+
+void AppearanceSettings::setAccentChosen(bool chosen)
+{
+    KSharedConfigPtr shell = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));
+    KConfigGroup g = shell->group(QStringLiteral("Appearance"));
+    if (g.readEntry("AccentChosen", false) == chosen)
+        return;
+    if (chosen)
+        g.writeEntry("AccentChosen", true, KConfig::Notify);
+    else
+        g.deleteEntry("AccentChosen", KConfig::Notify);
+    shell->sync();
 }
 
 void AppearanceSettings::setTransparency(bool on)

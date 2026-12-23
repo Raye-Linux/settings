@@ -1,11 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Colours: the preview, "Choose your mode" (Dark is
 // Raye Night, Light is Raye Day), transparency effects, the accent
-// colour (from the wallpaper, or one of 24 colours tuned for Raye, or
-// any colour) and the accent on window borders. Every change shows at
-// once, everywhere.
+// colour (from the wallpaper, or any colour: ColorsPicker) and the accent
+// on window borders. Every change shows at once, everywhere.
 import QtQuick
-import QtQuick.Dialogs
 import QtQuick.Layouts
 import org.raye.settings
 
@@ -94,35 +92,20 @@ PageScaffold {
                 width: parent.width - Theme.cardTextLeft - Theme.cardPadding
                 spacing: Theme.s4
                 Text {
-                    text: appearance.accentFromWallpaper ? i18nc("@info", "The accent color follows your background picture.")
-                                                         : i18nc("@label", "Raye colors")
+                    Layout.fillWidth: true
+                    visible: appearance.accentFromWallpaper
+                    text: i18nc("@info", "The accent color follows your background picture. Choose a color to set it yourself.")
                     font: Theme.body
                     color: Theme.text
+                    wrapMode: Text.Wrap
                 }
-                ColorsSwatches {
-                    colors: appearance.swatches
-                    current: appearance.accentColor
-                    currentShown: !appearance.accentFromWallpaper
-                    enabled: !appearance.accentFromWallpaper
-                    opacity: enabled ? 1 : 0.4
-                    columns: 12
-                    onPicked: (c) => appearance.setAccentColor(c)
-                }
-                RowLayout {
-                    spacing: Theme.s3
-                    enabled: !appearance.accentFromWallpaper
-                    Text {
-                        text: i18nc("@label", "Custom colors")
-                        font: Theme.body
-                        color: parent.enabled ? Theme.text : Theme.textDisabled
-                    }
-                    Button {
-                        text: i18nc("@action:button", "View colors")
-                        onClicked: {
-                            accentDialog.selectedColor = appearance.accentColor
-                            accentDialog.open()
-                        }
-                    }
+                ColorsPicker {
+                    Layout.fillWidth: true
+                    accent: appearance.accentColor
+                    ready: appearance.swatches
+                    picture: background.mode === "picture" ? (background.previewImage.toString() !== "" ? background.previewImage : page.rayeWallpaper) : ""
+                    background: background.mode === "color" ? background.color : Theme.backdropSolid
+                    onPicked: (color) => appearance.setAccentColor(color)
                 }
             }
         }
@@ -154,11 +137,5 @@ PageScaffold {
         title: i18nc("@title settings page", "Color filters")
         description: i18nc("@info", "Color filters and high contrast for low vision and light sensitivity")
         target: "accessibility/color-filters"
-    }
-
-    ColorDialog {
-        id: accentDialog
-        title: i18nc("@title:window", "Choose an accent color")
-        onAccepted: appearance.setAccentColor(selectedColor)
     }
 }
