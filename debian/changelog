@@ -8,8 +8,17 @@ raye-settings (2.1.0~dev8) resolute; urgency=medium
   * A sound set picked in Settings stays when the look of the desktop changes.
   * The Controllers page is under Gaming; the entry of 2.1.0~dev7 named the
     wrong place.
+  * Personalization > Colors: a new accent picker with a live preview, a
+    colour from the screen or the background, and a warning when a colour is
+    hard to see.
+  * Personalization > Shapes: corners, transparency, density and speed.
+  * Personalization > My look: save the whole look, share it as a file, undo
+    and reset.
+  * Personalization > Icons: your own picture for an app, and icon packs from
+    a file.
+  * A switch in Colors has Raye's icons follow the accent colour.
 
- -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 20:23:09 +0000
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 23:36:44 +0000
 
 raye-settings (2.1.0~dev7) resolute; urgency=medium
 
