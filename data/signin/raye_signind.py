@@ -41,10 +41,12 @@ def _bad_password(secret):
 
 class Service:
     def __init__(self, state_dir, uid_of, check_password, set_password,
-                 greeter_uids=(), cost=core.DEFAULT, now=None, account_locked=lambda user: False):
+                 greeter_uids=(), cost=core.DEFAULT, now=None, account_locked=lambda user: False,
+                 disk_encrypted=lambda: False):
         self.state_dir = os.fspath(state_dir)
         self.uid_of, self.check_password, self.set_password = uid_of, check_password, set_password
         self.account_locked = account_locked
+        self.disk_encrypted = disk_encrypted
         self.greeter_uids, self.cost = set(greeter_uids), cost
         self.now = now or __import__("time").time
 
@@ -154,9 +156,12 @@ class Service:
 
     def op_status(self, uid, user, req):
         q = self._questions(uid)
+        lim = self._limiter(uid, ANSWER_LIMITS)
         return {"ok": True, "pin": bool(self._read(uid, "pin")),
                 "questions": list(q["ids"]) if q else [],
-                "wait": self._limiter(uid, ANSWER_LIMITS).wait("answers")}
+                "wait": lim.wait("answers"),
+                "blocked": lim.suspended("answers"),
+                "encrypted": bool(self.disk_encrypted())}
 
     def op_recover(self, uid, user, req):
         kind, secret, answers = req.get("kind"), req.get("secret"), req.get("answers")
@@ -286,6 +291,23 @@ def system_set_password(user, password):
     subprocess.run(["chpasswd"], input=f"{user}:{password}\n".encode("utf-8"), check=True, timeout=30)
 
 
+def system_disk_encrypted(crypttab="/etc/crypttab"):
+    """A volume opened at startup with a password or key; swap with a
+    throwaway key does not count."""
+    try:
+        with open(crypttab, encoding="utf-8", errors="replace") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return False
+    for line in lines:
+        fields = line.split()
+        if len(fields) >= 2 and not fields[0].startswith("#"):
+            options = fields[3].split(",") if len(fields) > 3 else []
+            if "swap" not in options:
+                return True
+    return False
+
+
 def main():
     import pwd
     import socket
@@ -309,7 +331,7 @@ def main():
     with contextlib.suppress(KeyError):
         greeters.add(pwd.getpwnam("sddm").pw_uid)
     svc = Service("/var/lib/raye-signin", system_uid, system_check_password, system_set_password, greeters,
-                  account_locked=system_account_locked)
+                  account_locked=system_account_locked, disk_encrypted=system_disk_encrypted)
     sock.settimeout(30)
     try:
         answer = svc.handle_bytes(caller, data)
