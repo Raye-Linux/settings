@@ -45,6 +45,8 @@ struct DriverEntry {
     // older NVIDIA GPU (e.g. Fermi/Kepler GT 440, GT 730) whose proprietary
     // driver is no longer supported on modern kernels/Wayland: stays on nouveau
     bool legacyNvidia = false;
+    // GeForce RTX 50 and newer: only NVIDIA's open driver runs this card
+    bool openOnly = false;
 };
 
 class DriverUpdates : public QAbstractListModel

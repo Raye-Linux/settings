@@ -62,6 +62,7 @@ QList<DriverEntry> DriverUpdates::parseDevices(const QString &output)
     QList<DriverEntry> entries;
     QString vendor;
     QString model;
+    bool openOnly = false;
     bool inDevice = false;
     static const QRegularExpression field(QStringLiteral("^(\\w+)\\s*:\\s*(.*)$"));
     const QStringList lines = output.split(QLatin1Char('\n'));
@@ -71,6 +72,7 @@ QList<DriverEntry> DriverUpdates::parseDevices(const QString &output)
             inDevice = true;
             vendor.clear();
             model.clear();
+            openOnly = false;
             continue;
         }
         const QRegularExpressionMatch m = field.match(line);
@@ -78,7 +80,13 @@ QList<DriverEntry> DriverUpdates::parseDevices(const QString &output)
             continue;
         const QString key = m.captured(1);
         const QString value = m.captured(2).trimmed();
-        if (key == QLatin1String("vendor")) {
+        if (key == QLatin1String("modalias")) {
+            // the same cards as open_only_cards() in raye-drivers
+            static const QRegularExpression card(
+                QStringLiteral("^pci:v000010DEd0000(2342|2348|2[9A-F][0-9A-F]{2}|[3-9A-F][0-9A-F]{3})sv"),
+                QRegularExpression::CaseInsensitiveOption);
+            openOnly = card.match(value).hasMatch();
+        } else if (key == QLatin1String("vendor")) {
             vendor = value;
         } else if (key == QLatin1String("model")) {
             model = value;
@@ -91,6 +99,7 @@ QList<DriverEntry> DriverUpdates::parseDevices(const QString &output)
             DriverEntry entry;
             entry.device = model.isEmpty() ? vendor : vendor.isEmpty() ? model : vendor + QStringLiteral(" · ") + model;
             entry.package = package;
+            entry.openOnly = openOnly;
             entry.recommended = words.contains(QLatin1String("recommended"));
             entry.free = words.contains(QLatin1String("free"));
             entry.builtin = words.contains(QLatin1String("builtin"));
@@ -186,6 +195,9 @@ QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const Q
     const bool rayeKernel = kernel.endsWith(QLatin1String("-raye"));
     // the NVIDIA branch to show for each device: the recommended one, or
     // the newest when ubuntu-drivers recommends none
+    const auto cannotRun = [](const DriverEntry &e) {
+        return e.openOnly && isNvidia(e.package) && !e.package.endsWith(QLatin1String("-open"));
+    };
     QHash<QString, QString> recommended;
     QHash<QString, int> newest;
     bool nvidiaIn = false;
@@ -194,9 +206,10 @@ QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const Q
         const QString b = nvidiaBranch(e.package);
         if (!b.isEmpty()) {
             hasProprietaryNvidia = true;
-            if (e.recommended)
+            if (e.recommended && !cannotRun(e))
                 recommended.insert(e.device, b);
-            newest.insert(e.device, std::max(newest.value(e.device), b.toInt()));
+            if (!cannotRun(e))
+                newest.insert(e.device, std::max(newest.value(e.device), b.toInt()));
         }
         if (isNvidia(e.package) && installed.contains(e.package))
             nvidiaIn = true;
@@ -206,6 +219,8 @@ QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const Q
     for (DriverEntry e : all) {
         e.installed = installed.contains(e.package);
         if (isNvidia(e.package) && !e.installed) {
+            if (cannotRun(e))
+                continue;
             const QString branch = nvidiaBranch(e.package);
             const QString wanted = recommended.contains(e.device) ? recommended.value(e.device)
                                                                   : QString::number(newest.value(e.device));

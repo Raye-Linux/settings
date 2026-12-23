@@ -170,6 +170,64 @@ private Q_SLOTS:
         QCOMPARE(shown.at(0).package, QStringLiteral("nvidia-driver-595"));
     }
 
+    // what ubuntu-drivers printed for this card on 2026-12-23 (resolute),
+    // with the recommendation moved to a closed driver in the second round
+    void anRtx50IsOnlyOfferedTheOpenDriver()
+    {
+        const QString rtx5060 = QStringLiteral(
+            "== /sys/devices/pci0000:00/0000:01:00.0 ==\n"
+            "modalias : pci:v000010DEd00002D05sv00001043sd00008A00bc03sc00i00\n"
+            "vendor   : NVIDIA Corporation\n"
+            "model    : GB206 [GeForce RTX 5060]\n"
+            "driver   : nvidia-driver-580 - distro non-free\n"
+            "driver   : nvidia-driver-595%1\n"
+            "driver   : nvidia-driver-595-open - distro non-free\n"
+            "driver   : nvidia-driver-595-server - distro non-free\n"
+            "driver   : xserver-xorg-video-nouveau - distro free builtin\n");
+        const auto names = [](const QList<DriverEntry> &entries) {
+            QStringList out;
+            for (const DriverEntry &e : entries)
+                out << e.package;
+            return out;
+        };
+        const QString nouveau = QStringLiteral("xserver-xorg-video-nouveau");
+        for (const char *words : {" - distro non-free", " - distro non-free recommended"}) {
+            const auto all = DriverUpdates::parseDevices(rtx5060.arg(QString::fromLatin1(words)));
+            QCOMPARE(names(DriverUpdates::offered(all, {})), (QStringList{QStringLiteral("nvidia-driver-595-open"), nouveau}));
+            // a closed one that is in stays on the page, to be removed
+            QCOMPARE(names(DriverUpdates::offered(all, {QStringLiteral("nvidia-driver-580")})),
+                     (QStringList{QStringLiteral("nvidia-driver-580"), QStringLiteral("nvidia-driver-595-open"), nouveau}));
+        }
+        // a newer closed branch does not hide the open one
+        QString newer = rtx5060.arg(QStringLiteral(" - distro non-free recommended"));
+        newer.replace(QLatin1String("595-open"), QLatin1String("580-open"));
+        QCOMPARE(names(DriverUpdates::offered(DriverUpdates::parseDevices(newer), {})),
+                 (QStringList{QStringLiteral("nvidia-driver-580-open"), nouveau}));
+        // only closed ones known: nothing to offer, and the card is not called an old one
+        newer.remove(QStringLiteral("driver   : nvidia-driver-580-open - distro non-free\n"));
+        QCOMPARE(names(DriverUpdates::offered(DriverUpdates::parseDevices(newer), {}, {}, {}, {QStringLiteral("RTX 5060")})),
+                 QStringList{nouveau});
+    }
+
+    void whichCardsOnlyWorkWithTheOpenDriver_data()
+    {
+        QTest::addColumn<bool>("openOnly");
+        for (const char *id : {"2901", "2B85", "2D05", "2F58", "3182", "2342", "2348"})
+            QTest::newRow(id) << true;
+        for (const char *id : {"1C03", "1E04", "2204", "2330", "28F8"})
+            QTest::newRow(id) << false;
+    }
+
+    void whichCardsOnlyWorkWithTheOpenDriver()
+    {
+        QFETCH(bool, openOnly);
+        const auto all = DriverUpdates::parseDevices(QStringLiteral("== /sys/devices/pci0000:00/0000:01:00.0 ==\n"
+                                                                    "modalias : pci:v000010DEd0000%1sv00001043sd00008A00bc03sc00i00\n"
+                                                                    "driver   : nvidia-driver-580 - distro non-free recommended\n")
+                                                         .arg(QLatin1String(QTest::currentDataTag())));
+        QCOMPARE(DriverUpdates::offered(all, {}).isEmpty(), openOnly);
+    }
+
     void otherDevicesKeepAllTheirDrivers()
     {
         DriverEntry wifi;
