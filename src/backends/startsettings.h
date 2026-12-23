@@ -23,6 +23,14 @@ class StartSettings : public QObject
     Q_PROPERTY(QString layout READ layout WRITE setLayout NOTIFY changed)
     Q_PROPERTY(QString iconSize READ iconSize WRITE setIconSize NOTIFY changed)
     Q_PROPERTY(bool iconSizeFollowed READ iconSizeFollowed CONSTANT)
+    // the shell installed here knows Style, Size and Sections
+    Q_PROPERTY(bool lookAvailable READ lookAvailable CONSTANT)
+    // "auto" (the desktop style's), "grid", "tiles" or "columns"
+    Q_PROPERTY(QString style READ style WRITE setStyle NOTIFY changed)
+    // "small", "normal" or "large"
+    Q_PROPERTY(QString size READ size WRITE setSize NOTIFY changed)
+    // what the grid shows, first to last: "pinned" and "recommended"
+    Q_PROPERTY(QStringList sections READ sections WRITE setSections NOTIFY changed)
     Q_PROPERTY(bool recommended READ recommended WRITE setRecommended NOTIFY changed)
     Q_PROPERTY(bool recentApps READ recentApps WRITE setRecentApps NOTIFY changed)
     Q_PROPERTY(bool mostUsed READ mostUsed WRITE setMostUsed NOTIFY changed)
@@ -42,6 +50,14 @@ public:
     QString iconSize() const;
     void setIconSize(const QString &size);
     bool iconSizeFollowed() const { return m_read.contains(QLatin1String("startIconSize")); }
+    bool lookAvailable() const { return m_look; }
+    QString style() const;
+    void setStyle(const QString &style);
+    QString size() const;
+    void setSize(const QString &size);
+    QStringList sections() const;
+    void setSections(const QStringList &sections);
+    Q_INVOKABLE void showSection(const QString &id, bool on);
     bool recommended() const;
     void setRecommended(bool on);
     bool recentApps() const;
@@ -69,8 +85,10 @@ Q_SIGNALS:
 private:
     bool readBool(const char *key, bool fallback) const;
     void write(const char *key, const QVariant &value);
+    QString choice(const char *key, const QStringList &known, const QString &fallback) const;
 
     KSharedConfigPtr m_config;
     KConfigWatcher::Ptr m_watcher;
     QStringList m_read;
+    bool m_look;
 };

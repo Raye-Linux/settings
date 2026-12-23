@@ -189,6 +189,35 @@ private Q_SLOTS:
         QCOMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "IconSize"), QStringLiteral("normal"));
     }
 
+    void startStyleSizeAndSections()
+    {
+        const QString file = QStringLiteral("rayeshellrc");
+        QVERIFY(!StartSettings(path(QStringLiteral("no-menu"))).lookAvailable());
+        writeFile(QStringLiteral("newer/ui/start/View.qml"), "readonly property var sections: ShellSettings.startSections\n");
+        StartSettings start(path(QStringLiteral("newer")));
+        QVERIFY(start.lookAvailable());
+        QCOMPARE(start.style(), QStringLiteral("auto"));
+        QCOMPARE(start.size(), QStringLiteral("normal"));
+        start.setStyle(QStringLiteral("tiles"));
+        start.setStyle(QStringLiteral("other"));
+        QCOMPARE(readConfig(file, {QStringLiteral("Start")}, "Style"), QStringLiteral("tiles"));
+        start.setSize(QStringLiteral("large"));
+        QCOMPARE(readConfig(file, {QStringLiteral("Start")}, "Size"), QStringLiteral("large"));
+
+        const QString pinned = QStringLiteral("pinned"), recommended = QStringLiteral("recommended");
+        QCOMPARE(start.sections(), QStringList({pinned, recommended}));
+        start.setSections({recommended, pinned});
+        QCOMPARE(readConfig(file, {QStringLiteral("Start")}, "Sections"), QStringLiteral("recommended,pinned"));
+        start.showSection(recommended, false);
+        QCOMPARE(start.sections(), QStringList{pinned});
+        // both off is a choice too: it is not taken for "never chosen"
+        start.showSection(pinned, false);
+        QCOMPARE(start.sections(), QStringList());
+        start.showSection(recommended, true);
+        start.showSection(pinned, true);
+        QCOMPARE(start.sections(), QStringList({pinned, recommended}));
+    }
+
     void startReadsTheWordsTheShellAccepts()
     {
         KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));
@@ -482,8 +511,9 @@ private Q_SLOTS:
         QStringList indexed = indexedFor(page);
         QVERIFY(!indexed.isEmpty());
         indexed.sort();
+        drawn.removeDuplicates(); // an Expander and its header carry the same id
         drawn.sort();
-        QCOMPARE(drawn, indexed);
+        QCOMPARE(drawn.join(QLatin1Char(' ')), indexed.join(QLatin1Char(' ')));
     }
 
     void clickingALayoutWritesIt()

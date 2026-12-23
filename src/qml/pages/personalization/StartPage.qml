@@ -17,6 +17,97 @@ PageScaffold {
 
     StartSettings { id: start }
 
+    readonly property bool grid: start.style === "grid" || (start.style === "auto" && look.look === "windows11")
+
+    ShellLook { id: look }
+
+    ComboCard {
+        Layout.fillWidth: true
+        objectName: "startStyleChoice"
+        visible: start.lookAvailable
+        iconName: "org.raye.settings-start"
+        iconFallback: "start-here"
+        title: i18n("Start style")
+        description: i18nc("@info", "Automatic follows the desktop style")
+        searchId: "start-style"
+        textRole: "text"
+        valueRole: "value"
+        model: [{ text: i18nc("@item:inlistbox style of the Start menu", "Automatic"), value: "auto" },
+                { text: i18nc("@item:inlistbox style of the Start menu", "Pins and recommendations"), value: "grid" },
+                { text: i18nc("@item:inlistbox style of the Start menu", "App list and tiles"), value: "tiles" },
+                { text: i18nc("@item:inlistbox style of the Start menu", "Two columns"), value: "columns" }]
+        currentIndex: Math.max(0, indexOfValue(start.style))
+        onActivated: (index) => {
+            start.style = model[index].value
+            currentIndex = Qt.binding(() => Math.max(0, indexOfValue(start.style)))
+        }
+    }
+    ComboCard {
+        Layout.fillWidth: true
+        objectName: "startSizeChoice"
+        visible: start.lookAvailable
+        iconName: "org.raye.settings-start"
+        iconFallback: "start-here"
+        title: i18n("Start size")
+        searchId: "start-size"
+        textRole: "text"
+        valueRole: "value"
+        model: [{ text: i18nc("@item:inlistbox size of the Start menu", "Small"), value: "small" },
+                { text: i18nc("@item:inlistbox size of the Start menu", "Normal"), value: "normal" },
+                { text: i18nc("@item:inlistbox size of the Start menu", "Large"), value: "large" }]
+        currentIndex: Math.max(0, indexOfValue(start.size))
+        onActivated: (index) => {
+            start.size = model[index].value
+            currentIndex = Qt.binding(() => Math.max(0, indexOfValue(start.size)))
+        }
+    }
+    Expander {
+        id: sections
+        Layout.fillWidth: true
+        visible: start.lookAvailable
+        enabled: page.grid
+        expanded: true
+        searchId: "start-sections"
+        iconName: "org.raye.settings-start"
+        iconFallback: "start-here"
+        title: i18n("Sections of Start")
+        description: page.grid ? i18nc("@info", "Turn a section off, or drag it to its new place. With both off, Start opens on all apps.")
+                               : i18nc("@info", "For the style with pins and recommendations")
+
+        Repeater {
+            model: [{ id: "pinned", text: i18n("Pinned apps") }, { id: "recommended", text: i18n("Recommended apps and files") }]
+            delegate: ExpanderRow {
+                required property var modelData
+                title: modelData.text
+                ToggleSwitch {
+                    objectName: "section-" + modelData.id
+                    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                    text: modelData.text
+                    checked: start.sections.includes(modelData.id)
+                    onToggled: {
+                        start.showSection(modelData.id, checked)
+                        checked = Qt.binding(() => start.sections.includes(modelData.id))
+                    }
+                }
+            }
+        }
+        OrderStrip {
+            objectName: "sectionOrder"
+            visible: start.sections.length === 2
+            Layout.fillWidth: true
+            Layout.leftMargin: Theme.cardTextLeft
+            Layout.rightMargin: Theme.cardPadding
+            Layout.topMargin: Theme.cardPadding
+            Layout.bottomMargin: Theme.cardPadding
+            label: i18nc("@label", "Order of the sections of Start")
+            items: ["pinned", "recommended"]
+            names: ({ pinned: i18n("Pinned apps"), recommended: i18n("Recommended apps and files") })
+            icons: ({ pinned: "org.raye.settings-apps", recommended: "org.raye.settings-activity-history" })
+            order: start.sections.length === 2 ? start.sections : items
+            onMoved: order => start.sections = order
+        }
+    }
+
     SectionHeader {
         property string searchId: "start-layout"
         text: i18nc("@title:group", "Layout")

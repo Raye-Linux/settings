@@ -640,6 +640,66 @@
             ]
         },
         {
+            "id": "personalization/start#start-style",
+            "label": "Start style",
+            "label_fr": "Style de Démarrer",
+            "label_es": "Estilo de Inicio",
+            "label_de": "Stil des Startmenüs",
+            "label_pt": "Estilo do Iniciar",
+            "label_it": "Stile di Start",
+            "label_uk": "Стиль меню «Пуск»",
+            "label_hu": "A Start menü stílusa",
+            "label_ru": "Стиль меню «Пуск»",
+            "keywords": [
+                "classic start menu",
+                "start menu tiles",
+                "two columns"
+            ],
+            "keywords_fr": [
+                "menu démarrer classique",
+                "vignettes"
+            ]
+        },
+        {
+            "id": "personalization/start#start-size",
+            "label": "Start size",
+            "label_fr": "Taille de Démarrer",
+            "label_es": "Tamaño de Inicio",
+            "label_de": "Größe des Startmenüs",
+            "label_pt": "Tamanho do Iniciar",
+            "label_it": "Dimensione di Start",
+            "label_uk": "Розмір меню «Пуск»",
+            "label_hu": "A Start menü mérete",
+            "label_ru": "Размер меню «Пуск»",
+            "keywords": [
+                "bigger start menu",
+                "smaller start menu"
+            ],
+            "keywords_fr": [
+                "menu démarrer plus grand"
+            ]
+        },
+        {
+            "id": "personalization/start#start-sections",
+            "label": "Sections of Start",
+            "label_fr": "Sections de Démarrer",
+            "label_es": "Secciones de Inicio",
+            "label_de": "Abschnitte des Startmenüs",
+            "label_pt": "Seções do Iniciar",
+            "label_it": "Sezioni di Start",
+            "label_uk": "Розділи меню «Пуск»",
+            "label_hu": "A Start menü részei",
+            "label_ru": "Разделы меню «Пуск»",
+            "keywords": [
+                "hide recommended",
+                "pinned apps"
+            ],
+            "keywords_fr": [
+                "masquer recommandé",
+                "applications épinglées"
+            ]
+        },
+        {
             "id": "personalization/start#start-layout",
             "label": "Start layout",
             "label_fr": "Disposition de Démarrer",
