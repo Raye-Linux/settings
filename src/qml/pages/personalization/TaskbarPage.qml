@@ -22,7 +22,11 @@ PageScaffold {
     Connections {
         target: Router
         function onAnchorRequested(anchor) {
-            if (["search", "task-view", "widgets"].indexOf(anchor) >= 0)
+            if (["taskbar-style", "taskbar-order", "start-logo"].indexOf(anchor) >= 0)
+                looks.expanded = true
+            else if (["clock-date", "clock-one-line"].indexOf(anchor) >= 0)
+                clockLook.expanded = true
+            else if (["search", "task-view", "widgets"].indexOf(anchor) >= 0)
                 items.expanded = true
             else if (["taskbar-alignment", "taskbar-position", "icon-size", "bar-height", "auto-hide", "badges", "battery-percent", "flashing", "all-displays",
                       "multi-display-apps", "show-desktop-corner", "combine"].indexOf(anchor) >= 0)
@@ -48,6 +52,115 @@ PageScaffold {
         title: i18n("Taskbar")
         message: i18n("Raye can't reach the taskbar right now. Your changes will apply once it's back.")
         closable: false
+    }
+
+    Expander {
+        id: looks
+        objectName: "taskbarLook"
+        visible: page.plasmaRows && taskbar.lookAvailable
+        expanded: true
+        searchId: "taskbar-look"
+        iconName: "org.raye.settings-taskbar"
+        iconFallback: "preferences-desktop"
+        title: i18n("Taskbar look")
+        description: i18n("Floating or attached, the order of its items, and the Start button")
+
+        ExpanderRow {
+            searchId: "taskbar-style"
+            title: i18n("Taskbar style")
+            description: i18nc("@info", "A floating taskbar keeps a gap to the edges of the screen, and joins them when a window touches it")
+            ComboBox {
+                objectName: "styleChoice"
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                readonly property var modes: ["attached", "floating"]
+                model: [i18nc("@item taskbar style", "Attached"), i18nc("@item taskbar style", "Floating")]
+                currentIndex: Math.max(0, modes.indexOf(taskbar.style))
+                Accessible.name: i18n("Taskbar style") + ", " + displayText
+                onActivated: (index) => taskbar.style = modes[index]
+            }
+        }
+        ExpanderRow {
+            searchId: "start-logo"
+            title: i18n("Start button")
+            enabled: taskbar.rayeStart
+            ComboBox {
+                objectName: "logoChoice"
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                readonly property var modes: ["eye", "triangle", "dots", "ring", "star"]
+                model: [i18nc("@item picture on the Start button", "Raye eye"), i18nc("@item picture on the Start button", "Triangle"),
+                        i18nc("@item picture on the Start button", "Dots"), i18nc("@item picture on the Start button", "Ring"),
+                        i18nc("@item picture on the Start button", "Star")]
+                currentIndex: Math.max(0, modes.indexOf(taskbar.logo))
+                Accessible.name: i18n("Start button") + ", " + displayText
+                onActivated: (index) => taskbar.logo = modes[index]
+            }
+        }
+        ExpanderRow {
+            searchId: "taskbar-order"
+            title: i18n("Order of the items")
+            description: i18nc("@info", "Drag an item to its new place")
+        }
+        OrderStrip {
+            objectName: "taskbarOrder"
+            label: i18nc("@label", "Order of the taskbar items")
+            items: ["start", "apps", "tray", "quick", "clock"]
+            names: ({
+                start: i18nc("@label an item of the taskbar", "Start and search"),
+                apps: i18nc("@label an item of the taskbar", "Apps"),
+                tray: i18nc("@label an item of the taskbar", "Hidden icons"),
+                quick: i18nc("@label an item of the taskbar", "Network, sound, battery"),
+                clock: i18nc("@label an item of the taskbar", "Clock")
+            })
+            icons: ({ start: "raye-eye", apps: "org.raye.settings-apps", tray: "glyph:chevron-up", quick: "org.raye.settings-sound", clock: "org.raye.settings-time" })
+            Layout.fillWidth: true
+            Layout.leftMargin: Theme.cardTextLeft
+            Layout.rightMargin: Theme.cardPadding
+            Layout.bottomMargin: Theme.cardPadding
+            order: taskbar.order
+            onMoved: order => taskbar.order = order
+        }
+    }
+
+    Expander {
+        id: clockLook
+        objectName: "clockLook"
+        visible: page.plasmaRows && taskbar.lookAvailable && taskbar.rayeClock
+        searchId: "taskbar-clock"
+        iconName: "org.raye.settings-taskbar"
+        iconFallback: "clock"
+        title: i18n("Clock on the taskbar")
+        description: i18n("How the date and the time are written")
+
+        ExpanderRow {
+            searchId: "clock-date"
+            title: i18n("Date format")
+            ComboBox {
+                objectName: "dateChoice"
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                readonly property var modes: ["short", "weekday", "medium", "long", "iso"]
+                // each choice is today's date, written that way
+                readonly property date today: new Date()
+                readonly property bool monthFirst: /^[^d]*M/.test(Qt.locale().dateFormat(Locale.ShortFormat))
+                model: [today.toLocaleDateString(Qt.locale(), Locale.ShortFormat),
+                        today.toLocaleDateString(Qt.locale(), "ddd d"),
+                        today.toLocaleDateString(Qt.locale(), monthFirst ? "ddd, MMM d" : "ddd d MMM"),
+                        today.toLocaleDateString(Qt.locale(), Locale.LongFormat),
+                        today.toLocaleDateString(Qt.locale(), "yyyy-MM-dd")]
+                currentIndex: Math.max(0, modes.indexOf(taskbar.clockDate))
+                Accessible.name: i18n("Date format") + ", " + displayText
+                onActivated: (index) => taskbar.clockDate = modes[index]
+            }
+        }
+        ExpanderRow {
+            searchId: "clock-one-line"
+            title: i18nc("@option:check", "Date and time on one line")
+            NotificationsCheckBox {
+                text: i18nc("@option:check", "Date and time on one line")
+                contentItem: Item {}
+                checked: taskbar.clockOneLine
+                onCheckedChanged: if (checked !== taskbar.clockOneLine) taskbar.clockOneLine = checked
+            }
+        }
     }
 
     Expander {

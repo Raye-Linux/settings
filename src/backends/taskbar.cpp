@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "taskbar.h"
+#include "multitasking.h"
 #include "shelllook.h"
 
 #include <KConfigGroup>
@@ -32,6 +33,7 @@ using namespace TaskbarLogic;
 namespace {
 
 const QString taskbarGroup = QStringLiteral("Taskbar");
+const QString clockGroup = QStringLiteral("Clock");
 
 void runInShell(const QString &script, const std::function<void(bool, const QString &)> &done)
 {
@@ -294,6 +296,75 @@ void TaskbarSettings::setPosition(const QString &edge)
         queue([value](const State &s) { return locationOps(s, value); });
     else
         Q_EMIT changed();
+}
+
+// the shell installed here knows these keys: its own file names them
+bool TaskbarSettings::lookAvailable() const
+{
+    return rayeTasks() && MultitaskingSettings::systemDefines(QStringLiteral("rayeshellrc"), taskbarGroup, QStringLiteral("Order"));
+}
+
+QString TaskbarSettings::style() const
+{
+    return TaskbarLogic::shellStyle(shellValue("Style", QString()));
+}
+
+void TaskbarSettings::setStyle(const QString &style)
+{
+    if (TaskbarLogic::shellStyle(style) == style && style != this->style())
+        writeShell("Style", style);
+}
+
+QStringList TaskbarSettings::order() const
+{
+    return TaskbarLogic::shellOrder(m_shellrc->group(taskbarGroup).readEntry("Order", QStringList()));
+}
+
+void TaskbarSettings::setOrder(const QStringList &order)
+{
+    if (TaskbarLogic::shellOrder(order) == order && order != this->order())
+        writeShell("Order", order);
+}
+
+QString TaskbarSettings::logo() const
+{
+    return TaskbarLogic::shellLogo(shellValue("Logo", QString()));
+}
+
+void TaskbarSettings::setLogo(const QString &logo)
+{
+    if (TaskbarLogic::shellLogo(logo) == logo && logo != this->logo())
+        writeShell("Logo", logo);
+}
+
+QString TaskbarSettings::clockDate() const
+{
+    return TaskbarLogic::shellDate(m_shellrc->group(clockGroup).readEntry("DateFormat", QString()));
+}
+
+void TaskbarSettings::setClockDate(const QString &format)
+{
+    if (TaskbarLogic::shellDate(format) == format && format != clockDate())
+        writeClock("DateFormat", format);
+}
+
+bool TaskbarSettings::clockOneLine() const
+{
+    return m_shellrc->group(clockGroup).readEntry("Lines", QString()) == QLatin1String("one");
+}
+
+void TaskbarSettings::setClockOneLine(bool on)
+{
+    if (on != clockOneLine())
+        writeClock("Lines", on ? QStringLiteral("one") : QStringLiteral("two"));
+}
+
+void TaskbarSettings::writeClock(const char *key, const QString &value)
+{
+    KConfigGroup g = m_shellrc->group(clockGroup);
+    g.writeEntry(key, value, KConfig::Notify);
+    m_shellrc->sync();
+    Q_EMIT changed();
 }
 
 int TaskbarSettings::iconSize() const

@@ -170,6 +170,36 @@ private Q_SLOTS:
     }
 
     // what a fresh desktop reads as: Windows' defaults, minus search
+    void lookValues()
+    {
+        const QStringList usual{QStringLiteral("start"), QStringLiteral("apps"), QStringLiteral("tray"), QStringLiteral("quick"), QStringLiteral("clock")};
+        QCOMPARE(shellOrder({}), usual);
+        QCOMPARE(shellOrder({QStringLiteral("clock"), QStringLiteral("clock"), QStringLiteral("rm"), QStringLiteral("apps")}),
+                 (QStringList{QStringLiteral("start"), QStringLiteral("clock"), QStringLiteral("apps"), QStringLiteral("tray"), QStringLiteral("quick")}));
+        FakeShell fake;
+        TaskbarSettings s(fake.shell(), describe);
+        QCOMPARE(s.style(), QStringLiteral("attached"));
+        QCOMPARE(s.order(), usual);
+        QStringList mine = usual;
+        mine.move(4, 0);
+        s.setOrder(mine);
+        s.setStyle(QStringLiteral("floating"));
+        s.setLogo(QStringLiteral("star"));
+        s.setClockDate(QStringLiteral("iso"));
+        s.setClockOneLine(true);
+        // refused: not a full bar, not a known word
+        s.setOrder({QStringLiteral("apps")});
+        s.setStyle(QStringLiteral("round"));
+        s.setLogo(QStringLiteral("/etc/passwd"));
+        s.setClockDate(QStringLiteral("dd"));
+        const KConfig file(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+        QCOMPARE(file.group(QStringLiteral("Taskbar")).readEntry("Order", QString()), QStringLiteral("clock,start,apps,tray,quick"));
+        QCOMPARE(file.group(QStringLiteral("Taskbar")).readEntry("Style", QString()), QStringLiteral("floating"));
+        QCOMPARE(file.group(QStringLiteral("Taskbar")).readEntry("Logo", QString()), QStringLiteral("star"));
+        QCOMPARE(file.group(QStringLiteral("Clock")).readEntry("DateFormat", QString()), QStringLiteral("iso"));
+        QCOMPARE(file.group(QStringLiteral("Clock")).readEntry("Lines", QString()), QStringLiteral("one"));
+    }
+
     void readsTheDesktop()
     {
         const State state = parseState(desktop);

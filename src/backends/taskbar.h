@@ -156,6 +156,11 @@ QString shellAlignment(const QString &value);     // center, left
 QString shellCombine(const QString &value);       // always, full, never
 QString shellSmallButtons(const QString &value);  // never, always, full
 QString shellPosition(const QString &value);      // bottom, top, left, right
+QString shellStyle(const QString &value);         // attached, floating
+QString shellLogo(const QString &value);          // eye, triangle, dots, ring, star
+QString shellDate(const QString &value);          // short, weekday, medium, long, iso
+// the bar's items, each once: one that is missing goes back to its usual place
+QStringList shellOrder(const QStringList &value);
 
 const QString milou = QStringLiteral("org.kde.milou");
 const QString kickoff = QStringLiteral("org.kde.plasma.kickoff");
@@ -189,6 +194,16 @@ class TaskbarSettings : public QObject
     Q_PROPERTY(bool layoutAvailable READ layoutAvailable NOTIFY changed)
     // the screen edge the taskbar sits on: "bottom", "top", "left", "right"
     Q_PROPERTY(QString position READ position WRITE setPosition NOTIFY changed)
+    // how the bar looks ([Taskbar] Style, Order, Logo and [Clock] of
+    // rayeshellrc, which Raye's applets follow at once): "attached" or
+    // "floating"; its items, first to last; the picture on the Start button;
+    // the date's format and the time next to it instead of over it
+    Q_PROPERTY(bool lookAvailable READ lookAvailable NOTIFY changed)
+    Q_PROPERTY(QString style READ style WRITE setStyle NOTIFY changed)
+    Q_PROPERTY(QStringList order READ order WRITE setOrder NOTIFY changed)
+    Q_PROPERTY(QString logo READ logo WRITE setLogo NOTIFY changed)
+    Q_PROPERTY(QString clockDate READ clockDate WRITE setClockDate NOTIFY changed)
+    Q_PROPERTY(bool clockOneLine READ clockOneLine WRITE setClockOneLine NOTIFY changed)
     Q_PROPERTY(bool hyprland READ hyprland NOTIFY changed)
     Q_PROPERTY(bool autoHide READ autoHide WRITE setAutoHide NOTIFY changed)
     Q_PROPERTY(bool showDesktopCorner READ showDesktopCorner WRITE setShowDesktopCorner NOTIFY changed)
@@ -237,6 +252,17 @@ public:
     bool layoutAvailable() const;
     QString position() const;
     void setPosition(const QString &edge);
+    bool lookAvailable() const;
+    QString style() const;
+    void setStyle(const QString &style);
+    QStringList order() const;
+    void setOrder(const QStringList &order);
+    QString logo() const;
+    void setLogo(const QString &logo);
+    QString clockDate() const;
+    void setClockDate(const QString &format);
+    bool clockOneLine() const;
+    void setClockOneLine(bool on);
     // whether the shell is Raye's own on Hyprland (no Plasma panel to ask)
     bool hyprland() const { return m_hyprland; }
     void setHyprland(bool on) { m_hyprland = on; Q_EMIT changed(); }
@@ -295,6 +321,7 @@ private:
     bool offInWindows7() const;
     bool shellBool(const char *key, bool fallback) const;
     void writeShell(const char *key, const QVariant &value);
+    void writeClock(const char *key, const QString &value);
     // runs raye-taskbar-sync `runs` times in a row, then reads the panels again
     void runSync(int runs = 1);
     void forgetTaskViewCopies();

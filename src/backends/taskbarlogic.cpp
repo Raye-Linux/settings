@@ -685,6 +685,37 @@ QString shellSmallButtons(const QString &value)
     return oneOf(value, {QStringLiteral("never"), QStringLiteral("always"), QStringLiteral("full")});
 }
 
+QString shellStyle(const QString &value)
+{
+    return oneOf(value, {QStringLiteral("attached"), QStringLiteral("floating")});
+}
+
+QString shellLogo(const QString &value)
+{
+    return oneOf(value, {QStringLiteral("eye"), QStringLiteral("triangle"), QStringLiteral("dots"), QStringLiteral("ring"), QStringLiteral("star")});
+}
+
+QString shellDate(const QString &value)
+{
+    return oneOf(value, {QStringLiteral("short"), QStringLiteral("weekday"), QStringLiteral("medium"), QStringLiteral("long"), QStringLiteral("iso")});
+}
+
+QStringList shellOrder(const QStringList &value)
+{
+    static const QStringList usual = {QStringLiteral("start"), QStringLiteral("apps"), QStringLiteral("tray"), QStringLiteral("quick"),
+                                      QStringLiteral("clock")};
+    QStringList order;
+    for (const QString &item : value) {
+        if (usual.contains(item) && !order.contains(item))
+            order << item;
+    }
+    for (qsizetype i = 0; i < usual.size(); ++i) {
+        if (!order.contains(usual[i]))
+            order.insert(i == 0 ? 0 : order.indexOf(usual[i - 1]) + 1, usual[i]);
+    }
+    return order;
+}
+
 QString shellPosition(const QString &value)
 {
     return oneOf(value, {QStringLiteral("bottom"), QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")});

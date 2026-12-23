@@ -2,6 +2,139 @@
     "version": 1,
     "entries": [
         {
+            "id": "personalization/taskbar#taskbar-look",
+            "label": "Taskbar look",
+            "label_fr": "Apparence de la barre des tâches",
+            "label_es": "Aspecto de la barra de tareas",
+            "label_de": "Aussehen der Taskleiste",
+            "label_pt": "Aparência da barra de tarefas",
+            "label_it": "Aspetto della barra delle applicazioni",
+            "label_uk": "Вигляд панелі завдань",
+            "label_hu": "A tálca megjelenése",
+            "label_ru": "Вид панели задач",
+            "keywords": [
+                "customize taskbar"
+            ],
+            "keywords_fr": [
+                "personnaliser la barre des tâches"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#taskbar-style",
+            "label": "Taskbar style",
+            "label_fr": "Style de la barre des tâches",
+            "label_es": "Estilo de la barra de tareas",
+            "label_de": "Stil der Taskleiste",
+            "label_pt": "Estilo da barra de tarefas",
+            "label_it": "Stile della barra delle applicazioni",
+            "label_uk": "Стиль панелі завдань",
+            "label_hu": "A tálca stílusa",
+            "label_ru": "Стиль панели задач",
+            "keywords": [
+                "floating taskbar",
+                "dock"
+            ],
+            "keywords_fr": [
+                "barre des tâches flottante"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#taskbar-order",
+            "label": "Order of the taskbar items",
+            "label_fr": "Ordre des éléments de la barre des tâches",
+            "label_es": "Orden de los elementos de la barra de tareas",
+            "label_de": "Reihenfolge der Taskleistenelemente",
+            "label_pt": "Ordem dos itens da barra de tarefas",
+            "label_it": "Ordine degli elementi della barra delle applicazioni",
+            "label_uk": "Порядок елементів панелі завдань",
+            "label_hu": "A tálcaelemek sorrendje",
+            "label_ru": "Порядок элементов панели задач",
+            "keywords": [
+                "move the clock",
+                "move Start"
+            ],
+            "keywords_fr": [
+                "déplacer l’horloge",
+                "déplacer Démarrer"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#start-logo",
+            "label": "Start button picture",
+            "label_fr": "Image du bouton Démarrer",
+            "label_es": "Imagen del botón Inicio",
+            "label_de": "Bild der Start-Schaltfläche",
+            "label_pt": "Imagem do botão Iniciar",
+            "label_it": "Immagine del pulsante Start",
+            "label_uk": "Зображення кнопки «Пуск»",
+            "label_hu": "A Start gomb képe",
+            "label_ru": "Значок кнопки «Пуск»",
+            "keywords": [
+                "start logo",
+                "start icon"
+            ],
+            "keywords_fr": [
+                "logo Démarrer",
+                "icône Démarrer"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#taskbar-clock",
+            "label": "Clock on the taskbar",
+            "label_fr": "Horloge de la barre des tâches",
+            "label_es": "Reloj de la barra de tareas",
+            "label_de": "Uhr in der Taskleiste",
+            "label_pt": "Relógio na barra de tarefas",
+            "label_it": "Orologio sulla barra delle applicazioni",
+            "label_uk": "Годинник на панелі завдань",
+            "label_hu": "Óra a tálcán",
+            "label_ru": "Часы на панели задач",
+            "keywords": [
+                "clock format",
+                "date format"
+            ],
+            "keywords_fr": [
+                "format de l'horloge",
+                "format de la date"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#clock-date",
+            "label": "Date format on the taskbar",
+            "label_fr": "Format de la date dans la barre des tâches",
+            "label_es": "Formato de fecha en la barra de tareas",
+            "label_de": "Datumsformat in der Taskleiste",
+            "label_pt": "Formato da data na barra de tarefas",
+            "label_it": "Formato della data sulla barra delle applicazioni",
+            "label_uk": "Формат дати на панелі завдань",
+            "label_hu": "Dátumformátum a tálcán",
+            "label_ru": "Формат даты на панели задач",
+            "keywords": [
+                "clock format"
+            ],
+            "keywords_fr": [
+                "format de l’horloge"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#clock-one-line",
+            "label": "Date and time on one line",
+            "label_fr": "Date et heure sur une ligne",
+            "label_es": "Fecha y hora en una línea",
+            "label_de": "Datum und Uhrzeit in einer Zeile",
+            "label_pt": "Data e hora em uma linha",
+            "label_it": "Data e ora su una riga",
+            "label_uk": "Дата й час в один рядок",
+            "label_hu": "Dátum és idő egy sorban",
+            "label_ru": "Дата и время в одну строку",
+            "keywords": [
+                "one line clock"
+            ],
+            "keywords_fr": [
+                "horloge sur une ligne"
+            ]
+        },
+        {
             "id": "personalization/taskbar#taskbar-items",
             "label": "Taskbar items",
             "label_fr": "Éléments de la barre des tâches",
