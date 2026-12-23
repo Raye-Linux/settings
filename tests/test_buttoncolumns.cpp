@@ -90,15 +90,21 @@ QStringList uneven(const QList<Shown> &buttons)
         const bool width = std::any_of(column.begin(), column.end(), [&](const Shown &one) {
             return qAbs(one.rect.width() - column.first().rect.width()) > s_same;
         });
+        const bool height = std::any_of(column.begin(), column.end(), [&](const Shown &one) {
+            return qAbs(one.rect.height() - column.first().rect.height()) > s_same;
+        });
         const bool edge = std::any_of(column.begin(), column.end(), [&](const Shown &one) {
             return qAbs(one.rect.right() - column.first().rect.right()) > s_same;
         });
-        if (!width && !edge)
+        if (!width && !height && !edge)
             continue;
         QStringList said;
+        if (height)
+            for (const Shown &one : std::as_const(column))
+                said << QStringLiteral("%1 [%2 high]").arg(one.text).arg(one.rect.height(), 0, 'f', 0);
         for (const Shown &one : std::as_const(column))
             said << QStringLiteral("%1 [%2 wide, ends at %3]").arg(one.text).arg(one.rect.width(), 0, 'f', 0).arg(one.rect.right(), 0, 'f', 0);
-        found << (width && edge ? QStringLiteral("width and edge: ") : width ? QStringLiteral("width: ") : QStringLiteral("edge: "))
+        found << (height ? QStringLiteral("height: ") : width && edge ? QStringLiteral("width and edge: ") : width ? QStringLiteral("width: ") : QStringLiteral("edge: "))
                 + said.join(QStringLiteral(", "));
     }
     for (const Shown &one : buttons)
