@@ -13,6 +13,8 @@ check() { what=$1; shift; if "$@"; then echo "ok $what"; else echo "FAILED $what
 
 export RAYE_GUARD_RUN=$dir/run RAYE_GUARD_STATE=$dir/state XDG_STATE_HOME=$dir/statehome
 export RAYE_DESKTOP_SESSION=$dir/fake-desktop-session RAYE_NOTIFY=$dir/fake-notify
+export RAYE_SETTINGS=$dir/fake-settings RAYE_GUARD_WAIT_NOTICE=1
+printf '#!/bin/sh\necho "$*" >> "${0%%/*}/opened"\n' > "$RAYE_SETTINGS"; chmod +x "$RAYE_SETTINGS"
 cat > "$RAYE_DESKTOP_SESSION" <<'S'
 #!/bin/sh
 echo "uid=$PKEXEC_UID $*" >> "${0%/*}/calls"
@@ -20,6 +22,8 @@ S
 cat > "$RAYE_NOTIFY" <<'S'
 #!/bin/sh
 echo "$*" >> "${0%/*}/notices"
+# the person presses the button, when the test says so
+cat "${0%/*}/press" 2>/dev/null || true
 S
 # a fake systemctl: says "deactivating" for graphical-session.target the
 # first $dir/stopping times it is asked, then "inactive"
@@ -88,11 +92,11 @@ check "a working Wayland session clears the failure" test ! -e "$RAYE_GUARD_STAT
 # other services, other sessions, other desktops: untouched
 : > "$dir/calls"
 rm -rf "$RAYE_GUARD_RUN"
-for args in "sshd wayland KDE" "login wayland KDE" "sddm x11 KDE" "sddm wayland Hyprland"; do
+for args in "sshd wayland KDE" "login wayland KDE" "sddm x11 KDE"; do
     set -- $args
     pam open_session "$1" "$2" "$3" 5000; pam close_session "$1" "$2" "$3" 5002
 done
-check "ssh, tty, X11 and Hyprland are never switched" test -z "$(calls)"
+check "ssh, tty and X11 are never switched" test -z "$(calls)"
 
 # at close the PAM environment may not say what the session was: what
 # was recorded at open decides (seen on Raye: SDDM's close may not carry it)
@@ -103,6 +107,55 @@ check "a failure is caught even when close carries no session type" test "$(call
 
 # PAM must never be failed by the guard
 check "the guard always lets PAM go on" sh -c "env PAM_TYPE=close_session PAM_SERVICE=sddm PAM_USER=nobody-here sh '$guard' pam"
+
+# Another desktop (Hyprland, KDE Plasma standard) that fails to start twice
+# in a row: back to Raye's desktop, with one clear message.
+other() { # type session-type desktop-names session-file now
+    env PAM_TYPE=$1 PAM_SERVICE=sddm PAM_USER=$me XDG_SESSION_TYPE=$2 XDG_SESSION_DESKTOP=$3 \
+        DESKTOP_SESSION=$4 RAYE_GUARD_NOW=$5 sh "$guard" pam
+}
+start() { # desktop-names session-file at seconds-lived
+    other open_session wayland "$1" "$2" "$3"; other close_session wayland "$1" "$2" $(($3 + $4))
+}
+fresh() { : > "$dir/calls"; : > "$dir/notices"; rm -rf "$RAYE_GUARD_RUN" "$RAYE_GUARD_STATE" "$XDG_STATE_HOME"; }
+for d in "Hyprland raye-hyprland hyprland" "KDE raye-plasma-standard plasma-standard"; do
+    set -- $d; names=$1 file=$2 key=$3
+    fresh
+    start "$names" "$file" 7000 3
+    check "$key: one failure changes nothing" test -z "$(calls)"
+    start "$names" "$file" 7100 3
+    check "$key: two failures in a row bring Raye's desktop back" test "$(calls)" = "uid=$uid set plasma"
+    fresh
+    start "$names" "$file" 7000 3
+    start "$names" "$file" 7100 600
+    start "$names" "$file" 8000 3
+    check "$key: a good session resets the count" test -z "$(calls)"
+done
+fresh
+start Hyprland raye-hyprland 7000 3
+start KDE raye-plasma-standard 7100 3
+check "each desktop has its own count" test -z "$(calls)"
+start KDE plasma 7200 600
+start Hyprland raye-hyprland 7900 3
+check "a good Raye session does not reset another desktop's count" test "$(calls)" = "uid=$uid set plasma"
+
+notice() { env XDG_SESSION_TYPE=$1 XDG_SESSION_DESKTOP=KDE DESKTOP_SESSION=$2 USER=$me LANGUAGE="$3" sh "$guard" notice; }
+notice wayland plasma en
+check "Raye's desktop says why it is back" grep -q "Hyprland did not start twice in a row" "$dir/notices"
+notice wayland plasma en
+check "and says it once" test "$(wc -l < "$dir/notices")" -eq 1
+check "with one button, not pressed: nothing opens" test ! -e "$dir/opened"
+fresh; echo settings > "$dir/press"; start Hyprland raye-hyprland 7000 3; start Hyprland raye-hyprland 7100 3
+notice wayland plasma en; rm "$dir/press"
+check "the button opens the Desktop page" grep -qx "personalization/desktop" "$dir/opened"
+fresh; start KDE raye-plasma-standard 7000 3; start KDE raye-plasma-standard 7100 3
+notice wayland plasma fr_FR:fr
+check "in French too" grep -q "KDE Plasma (standard) n.a pas démarré deux fois de suite" "$dir/notices"
+fresh; printf '#!/bin/sh\nexit 1\n' > "$dir/refuse"; chmod +x "$dir/refuse"
+RAYE_DESKTOP_SESSION=$dir/refuse start Hyprland raye-hyprland 7000 3
+RAYE_DESKTOP_SESSION=$dir/refuse start Hyprland raye-hyprland 7100 3
+notice wayland plasma en
+check "no message about a change that did not happen" test ! -s "$dir/notices"
 
 # desktop-session knows the X11 Plasma session
 # (it refuses root: as root, act for uid 1, as test_desktop_session.sh does)

@@ -1,7 +1,7 @@
 [Desktop Entry]
 # After Plasma on Wayland stopped right after sign-in and Raye opened the
-# X11 session instead (session-guard), says why, once. Exits at once on any
-# other sign-in.
+# X11 session instead, or after another desktop failed twice and Raye's came
+# back (session-guard), says why, once. Exits at once on any other sign-in.
 Type=Application
 Name=Why Plasma started on X11
 Name[fr]=Pourquoi Plasma a démarré en X11

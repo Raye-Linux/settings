@@ -9,6 +9,10 @@
 #   session-guard pam      from pam_exec (PAM_TYPE, PAM_SERVICE, PAM_USER)
 #   session-guard notice   from the session's autostart, as the user
 #
+# Hyprland or KDE Plasma (standard) ending within 10 seconds twice in a row
+# makes the next sign-in open Raye's desktop again (count per desktop, a
+# session that lasts clears it), and that desktop says why, once.
+#
 # A Plasma Wayland session that ends within 10 seconds makes the next
 # sign-in of that account open Plasma on X11 (desktop-session set
 # plasma-x11), once per boot so it can never loop. The failure is kept in
@@ -20,8 +24,11 @@ run=${RAYE_GUARD_RUN:-/run/raye-session-guard}
 state=${RAYE_GUARD_STATE:-/var/lib/raye-session-guard}
 helper=${RAYE_DESKTOP_SESSION:-/usr/libexec/raye-settings/desktop-session}
 notify=${RAYE_NOTIFY:-notify-send}
+settings=${RAYE_SETTINGS:-raye-settings}
 systemctl=${RAYE_SYSTEMCTL:-systemctl}
 quick=10
+# quick failures in a row of another desktop before going back to Raye's
+strikes=2
 wait=${RAYE_GUARD_WAIT:-15}
 step=${RAYE_GUARD_WAIT_STEP:-0.5}
 
@@ -54,6 +61,51 @@ settle() {
     return 0
 }
 
+# which desktop a sign-in opens: plasma (Raye's own, on Wayland), hyprland
+# or plasma-standard; fails for anything else. The session file name comes
+# first: KDE Plasma (standard) calls itself KDE like Raye's desktop.
+desktop() {
+    file=${DESKTOP_SESSION:-}
+    file=${file##*/}
+    case ${file%.desktop} in
+    raye-hyprland) echo hyprland ;;
+    raye-plasma-standard) echo plasma-standard ;;
+    *)
+        case ${XDG_SESSION_DESKTOP:-} in Hyprland) echo hyprland; return 0 ;; esac
+        plasma_wayland || return 1
+        echo plasma
+        ;;
+    esac
+}
+
+# Raye's desktop on Wayland failed: Plasma on X11, once per boot
+raye_failed() { # lived
+    [ -e "$run/$user.switched" ] && return 0
+    : > "$run/$user.switched"
+    echo "$(now) $1" > "$state/$user"
+    chmod 644 "$state/$user"
+    PKEXEC_UID=$uid "$helper" set plasma-x11 >/dev/null 2>&1
+    settle "$user"
+}
+
+# another desktop failed: the second time in a row, back to Raye's
+other_failed() { # desktop
+    fails=$state/$user.$1.fails
+    n=$(cat "$fails" 2>/dev/null)
+    case $n in ''|*[!0-9]*) n=0 ;; esac
+    n=$((n + 1))
+    if [ "$n" -lt "$strikes" ]; then
+        echo "$n" > "$fails"
+        return 0
+    fi
+    rm -f "$fails"
+    # nothing is said about a change that did not happen
+    PKEXEC_UID=$uid "$helper" set plasma >/dev/null 2>&1 || return 0
+    echo "$(now) $1" > "$state/$user.back"
+    chmod 644 "$state/$user.back"
+    settle "$user"
+}
+
 pam() {
     case ${PAM_SERVICE:-} in sddm|sddm-autologin) ;; *) return 0 ;; esac
     user=${PAM_USER:-}
@@ -61,45 +113,88 @@ pam() {
     uid=$(id -u "$user" 2>/dev/null) || return 0
     case ${PAM_TYPE:-} in
     open_session)
-        # only Plasma on Wayland is timed; at close SDDM's PAM environment
-        # is not relied on: the time file says what the session was
+        # at close SDDM's PAM environment is not relied on: the time file
+        # says what the session was
         rm -f "$run/$user.open"
-        plasma_wayland || return 0
+        [ "${XDG_SESSION_TYPE:-}" = wayland ] || return 0
+        opening=$(desktop) || return 0
         mkdir -p -m 700 "$run" 2>/dev/null || return 0
         # the notice reads the failure as the account: a time and a duration
         mkdir -p "$state" 2>/dev/null && chmod 755 "$state" 2>/dev/null || return 0
-        now > "$run/$user.open"
+        echo "$(now) $opening" > "$run/$user.open"
         ;;
     close_session)
-        opened=$(cat "$run/$user.open" 2>/dev/null) || return 0
+        read -r opened was 2>/dev/null < "$run/$user.open" || return 0
         rm -f "$run/$user.open"
         lived=$(( $(now) - opened ))
         if [ "$lived" -ge "$quick" ]; then
-            rm -f "$state/$user"
+            case $was in
+            plasma) rm -f "$state/$user" ;;
+            *) rm -f "$state/$user.$was.fails" ;;
+            esac
             return 0
         fi
-        [ -e "$run/$user.switched" ] && return 0
-        : > "$run/$user.switched"
-        echo "$(now) $lived" > "$state/$user"
-        chmod 644 "$state/$user"
-        PKEXEC_UID=$uid "$helper" set plasma-x11 >/dev/null 2>&1
-        settle "$user"
+        case $was in
+        plasma) raye_failed "$lived" ;;
+        *) other_failed "$was" ;;
+        esac
         ;;
     esac
     return 0
 }
 
-notice() {
+# shows a message once: the second argument is what was already said
+once() { # file-of-what-happened name
+    what=$(cat "$1" 2>/dev/null) || return 1
+    seen=${XDG_STATE_HOME:-$HOME/.local/state}/raye/$2
+    [ "$(cat "$seen" 2>/dev/null)" = "$what" ] && return 1
+    mkdir -p "${seen%/*}" && echo "$what" > "$seen"
+}
+
+french() {
+    case ${LANGUAGE:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}} in fr*) return 0 ;; esac
+    return 1
+}
+
+back_notice() {
+    once "$state/$user.back" session-back || return 0
+    case $what in
+    *' hyprland') name=Hyprland; nom=Hyprland ;;
+    *) name="KDE Plasma (standard)"; nom="KDE Plasma (standard)" ;;
+    esac
+    if french; then
+        title="Retour au bureau Raye"
+        button="Ouvrir les Paramètres"
+        text="$nom n'a pas démarré deux fois de suite, Raye a donc ouvert son bureau. Vos fichiers et vos applications n'ont pas changé. Vous pouvez réessayer depuis Paramètres > Personnalisation > Environnement de bureau."
+    else
+        title="Back on the Raye desktop"
+        button="Open Settings"
+        text="$name did not start twice in a row, so Raye opened its own desktop. Your files and apps are as before. You can try again from Settings > Personalization > Desktop environment."
+    fi
+    # one button; waiting for it must not hold the start of the session
+    (
+        [ "$(timeout 600 "$notify" --app-name=Raye --icon=dialog-information \
+            --action="settings=$button" "$title" "$text" 2>/dev/null)" = settings ] \
+            && "$settings" personalization/desktop
+    ) >/dev/null 2>&1 &
+    [ -z "${RAYE_GUARD_WAIT_NOTICE:-}" ] || wait
+}
+
+x11_notice() {
     [ "${XDG_SESSION_TYPE:-}" = x11 ] || return 0
-    user=${USER:-$(id -un)}
-    failure=$(cat "$state/$user" 2>/dev/null) || return 0
-    seen=${XDG_STATE_HOME:-$HOME/.local/state}/raye/session-fallback
-    [ "$(cat "$seen" 2>/dev/null)" = "$failure" ] && return 0
-    mkdir -p "${seen%/*}" && echo "$failure" > "$seen"
+    once "$state/$user" session-fallback || return 0
     "$notify" --app-name=Raye --icon=dialog-information \
         "Raye started Plasma on X11" \
         "Plasma on Wayland stopped right after sign-in on this PC, so Raye opened the X11 session instead. You can go back to Wayland from Settings > Personalization > Desktop environment." \
         >/dev/null 2>&1
+}
+
+notice() {
+    user=${USER:-$(id -un)}
+    x11_notice
+    # said on Raye's desktop, where the person was brought back
+    [ "$(desktop)" = plasma ] || [ "${XDG_SESSION_TYPE:-}" = x11 ] || return 0
+    back_notice
     return 0
 }
 
