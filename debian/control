@@ -8,7 +8,7 @@ Build-Depends: debhelper-compat (= 13), cmake, python3-pytest, libargon2-1, libp
                libkirigami-dev, libkf6config-dev, libkf6dbusaddons-dev,
                libkf6kio-dev, libkf6solid-dev, libkf6notifications-dev,
                libkf6windowsystem-dev, libkf6networkmanagerqt-dev,
-               libkf6bluezqt-dev, libkf6pulseaudioqt-dev, libpulse-dev, libkscreen-dev,
+               libkf6bluezqt-dev, libkf6archive-dev, libkf6pulseaudioqt-dev, libpulse-dev, libkscreen-dev,
                liblayershellqtinterface-dev, qml6-module-org-kde-layershell,
                libpackagekitqt6-dev, libflatpak-dev, libcrypt-dev,
                qml6-module-org-kde-kirigami, qml6-module-qtquick-controls,

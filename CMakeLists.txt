@@ -17,7 +17,7 @@ find_package(Qt6 6.6 REQUIRED COMPONENTS Core Gui Widgets Qml Quick QuickControl
 qt_policy(SET QTP0001 NEW)
 find_package(KF6 6.0 REQUIRED COMPONENTS
     CoreAddons I18n KCMUtils Kirigami Config DBusAddons KIO Solid Notifications
-    WindowSystem NetworkManagerQt BluezQt)
+    WindowSystem NetworkManagerQt BluezQt Archive)
 find_package(KF6Screen REQUIRED)
 find_package(KF6PulseAudioQt REQUIRED)
 find_package(packagekitqt6 REQUIRED)
@@ -95,7 +95,7 @@ target_link_libraries(raye-settings-core PUBLIC
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::DBus Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Multimedia Qt6::Network
     KF6::ConfigCore KF6::ConfigGui KF6::CoreAddons KF6::I18n KF6::KIOCore KF6::Solid
     KF6::Notifications KF6::WindowSystem KF6::NetworkManagerQt KF6::BluezQt KF6::DBusAddons
-    KF6::KCMUtilsQuick KF6::Screen KF6::PulseAudioQt PK::packagekitqt6 PkgConfig::Flatpak crypt)
+    KF6::KCMUtilsQuick KF6::Screen KF6::PulseAudioQt KF6::Archive PK::packagekitqt6 PkgConfig::Flatpak crypt)
 
 # One request to raye-signind, for Settings and for the screens' module below.
 add_library(raye-signin-client STATIC src/signin/signinclient.cpp)
