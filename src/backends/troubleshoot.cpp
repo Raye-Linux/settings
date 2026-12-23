@@ -3,8 +3,13 @@
 
 #include <KLazyLocalizedString>
 #include <KLocalizedString>
+#include <QDateTime>
+#include <QFile>
 #include <QProcess>
 #include <QRegularExpression>
+#include <QStandardPaths>
+
+#include <algorithm>
 
 namespace {
 
@@ -664,4 +669,87 @@ void Troubleshooter::finish()
     if (m_adminDenied)
         m_resultText += QLatin1Char(' ') + i18n("Some fixes need root access.");
     setState(QStringLiteral("done"));
+}
+
+namespace {
+
+struct CareWords {
+    const char *code;
+    KLazyLocalizedString title;
+};
+
+// The codes of raye-care (raye-base, helpers/src/care).
+const CareWords careWords[] = {
+    {"RAYE-DISK-01", kli18n("The disk was nearly full")},
+    {"RAYE-DISK-02", kli18n("The disk stopped saving files")},
+    {"RAYE-BOOT-01", kli18n("No room for the next big update")},
+    {"RAYE-UPD-01", kli18n("An update didn't finish")},
+    {"RAYE-NET-01", kli18n("Websites couldn't be found")},
+    {"RAYE-NET-02", kli18n("Wi-Fi and network stopped working")},
+    {"RAYE-TIME-01", kli18n("The clock was wrong")},
+    {"RAYE-PRN-01", kli18n("Printing stopped")},
+    {"RAYE-SND-01", kli18n("Sound stopped working")},
+    {"RAYE-DESK-01", kli18n("The taskbar and Start stopped")},
+    {"RAYE-START-01", kli18n("Your PC had trouble starting")},
+    {"RAYE-START-02", kli18n("Your PC went back to an earlier state")},
+};
+
+constexpr int maxEntries = 20;
+
+} // namespace
+
+RepairHistory::RepairHistory(QObject *parent)
+    : QObject(parent)
+    , m_files{QStringLiteral("/var/log/raye/care/history"),
+              QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/raye/care/history")}
+{
+}
+
+QVariantList RepairHistory::parse(const QByteArray &lines, const QLocale &locale)
+{
+    struct Entry {
+        qint64 when;
+        QVariantMap map;
+    };
+    QList<Entry> found;
+    for (const QByteArray &line : lines.split('\n')) {
+        const QList<QByteArray> words = line.split('\t');
+        if (words.size() != 3)
+            continue;
+        bool number = false;
+        const qint64 when = words[0].toLongLong(&number);
+        const bool repaired = words[2] == "repaired";
+        const auto known = std::find_if(std::begin(careWords), std::end(careWords),
+                                        [&](const CareWords &w) { return words[1] == w.code; });
+        if (!number || known == std::end(careWords) || (!repaired && words[2] != "failed"))
+            continue;
+        const QDateTime time = QDateTime::fromSecsSinceEpoch(when);
+        found.append({when,
+                      {{QStringLiteral("title"), known->title.toString()},
+                       {QStringLiteral("detail"), repaired ? i18nc("@info a problem", "Raye repaired it.")
+                                                           : i18nc("@info a problem", "Raye couldn't repair it.")},
+                       {QStringLiteral("when"), locale.toString(time, QLocale::ShortFormat)},
+                       {QStringLiteral("code"), QString::fromLatin1(known->code)},
+                       {QStringLiteral("repaired"), repaired}}});
+    }
+    std::stable_sort(found.begin(), found.end(), [](const Entry &a, const Entry &b) { return a.when > b.when; });
+    QVariantList list;
+    for (const Entry &entry : std::as_const(found).first(std::min<qsizetype>(found.size(), maxEntries)))
+        list.append(entry.map);
+    return list;
+}
+
+void RepairHistory::refresh()
+{
+    QByteArray all;
+    for (const QString &path : std::as_const(m_files)) {
+        QFile file(path);
+        if (file.open(QIODevice::ReadOnly))
+            all += file.readAll() + '\n';
+    }
+    const QVariantList now = parse(all, QLocale());
+    if (now == m_entries)
+        return;
+    m_entries = now;
+    Q_EMIT entriesChanged();
 }

@@ -19,6 +19,7 @@
 // A remedy with "none" is only advice ("plug in your speakers").
 #pragma once
 
+#include <QLocale>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -149,4 +150,34 @@ private:
     QStringList m_fixedRemedies;
     QStringList m_failedRemedies;
     bool m_adminDenied = false;
+};
+
+// What Raye saw and repaired by itself (raye-care, in raye-base), newest
+// first. Support asks the person to read the code and the date from here.
+class RepairHistory : public QObject
+{
+    Q_OBJECT
+    QML_ELEMENT
+    // [{ title, detail, when, code, repaired }]
+    Q_PROPERTY(QVariantList entries READ entries NOTIFY entriesChanged)
+
+public:
+    explicit RepairHistory(QObject *parent = nullptr);
+
+    QVariantList entries() const { return m_entries; }
+    // the page calls it each time it shows
+    Q_INVOKABLE void refresh();
+
+    // "when TAB code TAB repaired|failed" a line; anything else is left out
+    static QVariantList parse(const QByteArray &lines, const QLocale &locale);
+
+    // the system's file and the person's; the tests give their own
+    void setFiles(const QStringList &files) { m_files = files; }
+
+Q_SIGNALS:
+    void entriesChanged();
+
+private:
+    QStringList m_files;
+    QVariantList m_entries;
 };

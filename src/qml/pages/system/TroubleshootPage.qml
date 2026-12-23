@@ -81,6 +81,35 @@ PageScaffold {
         onButtonClicked: page.run("display")
     }
 
+    SectionHeader { text: i18nc("@title:group", "Problems Raye looked after") }
+
+    RepairHistory {
+        id: history
+        Component.onCompleted: refresh()
+    }
+
+    InfoCard {
+        visible: history.entries.length === 0
+        iconName: "org.raye.settings-troubleshoot"
+        iconFallback: "tools-wizard"
+        copyable: false
+        title: i18n("No problems so far")
+        description: i18n("Raye looks for problems by itself and repairs what it can. What it did shows here.")
+    }
+
+    // the code and the date are what support asks for
+    Repeater {
+        model: history.entries
+        InfoCard {
+            required property var modelData
+            iconName: modelData.repaired ? "org.raye.settings-troubleshoot" : "org.raye.settings-recovery"
+            iconFallback: modelData.repaired ? "emblem-success" : "emblem-warning"
+            title: modelData.title
+            description: modelData.when + " · " + modelData.detail
+            value: modelData.code
+        }
+    }
+
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {

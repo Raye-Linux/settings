@@ -168,6 +168,39 @@ private Q_SLOTS:
         QVERIFY(QFile::exists(realHelper));
     }
 
+    void historyShowsWhatRayeRepaired()
+    {
+        const QString system = m_dir.filePath(QStringLiteral("system-history"));
+        const QString person = m_dir.filePath(QStringLiteral("person-history"));
+        const auto write = [](const QString &path, const QByteArray &text) {
+            QFile f(path);
+            QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
+            f.write(text);
+        };
+        write(system, "1000\tRAYE-NET-01\trepaired\n3000\tRAYE-UPD-01\tfailed\n");
+        write(person, "2000\tRAYE-SND-01\trepaired\n");
+        RepairHistory history;
+        history.setFiles({system, person, m_dir.filePath(QStringLiteral("missing"))});
+        QSignalSpy changed(&history, &RepairHistory::entriesChanged);
+        history.refresh();
+        history.refresh();
+        QCOMPARE(changed.count(), 1);
+        QStringList codes;
+        for (const QVariant &entry : history.entries())
+            codes << entry.toMap().value(QStringLiteral("code")).toString();
+        QCOMPARE(codes, QStringList({QStringLiteral("RAYE-UPD-01"), QStringLiteral("RAYE-SND-01"), QStringLiteral("RAYE-NET-01")}));
+        const QVariantMap newest = history.entries().first().toMap();
+        QCOMPARE(newest.value(QStringLiteral("repaired")).toBool(), false);
+        QVERIFY(!newest.value(QStringLiteral("when")).toString().isEmpty());
+    }
+
+    void historyLeavesOutWhatItDoesNotKnow()
+    {
+        const QByteArray odd = "x\tRAYE-NET-01\trepaired\n1\t<b>RAYE</b>\trepaired\n1\tRAYE-NET-01\todd\n1\tRAYE-NET-01\n\n";
+        QVERIFY(RepairHistory::parse(odd, QLocale::c()).isEmpty());
+        QCOMPARE(RepairHistory::parse(QByteArray("1\tRAYE-NET-01\trepaired\n").repeated(50), QLocale::c()).size(), 20);
+    }
+
     void parsesLines()
     {
         using L = Troubleshooter::Line;
