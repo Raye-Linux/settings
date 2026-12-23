@@ -165,16 +165,16 @@ back_notice() {
     if french; then
         title="Retour au bureau Raye"
         button="Ouvrir les Paramètres"
-        text="$nom n'a pas démarré deux fois de suite, Raye a donc ouvert son bureau. Vos fichiers et vos applications n'ont pas changé. Vous pouvez réessayer depuis Paramètres > Personnalisation > Environnement de bureau."
+        text="$nom n'a pas démarré deux fois de suite. Vos fichiers et applications n'ont pas changé."
     else
         title="Back on the Raye desktop"
         button="Open Settings"
-        text="$name did not start twice in a row, so Raye opened its own desktop. Your files and apps are as before. You can try again from Settings > Personalization > Desktop environment."
+        text="$name did not start twice in a row. Your files and apps are as before."
     fi
-    # one button; waiting for it must not hold the start of the session
+    # one button; it stays until it is closed, and waiting for it must not hold the start of the session
     (
         [ "$(timeout 600 "$notify" --app-name=Raye --icon=dialog-information \
-            --action="settings=$button" "$title" "$text" 2>/dev/null)" = settings ] \
+            --expire-time=0 --action="settings=$button" "$title" "$text" 2>/dev/null)" = settings ] \
             && "$settings" personalization/desktop
     ) >/dev/null 2>&1 &
     [ -z "${RAYE_GUARD_WAIT_NOTICE:-}" ] || wait
