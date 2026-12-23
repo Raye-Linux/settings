@@ -35,6 +35,28 @@ ANSWER_LIMITS = dict(free=3, delays=[300, 3600, 86400], suspend_after=9)
 PASSWORD_LIMITS = dict(free=5, delays=[30, 60, 300, 900], suspend_after=10**9)
 
 
+HINT_FOLDER = "/var/lib/AccountsService/users"
+HINT_LENGTH = 120  # as Setup cuts it
+
+
+def password_hint(user, folder=HINT_FOLDER):
+    """The hint Setup saved for the sign-in screen, "" when there is none.
+    AccountsService keeps it in a file only root reads."""
+    try:
+        with open(os.path.join(folder, user), encoding="utf-8") as f:
+            lines = f.read(65536).splitlines()
+    except (OSError, UnicodeDecodeError):
+        return ""
+    group = ""
+    for line in lines:
+        if line.startswith("["):
+            group = line.strip()
+        elif group == "[User]" and line.startswith("PasswordHint="):
+            text = re.sub(r"\\(.)", lambda m: {"s": " ", "\\": "\\"}.get(m[1], " "), line.split("=", 1)[1])
+            return " ".join("".join(c if c.isprintable() else " " for c in text).split())[:HINT_LENGTH]
+    return ""
+
+
 def _bad_password(secret):
     return not secret or any(c in secret for c in "\n\r\x00")
 
@@ -42,11 +64,12 @@ def _bad_password(secret):
 class Service:
     def __init__(self, state_dir, uid_of, check_password, set_password,
                  greeter_uids=(), cost=core.DEFAULT, now=None, account_locked=lambda user: False,
-                 disk_encrypted=lambda: False):
+                 disk_encrypted=lambda: False, hint_of=lambda user: ""):
         self.state_dir = os.fspath(state_dir)
         self.uid_of, self.check_password, self.set_password = uid_of, check_password, set_password
         self.account_locked = account_locked
         self.disk_encrypted = disk_encrypted
+        self.hint_of = hint_of
         self.greeter_uids, self.cost = set(greeter_uids), cost
         self.now = now or __import__("time").time
 
@@ -161,7 +184,8 @@ class Service:
                 "questions": list(q["ids"]) if q else [],
                 "wait": lim.wait("answers"),
                 "blocked": lim.suspended("answers"),
-                "encrypted": bool(self.disk_encrypted())}
+                "encrypted": bool(self.disk_encrypted()),
+                "hint": self.hint_of(user)}
 
     def op_recover(self, uid, user, req):
         kind, secret, answers = req.get("kind"), req.get("secret"), req.get("answers")
@@ -332,7 +356,8 @@ def main():
     with contextlib.suppress(KeyError):
         greeters.add(pwd.getpwnam("sddm").pw_uid)
     svc = Service("/var/lib/raye-signin", system_uid, system_check_password, system_set_password, greeters,
-                  account_locked=system_account_locked, disk_encrypted=system_disk_encrypted)
+                  account_locked=system_account_locked, disk_encrypted=system_disk_encrypted,
+                  hint_of=password_hint)
     sock.settimeout(30)
     try:
         answer = svc.handle_bytes(caller, data)

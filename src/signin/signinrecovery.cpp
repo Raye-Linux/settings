@@ -20,6 +20,8 @@ void SignInRecovery::setUser(const QString &user)
     m_user = user;
     m_available = false;
     m_hasPin = false;
+    m_noQuestions = false;
+    m_passwordHint.clear();
     m_questions.clear();
     m_error.clear();
     setWait(0);
@@ -62,6 +64,8 @@ void SignInRecovery::refresh()
             m_questions.append(id.toString());
         m_available = a.value(QLatin1String("ok")).toBool() && m_questions.size() == 3;
         m_hasPin = a.value(QLatin1String("ok")).toBool() && a.value(QLatin1String("pin")).toBool();
+        m_noQuestions = a.value(QLatin1String("ok")).toBool() && m_questions.isEmpty();
+        m_passwordHint = a.value(QLatin1String("hint")).toString();
         setWait(a.value(QLatin1String("wait")).toInt());
     });
 }
