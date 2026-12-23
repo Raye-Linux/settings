@@ -1,3 +1,13 @@
+raye-settings (2.1.0~dev7) resolute; urgency=medium
+
+  * Gaming has a page that says what this PC has for online games with anti-
+    cheat.
+  * Bluetooth & devices > Controllers: try every button and the vibration, and
+    see the battery.
+  * Game mode no longer looks for a scheduler tool that Raye never shipped.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 16:32:52 +0000
+
 raye-settings (2.1.0~dev6) resolute; urgency=medium
 
   * System > Troubleshoot has "Check my PC": one click looks for common
