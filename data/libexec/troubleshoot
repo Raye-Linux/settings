@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # The troubleshooters of Settings > System > Troubleshoot.
 #
-#   troubleshoot check audio|network|printer|update|bluetooth|display
+#   troubleshoot check pc|audio|network|printer|update|bluetooth|display
 #       runs the checks of one troubleshooter, as the user
 #   troubleshoot fix REMEDY...
 #       runs fixes; the ones for the user's session as the user, the
@@ -126,6 +126,10 @@ check_network() {
         esac
     fi
 
+    check_connected
+}
+
+check_connected() {
     begin network-connected
     case $(run nmcli networking connectivity check 2>/dev/null) in
         full) result network-connected ok ;;
@@ -246,14 +250,7 @@ print("ok" if connected and len(lit) == len(connected) else "problem")
 
 # --- Raye Update -----------------------------------------------------
 check_update() {
-    begin update-service
-    if ! have systemctl; then
-        result update-service unknown
-    elif run systemctl is-enabled --quiet raye-update.timer && run systemctl is-active --quiet raye-update.timer; then
-        result update-service ok
-    else
-        problem update-service repair-updates admin
-    fi
+    check_update_service
 
     begin update-state
     state_file="$root/var/lib/raye-update/state.json"
@@ -282,6 +279,32 @@ check_update() {
                result update-space ok
            fi ;;
     esac
+}
+
+check_update_service() {
+    begin update-service
+    if ! have systemctl; then
+        result update-service unknown
+    elif run systemctl is-enabled --quiet raye-update.timer && run systemctl is-active --quiet raye-update.timer; then
+        result update-service ok
+    else
+        problem update-service repair-updates admin
+    fi
+}
+
+# --- Check my PC -----------------------------------------------------
+# what raye-care looks after by itself (raye-base), then what is only here
+care="$root/usr/libexec/raye-helper"
+
+check_pc() {
+    if ! timeout 120 "$care" raye-care check 2>/dev/null; then
+        begin disk-health
+        result disk-health unknown
+    fi
+    if have nmcli; then
+        check_connected
+    fi
+    check_update_service
 }
 
 # --- Fixes -----------------------------------------------------------
@@ -367,6 +390,8 @@ fix() {
     restart-printing) level=admin; action=fix_restart_printing ;;
     resume-printers) level=admin; action=fix_resume_printers ;;
     repair-updates) level=admin; action=fix_repair_updates ;;
+    care-sound|care-taskbar) level=user ;;
+    care-space|care-network|care-names|care-clock|care-updates|care-boot|care-printer) level=admin ;;
     *) echo "failed $remedy"; return ;;
     esac
     # the session's own services as the person, the system's as root
@@ -374,6 +399,9 @@ fix() {
         echo "failed $remedy"
         return
     fi
+    case $remedy in
+        care-*) "$care" raye-care fix "$remedy" 2>/dev/null || echo "failed $remedy"; return ;;
+    esac
     if $action >/dev/null; then
         echo "fixed $remedy"
     else
@@ -385,7 +413,7 @@ case ${1:-} in
     check)
         [ $# -eq 2 ] || exit 2
         case $2 in
-            audio|network|printer|update|bluetooth|display) "check_$2" ;;
+            pc|audio|network|printer|update|bluetooth|display) "check_$2" ;;
             *) exit 2 ;;
         esac ;;
     fix)

@@ -430,6 +430,32 @@
             ]
         },
         {
+            "id": "system/troubleshoot#pc",
+            "label": "Check my PC",
+            "label_fr": "Vérifier mon PC",
+            "label_es": "Comprobar mi PC",
+            "label_de": "Meinen PC überprüfen",
+            "label_pt": "Verificar meu PC",
+            "label_it": "Controlla il mio PC",
+            "label_uk": "Перевірити мій ПК",
+            "label_hu": "A számítógépem ellenőrzése",
+            "label_ru": "Проверить мой ПК",
+            "keywords": [
+                "check my pc",
+                "repair my pc",
+                "something is wrong",
+                "pc is broken",
+                "find problems"
+            ],
+            "keywords_fr": [
+                "vérifier mon pc",
+                "réparer mon pc",
+                "quelque chose ne va pas",
+                "mon pc ne marche pas",
+                "trouver les problèmes"
+            ]
+        },
+        {
             "id": "system/troubleshoot#audio",
             "label": "Audio troubleshooter",
             "label_fr": "Utilitaire de résolution des problèmes audio",

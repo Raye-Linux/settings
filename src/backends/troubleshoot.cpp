@@ -75,6 +75,28 @@ const CheckWords checkWords[] = {
     {"update-space", kli18n("Free space"), kli18n("Checking free space…"),
      kli18n("There is enough free space for updates."), kli18n("There is not enough free space for updates."),
      kli18n("There is enough free space for updates.")},
+    {"disk-health", kli18n("Disk"), kli18n("Checking that your disk saves files…"), kli18n("Your disk saves files."),
+     kli18n("The disk stopped saving files to protect them."), kli18n("Your disk saves files again.")},
+    {"disk-space", kli18n("Space on the disk"), kli18n("Checking the space on your disk…"),
+     kli18n("There is enough space on your disk."), kli18n("Your disk is nearly full."),
+     kli18n("Old downloads and temporary files were removed.")},
+    {"network", kli18n("Wi-Fi and network"), kli18n("Checking Wi-Fi and network…"), kli18n("Wi-Fi and network work."),
+     kli18n("Wi-Fi and network stopped working."), kli18n("Wi-Fi and network work again.")},
+    {"network-names", kli18n("Websites"), kli18n("Checking that websites can be found…"),
+     kli18n("Websites can be found by their name."), kli18n("Websites can't be found by their name."),
+     kli18n("Websites can be found again.")},
+    {"clock", kli18n("Date and time"), kli18n("Checking the date and time…"), kli18n("The date and time are kept right."),
+     kli18n("The date or time is wrong."), kli18n("The date and time are set by themselves again.")},
+    {"boot-space", kli18n("Room for big updates"), kli18n("Checking the room for the next big update…"),
+     kli18n("The next big update fits."), kli18n("The next big update doesn't fit on the part that starts your PC."),
+     kli18n("The next big update fits again.")},
+    {"printer-stopped", kli18n("Printing"), kli18n("Checking printing…"), kli18n("Printing works."),
+     kli18n("Printing stopped after a problem."), kli18n("Printing works again.")},
+    {"sound", kli18n("Sound"), kli18n("Checking the sound…"), kli18n("The sound works."),
+     kli18n("The sound stopped working."), kli18n("The sound works again.")},
+    {"taskbar", kli18n("Taskbar and Start"), kli18n("Checking the taskbar and Start…"),
+     kli18n("The taskbar and Start work."), kli18n("The taskbar and Start stopped."),
+     kli18n("The taskbar and Start are back.")},
 };
 
 struct RemedyWords {
@@ -96,6 +118,15 @@ const RemedyWords remedyWords[] = {
     {"restart-printing", kli18n("Restart the printing service")},
     {"resume-printers", kli18n("Start the paused printers again")},
     {"repair-updates", kli18n("Repair Raye Update")},
+    {"care-space", kli18n("Remove old downloads and temporary files")},
+    {"care-network", kli18n("Start Wi-Fi and network again")},
+    {"care-names", kli18n("Make websites reachable by their name again")},
+    {"care-clock", kli18n("Set the date and time by themselves again")},
+    {"care-updates", kli18n("Finish the update that stopped")},
+    {"care-boot", kli18n("Remove old system versions that are no longer used")},
+    {"care-printer", kli18n("Start printing again")},
+    {"care-sound", kli18n("Start the sound again")},
+    {"care-taskbar", kli18n("Bring back the taskbar and Start")},
 };
 
 // Problems Raye cannot fix itself: what to do instead.
@@ -106,6 +137,7 @@ const RemedyWords adviceWords[] = {
     {"no-adapter", kli18n("No Bluetooth adapter was found. If your PC has one, it may be turned off in its firmware settings.")},
     {"hardware-switch", kli18n("Bluetooth is turned off by a switch or a key on your PC. Turn it on there, or turn off airplane mode.")},
     {"add-printer", kli18n("No printer is set up yet. Add one in Bluetooth & devices > Printers & scanners.")},
+    {"copy-files", kli18n("The disk reported errors, so it stopped saving files to protect them. Copy your important files to another drive, then restart your PC.")},
     {"free-space", kli18n("Free up some space, for example in System > Storage, then try again.")},
 };
 
@@ -162,7 +194,7 @@ Troubleshooter::~Troubleshooter()
 
 QStringList Troubleshooter::names()
 {
-    return {QStringLiteral("audio"), QStringLiteral("network"), QStringLiteral("printer"),
+    return {QStringLiteral("pc"), QStringLiteral("audio"), QStringLiteral("network"), QStringLiteral("printer"),
             QStringLiteral("update"), QStringLiteral("bluetooth"), QStringLiteral("display")};
 }
 
@@ -179,6 +211,8 @@ void Troubleshooter::setName(const QString &name)
 
 QString Troubleshooter::title() const
 {
+    if (m_name == QLatin1String("pc"))
+        return i18nc("@title troubleshooter", "Check my PC");
     if (m_name == QLatin1String("audio"))
         return i18nc("@title troubleshooter", "Audio");
     if (m_name == QLatin1String("network"))
@@ -684,6 +718,7 @@ const CareWords careWords[] = {
     {"RAYE-DISK-02", kli18n("The disk stopped saving files")},
     {"RAYE-BOOT-01", kli18n("No room for the next big update")},
     {"RAYE-UPD-01", kli18n("An update didn't finish")},
+    {"RAYE-UPD-04", kli18n("An update was stuck")},
     {"RAYE-NET-01", kli18n("Websites couldn't be found")},
     {"RAYE-NET-02", kli18n("Wi-Fi and network stopped working")},
     {"RAYE-TIME-01", kli18n("The clock was wrong")},
@@ -692,6 +727,7 @@ const CareWords careWords[] = {
     {"RAYE-DESK-01", kli18n("The taskbar and Start stopped")},
     {"RAYE-START-01", kli18n("Your PC had trouble starting")},
     {"RAYE-START-02", kli18n("Your PC went back to an earlier state")},
+    {"RAYE-START-03", kli18n("Your PC started slower than usual")},
 };
 
 constexpr int maxEntries = 20;

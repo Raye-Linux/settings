@@ -33,7 +33,7 @@ class Troubleshooter : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
-    // "audio", "network", "bluetooth", "printer", "display", "update"
+    // "pc" (Check my PC), "audio", "network", "bluetooth", "printer", "display", "update"
     Q_PROPERTY(QString name READ name WRITE setName NOTIFY nameChanged)
     Q_PROPERTY(QString title READ title NOTIFY nameChanged)
     // idle, checking, found (problems that can be fixed), fixing,
@@ -145,7 +145,7 @@ private:
     QTimer m_timeout;
     int m_checkTimeout = 90 * 1000;
     // pkexec waits for the password: give the person time to type it
-    int m_adminTimeout = 5 * 60 * 1000;
+    int m_adminTimeout = 30 * 60 * 1000;
     bool m_parsedAny = false;
     QStringList m_fixedRemedies;
     QStringList m_failedRemedies;

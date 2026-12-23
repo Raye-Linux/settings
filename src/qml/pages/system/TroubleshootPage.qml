@@ -18,10 +18,17 @@ PageScaffold {
 
     TroubleshootDialog { id: dialog }
 
-    SectionHeader {
-        text: i18n("Most frequent")
-        first: true
+    ButtonCard {
+        iconName: "org.raye.settings-troubleshoot"
+        iconFallback: "tools-wizard"
+        title: i18nc("@title troubleshooter", "Check my PC")
+        description: i18n("Look for the most common problems and repair them. Your files are not touched.")
+        searchId: "pc"
+        buttonText: i18nc("@action:button look for problems now", "Check now")
+        onButtonClicked: page.run("pc")
     }
+
+    SectionHeader { text: i18n("Most frequent") }
 
     ButtonCard {
         iconName: "org.raye.settings-sound"

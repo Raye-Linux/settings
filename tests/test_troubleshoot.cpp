@@ -236,7 +236,7 @@ private Q_SLOTS:
     // every troubleshooter has a name, and only those are accepted
     void names()
     {
-        QCOMPARE(Troubleshooter::names(), (QStringList{QStringLiteral("audio"), QStringLiteral("network"),
+        QCOMPARE(Troubleshooter::names(), (QStringList{QStringLiteral("pc"), QStringLiteral("audio"), QStringLiteral("network"),
                                                         QStringLiteral("printer"), QStringLiteral("update"),
                                                         QStringLiteral("bluetooth"), QStringLiteral("display")}));
         Troubleshooter t;
@@ -720,6 +720,51 @@ private Q_SLOTS:
         QVERIFY(calls.contains(QStringLiteral("dpkg --configure -a")));
         QVERIFY(calls.contains(QStringLiteral("systemctl enable --now raye-update.timer")));
         QVERIFY(calls.contains(QStringLiteral("systemctl start --no-block raye-update.service")));
+    }
+
+    // "Check my PC": raye-care's checks, then the two that are only here
+    void helperPc()
+    {
+        QTemporaryDir home;
+        const QString bin = home.filePath(QStringLiteral("bin"));
+        const QString root = home.filePath(QStringLiteral("root"));
+        QDir().mkpath(bin);
+        QDir().mkpath(root + QStringLiteral("/usr/libexec"));
+        writeScript(bin + QStringLiteral("/systemctl"), "exit 0\n");
+        writeScript(bin + QStringLiteral("/nmcli"), "echo full\n");
+        HelperRun r = runHelper(bin, home.path(), root, {QStringLiteral("check"), QStringLiteral("pc")});
+        const QString here = QStringLiteral("begin network-connected\ncheck network-connected ok\n"
+                                            "begin update-service\ncheck update-service ok\n");
+        QCOMPARE(r.out, QStringLiteral("begin disk-health\ncheck disk-health unknown\n") + here);
+
+        writeScript(root + QStringLiteral("/usr/libexec/raye-helper"),
+                    "echo \"helper $*\" >> \"$FAKE_LOG\"\n"
+                    "case $2 in check) echo 'begin clock'; echo 'check clock problem care-clock admin' ;;\n"
+                    "fix) echo \"fixed $3\" ;; esac\n");
+        r = runHelper(bin, home.path(), root, {QStringLiteral("check"), QStringLiteral("pc")});
+        QCOMPARE(r.out, QStringLiteral("begin clock\ncheck clock problem care-clock admin\n") + here);
+        r = runHelper(bin, home.path(), root, {QStringLiteral("fix"), QStringLiteral("care-clock")});
+        QCOMPARE(r.out, QStringLiteral("failed care-clock\n"));
+        r = runHelper(bin, home.path(), root, {QStringLiteral("fix"), QStringLiteral("care-clock")}, QStringLiteral("0"));
+        QCOMPARE(r.out, QStringLiteral("fixed care-clock\n"));
+        r = runHelper(bin, home.path(), root, {QStringLiteral("fix"), QStringLiteral("care-sound")}, QStringLiteral("0"));
+        QCOMPARE(r.out, QStringLiteral("failed care-sound\n"));
+        const QString calls = readAll(home.filePath(QStringLiteral("calls.log")));
+        QCOMPARE(calls.count(QStringLiteral("raye-care fix")), 1);
+    }
+
+    // what raye-care prints (raye-base, helpers/src/care/page.rs)
+    void wordsForRayeCare()
+    {
+        for (const char *c : {"disk-health", "disk-space", "network", "network-names", "clock", "update-packages",
+                              "boot-space", "printer-stopped", "sound", "taskbar"}) {
+            QVERIFY2(Troubleshooter::knowsCheck(QString::fromLatin1(c)), c);
+        }
+        for (const char *r : {"care-space", "care-network", "care-names", "care-clock", "care-updates", "care-boot",
+                              "care-printer", "care-sound", "care-taskbar"}) {
+            QVERIFY2(Troubleshooter::knowsRemedy(QString::fromLatin1(r)), r);
+        }
+        QVERIFY(!Troubleshooter::adviceText(QString(), QStringLiteral("copy-files")).isEmpty());
     }
 
     // every check and remedy the helper can print has its words in
