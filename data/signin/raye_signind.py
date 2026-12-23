@@ -52,7 +52,7 @@ def password_hint(user, folder=HINT_FOLDER):
         if line.startswith("["):
             group = line.strip()
         elif group == "[User]" and line.startswith("PasswordHint="):
-            text = re.sub(r"\\(.)", lambda m: {"s": " ", "\\": "\\"}.get(m[1], " "), line.split("=", 1)[1])
+            text = re.sub(r"\\(.)", lambda m: {"s": " ", "n": " ", "t": " ", "r": " ", "\\": "\\"}.get(m[1], m[0]), line.split("=", 1)[1])
             return " ".join("".join(c if c.isprintable() else " " for c in text).split())[:HINT_LENGTH]
     return ""
 
@@ -64,11 +64,11 @@ def _bad_password(secret):
 class Service:
     def __init__(self, state_dir, uid_of, check_password, set_password,
                  greeter_uids=(), cost=core.DEFAULT, now=None, account_locked=lambda user: False,
-                 hint_of=lambda user: ""):
+                 hint_of=lambda user: "", password_mark=lambda user: ""):
         self.state_dir = os.fspath(state_dir)
         self.uid_of, self.check_password, self.set_password = uid_of, check_password, set_password
         self.account_locked = account_locked
-        self.hint_of = hint_of
+        self.hint_of, self.password_mark = hint_of, password_mark
         self.greeter_uids, self.cost = set(greeter_uids), cost
         self.now = now or __import__("time").time
 
@@ -90,7 +90,7 @@ class Service:
                     return
         except (FileNotFoundError, UnicodeDecodeError):
             pass
-        for name in ("pin", "questions", "limits.json"):
+        for name in ("pin", "questions", "limits.json", "hint-for"):
             with contextlib.suppress(FileNotFoundError):
                 os.unlink(os.path.join(folder, name))
         core.write_private(owner, user + "\n")
@@ -181,7 +181,21 @@ class Service:
         return {"ok": True, "pin": bool(self._read(uid, "pin")),
                 "questions": list(q["ids"]) if q else [],
                 "wait": self._limiter(uid, ANSWER_LIMITS).wait("answers"),
-                "hint": self.hint_of(user)}
+                "hint": self._hint(uid, user)}
+
+    def _hint(self, uid, user):
+        """The hint, until the password it was written for is changed, here
+        or with any other program."""
+        try:
+            hint = self.hint_of(user)
+            if not hint:
+                return ""
+            mark, seen = self.password_mark(user), self._read(uid, "hint-for")
+            if not seen:
+                core.write_private(os.path.join(self._dir(uid), "hint-for"), mark)
+            return hint if not seen or seen.strip() == mark else ""
+        except OSError:
+            return ""  # the rest of the answer does not wait for a hint
 
     def op_recover(self, uid, user, req):
         kind, secret, answers = req.get("kind"), req.get("secret"), req.get("answers")
@@ -276,6 +290,17 @@ def system_uid(user):
         return None
 
 
+def system_password_mark(user, shadow="/etc/shadow"):
+    """Changes when the password does, and tells nothing about it."""
+    import hashlib
+    with open(shadow, encoding="utf-8") as f:
+        for line in f:
+            parts = line.rstrip("\n").split(":")
+            if parts[0] == user and len(parts) > 1:
+                return hashlib.sha256(parts[1].encode("utf-8")).hexdigest()
+    return "none"
+
+
 def system_check_password(user, password, shadow="/etc/shadow"):
     import ctypes
     import ctypes.util
@@ -334,7 +359,8 @@ def main():
     with contextlib.suppress(KeyError):
         greeters.add(pwd.getpwnam("sddm").pw_uid)
     svc = Service("/var/lib/raye-signin", system_uid, system_check_password, system_set_password, greeters,
-                  account_locked=system_account_locked, hint_of=password_hint)
+                  account_locked=system_account_locked, hint_of=password_hint,
+                  password_mark=system_password_mark)
     sock.settimeout(30)
     try:
         answer = svc.handle_bytes(caller, data)
