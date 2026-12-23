@@ -2,6 +2,8 @@
 // Personalization > Sounds: the sound theme of the desktop and whether
 // apps and the system play sounds at all.
 //   kdeglobals [Sounds] Theme  (a folder of XDG sounds/, with index.theme)
+//   kdeglobals [Sounds] ThemeChosen: a set picked here that is not the look's
+//     own; the shell then leaves it alone when the look changes
 //   kdeglobals [Sounds] Enable (read by the notification library)
 //   rayeshellrc [Sound] VolumeChime (the shell plays a sound on volume changes)
 #pragma once
@@ -47,6 +49,8 @@ public:
     // the file of one sound of a theme, following Inherits=; "" if none
     static QString soundFile(const QStringList &soundDirs, const QString &theme, const QString &name);
     static QString exampleOf(const QStringList &soundDirs, const QString &theme);
+    // the set raye/looks/<look>/look.json names, "raye" without one
+    static QString setOfLook(const QString &look);
 
 Q_SIGNALS:
     void changed();

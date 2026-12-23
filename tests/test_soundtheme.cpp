@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "soundtheme.h"
 
+#include <KConfigGroup>
+
 #include <QDir>
 #include <QFile>
 #include <QTemporaryDir>
@@ -90,6 +92,31 @@ private Q_SLOTS:
         QVERIFY(f.open(QIODevice::ReadOnly));
         const QByteArray text = f.readAll();
         QVERIFY2(text.contains("[Sounds]") && text.contains("Theme=raye") && text.contains("Enable=false"), text.constData());
+    }
+
+    void remembersAChosenSet()
+    {
+        QTemporaryDir home;
+        qputenv("XDG_CONFIG_HOME", home.path().toUtf8());
+        qputenv("XDG_DATA_HOME", home.path().toUtf8());
+        write(home.path() + QStringLiteral("/raye/looks/windows7/look.json"), R"({"format": 1, "sounds": "raye-7"})");
+        QCOMPARE(SoundTheme::setOfLook(QStringLiteral("windows7")), QStringLiteral("raye-7"));
+        QCOMPARE(SoundTheme::setOfLook(QStringLiteral("windows11")), QStringLiteral("raye"));
+
+        KConfig shellrc(QStringLiteral("rayeshellrc"), KConfig::SimpleConfig);
+        shellrc.group(QStringLiteral("Appearance")).writeEntry("Look", QStringLiteral("windows7"));
+        shellrc.sync();
+        SoundTheme sounds;
+        KConfig globals(QStringLiteral("kdeglobals"), KConfig::SimpleConfig);
+        const auto chosen = [&globals] {
+            globals.reparseConfiguration();
+            return globals.group(QStringLiteral("Sounds")).readEntry("ThemeChosen", false);
+        };
+        sounds.setTheme(QStringLiteral("raye"));
+        QVERIFY(chosen());
+        // the look's own set: the sounds follow the look again
+        sounds.setTheme(QStringLiteral("raye-7"));
+        QVERIFY(!chosen());
     }
 
     void volumeChimeGoesToTheShell()

@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "soundtheme.h"
 
+#include "shelllook.h"
+
 #include <KConfigGroup>
 #include <QAudioOutput>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLocale>
 #include <QMediaPlayer>
 #include <QSet>
@@ -47,6 +52,8 @@ SoundTheme::SoundTheme(QObject *parent)
     , m_config(KSharedConfig::openConfig(QStringLiteral("kdeglobals")))
     , m_shell(KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::SimpleConfig))
 {
+    // the shell writes the set when the look changes
+    m_config->reparseConfiguration();
 }
 
 QVariantList SoundTheme::themesIn(const QStringList &dirs, const QString &lang)
@@ -127,6 +134,17 @@ QString SoundTheme::exampleOf(const QStringList &dirs, const QString &theme)
     return found;
 }
 
+QString SoundTheme::setOfLook(const QString &look)
+{
+    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks/%1/look.json").arg(look)));
+    if (file.open(QIODevice::ReadOnly)) {
+        const QString id = QJsonDocument::fromJson(file.readAll()).object().value(QStringLiteral("sounds")).toString();
+        if (!id.isEmpty())
+            return id;
+    }
+    return QStringLiteral("raye");
+}
+
 QVariantList SoundTheme::themes() const
 {
     return themesIn(soundDirs(), QLocale().name().section(QLatin1Char('_'), 0, 0));
@@ -143,6 +161,8 @@ void SoundTheme::setTheme(const QString &id)
     if (id.isEmpty() || id == theme())
         return;
     m_config->group(group).writeEntry("Theme", id, KConfig::Notify);
+    const QString look = ShellLook::normalize(m_shell->group(QStringLiteral("Appearance")).readEntry("Look", QString()));
+    m_config->group(group).writeEntry("ThemeChosen", id != setOfLook(look));
     m_config->sync();
     Q_EMIT changed();
 }
