@@ -124,6 +124,16 @@ def test_a_verifier_from_the_account_is_kept_as_is(w):
     assert w.ask(120, op="recover", user="ana", answers=["rex", "montreal", "mme roy"], kind="pin", secret="530217")["ok"]
 
 
+def test_saving_questions_gives_their_hash_to_the_person_who_typed_the_password(w):
+    ids, answers = ["pet", "city", "school"], ["Rex", "Laval", "Ste-Marie"]
+    r = w.ask(1000, op="set-questions", user="ana", password="correct horse", ids=ids, answers=answers)
+    assert r["ok"] and core.verify_answers(r["verifier"], answers)
+    # never without the password, and no other question of the service gives it
+    bad = w.ask(1000, op="set-questions", user="ana", password="wrong", ids=ids, answers=answers)
+    assert not bad["ok"] and "verifier" not in bad
+    assert "verifier" not in w.ask(1000, op="status", user="ana")
+
+
 def test_unknown_ops_users_and_garbage_are_refused(w):
     assert w.ask(0, op="rm-rf", user="ana")["ok"] is False
     assert w.ask(0, op="verify-pin", user="nobody", pin="482916")["ok"] is False

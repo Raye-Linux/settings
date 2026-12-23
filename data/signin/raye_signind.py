@@ -244,7 +244,8 @@ class Service:
                 return {"ok": False, "error": "answers"}
         core.write_private(os.path.join(self._dir(uid), "questions"), json.dumps({"ids": ids, "verifier": verifier}))
         self._limiter(uid, ANSWER_LIMITS).succeeded("answers")
-        return {"ok": True}
+        # the caller typed the password: the same hash goes to their Raye account
+        return {"ok": True, "verifier": verifier}
 
 
 # -- the real system ------------------------------------------------------
