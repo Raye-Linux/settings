@@ -63,6 +63,18 @@ QString environment(const char *name)
     return QProcessEnvironment::systemEnvironment().value(QString::fromLatin1(name));
 }
 
+// kxkbrc [Layout] Options: comma-separated XKB option names
+QStringList layoutOptionTokens(const KSharedConfigPtr &kxkbrc)
+{
+    QStringList tokens;
+    const QString value = kxkbrc->group(QStringLiteral("Layout")).readEntry("Options", QString());
+    for (const QString &token : value.split(QLatin1Char(','))) {
+        if (!token.trimmed().isEmpty())
+            tokens << token.trimmed();
+    }
+    return tokens;
+}
+
 } // namespace
 
 const QStringList RegionSettings::formatKeys = {
@@ -672,6 +684,32 @@ void KeyboardLayouts::setLayoutPerWindow(bool on)
         return;
     KConfigGroup g = m_kxkb->group(QStringLiteral("Layout"));
     g.writeEntry("SwitchMode", on ? QStringLiteral("Window") : QStringLiteral("Global"), KConfig::Notify);
+    m_kxkb->sync();
+    // what the keyboard module sends: the window manager reads kxkbrc again
+    QDBusConnection::sessionBus().send(
+        QDBusMessage::createSignal(QStringLiteral("/Layouts"), QStringLiteral("org.kde.keyboard"), QStringLiteral("reloadConfig")));
+    Q_EMIT changed();
+}
+
+bool KeyboardLayouts::graveKeySwitch() const
+{
+    return layoutOptionTokens(m_kxkb).contains(QStringLiteral("grp:grave_toggle"));
+}
+
+void KeyboardLayouts::setGraveKeySwitch(bool on)
+{
+    if (on == graveKeySwitch())
+        return;
+    QStringList tokens = layoutOptionTokens(m_kxkb);
+    if (on)
+        tokens << QStringLiteral("grp:grave_toggle");
+    else
+        tokens.removeAll(QStringLiteral("grp:grave_toggle"));
+    KConfigGroup g = m_kxkb->group(QStringLiteral("Layout"));
+    if (tokens.isEmpty())
+        g.deleteEntry("Options", KConfig::Notify);
+    else
+        g.writeEntry("Options", tokens.join(QLatin1Char(',')), KConfig::Notify);
     m_kxkb->sync();
     // what the keyboard module sends: the window manager reads kxkbrc again
     QDBusConnection::sessionBus().send(

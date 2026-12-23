@@ -10973,6 +10973,9 @@ msgstr "Soha"
 msgid "Let me use a different keyboard layout for each app window"
 msgstr "Különböző billentyűzetkiosztás használata minden alkalmazásablakhoz"
 
+msgid "Switch keyboard layouts with the Grave (`) key (Thai keyboards)"
+msgstr "Billentyűzetkiosztás váltása a Grave (`) gombbal (thai billentyűzetek)"
+
 msgid "Spelling"
 msgstr "Helyesírás"
 

@@ -286,6 +286,34 @@
             ]
         },
         {
+            "id": "time/typing#grave-key-switch",
+            "label": "Switch keyboard layouts with the Grave (`) key (Thai keyboards)",
+            "label_fr": "Changer de disposition de clavier avec la touche Grave (`) (claviers thaïlandais)",
+            "label_es": "Cambiar de distribución de teclado con la tecla Grave (`) (teclados tailandeses)",
+            "label_de": "Tastaturlayout mit der Grave-Taste (`) wechseln (thailändische Tastaturen)",
+            "label_pt": "Trocar o layout de teclado com a tecla Grave (`) (teclados tailandeses)",
+            "label_it": "Cambiare layout di tastiera con il tasto Grave (`) (tastiere thailandesi)",
+            "label_uk": "Перемикати розкладки клавіатури клавішею Grave (`) (тайські клавіатури)",
+            "label_hu": "Billentyűzetkiosztás váltása a Grave (`) billentyűvel (thai billentyűzetek)",
+            "label_ru": "Переключение раскладок клавиатуры клавишей Grave (`) (тайские клавиатуры)",
+            "keywords": [
+                "grave key",
+                "backtick",
+                "thai",
+                "switch layout",
+                "language switch",
+                "keyboard shortcut"
+            ],
+            "keywords_fr": [
+                "touche grave",
+                "accent grave",
+                "thaï",
+                "changer de disposition",
+                "changer de langue",
+                "raccourci clavier"
+            ]
+        },
+        {
             "id": "time/typing#layout-options",
             "label": "Change the shortcut to switch layouts",
             "label_fr": "Modifier le raccourci pour changer de disposition",

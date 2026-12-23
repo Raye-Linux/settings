@@ -10988,6 +10988,9 @@ msgstr "Jamais"
 msgid "Let me use a different keyboard layout for each app window"
 msgstr "Me laisser utiliser une disposition de clavier différente pour chaque fenêtre d'application"
 
+msgid "Switch keyboard layouts with the Grave (`) key (Thai keyboards)"
+msgstr "Changer de disposition de clavier avec la touche Grave (`) (claviers thaïlandais)"
+
 msgid "Spelling"
 msgstr "Orthographe"
 

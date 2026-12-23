@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Raye: the Grave (`) key switches to the next keyboard layout
+// (option grp:grave_toggle, for Thai keyboards).
+default partial modifier_keys
+xkb_symbols "grave_toggle" {
+    key <TLDE> { [ ISO_Next_Group ] };
+};
