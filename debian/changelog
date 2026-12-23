@@ -1,3 +1,14 @@
+raye-settings (2.0.24) resolute; urgency=medium
+
+  * Escape on the first page no longer types into the search.
+  * Files from Windows is offered only next to Windows, and only once.
+  * The password reset says when the questions are closed or the disk is
+    encrypted, and the password hint reaches the sign-in screen.
+  * With a screen reader on, a password can no longer be shown, so it is
+    never read aloud.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 10:21:13 -0000
+
 raye-settings (2.0.23) resolute; urgency=medium
 
   * "I forgot my password" accepts the right answers again on PCs where Setup
