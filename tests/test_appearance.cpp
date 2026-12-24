@@ -412,7 +412,15 @@ private Q_SLOTS:
         writeFile(m_config + QLatin1String("/kdeglobals"), "[General]\nColorScheme=RayeDay\n");
         AppearanceSettings a;
         QCOMPARE(a.mode(), QStringLiteral("light"));
+        // the card in use is the one a person sees, whatever theme was applied last
+        QCOMPARE(a.currentTheme(), QStringLiteral("org.raye.day.desktop"));
+        writeFile(m_config + QLatin1String("/kdeglobals"), "[General]\nColorScheme=RayeNight\n[KDE]\nLookAndFeelPackage=org.raye.day.desktop\n");
+        a.reload();
         QCOMPARE(a.currentTheme(), QStringLiteral("org.raye.night.desktop"));
+        // another theme keeps its name
+        writeFile(m_config + QLatin1String("/kdeglobals"), "[General]\nColorScheme=RayeNight\n[KDE]\nLookAndFeelPackage=org.kde.breeze.desktop\n");
+        a.reload();
+        QCOMPARE(a.currentTheme(), QStringLiteral("org.kde.breeze.desktop"));
         // without the tool nothing is applied, and nothing breaks
         QVERIFY(!a.applyTheme(QStringLiteral("org.raye.day.desktop")));
     }

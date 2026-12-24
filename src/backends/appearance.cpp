@@ -163,7 +163,9 @@ void AppearanceSettings::reload()
 
 QString AppearanceSettings::currentTheme() const
 {
-    return globals()->group(QStringLiteral("KDE")).readEntry("LookAndFeelPackage", night);
+    const QString applied = globals()->group(QStringLiteral("KDE")).readEntry("LookAndFeelPackage", night);
+    // the colours can change without the theme: Raye's two are told apart by what is on the screen
+    return applied == day || applied == night ? themeForMode(mode()) : applied;
 }
 
 QString AppearanceSettings::mode() const
