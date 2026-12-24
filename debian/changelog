@@ -1,3 +1,14 @@
+raye-settings (2.1.0~dev9) resolute; urgency=medium
+
+  * Personalization > Taskbar, Title bars and Start end with the same Undo and
+    Reset as the other pages.
+  * A pack of icons stays when dark or light is chosen.
+  * Transparency and the accent colour have icons of Raye's own.
+  * "Pick from screen" in Colors takes the colour you click on.
+  * Saving a look with the Enter key saves it once.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 24 Dec 2026 01:24:27 +0000
+
 raye-settings (2.1.0~dev8) resolute; urgency=medium
 
   * Personalization > Title bars and borders is new: side, order, style, size
