@@ -70,6 +70,24 @@ private Q_SLOTS:
         shell.sync();
     }
 
+    // the retro look has square buttons in a 30 pixel bar, until a style is chosen
+    void retroSizes()
+    {
+        KConfigGroup shell(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")), QStringLiteral("Appearance"));
+        shell.writeEntry("Look", "retro");
+        shell.sync();
+        WindowFrames frames;
+        QCOMPARE(frames.drawnStyle(), QStringLiteral("retro"));
+        QCOMPARE(frames.buttonStyle(), QStringLiteral("auto"));
+        QCOMPARE(frames.buttonWidth(), 21);
+        QCOMPARE(frames.titleBarHeight(), 30);
+        QCOMPARE(frames.size(), QStringLiteral("medium"));
+        QVERIFY(!frames.wideClose());
+        shell.deleteEntry("Look");
+        shell.sync();
+        QCOMPARE(WindowFrames().drawnStyle(), QStringLiteral("wide"));
+    }
+
     void letters()
     {
         QCOMPARE(WindowFrames::orderIn(QString(), QStringLiteral("IAX")), usual);

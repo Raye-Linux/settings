@@ -77,6 +77,9 @@ public:
 
     Q_INVOKABLE void reload();
     Q_INVOKABLE void setPicture(const QUrl &image);
+    // the picture of the look `from` makes room for the one of `to`; a picture
+    // the person chose, a colour, a slideshow or an animation stays
+    Q_INVOKABLE void followLook(const QString &from, const QString &to, bool night);
     Q_INVOKABLE void setFillMode(const QString &mode);
     Q_INVOKABLE void setColor(const QColor &color);
     Q_INVOKABLE void setSlideshow(const QUrl &folder, int intervalSeconds, bool shuffle);

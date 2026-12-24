@@ -13,6 +13,7 @@ const QString appearanceGroup = QStringLiteral("Appearance");
 const QString lookWindows11 = QStringLiteral("windows11");
 const QString lookWindows10 = QStringLiteral("windows10");
 const QString lookWindows7 = QStringLiteral("windows7");
+const QString lookRetro = QStringLiteral("retro");
 
 // the word a value stands for, or "" for one the shell does not know
 QString word(const QString &value)
@@ -22,9 +23,24 @@ QString word(const QString &value)
         return lookWindows10;
     if (v == lookWindows7 || v == QLatin1String("7") || v == QLatin1String("win7"))
         return lookWindows7;
+    if (v == lookRetro)
+        return lookRetro;
     if (v == lookWindows11 || v == QLatin1String("11") || v == QLatin1String("win11"))
         return lookWindows11;
     return QString();
+}
+
+// what the theme says of a look; empty when it has no file
+QJsonObject readFile(const QString &id)
+{
+    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks/%1/look.json").arg(id)));
+    if (file.fileName().isEmpty() || !file.open(QIODevice::ReadOnly))
+        return {};
+    QJsonParseError error;
+    const QJsonObject data = QJsonDocument::fromJson(file.readAll(), &error).object();
+    if (error.error != QJsonParseError::NoError)
+        qWarning() << file.fileName() << "is not a look:" << error.errorString();
+    return data;
 }
 
 QString readLook(const KSharedConfigPtr &config)
@@ -61,6 +77,11 @@ bool ShellLook::isWindows7(const KSharedConfigPtr &shellrc)
     return readLook(shellrc) == lookWindows7;
 }
 
+bool ShellLook::isRetro(const KSharedConfigPtr &shellrc)
+{
+    return readLook(shellrc) == lookRetro;
+}
+
 QString ShellLook::look() const
 {
     return readLook(m_config);
@@ -81,18 +102,20 @@ QVariantMap ShellLook::values(const QString &look, bool night)
     if (const auto known = m_values.constFind(key); known != m_values.constEnd())
         return *known;
 
-    QVariantMap found;
-    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks/%1/look.json").arg(id)));
-    if (!file.fileName().isEmpty() && file.open(QIODevice::ReadOnly)) {
-        QJsonParseError error;
-        const QJsonObject data = QJsonDocument::fromJson(file.readAll(), &error).object();
-        if (error.error != QJsonParseError::NoError)
-            qWarning() << file.fileName() << "is not a look:" << error.errorString();
-        found = data.value(QLatin1String("values")).toObject().toVariantMap();
-        found.insert(data.value(mode).toObject().toVariantMap());
-    }
+    const QJsonObject data = readFile(id);
+    QVariantMap found = data.value(QLatin1String("values")).toObject().toVariantMap();
+    found.insert(data.value(mode).toObject().toVariantMap());
     m_values.insert(key, found);
     return found;
+}
+
+QUrl ShellLook::wallpaper(const QString &look, bool night)
+{
+    QString name = readFile(normalize(look)).value(QLatin1String("wallpaper")).toString();
+    if (name.isEmpty() || name.contains(QLatin1Char('/')))
+        name = night ? QStringLiteral("Raye") : QStringLiteral("Raye-Lumen");
+    const QString folder = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("wallpapers/") + name, QStandardPaths::LocateDirectory);
+    return folder.isEmpty() ? QUrl() : QUrl::fromLocalFile(folder);
 }
 
 void ShellLook::setLook(const QString &look)

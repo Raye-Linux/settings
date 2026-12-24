@@ -59,7 +59,7 @@ int ShapesSettings::corners() const
     const int own = percent("Corners", 0, 200);
     if (own >= 0)
         return own;
-    return ShellLook::isWindows10(m_shell) ? 0 : ShellLook::isWindows7(m_shell) ? 75 : 100;
+    return ShellLook::isWindows10(m_shell) ? 0 : ShellLook::isWindows7(m_shell) || ShellLook::isRetro(m_shell) ? 75 : 100;
 }
 
 void ShapesSettings::setCorners(int value)

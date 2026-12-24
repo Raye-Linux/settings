@@ -243,7 +243,7 @@ PageScaffold {
         ExpanderRow {
             searchId: "wide-close"
             title: i18n("Wider than the others")
-            enabled: frames.drawnStyle === "wide" || frames.drawnStyle === "glass"
+            enabled: ["wide", "glass", "retro"].includes(frames.drawnStyle)
             ToggleSwitch {
                 objectName: "wideClose"
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined

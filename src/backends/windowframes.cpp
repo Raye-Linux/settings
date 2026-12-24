@@ -2,6 +2,7 @@
 #include "windowframes.h"
 
 #include "multitasking.h"
+#include "shelllook.h"
 
 #include <KConfigGroup>
 #include <QDBusConnection>
@@ -55,6 +56,8 @@ WindowFrames::Sizes readySizes(const QString &style, const QString &size)
         return small ? WindowFrames::Sizes{20, 12, 9, 28} : WindowFrames::Sizes{32, 20, 13, 40};
     if (style == QLatin1String("glass"))
         return small ? WindowFrames::Sizes{23, 16, 9, 28} : WindowFrames::Sizes{36, 25, 13, 38};
+    if (style == QLatin1String("retro"))
+        return small ? WindowFrames::Sizes{18, 18, 9, 28} : WindowFrames::Sizes{28, 28, 13, 38};
     return small ? WindowFrames::Sizes{38, 28, 9, 28} : WindowFrames::Sizes{58, 40, 13, 40};
 }
 
@@ -230,10 +233,15 @@ void WindowFrames::setButtonStyle(const QString &style)
     writeSizes(readySizes(drawnStyle(), size));
 }
 
-bool WindowFrames::glassLook() const
+QString WindowFrames::look() const
 {
-    const QString look = m_shellrc->group(QStringLiteral("Appearance")).readEntry("Look", QString()).trimmed().toLower();
-    return look == QLatin1String("windows7") || look == QLatin1String("win7") || look == QLatin1String("7");
+    return ShellLook::normalize(m_shellrc->group(QStringLiteral("Appearance")).readEntry("Look", QString()));
+}
+
+int WindowFrames::ownBar() const
+{
+    const QString look = this->look();
+    return look == QLatin1String("windows7") || look == QLatin1String("retro") ? 30 : 32;
 }
 
 QString WindowFrames::drawnStyle() const
@@ -241,18 +249,22 @@ QString WindowFrames::drawnStyle() const
     const QString style = buttonStyle();
     if (style != QLatin1String("auto"))
         return style;
-    return glassLook() ? QStringLiteral("glass") : QStringLiteral("wide");
+    const QString look = this->look();
+    return look == QLatin1String("windows7") ? QStringLiteral("glass")
+        : look == QLatin1String("retro")     ? look
+                                             : QStringLiteral("wide");
 }
 
-WindowFrames::Sizes WindowFrames::ownSizes(const QString &style, bool glassLook)
+WindowFrames::Sizes WindowFrames::ownSizes(const QString &style, int bar)
 {
-    const int bar = glassLook ? 30 : 32;
     if (style == QLatin1String("round"))
         return {34, 26, 10, bar};
     if (style == QLatin1String("dots"))
         return {24, 14, 10, bar};
     if (style == QLatin1String("glass"))
         return {27, 19, 10, bar};
+    if (style == QLatin1String("retro"))
+        return {21, 21, 10, bar};
     return {46, bar, 10, bar};
 }
 
@@ -300,7 +312,7 @@ void WindowFrames::setSize(const QString &size)
 int WindowFrames::buttonWidth() const
 {
     const int chosen = chosenSizes().width;
-    return chosen > 0 ? chosen : ownSizes(drawnStyle(), glassLook()).width;
+    return chosen > 0 ? chosen : ownSizes(drawnStyle(), ownBar()).width;
 }
 
 void WindowFrames::setButtonWidth(int width)
@@ -316,7 +328,7 @@ int WindowFrames::buttonHeight() const
     if (chosen > 0)
         return chosen;
     // the wide buttons are as tall as the bar
-    return drawnStyle() == QLatin1String("wide") ? titleBarHeight() : ownSizes(drawnStyle(), glassLook()).height;
+    return drawnStyle() == QLatin1String("wide") ? titleBarHeight() : ownSizes(drawnStyle(), ownBar()).height;
 }
 
 void WindowFrames::setButtonHeight(int height)
@@ -329,7 +341,7 @@ void WindowFrames::setButtonHeight(int height)
 int WindowFrames::signSize() const
 {
     const int chosen = chosenSizes().sign;
-    return chosen > 0 ? chosen : ownSizes(drawnStyle(), glassLook()).sign;
+    return chosen > 0 ? chosen : ownSizes(drawnStyle(), ownBar()).sign;
 }
 
 void WindowFrames::setSignSize(int size)
@@ -342,7 +354,7 @@ void WindowFrames::setSignSize(int size)
 int WindowFrames::titleBarHeight() const
 {
     const int chosen = chosenSizes().bar;
-    return chosen > 0 ? chosen : ownSizes(drawnStyle(), glassLook()).bar;
+    return chosen > 0 ? chosen : ownSizes(drawnStyle(), ownBar()).bar;
 }
 
 void WindowFrames::setTitleBarHeight(int height)

@@ -319,7 +319,7 @@ private:
     bool mainHas(const QString &plugin) const;
     QString shellValue(const char *key, const QString &fallback) const;
     QString shellOr(const char *key, const QString &looks) const;
-    bool offInWindows7() const;
+    bool offInClassic() const;
     bool shellBool(const char *key, bool fallback) const;
     void writeShell(const char *key, const QVariant &value);
     void writeClock(const char *key, const QString &value);

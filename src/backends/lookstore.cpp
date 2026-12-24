@@ -39,7 +39,7 @@ struct Key {
 };
 
 constexpr Key Table[] = {
-    {"look", "rayeshellrc", "Appearance", "Look", Kind::Words, "windows11,windows10,windows7"},
+    {"look", "rayeshellrc", "Appearance", "Look", Kind::Words, "windows11,windows10,windows7,retro"},
 
     {"colors", "kdeglobals", "Raye", "TransparencyEffects", Kind::Bool},
     {"colors", "kdeglobals", "Raye", "IconsFollowAccent", Kind::Bool},

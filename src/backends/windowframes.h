@@ -95,7 +95,7 @@ public:
         int bar = 0;
         bool operator==(const Sizes &) const = default;
     };
-    static Sizes ownSizes(const QString &style, bool glassLook);
+    static Sizes ownSizes(const QString &style, int bar);
 
     static constexpr int widestBorder = 6;
 
@@ -106,7 +106,8 @@ private:
     QString letters(const char *key) const;
     void writeRow(const QString &side, const QStringList &row);
     void writeButtons(const QString &side, const QStringList &order);
-    bool glassLook() const;
+    QString look() const;
+    int ownBar() const;
     // what rayerc has: 0 where the style's own size is used
     Sizes chosenSizes() const;
     void writeSizes(const Sizes &sizes);

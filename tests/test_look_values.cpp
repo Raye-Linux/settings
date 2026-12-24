@@ -4,6 +4,7 @@
 // menus. The default look reads no file, and an accent the person chose
 // stays.
 #include "shelllook.h"
+#include "wallpaper.h"
 
 #include <KLocalizedContext>
 #include <KLocalizedString>
@@ -23,6 +24,7 @@
 namespace {
 const char lookFile[] = R"({
     "format": 1,
+    "wallpaper": "Raye-Aurora",
     "values": { "radiusControl": 3, "radiusCard": 4, "menuRadius": 2, "menuGutter": 30, "menuItemPadding": 8, "sizeMenuItem": 24, "accent": "#2a78c8" },
     "day": {
         "bgBase": "#eef2f8", "strokeCard": "#c3ccd9", "menuFill": "#f4f5f8", "menuBorder": "#969ca6",
@@ -155,6 +157,38 @@ private Q_SLOTS:
         QTRY_VERIFY(keys(root).isEmpty());
         QCOMPARE(root->findChild<QQuickItem *>(QStringLiteral("plain"))->height(), height);
         QCOMPARE(root->findChild<QQuickItem *>(QStringLiteral("plain"))->width(), width);
+    }
+
+    // the desktop picture changes with the look, but not one the person chose
+    void thePictureFollowsTheLook_data()
+    {
+        QTest::addColumn<QString>("image");
+        QTest::addColumn<QString>("to");
+        QTest::addColumn<QString>("shown");
+        const QString walls = QDir(qEnvironmentVariable("XDG_DATA_HOME")).filePath(QStringLiteral("wallpapers/"));
+        QTest::newRow("nothing yet") << QString() << QStringLiteral("windows7") << walls + QStringLiteral("Raye-Aurora");
+        QTest::newRow("a name") << QStringLiteral("Raye") << QStringLiteral("windows7") << walls + QStringLiteral("Raye-Aurora");
+        QTest::newRow("Raye's own") << walls + QStringLiteral("Raye-Lumen/contents/images/a.jpg") << QStringLiteral("windows7") << walls + QStringLiteral("Raye-Aurora");
+        QTest::newRow("back") << QStringLiteral("file://") + walls + QStringLiteral("Raye-Aurora/") << QStringLiteral("windows11") << walls + QStringLiteral("Raye");
+        QTest::newRow("their own") << walls + QStringLiteral("cat.jpg") << QStringLiteral("windows7") << walls + QStringLiteral("cat.jpg");
+    }
+    void thePictureFollowsTheLook()
+    {
+        QFETCH(QString, image);
+        QFETCH(QString, to);
+        QFETCH(QString, shown);
+        const QDir data(qEnvironmentVariable("XDG_DATA_HOME"));
+        for (const char *name : {"Raye", "Raye-Lumen", "Raye-Aurora"})
+            QVERIFY(data.mkpath(QStringLiteral("wallpapers/") + QLatin1String(name)));
+        QFile applets(qEnvironmentVariable("XDG_CONFIG_HOME") + QStringLiteral("/plasma-org.kde.plasma.desktop-appletsrc"));
+        QVERIFY(applets.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        applets.write("[Containments][1]\nformfactor=0\nlastScreen=0\nwallpaperplugin=org.kde.image\n\n"
+                      "[Containments][1][Wallpaper][org.kde.image][General]\nImage=" + image.toUtf8() + "\n");
+        applets.close();
+        BackgroundSettings background;
+        const QString from = to == QLatin1String("windows7") ? QStringLiteral("windows11") : QStringLiteral("windows7");
+        background.followLook(from, to, true);
+        QCOMPARE(QDir::cleanPath(background.image().toLocalFile()), shown);
     }
 
     // main() leaves the accent to the look; then the person chooses one

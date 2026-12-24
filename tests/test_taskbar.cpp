@@ -637,6 +637,15 @@ private Q_SLOTS:
         taskbar.reload();
         QCOMPARE(taskbar.search(), QStringLiteral("hidden"));
         QVERIFY(!taskbar.taskView());
+        QCOMPARE(taskbar.combine(), QStringLiteral("always"));
+        // the retro look too, with a name on every button
+        look.group(QStringLiteral("Appearance")).writeEntry("Look", "retro");
+        look.sync();
+        taskbar.reload();
+        QCOMPARE(taskbar.barHeight(), 40);
+        QCOMPARE(taskbar.search(), QStringLiteral("hidden"));
+        QVERIFY(!taskbar.taskView());
+        QCOMPARE(taskbar.combine(), QStringLiteral("never"));
         look.group(QStringLiteral("Appearance")).deleteEntry("Look");
         look.sync();
         taskbar.reload();

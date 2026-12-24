@@ -63,10 +63,13 @@ PageScaffold {
         valueRole: "value"
         model: [{ text: i18nc("@item:inlistbox desktop style", "Windows 11 style"), value: "windows11" },
                 { text: i18nc("@item:inlistbox desktop style", "Windows 10 style"), value: "windows10" },
-                { text: i18nc("@item:inlistbox desktop style", "Windows 7 style (new)"), value: "windows7" }]
+                { text: i18nc("@item:inlistbox desktop style", "Windows 7 style (new)"), value: "windows7" },
+                { text: i18nc("@item:inlistbox desktop style, blue title bars and a green Start button", "Retro style (new)"), value: "retro" }]
         currentIndex: Math.max(0, indexOfValue(shellLook.look))
         onActivated: (index) => {
+            const before = shellLook.look
             shellLook.look = model[index].value
+            background.followLook(before, shellLook.look, Theme.night)
             currentIndex = Qt.binding(() => Math.max(0, indexOfValue(shellLook.look)))
         }
     }

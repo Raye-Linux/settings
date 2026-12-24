@@ -186,6 +186,7 @@ private Q_SLOTS:
         QTest::newRow("windows7") << QStringLiteral("windows7") << QStringLiteral("windows7");
         QTest::newRow("7") << QStringLiteral("7") << QStringLiteral("windows7");
         QTest::newRow("win7") << QStringLiteral(" Win7 ") << QStringLiteral("windows7");
+        QTest::newRow("retro") << QStringLiteral(" Retro ") << QStringLiteral("retro");
         QTest::newRow("11") << QStringLiteral("11") << QStringLiteral("windows11");
         QTest::newRow("win11") << QStringLiteral("Win11") << QStringLiteral("windows11");
         QTest::newRow("unknown") << QStringLiteral("vista") << QStringLiteral("windows11");
@@ -353,7 +354,7 @@ private Q_SLOTS:
             QCOMPARE(card->property("currentValue").toString(), QStringLiteral("windows10"));
             auto *combo = card->property("comboBox").value<QObject *>();
             QVERIFY(combo);
-            QCOMPARE(combo->property("count").toInt(), 3);
+            QCOMPARE(combo->property("count").toInt(), 4);
 
             // choosing in the list writes the key
             QVERIFY(QMetaObject::invokeMethod(card, "activated", Q_ARG(int, 0)));
@@ -362,6 +363,9 @@ private Q_SLOTS:
             QVERIFY(QMetaObject::invokeMethod(card, "activated", Q_ARG(int, 2)));
             QCOMPARE(written("Appearance", "Look"), QStringLiteral("windows7"));
             QTRY_COMPARE(card->property("currentValue").toString(), QStringLiteral("windows7"));
+            QVERIFY(QMetaObject::invokeMethod(card, "activated", Q_ARG(int, 3)));
+            QCOMPARE(written("Appearance", "Look"), QStringLiteral("retro"));
+            QTRY_COMPARE(card->property("currentValue").toString(), QStringLiteral("retro"));
         }
         qInstallMessageHandler(previous);
         QVERIFY2(qmlWarnings.isEmpty(), qPrintable(qmlWarnings.join(QLatin1Char('\n'))));

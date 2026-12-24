@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Desktop style: rayeshellrc [Appearance] Look. The
 // taskbar, Start and the window frames follow it at once (KConfig::Notify):
-// "windows11" (the default) or "windows10", left-aligned with square
-// corners and tiles in Start.
+// "windows11" (the default), "windows10", "windows7" or "retro".
 #pragma once
 
 #include <KConfigWatcher>
 #include <KSharedConfig>
 #include <QHash>
 #include <QObject>
+#include <QUrl>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
@@ -35,11 +35,15 @@ public:
     // the ones every Raye app reads); nothing for the default look
     Q_INVOKABLE QVariantMap values(const QString &look, bool night);
 
+    // the picture of a look ("wallpaper" in its file), or Raye's own by night or day
+    static QUrl wallpaper(const QString &look, bool night);
+
     // a value of the key as the shell reads it: its aliases (10, win10, 7,
     // win7...) become the word they stand for, anything else is "windows11"
     static QString normalize(const QString &value);
     static bool isWindows10(const KSharedConfigPtr &shellrc);
     static bool isWindows7(const KSharedConfigPtr &shellrc);
+    static bool isRetro(const KSharedConfigPtr &shellrc);
 
 Q_SIGNALS:
     void changed();

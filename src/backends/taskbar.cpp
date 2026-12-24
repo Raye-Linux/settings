@@ -182,16 +182,16 @@ QString TaskbarSettings::shellOr(const char *key, const QString &looks) const
     return value.isEmpty() || value == QLatin1String("auto") ? looks : value;
 }
 
-// the Windows 7 look has search in Start and no Task view on the taskbar
-bool TaskbarSettings::offInWindows7() const
+// the Windows 7 and retro looks have search in Start and no Task view on the taskbar
+bool TaskbarSettings::offInClassic() const
 {
-    return ShellLook::isWindows7(m_shellrc);
+    return ShellLook::isWindows7(m_shellrc) || ShellLook::isRetro(m_shellrc);
 }
 
 QString TaskbarSettings::search() const
 {
     if (rayeStart())
-        return shellSearch(shellOr("Search", offInWindows7() ? QStringLiteral("hidden") : QStringLiteral("box")));
+        return shellSearch(shellOr("Search", offInClassic() ? QStringLiteral("hidden") : QStringLiteral("box")));
     const Panel *p = mainPanel(m_state);
     return p ? TaskbarLogic::search(*p) : QStringLiteral("hidden");
 }
@@ -209,7 +209,7 @@ void TaskbarSettings::setSearch(const QString &mode)
 bool TaskbarSettings::taskView() const
 {
     if (rayeStart())
-        return shellOr("TaskView", QString()).isEmpty() ? !offInWindows7() : shellBool("TaskView", true);
+        return shellOr("TaskView", QString()).isEmpty() ? !offInClassic() : shellBool("TaskView", true);
     const Panel *p = mainPanel(m_state);
     return p && TaskbarLogic::taskView(*p);
 }
@@ -394,7 +394,7 @@ int TaskbarSettings::barHeight() const
     bool chosen = false;
     const int pixels = shellValue("BarHeight", QString()).trimmed().toInt(&chosen);
     if (!chosen)
-        return ShellLook::isWindows10(m_shellrc) || ShellLook::isWindows7(m_shellrc) ? 40 : 48;
+        return ShellLook::isWindows10(m_shellrc) || offInClassic() ? 40 : 48;
     return qBound(40, pixels, 72);
 }
 
@@ -429,7 +429,7 @@ void TaskbarSettings::setShowDesktopCorner(bool on)
 QString TaskbarSettings::combine() const
 {
     if (rayeTasks())
-        return shellCombine(shellValue("Combine", QStringLiteral("always")));
+        return shellCombine(shellOr("Combine", ShellLook::isRetro(m_shellrc) ? QStringLiteral("never") : QStringLiteral("always")));
     const Panel *p = mainPanel(m_state);
     return p ? TaskbarLogic::combine(*p) : QStringLiteral("always");
 }

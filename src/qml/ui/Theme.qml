@@ -148,14 +148,14 @@ QtObject {
     readonly property int s8: 32
 
     // --- the look: rayeshellrc [Appearance] Look ------------------------
-    // "windows11" (the default), "windows10" or "windows7", the switch the taskbar,
+    // "windows11" (the default), "windows10", "windows7" or "retro", the switch the taskbar,
     // Start and every Raye app follow (raye-tokens.json "looks", the same
     // as org.raye.ui Tokens): Windows 10 squares every corner, lays the
     // launch screen out as flat tiles and marks the chosen row of the
     // pane with a full-height bar. forceLook pins it (gallery, tests).
     property string forceLook: ""
     readonly property ShellLook _shellLook: ShellLook {}
-    readonly property string look: ["windows7", "windows10", "windows11"].includes(forceLook) ? forceLook
+    readonly property string look: ["retro", "windows7", "windows10", "windows11"].includes(forceLook) ? forceLook
                                  : forceLook !== "" ? "windows11" : _shellLook.look
     // what the look's own file changes (looks/README.md in the theme),
     // the values every Raye app reads; nothing for the default look

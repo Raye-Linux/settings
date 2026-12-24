@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "wallpaper.h"
 
+#include "shelllook.h"
+
 #include <KConfig>
 #include <KConfigGroup>
 #include <KScreen/Config>
@@ -470,6 +472,28 @@ void BackgroundSettings::setPicture(const QUrl &image)
     run(pictureScript(image, fillModeNumber(m_fillMode)));
     remember(image);
     Q_EMIT changed();
+}
+
+void BackgroundSettings::followLook(const QString &from, const QString &to, bool night)
+{
+    reload();
+    if (m_mode != QLatin1String("picture"))
+        return;
+    const auto shows = [this](const QUrl &package) {
+        const QString folder = package.toLocalFile(), image = m_image.toLocalFile();
+        // the desktop's own default is a name alone, not a path
+        const QString name = m_image.toString(QUrl::RemoveScheme).section(QLatin1Char('/'), -1);
+        return !folder.isEmpty()
+            && (image == folder || image.startsWith(folder + QLatin1Char('/'))
+                || (!image.contains(QLatin1Char('/')) && name.compare(QFileInfo(folder).fileName(), Qt::CaseInsensitive) == 0));
+    };
+    // nothing chosen yet, or a picture that came with a look
+    const QString plain = QStringLiteral("windows11");
+    const bool own = !m_image.isEmpty() && !shows(ShellLook::wallpaper(from, night)) && !shows(ShellLook::wallpaper(plain, true))
+        && !shows(ShellLook::wallpaper(plain, false));
+    const QUrl picture = ShellLook::wallpaper(to, night);
+    if (!own && !shows(picture))
+        setPicture(picture);
 }
 
 void BackgroundSettings::setFillMode(const QString &mode)
