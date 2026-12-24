@@ -14222,3 +14222,8 @@ msgstr "Guardar el aspecto como archivo"
 msgctxt "@title:window"
 msgid "Share this look"
 msgstr "Compartir este aspecto"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Games wait for the screen before showing a frame, so the picture does not tear."
+msgstr "Los juegos esperan a la pantalla antes de mostrar un fotograma, así la imagen no se corta."

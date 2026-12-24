@@ -14235,3 +14235,8 @@ msgstr "Megjelenés mentése fájlba"
 msgctxt "@title:window"
 msgid "Share this look"
 msgstr "Megjelenés megosztása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Games wait for the screen before showing a frame, so the picture does not tear."
+msgstr "A játékok megvárják a képernyőt, mielőtt megjelenítenek egy képkockát, így nincs képtörés."

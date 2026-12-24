@@ -14256,3 +14256,8 @@ msgstr "Зберегти оформлення у файл"
 msgctxt "@title:window"
 msgid "Share this look"
 msgstr "Поділитися оформленням"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Games wait for the screen before showing a frame, so the picture does not tear."
+msgstr "Ігри чекають на екран, перш ніж показати кадр, тому зображення не розривається."
