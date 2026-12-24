@@ -14227,3 +14227,31 @@ msgstr "Compartir este aspecto"
 msgctxt "@info"
 msgid "Games wait for the screen before showing a frame, so the picture does not tear."
 msgstr "Los juegos esperan a la pantalla antes de mostrar un fotograma, así la imagen no se corta."
+
+# Machine translation (2026-12), please review.
+msgid "Notification bell"
+msgstr "Campana de notificaciones"
+
+# Machine translation (2026-12), please review.
+msgid "Without it, Win+N opens your notifications"
+msgstr "Sin ella, Win+N abre tus notificaciones"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7"
+msgstr "La barra de tareas, Inicio y las ventanas. Tiles es como Windows 10, Glass como Windows 7"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "When off, you can type your password at once"
+msgstr "Si está desactivado, puedes escribir tu contraseña enseguida"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Focus timer under the calendar"
+msgstr "Temporizador de concentración bajo el calendario"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Show the clock before the password"
+msgstr "Mostrar el reloj antes de la contraseña"
