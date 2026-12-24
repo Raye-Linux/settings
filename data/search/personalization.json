@@ -869,6 +869,26 @@
             ]
         },
         {
+            "id": "personalization/lock-screen#lock-clock-page",
+            "label": "Show the clock before the password",
+            "label_fr": "Afficher l’horloge avant le mot de passe",
+            "label_es": "Mostrar el reloj antes de la contraseña",
+            "label_de": "Uhr vor dem Passwort anzeigen",
+            "label_pt": "Mostrar o relógio antes da senha",
+            "label_it": "Mostra l’orologio prima della password",
+            "label_uk": "Показувати годинник перед паролем",
+            "label_hu": "Óra megjelenítése a jelszó előtt",
+            "label_ru": "Показывать часы перед паролем",
+            "keywords": [
+                "password at once",
+                "skip the clock"
+            ],
+            "keywords_fr": [
+                "mot de passe tout de suite",
+                "sans l’horloge"
+            ]
+        },
+        {
             "id": "personalization/lock-screen#lock-clock",
             "label": "Show the clock",
             "label_fr": "Afficher l’horloge",

@@ -135,6 +135,46 @@
             ]
         },
         {
+            "id": "personalization/taskbar#clock-focus-timer",
+            "label": "Focus timer under the calendar",
+            "label_fr": "Minuteur de concentration sous le calendrier",
+            "label_es": "Temporizador de concentración bajo el calendario",
+            "label_de": "Fokus-Timer unter dem Kalender",
+            "label_pt": "Temporizador de foco abaixo do calendário",
+            "label_it": "Timer di concentrazione sotto il calendario",
+            "label_uk": "Таймер зосередження під календарем",
+            "label_hu": "Fókuszidőzítő a naptár alatt",
+            "label_ru": "Таймер фокусировки под календарём",
+            "keywords": [
+                "focus session",
+                "calendar"
+            ],
+            "keywords_fr": [
+                "session de concentration",
+                "calendrier"
+            ]
+        },
+        {
+            "id": "personalization/taskbar#notification-bell",
+            "label": "Notification bell",
+            "label_fr": "Cloche des notifications",
+            "label_es": "Campana de notificaciones",
+            "label_de": "Benachrichtigungsglocke",
+            "label_pt": "Sino de notificações",
+            "label_it": "Campanella delle notifiche",
+            "label_uk": "Дзвіночок сповіщень",
+            "label_hu": "Értesítési harang",
+            "label_ru": "Колокольчик уведомлений",
+            "keywords": [
+                "bell",
+                "notifications on the taskbar"
+            ],
+            "keywords_fr": [
+                "cloche",
+                "notifications dans la barre des tâches"
+            ]
+        },
+        {
             "id": "personalization/taskbar#taskbar-items",
             "label": "Taskbar items",
             "label_fr": "Éléments de la barre des tâches",
