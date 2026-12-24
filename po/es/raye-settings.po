@@ -14273,5 +14273,5 @@ msgstr "Funciona con los iconos de Raye, no con un paquete de iconos"
 
 # Machine translation (2026-12), please review.
 msgctxt "@info"
-msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 10 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
-msgstr "La pequeña parte que arranca tu PC está llena, así que no se pudo instalar una actualización. Reinicia el PC, espera 10 minutos y vuelve a buscar actualizaciones. Si este mensaje vuelve a aparecer, pide ayuda en Raye Community o en Discord."
+msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 20 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
+msgstr "La pequeña parte que arranca tu PC está llena, así que no se pudo instalar una actualización. Reinicia el PC, espera 20 minutos y vuelve a buscar actualizaciones. Si este mensaje vuelve a aparecer, pide ayuda en Raye Community o en Discord."

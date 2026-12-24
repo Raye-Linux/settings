@@ -14307,5 +14307,5 @@ msgstr "Це працює зі значками Raye, але не з набор�
 
 # Machine translation (2026-12), please review.
 msgctxt "@info"
-msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 10 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
-msgstr "Невеликий розділ, з якого запускається ваш ПК, заповнений, тому оновлення не вдалося встановити. Перезавантажте ПК, зачекайте 10 хвилин і знову перевірте наявність оновлень. Якщо це повідомлення з’явиться знову, зверніться по допомогу в Raye Community або в Discord."
+msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 20 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
+msgstr "Невеликий розділ, з якого запускається ваш ПК, заповнений, тому оновлення не вдалося встановити. Перезавантажте ПК, зачекайте 20 хвилин і знову перевірте наявність оновлень. Якщо це повідомлення з’явиться знову, зверніться по допомогу в Raye Community або в Discord."
