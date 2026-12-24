@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "lockscreen.h"
+#include "shelllook.h"
 
 #include <KConfigGroup>
 #include <QFile>
@@ -35,6 +36,7 @@ LockScreenSettings::LockScreenSettings(QObject *parent)
     : QObject(parent)
     , m_config(KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc")))
     , m_settings(KSharedConfig::openConfig(QStringLiteral("raye-settingsrc")))
+    , m_shell(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")))
     , m_command({QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/raye-settings/signin-background")})
     , m_themeConfig(QStringLiteral("/usr/share/sddm/themes/raye/theme.conf.user"))
 {
@@ -92,6 +94,25 @@ bool LockScreenSettings::showDate() const
 void LockScreenSettings::setShowDate(bool show)
 {
     setContentOption("showDate", show);
+}
+
+// "auto": the 7 and retro looks ask for the password at once
+bool LockScreenSettings::clockPage() const
+{
+    const QString own = contentGroup(m_config).readEntry("clockPage", QString()).trimmed();
+    if (own == QLatin1String("true") || own == QLatin1String("false"))
+        return own == QLatin1String("true");
+    m_shell->reparseConfiguration();
+    return !ShellLook::isWindows7(m_shell) && !ShellLook::isRetro(m_shell);
+}
+
+void LockScreenSettings::setClockPage(bool first)
+{
+    if (first == clockPage())
+        return;
+    contentGroup(m_config).writeEntry("clockPage", first, KConfig::Notify);
+    m_config->sync();
+    Q_EMIT changed();
 }
 
 bool LockScreenSettings::showMediaControls() const

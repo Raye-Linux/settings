@@ -32,6 +32,8 @@ class LockScreenSettings : public QObject
     Q_PROPERTY(bool onSignIn READ onSignIn NOTIFY changed)
     Q_PROPERTY(bool showClock READ showClock WRITE setShowClock NOTIFY changed)
     Q_PROPERTY(bool showDate READ showDate WRITE setShowDate NOTIFY changed)
+    // the clock comes first, the password after a key or a click
+    Q_PROPERTY(bool clockPage READ clockPage WRITE setClockPage NOTIFY changed)
     Q_PROPERTY(bool showMediaControls READ showMediaControls WRITE setShowMediaControls NOTIFY changed)
     // asking for the password, or the helper is at work
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
@@ -46,6 +48,8 @@ public:
     void setShowClock(bool show);
     bool showDate() const;
     void setShowDate(bool show);
+    bool clockPage() const;
+    void setClockPage(bool first);
     bool showMediaControls() const;
     void setShowMediaControls(bool show);
     bool busy() const { return m_helper != nullptr; }
@@ -76,6 +80,7 @@ private:
 
     KSharedConfigPtr m_config;
     KSharedConfigPtr m_settings;
+    KSharedConfigPtr m_shell;
     QStringList m_command;
     QString m_themeConfig;
     QProcess *m_helper = nullptr;

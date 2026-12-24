@@ -326,6 +326,26 @@ private Q_SLOTS:
         }
     }
 
+    void clockPageFollowsTheLook()
+    {
+        const QStringList groups = {QStringLiteral("Greeter"), QStringLiteral("LnF"), QStringLiteral("General")};
+        LockScreenSettings lock;
+        QVERIFY(lock.clockPage());
+        KConfigGroup look = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"))->group(QStringLiteral("Appearance"));
+        for (const char *name : {"windows7", "retro"}) {
+            look.writeEntry("Look", name);
+            look.sync();
+            QVERIFY(!lock.clockPage());
+        }
+        lock.setClockPage(true);
+        QVERIFY(lock.clockPage());
+        QCOMPARE(readConfig(QStringLiteral("kscreenlockerrc"), groups, "clockPage"), QStringLiteral("true"));
+        look.deleteEntry("Look");
+        look.sync();
+        lock.setClockPage(false);
+        QVERIFY(!lock.clockPage());
+    }
+
     void recentPicturesAreFiveNewestFirst()
     {
         LockScreenSettings lock;

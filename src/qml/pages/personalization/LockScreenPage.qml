@@ -136,6 +136,16 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Lock screen content") }
     ToggleCard {
         Layout.fillWidth: true
+        searchId: "lock-clock-page"
+        iconName: "org.raye.settings-lock-screen"
+        iconFallback: "system-lock-screen"
+        title: i18nc("@title", "Show the clock before the password")
+        description: i18nc("@info", "When off, you can type your password at once")
+        checked: lock.clockPage
+        onToggled: lock.clockPage = checked
+    }
+    ToggleCard {
+        Layout.fillWidth: true
         searchId: "lock-clock"
         iconName: "org.raye.settings-lock-screen"
         iconFallback: "clock"
