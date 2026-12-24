@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "appearance.h"
 
+#include "iconpacks.h"
 #include "performance.h"
 
 #include <KConfigGroup>
@@ -226,12 +227,16 @@ bool AppearanceSettings::applyTheme(const QString &id)
     // a theme brings its own accent: keep the one the user chose
     const bool automatic = accentFromWallpaper();
     const QColor accent = accentColor();
+    const QString icons = IconPacks::current();
     m_applying = true;
     Q_EMIT changed();
     auto *process = new QProcess(this);
-    connect(process, &QProcess::finished, this, [this, process, automatic, accent] {
+    connect(process, &QProcess::finished, this, [this, process, automatic, accent, icons] {
         process->deleteLater();
         globals()->reparseConfiguration();
+        // Raye for day and Raye for night name Raye's icons: a pack of the person stays
+        if (IconPacks::isRayes(IconPacks::current()) && !icons.isEmpty() && !IconPacks::isRayes(icons))
+            IconPacks::write(icons);
         m_applying = false;
         if (automatic) {
             setAccentFromWallpaper(true);

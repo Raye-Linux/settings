@@ -457,11 +457,21 @@ void IconPacks::use(const QString &id)
         // the person's own pictures go over every pack
         AppIcons::dress(id);
     }
+    write(theme);
+    Q_EMIT changed();
+}
+
+bool IconPacks::isRayes(const QString &theme)
+{
+    return theme == rayeDark || theme == rayeLight;
+}
+
+void IconPacks::write(const QString &theme)
+{
     KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
     globals->group(QStringLiteral("Icons")).writeEntry("Theme", theme, KConfig::Notify);
     globals->sync();
     AppIcons::tellApps();
-    Q_EMIT changed();
 }
 
 void IconPacks::remove(const QString &id)

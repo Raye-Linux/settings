@@ -51,6 +51,11 @@ public:
     static bool isSafeLink(const QString &target);
     static bool isPack(const QString &folder);
 
+    // the icon theme in use
+    static QString current();
+    static bool isRayes(const QString &theme);
+    static void write(const QString &theme);
+
 Q_SIGNALS:
     void changed();
     void busyChanged();
@@ -59,6 +64,5 @@ Q_SIGNALS:
 
 private:
     static QString iconsHome();
-    static QString current();
     bool m_busy = false;
 };

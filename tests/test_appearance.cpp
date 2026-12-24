@@ -3,6 +3,7 @@
 // desktop shows today, the wallpaper and theme lists, the accent
 // colours, and what the switches write; in folders of the test's own.
 #include "appearance.h"
+#include "iconpacks.h"
 #include "wallpaper.h"
 
 #include <KConfig>
@@ -23,6 +24,7 @@
 #include <QQuickItem>
 #include <QQuickView>
 #include <QSet>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -370,6 +372,33 @@ private Q_SLOTS:
         QCOMPARE(a.currentTheme(), QStringLiteral("org.raye.night.desktop"));
         // without the tool nothing is applied, and nothing breaks
         QVERIFY(!a.applyTheme(QStringLiteral("org.raye.day.desktop")));
+    }
+
+    // a pack of icons stays when dark becomes light; Raye's own follow
+    void iconPackStays()
+    {
+        const QByteArray path = qgetenv("PATH");
+        const QString bin = m_config + QStringLiteral("/bin");
+        QVERIFY(QDir().mkpath(bin));
+        QFile tool(bin + QStringLiteral("/plasma-apply-lookandfeel"));
+        QVERIFY(tool.open(QIODevice::WriteOnly));
+        tool.write("#!/bin/sh\n/usr/bin/sed -i 's/^Theme=.*/Theme=Raye/' \"$XDG_CONFIG_HOME/kdeglobals\"\n");
+        tool.close();
+        QVERIFY(tool.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+        qputenv("PATH", QByteArray(bin.toLocal8Bit() + ':' + path));
+        const QString day = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/plasma/look-and-feel/org.raye.day.desktop");
+        writeFile(day + QStringLiteral("/metadata.json"), R"({"KPlugin": {"Id": "org.raye.day.desktop", "Name": "Raye Day"}})");
+        const auto after = [](const QString &icons) {
+            IconPacks::write(icons);
+            AppearanceSettings a;
+            if (!a.applyTheme(QStringLiteral("org.raye.day.desktop")))
+                return QStringLiteral("not applied");
+            return QTest::qWaitFor([&a] { return !a.applying(); }) ? IconPacks::current() : QStringLiteral("not finished");
+        };
+        QCOMPARE(after(QStringLiteral("Tidy")), QStringLiteral("Tidy"));
+        QCOMPARE(after(QStringLiteral("Raye-Dark")), QStringLiteral("Raye"));
+        qputenv("PATH", path);
+        QVERIFY(QDir(day).removeRecursively());
     }
 
     void switchesWrite()
