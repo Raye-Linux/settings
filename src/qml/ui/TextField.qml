@@ -125,7 +125,7 @@ T.TextField {
         focusPolicy: Qt.NoFocus
         Accessible.role: Accessible.Button
         background: Rectangle {
-            radius: 4
+            radius: Theme.radiusCheck
             color: button.down ? Theme.subtlePressed : button.hovered ? Theme.subtleHover : "transparent"
         }
         contentItem: Item {

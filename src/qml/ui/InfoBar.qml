@@ -138,10 +138,10 @@ Item {
             background: Item {
                 Rectangle {
                     anchors.fill: parent
-                    radius: 4
+                    radius: Theme.radiusCheck
                     color: closeButton.down ? Theme.subtlePressed : closeButton.hovered ? Theme.subtleHover : "transparent"
                 }
-                FocusRing { shown: closeButton.visualFocus; radius: 4 }
+                FocusRing { shown: closeButton.visualFocus; radius: Theme.radiusCheck }
             }
             contentItem: Item {
                 Glyph {

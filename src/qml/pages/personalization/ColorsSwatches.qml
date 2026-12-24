@@ -44,7 +44,7 @@ Grid {
                 Rectangle {
                     anchors.fill: parent
                     anchors.margins: swatch.chosen ? 4 : (swatch.hovered ? 1 : 2)
-                    radius: 4
+                    radius: Theme.radiusCheck
                     color: swatch.swatchColor
                     border.width: 1
                     border.color: "#1f000000"
@@ -52,7 +52,7 @@ Grid {
                 }
                 Rectangle {
                     anchors.fill: parent
-                    radius: 6
+                    radius: Theme.radiusControl
                     color: "transparent"
                     border.width: 2
                     border.color: Theme.text

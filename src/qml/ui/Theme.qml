@@ -187,6 +187,8 @@ QtObject {
     readonly property real radiusOverlay: rounded(8, _over.radiusOverlay ?? (windows10 ? 0 : 8))   // popups, dialogs, tiles
     readonly property real menuRadius: rounded(8, _over.menuRadius ?? radiusOverlay)
     readonly property real menuItemRadius: rounded(4, _over.menuItemRadius ?? 4)
+    readonly property real radiusCheck: Math.min(4, radiusControl)   // check boxes, small buttons in a field
+    readonly property real radiusTooltip: rounded(4, _over.radiusTooltip ?? (windows10 ? 0 : 4))
     readonly property real radiusSmall: rounded(2, windows10 ? 0 : 2)     // progress, slider rails
 
     readonly property int controlHeight: sized(32, 28, 36)

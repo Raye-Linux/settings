@@ -38,14 +38,14 @@ T.ToolTip {
         implicitWidth: 24
         implicitHeight: 24
         Glow {
-            radius: 4
+            radius: Theme.radiusTooltip
             spread: 8
             offsetY: 2
             color: Qt.alpha(Theme.shadow, Theme.night ? 0.4 : 0.14)
         }
         Rectangle {
             anchors.fill: parent
-            radius: 4
+            radius: Theme.radiusTooltip
             color: Theme.flyout
             border.width: 1
             border.color: Theme.strokeSurface

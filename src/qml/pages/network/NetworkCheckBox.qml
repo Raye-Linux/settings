@@ -22,7 +22,7 @@ T.CheckBox {
         anchors.verticalCenter: parent.verticalCenter
         implicitWidth: 20
         implicitHeight: 20
-        radius: 4
+        radius: Theme.radiusCheck
         color: box.checked ? (box.down ? Theme.accentPressed : box.hovered ? Theme.accentHover : Theme.accent)
              : box.down ? Theme.controlPressed : box.hovered ? Theme.controlHover : Theme.control
         border.width: box.checked ? 0 : 1
@@ -36,7 +36,7 @@ T.CheckBox {
             color: Theme.textOnAccent
             visible: box.checked
         }
-        FocusRing { shown: box.visualFocus; radius: 4 }
+        FocusRing { shown: box.visualFocus; radius: Theme.radiusCheck }
     }
 
     contentItem: Text {
