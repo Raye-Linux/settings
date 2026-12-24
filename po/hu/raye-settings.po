@@ -14283,3 +14283,8 @@ msgstr "Vonalak a kiemelőszínében. A saját képek és az így meg nem rajzol
 msgctxt "@info"
 msgid "This works with Raye's own icons, not with an icon pack"
 msgstr "Ez a Raye saját ikonjaival működik, ikoncsomaggal nem"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 10 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
+msgstr "A PC-jét indító kis rész megtelt, ezért egy frissítést nem lehetett telepíteni. Indítsa újra a PC-t, várjon 10 percet, majd keressen újra frissítéseket. Ha ez az üzenet újra megjelenik, kérjen segítséget a Raye Community alkalmazásban vagy a Discordon."

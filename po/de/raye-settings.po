@@ -14233,3 +14233,8 @@ msgstr "Linien in Ihrer Akzentfarbe. Eigene Bilder und Symbole, die sich so nich
 msgctxt "@info"
 msgid "This works with Raye's own icons, not with an icon pack"
 msgstr "Das geht mit den Raye-eigenen Symbolen, nicht mit einem Symbolpaket"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 10 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
+msgstr "Der kleine Bereich, der Ihren PC startet, ist voll, daher konnte ein Update nicht installiert werden. Starten Sie den PC neu, warten Sie 10 Minuten und suchen Sie dann erneut nach Updates. Kommt diese Meldung wieder, bitten Sie in Raye Community oder auf Discord um Hilfe."

@@ -14302,3 +14302,8 @@ msgstr "Линии цветом элементов. Ваши картинки и
 msgctxt "@info"
 msgid "This works with Raye's own icons, not with an icon pack"
 msgstr "Это работает со значками Raye, но не с набором значков"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 10 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
+msgstr "Небольшой раздел, с которого запускается ваш ПК, заполнен, поэтому обновление не удалось установить. Перезагрузите ПК, подождите 10 минут и снова проверьте наличие обновлений. Если это сообщение появится снова, обратитесь за помощью в Raye Community или в Discord."
