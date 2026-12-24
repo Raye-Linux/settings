@@ -260,6 +260,13 @@ PageScaffold {
             visible: taskbar.rayeClock
             title: i18n("Notification bell")
             description: i18n("Without it, Win+N opens your notifications")
+            Text {
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                text: taskbar.bell ? i18nc("@label a setting that is on", "On") : i18nc("@label a setting that is off", "Off")
+                font: Theme.body
+                color: Theme.text
+                Accessible.ignored: true
+            }
             ToggleSwitch {
                 objectName: "bellSwitch"
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
