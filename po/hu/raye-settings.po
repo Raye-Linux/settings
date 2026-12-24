@@ -9194,10 +9194,6 @@ msgctxt "@info"
 msgid "Making a lighter copy for the desktop…"
 msgstr "Könnyebb másolat készítése az asztalhoz…"
 
-msgctxt "@info"
-msgid "Videos play at up to 30 frames per second, in 1080p"
-msgstr "A videók legfeljebb 30 képkocka/másodperces sebességgel, 1080p felbontásban játszódnak le"
-
 msgctxt "@label"
 msgid "Pause when a window fills the screen"
 msgstr "Szüneteltetés, ha egy ablak kitölti a képernyőt"
@@ -12499,3 +12495,13 @@ msgstr "Telepítés Flatpakkal"
 # Machine translation (2026-12), please review.
 msgid "With a date in the past, websites and updates may stop working."
 msgstr "Múltbeli dátummal a webhelyek és a frissítések leállhatnak."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Videos play at up to 30 frames per second, as sharp as your display"
+msgstr "A videók legfeljebb 30 képkocka/másodperccel futnak, a kijelző élességével"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a folder left behind by a Windows program that was uninstalled"
+msgid "No program is installed here. Some files and settings are left."
+msgstr "Itt nincs telepített program. Néhány fájl és beállítás maradt."

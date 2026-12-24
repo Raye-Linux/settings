@@ -9267,10 +9267,6 @@ msgctxt "@info"
 msgid "Making a lighter copy for the desktop…"
 msgstr "Створення легшої копії для робочого стола…"
 
-msgctxt "@info"
-msgid "Videos play at up to 30 frames per second, in 1080p"
-msgstr "Відео відтворюються з частотою до 30 кадрів/с у 1080p"
-
 msgctxt "@label"
 msgid "Pause when a window fills the screen"
 msgstr "Призупиняти, коли вікно заповнює екран"
@@ -12520,3 +12516,13 @@ msgstr "Установити з Flatpak"
 # Machine translation (2026-12), please review.
 msgid "With a date in the past, websites and updates may stop working."
 msgstr "Якщо дата встановлена в минулому, сайти та оновлення можуть перестати працювати."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Videos play at up to 30 frames per second, as sharp as your display"
+msgstr "Відео відтворюється до 30 кадрів за секунду з чіткістю вашого екрана"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a folder left behind by a Windows program that was uninstalled"
+msgid "No program is installed here. Some files and settings are left."
+msgstr "Тут не встановлено жодної програми. Залишилися файли та налаштування."
