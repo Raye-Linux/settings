@@ -57,14 +57,15 @@ PageScaffold {
         iconName: "org.raye.settings-desktop-style"
         iconFallback: "preferences-desktop"
         title: i18nc("@label:listbox", "Desktop style")
-        description: i18nc("@info", "The taskbar, Start and window corners, laid out like Windows 11, Windows 10 or Windows 7")
+        description: i18nc("@info", "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7")
         searchId: "desktop-style"
         textRole: "text"
         valueRole: "value"
-        model: [{ text: i18nc("@item:inlistbox desktop style", "Windows 11 style"), value: "windows11" },
-                { text: i18nc("@item:inlistbox desktop style", "Windows 10 style"), value: "windows10" },
-                { text: i18nc("@item:inlistbox desktop style", "Windows 7 style (new)"), value: "windows7" },
-                { text: i18nc("@item:inlistbox desktop style, blue title bars and a green Start button", "Retro style (new)"), value: "retro" }]
+        // the names of the looks are the same in every language
+        model: [{ text: "Raye", value: "windows11" },
+                { text: "Tiles", value: "windows10" },
+                { text: "Glass", value: "windows7" },
+                { text: "Retro", value: "retro" }]
         currentIndex: Math.max(0, indexOfValue(shellLook.look))
         onActivated: (index) => {
             const before = shellLook.look

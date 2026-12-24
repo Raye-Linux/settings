@@ -266,10 +266,12 @@ private Q_SLOTS:
         QVERIFY(row);
         QCOMPARE(row->categoryId, QStringLiteral("personalization"));
         QCOMPARE(row->context[0], QStringLiteral("Personalization"));
-        bool found = false;
-        for (const auto &r : index.search(QStringLiteral("windows 10 style"), 3))
-            found = found || r.id == row->id;
-        QVERIFY(found);
+        for (const char *words : {"windows 10 style", "tiles look", "glass look", "retro look"}) {
+            bool found = false;
+            for (const auto &r : index.search(QString::fromLatin1(words), 3))
+                found = found || r.id == row->id;
+            QVERIFY2(found, words);
+        }
     }
 
     void synonymAnchorsMeet()
