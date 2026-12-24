@@ -83,8 +83,13 @@ private Q_SLOTS:
         const QVariantMap plain = rows.at(3).toMap();
         QCOMPARE(plain.value(QStringLiteral("name")).toString(), QStringLiteral("plain"));
         QCOMPARE(plain.value(QStringLiteral("size")).toLongLong(), -1);
+        // its program was uninstalled: the page says only a folder is left
+        QVERIFY(plain.value(QStringLiteral("empty")).toBool());
+        QVERIFY(!fl.value(QStringLiteral("empty")).toBool());
         // nothing from the tool: every folder is still there
-        QCOMPARE(SystemInfo::windowsSpacesFrom({QStringLiteral("a")}, {}).size(), 1);
+        const QVariantList unknown = SystemInfo::windowsSpacesFrom({QStringLiteral("a")}, {});
+        QCOMPARE(unknown.size(), 1);
+        QVERIFY(!unknown.first().toMap().value(QStringLiteral("empty")).toBool());
     }
 
     void actionsNeeded()

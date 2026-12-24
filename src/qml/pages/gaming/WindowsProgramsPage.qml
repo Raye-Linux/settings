@@ -52,7 +52,9 @@ PageScaffold {
             iconFallback: "application-x-ms-dos-executable"
             iconSource: modelData.iconSource
             title: modelData.name
-            description: modelData.size >= 0
+            description: modelData.empty
+                ? i18nc("@info a folder left behind by a Windows program that was uninstalled", "No program is installed here. Some files and settings are left.")
+                : modelData.size >= 0
                 ? i18nc("@info %1 is a size such as 1.2 GB", "Windows program · %1", Qt.locale().formattedDataSize(modelData.size, 1, Locale.DataSizeTraditionalFormat))
                 : i18nc("@info", "Windows program")
             enabled: modelData.removable && !page.sys.windowsRemoving
