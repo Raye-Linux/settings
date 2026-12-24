@@ -10,7 +10,7 @@
             "label_pt": "Aparência da barra de tarefas",
             "label_it": "Aspetto della barra delle applicazioni",
             "label_uk": "Вигляд панелі завдань",
-            "label_hu": "A tálca megjelenése",
+            "label_hu": "A tálca kinézete",
             "label_ru": "Вид панели задач",
             "keywords": [
                 "customize taskbar"
@@ -47,7 +47,7 @@
             "label_pt": "Ordem dos itens da barra de tarefas",
             "label_it": "Ordine degli elementi della barra delle applicazioni",
             "label_uk": "Порядок елементів панелі завдань",
-            "label_hu": "A tálcaelemek sorrendje",
+            "label_hu": "A tálca elemeinek sorrendje",
             "label_ru": "Порядок элементов панели задач",
             "keywords": [
                 "move the clock",
@@ -84,7 +84,7 @@
             "label_fr": "Horloge de la barre des tâches",
             "label_es": "Reloj de la barra de tareas",
             "label_de": "Uhr in der Taskleiste",
-            "label_pt": "Relógio na barra de tarefas",
+            "label_pt": "Relógio da barra de tarefas",
             "label_it": "Orologio sulla barra delle applicazioni",
             "label_uk": "Годинник на панелі завдань",
             "label_hu": "Óra a tálcán",

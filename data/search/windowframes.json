@@ -10,7 +10,7 @@
             "label_pt": "Lado dos botões",
             "label_it": "Lato dei pulsanti",
             "label_uk": "Бік кнопок",
-            "label_hu": "A gombok oldala",
+            "label_hu": "Gombok oldala",
             "label_ru": "Сторона кнопок",
             "keywords": [
                 "close button left",
@@ -31,7 +31,7 @@
             "label_pt": "Ordem dos botões",
             "label_it": "Ordine dei pulsanti",
             "label_uk": "Порядок кнопок",
-            "label_hu": "A gombok sorrendje",
+            "label_hu": "Gombok sorrendje",
             "label_ru": "Порядок кнопок",
             "keywords": [
                 "minimize maximize close"
@@ -49,7 +49,7 @@
             "label_pt": "Estilo dos botões",
             "label_it": "Stile dei pulsanti",
             "label_uk": "Стиль кнопок",
-            "label_hu": "A gombok stílusa",
+            "label_hu": "Gombok stílusa",
             "label_ru": "Стиль кнопок",
             "keywords": [
                 "round window buttons",
@@ -63,13 +63,13 @@
         {
             "id": "personalization/window-frames#window-border",
             "label": "Border around windows",
-            "label_fr": "Bordure des fenêtres",
-            "label_es": "Borde de las ventanas",
+            "label_fr": "Bordure autour des fenêtres",
+            "label_es": "Borde alrededor de las ventanas",
             "label_de": "Rahmen um Fenster",
-            "label_pt": "Borda das janelas",
-            "label_it": "Bordo delle finestre",
+            "label_pt": "Borda ao redor das janelas",
+            "label_it": "Bordo attorno alle finestre",
             "label_uk": "Рамка навколо вікон",
-            "label_hu": "Szegély az ablakok körül",
+            "label_hu": "Keret az ablakok körül",
             "label_ru": "Рамка вокруг окон",
             "keywords": [
                 "window outline"
@@ -81,14 +81,14 @@
         {
             "id": "personalization/window-frames#border-width",
             "label": "Border width",
-            "label_fr": "Largeur de la bordure",
-            "label_es": "Ancho del borde",
+            "label_fr": "Épaisseur de la bordure",
+            "label_es": "Grosor del borde",
             "label_de": "Rahmenbreite",
             "label_pt": "Largura da borda",
-            "label_it": "Larghezza del bordo",
-            "label_uk": "Ширина рамки",
-            "label_hu": "Szegély szélessége",
-            "label_ru": "Ширина рамки",
+            "label_it": "Spessore del bordo",
+            "label_uk": "Товщина рамки",
+            "label_hu": "Keret vastagsága",
+            "label_ru": "Толщина рамки",
             "keywords": [
                 "window border size"
             ],
@@ -105,7 +105,7 @@
             "label_pt": "Cor da borda",
             "label_it": "Colore del bordo",
             "label_uk": "Колір рамки",
-            "label_hu": "Szegély színe",
+            "label_hu": "Keret színe",
             "label_ru": "Цвет рамки",
             "keywords": [
                 "window border color"
@@ -123,7 +123,7 @@
             "label_pt": "Mostrar Minimizar",
             "label_it": "Mostra Riduci a icona",
             "label_uk": "Показувати «Згорнути»",
-            "label_hu": "Kis méret megjelenítése",
+            "label_hu": "Kis méret gomb megjelenítése",
             "label_ru": "Показывать «Свернуть»",
             "keywords": [
                 "hide minimize button"
@@ -141,7 +141,7 @@
             "label_pt": "Mostrar Maximizar",
             "label_it": "Mostra Ingrandisci",
             "label_uk": "Показувати «Розгорнути»",
-            "label_hu": "Teljes méret megjelenítése",
+            "label_hu": "Teljes méret gomb megjelenítése",
             "label_ru": "Показывать «Развернуть»",
             "keywords": [
                 "hide maximize button"
@@ -159,7 +159,7 @@
             "label_pt": "Tamanho dos botões",
             "label_it": "Dimensione dei pulsanti",
             "label_uk": "Розмір кнопок",
-            "label_hu": "A gombok mérete",
+            "label_hu": "Gombok mérete",
             "label_ru": "Размер кнопок",
             "keywords": [
                 "bigger window buttons",
@@ -197,7 +197,7 @@
             "label_pt": "Largura dos botões",
             "label_it": "Larghezza dei pulsanti",
             "label_uk": "Ширина кнопок",
-            "label_hu": "A gombok szélessége",
+            "label_hu": "Gombok szélessége",
             "label_ru": "Ширина кнопок",
             "keywords": [
                 "wider window buttons"
@@ -210,12 +210,12 @@
             "id": "personalization/window-frames#button-height",
             "label": "Button height",
             "label_fr": "Hauteur des boutons",
-            "label_es": "Alto de los botones",
+            "label_es": "Altura de los botones",
             "label_de": "Höhe der Schaltflächen",
             "label_pt": "Altura dos botões",
             "label_it": "Altezza dei pulsanti",
             "label_uk": "Висота кнопок",
-            "label_hu": "A gombok magassága",
+            "label_hu": "Gombok magassága",
             "label_ru": "Высота кнопок",
             "keywords": [
                 "taller window buttons"
@@ -232,9 +232,9 @@
             "label_de": "Größe des Symbols",
             "label_pt": "Tamanho do símbolo",
             "label_it": "Dimensione del simbolo",
-            "label_uk": "Розмір значка",
+            "label_uk": "Розмір знака",
             "label_hu": "A jel mérete",
-            "label_ru": "Размер значка",
+            "label_ru": "Размер знака",
             "keywords": [
                 "window button icon size"
             ],
@@ -246,11 +246,11 @@
             "id": "personalization/window-frames#title-bar-height",
             "label": "Title bar height",
             "label_fr": "Hauteur de la barre de titre",
-            "label_es": "Alto de la barra de título",
+            "label_es": "Altura de la barra de título",
             "label_de": "Höhe der Titelleiste",
             "label_pt": "Altura da barra de título",
             "label_it": "Altezza della barra del titolo",
-            "label_uk": "Висота рядка заголовка",
+            "label_uk": "Висота заголовка вікна",
             "label_hu": "A címsor magassága",
             "label_ru": "Высота заголовка окна",
             "keywords": [
@@ -265,7 +265,7 @@
             "label": "Close button",
             "label_fr": "Bouton Fermer",
             "label_es": "Botón Cerrar",
-            "label_de": "Schaltfläche „Schließen“",
+            "label_de": "Schließen-Schaltfläche",
             "label_pt": "Botão Fechar",
             "label_it": "Pulsante Chiudi",
             "label_uk": "Кнопка «Закрити»",
@@ -302,7 +302,7 @@
             "label": "Close button color",
             "label_fr": "Couleur du bouton Fermer",
             "label_es": "Color del botón Cerrar",
-            "label_de": "Farbe von „Schließen“",
+            "label_de": "Farbe der Schließen-Schaltfläche",
             "label_pt": "Cor do botão Fechar",
             "label_it": "Colore del pulsante Chiudi",
             "label_uk": "Колір кнопки «Закрити»",
