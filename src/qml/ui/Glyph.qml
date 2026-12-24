@@ -57,6 +57,10 @@ Item {
         scale: glyph.size / 16
         transformOrigin: Item.TopLeft
         preferredRendererType: Shape.CurveRenderer
+        // Without a graphics card Qt draws a Shape that is wholly out of view,
+        // over whatever stands there: as a picture it is cut off like the rest.
+        layer.enabled: GraphicsInfo.api === GraphicsInfo.Software
+        layer.textureSize: Qt.size(Math.ceil(glyph.size * Screen.devicePixelRatio), Math.ceil(glyph.size * Screen.devicePixelRatio))
 
         // no glyph has more than three strokes
         GlyphPath { part: glyph._parts[0] }
