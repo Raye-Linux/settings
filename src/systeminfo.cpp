@@ -149,6 +149,8 @@ QStringList SystemInfo::windowsApps() const
 
 QVariantList SystemInfo::windowsSpacesFrom(const QStringList &spaces, const QByteArray &listJson)
 {
+    // no answer from the tool yet: a folder with no program is not empty, only unknown
+    const bool answered = QJsonDocument::fromJson(listJson).isArray();
     QHash<QString, QList<QJsonObject>> known;
     for (const QJsonValue &value : QJsonDocument::fromJson(listJson).array()) {
         const QJsonObject program = value.toObject();
@@ -171,6 +173,7 @@ QVariantList SystemInfo::windowsSpacesFrom(const QStringList &spaces, const QByt
                 {QStringLiteral("size"), program.value(QStringLiteral("size")).toInteger(-1)},
                 {QStringLiteral("iconSource"), QDir::isAbsolutePath(icon) ? QUrl::fromLocalFile(icon) : QUrl()},
                 {QStringLiteral("key"), shared ? key : QString()},
+                {QStringLiteral("empty"), answered && program.isEmpty()},
                 {QStringLiteral("removable"), !shared || (!key.isEmpty() && program.value(QStringLiteral("removable")).toBool(true))}};
         };
         if (programs.isEmpty())
