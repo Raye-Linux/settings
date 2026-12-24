@@ -14255,3 +14255,18 @@ msgstr "Temporizador de foco abaixo do calendário"
 msgctxt "@title"
 msgid "Show the clock before the password"
 msgstr "Mostrar o relógio antes da senha"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "App icons in one color"
+msgstr "Ícones dos aplicativos em uma só cor"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Lines in your accent color. Your own pictures and icons that cannot be drawn this way stay as they are"
+msgstr "Linhas na sua cor de destaque. Suas próprias imagens e os ícones que não podem ser desenhados assim ficam como estão"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This works with Raye's own icons, not with an icon pack"
+msgstr "Funciona com os ícones do Raye, não com um pacote de ícones"

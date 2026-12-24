@@ -14287,3 +14287,18 @@ msgstr "Таймер фокусировки под календарём"
 msgctxt "@title"
 msgid "Show the clock before the password"
 msgstr "Показывать часы перед паролем"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "App icons in one color"
+msgstr "Значки приложений в одном цвете"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Lines in your accent color. Your own pictures and icons that cannot be drawn this way stay as they are"
+msgstr "Линии цветом элементов. Ваши картинки и значки, которые так нарисовать нельзя, остаются как есть"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This works with Raye's own icons, not with an icon pack"
+msgstr "Это работает со значками Raye, но не с набором значков"

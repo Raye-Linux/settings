@@ -14268,3 +14268,18 @@ msgstr "Fókuszidőzítő a naptár alatt"
 msgctxt "@title"
 msgid "Show the clock before the password"
 msgstr "Óra megjelenítése a jelszó előtt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "App icons in one color"
+msgstr "Alkalmazásikonok egy színben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Lines in your accent color. Your own pictures and icons that cannot be drawn this way stay as they are"
+msgstr "Vonalak a kiemelőszínében. A saját képek és az így meg nem rajzolható ikonok változatlanok maradnak"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This works with Raye's own icons, not with an icon pack"
+msgstr "Ez a Raye saját ikonjaival működik, ikoncsomaggal nem"
