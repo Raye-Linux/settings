@@ -129,8 +129,55 @@ QStringList appFolders(const QString &theme)
 
 AppIcons::AppIcons(QObject *parent)
     : QObject(parent)
+    , m_watcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("kdeglobals"))))
 {
     readApps();
+    // raye-icons tells when its icons are there, once for each kind of icon
+    m_drawn.setSingleShot(true);
+    m_drawn.setInterval(300);
+    connect(&m_drawn, &QTimer::timeout, this, &AppIcons::appsChanged);
+    QDBusConnection::sessionBus().connect(QString(), QStringLiteral("/KIconLoader"), QStringLiteral("org.kde.KIconLoader"), QStringLiteral("iconChanged"), this,
+                                          SLOT(iconsDrawn()));
+    // a pack chosen above, a look put on: the switch follows
+    connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1String("Icons") || group.name() == QLatin1String("Raye"))
+            Q_EMIT oneColorChanged();
+        if (group.name() == QLatin1String("Icons"))
+            iconsDrawn();
+    });
+}
+
+void AppIcons::iconsDrawn()
+{
+    m_drawn.start();
+}
+
+// --- one colour ----------------------------------------------------------------
+
+bool AppIcons::oneColor() const
+{
+    return KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("Raye")).readEntry("OneColorIcons", false);
+}
+
+void AppIcons::setOneColor(bool on)
+{
+    if (on == oneColor())
+        return;
+    // raye-icons watches this file and draws the icons
+    KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
+    KConfigGroup g = globals->group(QStringLiteral("Raye"));
+    if (on)
+        g.writeEntry("OneColorIcons", true, KConfig::Notify);
+    else
+        g.deleteEntry("OneColorIcons", KConfig::Notify);
+    globals->sync();
+    Q_EMIT oneColorChanged();
+}
+
+bool AppIcons::rayeIcons() const
+{
+    const QString theme = KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("Icons")).readEntry("Theme", QStringLiteral("Raye"));
+    return theme == QLatin1String("Raye") || theme == QLatin1String("Raye-Dark");
 }
 
 bool AppIcons::isIconName(const QString &name)
@@ -176,6 +223,13 @@ void AppIcons::readApps()
 QVariantList AppIcons::apps() const
 {
     QVariantList list;
+    QString drawn; // the folder of the icons in one colour, for day or night
+    QSet<QString> drawnHere;
+    if (oneColor() && rayeIcons()) {
+        const QString theme = KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("Icons")).readEntry("Theme", QStringLiteral("Raye"));
+        drawn = theme + QLatin1String("/apps/24/");
+        drawnHere = drawnInAccent();
+    }
     for (const App &app : m_apps) {
         if (!m_search.isEmpty() && !app.name.contains(m_search, Qt::CaseInsensitive))
             continue;
@@ -183,6 +237,12 @@ QVariantList AppIcons::apps() const
         QUrl picture;
         if (own.exists()) {
             picture = QUrl::fromLocalFile(own.filePath());
+        } else if (!drawn.isEmpty()) {
+            // by its file: an icon asked for by name stays the one this
+            // window showed before
+            const QString path = iconsHome() + drawn + app.icon + QLatin1String(".svg");
+            if (drawnHere.contains(path.mid(iconsHome().size())))
+                picture = QUrl::fromLocalFile(path);
         }
         list << QVariantMap{{QStringLiteral("name"), app.name},
                             {QStringLiteral("icon"), app.icon},

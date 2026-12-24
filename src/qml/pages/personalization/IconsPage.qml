@@ -39,6 +39,18 @@ PageScaffold {
     IconsPacks { Layout.fillWidth: true }
 
     SectionHeader { text: i18nc("@title:group", "App icons") }
+    ToggleCard {
+        Layout.fillWidth: true
+        Layout.bottomMargin: Theme.s3
+        objectName: "oneColorIcons"
+        title: i18nc("@label", "App icons in one color")
+        description: icons.rayeIcons ? i18nc("@info", "Lines in your accent color. Your own pictures and icons that cannot be drawn this way stay as they are")
+                                     : i18nc("@info", "This works with Raye's own icons, not with an icon pack")
+        searchId: "one-color-icons"
+        enabled: icons.rayeIcons || icons.oneColor
+        checked: icons.oneColor
+        onToggled: icons.oneColor = checked
+    }
     Text {
         Layout.fillWidth: true
         Layout.bottomMargin: Theme.s3

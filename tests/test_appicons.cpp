@@ -3,8 +3,11 @@
 // a file that is no picture does, and that a reset leaves nothing behind.
 #include "appicons.h"
 
+#include <KConfigGroup>
+#include <KSharedConfig>
 #include <QDirIterator>
 #include <QFile>
+#include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -132,6 +135,56 @@ private Q_SLOTS:
         QCOMPARE(icons.setPicture(icon, QUrl(QStringLiteral("https://example.org/a.png"))), QStringLiteral("read"));
         QCOMPARE(icons.setPicture(QStringLiteral("../../x"), QUrl::fromLocalFile(picture(QStringLiteral("b.png"), QSize(9, 9)))), QStringLiteral("write"));
         QVERIFY(written().isEmpty());
+    }
+
+    void oneColor()
+    {
+        AppIcons icons;
+        QSignalSpy changed(&icons, &AppIcons::oneColorChanged);
+        // off as shipped, and a look at the page writes nothing
+        QVERIFY(!icons.oneColor() && icons.rayeIcons());
+        icons.setOneColor(false);
+        QCOMPARE(changed.count(), 0);
+        icons.setOneColor(true);
+        QVERIFY(icons.oneColor() && AppIcons().oneColor());
+        QVERIFY(changed.count() >= 1);
+        // the list shows the drawing raye-icons noted, and only such a one
+        const QString drawn = m_home.filePath(QStringLiteral("share/icons/Raye/apps/24/one.svg"));
+        const QString notes = m_home.filePath(QStringLiteral("share/raye/accent-icons"));
+        QVERIFY(QDir().mkpath(notes) && QDir().mkpath(m_system.filePath(QStringLiteral("applications"))));
+        for (const char *name : {"one", "two"}) {
+            QFile entry(m_system.filePath(QStringLiteral("applications/%1.desktop").arg(QLatin1String(name))));
+            QVERIFY(entry.open(QIODevice::WriteOnly));
+            entry.write(QByteArray("[Desktop Entry]\nType=Application\nExec=true\nName=") + name + "\nIcon=" + name + "\n");
+        }
+        QFile list(notes + QStringLiteral("/files"));
+        QVERIFY(list.open(QIODevice::WriteOnly));
+        list.write("Raye/apps/24/one.svg\n");
+        list.close();
+        const auto pictures = [] {
+            QVariantMap found;
+            const QVariantList apps = AppIcons().apps();
+            for (const QVariant &app : apps)
+                found.insert(app.toMap().value(QStringLiteral("icon")).toString(), app.toMap().value(QStringLiteral("picture")));
+            return found;
+        };
+        QCOMPARE(pictures().value(QStringLiteral("one")).toUrl(), QUrl::fromLocalFile(drawn));
+        QVERIFY(pictures().value(QStringLiteral("two")).toUrl().isEmpty());
+        icons.setOneColor(false);
+        QVERIFY(pictures().contains(QStringLiteral("one")) && pictures().value(QStringLiteral("one")).toUrl().isEmpty());
+        QVERIFY(list.remove() && QDir(m_system.filePath(QStringLiteral("applications"))).removeRecursively());
+        icons.setOneColor(true);
+        // off again leaves no key behind
+        icons.setOneColor(false);
+        QVERIFY(!icons.oneColor());
+        KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
+        QVERIFY(!globals->group(QStringLiteral("Raye")).hasKey("OneColorIcons"));
+        // not with a pack of icons
+        globals->group(QStringLiteral("Icons")).writeEntry("Theme", QStringLiteral("Papirus"));
+        QVERIFY(!icons.rayeIcons());
+        globals->group(QStringLiteral("Icons")).writeEntry("Theme", QStringLiteral("Raye-Dark"));
+        QVERIFY(icons.rayeIcons());
+        globals->group(QStringLiteral("Icons")).deleteEntry("Theme");
     }
 
     void aNewThemeIsDressed()

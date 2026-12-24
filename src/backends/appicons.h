@@ -6,8 +6,10 @@
 // is. Taking the file away brings the app's own icon back.
 #pragma once
 
+#include <KConfigWatcher>
 #include <QImage>
 #include <QObject>
+#include <QTimer>
 #include <QUrl>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
@@ -19,6 +21,10 @@ class AppIcons : public QObject
     // {name, icon, own (bool), picture (url, "" without an own one)}, by name
     Q_PROPERTY(QVariantList apps READ apps NOTIFY appsChanged)
     Q_PROPERTY(int changedCount READ changedCount NOTIFY appsChanged)
+    // every app drawn in one colour (raye-icons does it); off as shipped
+    Q_PROPERTY(bool oneColor READ oneColor WRITE setOneColor NOTIFY oneColorChanged)
+    // false with a pack of icons: the drawings are for Raye's own icons
+    Q_PROPERTY(bool rayeIcons READ rayeIcons NOTIFY oneColorChanged)
     Q_PROPERTY(QString searchText READ searchText WRITE setSearchText NOTIFY appsChanged)
 
 public:
@@ -26,6 +32,9 @@ public:
 
     QVariantList apps() const;
     int changedCount() const;
+    bool oneColor() const;
+    void setOneColor(bool on);
+    bool rayeIcons() const;
     QString searchText() const { return m_search; }
     void setSearchText(const QString &text);
 
@@ -53,8 +62,14 @@ public:
 
 Q_SIGNALS:
     void appsChanged();
+    void oneColorChanged();
+
+private Q_SLOTS:
+    void iconsDrawn();
 
 private:
+    QTimer m_drawn;
+    KConfigWatcher::Ptr m_watcher;
     void readApps();
     static bool put(const QString &icon, const QString &theme, const QByteArray &svg);
     static void take(const QString &icon);

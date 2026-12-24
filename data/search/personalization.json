@@ -1223,6 +1223,30 @@
             ]
         },
         {
+            "id": "personalization/icons#one-color-icons",
+            "label": "App icons in one color",
+            "label_fr": "Icônes des applications en une seule couleur",
+            "label_es": "Iconos de aplicaciones en un solo color",
+            "label_de": "App-Symbole in einer Farbe",
+            "label_pt": "Ícones dos aplicativos em uma só cor",
+            "label_it": "Icone delle app in un solo colore",
+            "label_uk": "Значки програм в одному кольорі",
+            "label_hu": "Alkalmazásikonok egy színben",
+            "label_ru": "Значки приложений в одном цвете",
+            "keywords": [
+                "monochrome icons",
+                "tinted icons",
+                "outline icons",
+                "one colour icons",
+                "themed icons"
+            ],
+            "keywords_fr": [
+                "icônes monochromes",
+                "icônes teintées",
+                "icônes au trait"
+            ]
+        },
+        {
             "id": "personalization/icons#reset-app-pictures",
             "label": "Reset the icons of apps",
             "label_fr": "Réinitialiser les icônes des applications",
