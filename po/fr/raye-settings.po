@@ -13281,7 +13281,7 @@ msgstr "Le PC a démarré une version que Raye n'a pas signée. Redémarrez et c
 # Machine translation (2026-12), please review.
 msgctxt "@info"
 msgid "The accent color follows your background picture. Choose a color to set it yourself."
-msgstr "La couleur d'accent suit votre fond d'écran. Choisissez une couleur pour la régler vous-même."
+msgstr "La couleur d'accentuation suit votre fond d'écran. Choisissez une couleur pour la régler vous-même."
 
 # Machine translation (2026-12), please review.
 msgctxt "@info"
@@ -13696,7 +13696,7 @@ msgstr "Rouge"
 # Machine translation (2026-12), please review.
 msgctxt "@item:inlistbox color of the window border"
 msgid "Accent color"
-msgstr "Couleur d'accent"
+msgstr "Couleur d'accentuation"
 
 # Machine translation (2026-12), please review.
 msgctxt "@item:inlistbox color of the window border"
@@ -13856,7 +13856,7 @@ msgstr "Autres commandes"
 # Machine translation (2026-12), please review.
 msgctxt "@label"
 msgid "Raye icons follow my accent color"
-msgstr "Les icônes de Raye suivent ma couleur d'accent"
+msgstr "Les icônes de Raye suivent ma couleur d'accentuation"
 
 # Machine translation (2026-12), please review.
 msgctxt "@label"
