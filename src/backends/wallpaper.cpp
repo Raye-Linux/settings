@@ -23,6 +23,8 @@
 #include <QProcess>
 #include <QScreen>
 #include <QStandardPaths>
+#include <QThread>
+#include <QTimer>
 
 #include <algorithm>
 #include <cmath>
@@ -40,6 +42,8 @@ constexpr double lightFps = 30;
 constexpr int fewestLines = 1080;
 // a little larger than the screen is not worth another encoding
 constexpr double largerBy = 1.1;
+// a PC with fewer processor threads keeps the copy at the fewest lines
+constexpr int enoughThreads = 4;
 constexpr int recentCount = 5;
 
 const QStringList pictureSuffixes{QStringLiteral("png"), QStringLiteral("jpg"), QStringLiteral("jpeg"),
@@ -86,6 +90,7 @@ QString previewOf(const QString &package)
 
 BackgroundSettings::BackgroundSettings(QObject *parent)
     : QObject(parent)
+    , m_threads(QThread::idealThreadCount())
 {
     reload();
 }
@@ -182,8 +187,10 @@ double BackgroundSettings::parseRate(const QString &rate)
     return ok && den > 0 ? num / den : 0;
 }
 
-int BackgroundSettings::wantedLines(const QSize &video, const QList<QSize> &screens)
+int BackgroundSettings::wantedLines(const QSize &video, const QList<QSize> &screens, bool weak)
 {
+    if (weak)
+        return fewestLines;
     double lines = fewestLines;
     for (const QSize &screen : screens) {
         // the wallpaper fills the screen: a wide one asks for more lines than it has
@@ -207,6 +214,15 @@ QStringList BackgroundSettings::lighterArguments(const QString &in, const QStrin
             QStringLiteral("-c:v"), QStringLiteral("libx264"), QStringLiteral("-preset"), QStringLiteral("veryfast"),
             QStringLiteral("-crf"), QStringLiteral("18"), QStringLiteral("-aq-mode"), QStringLiteral("3"), QStringLiteral("-pix_fmt"), QStringLiteral("yuv420p"),
             QStringLiteral("-movflags"), QStringLiteral("+faststart"), out};
+}
+
+QStringList BackgroundSettings::hardwareArguments(const QString &decoder, const QString &in)
+{
+    // a frame the processor decoded cannot be fetched from the graphics card:
+    // ffmpeg fails instead of quietly going on without it
+    return {QStringLiteral("-v"), QStringLiteral("quiet"), QStringLiteral("-hwaccel"), decoder, QStringLiteral("-hwaccel_output_format"), decoder,
+            QStringLiteral("-i"), in, QStringLiteral("-an"), QStringLiteral("-frames:v"), QStringLiteral("1"),
+            QStringLiteral("-vf"), QStringLiteral("hwdownload,format=nv12|p010le"), QStringLiteral("-f"), QStringLiteral("null"), QStringLiteral("-")};
 }
 
 QStringList BackgroundSettings::stillArguments(const QString &in, const QString &out)
@@ -559,6 +575,24 @@ void BackgroundSettings::withScreens(const std::function<void(const QList<QSize>
     });
 }
 
+void BackgroundSettings::askWeak(const QString &path, const QStringList &decoders, const std::function<void(bool)> &then)
+{
+    if (m_threads < enoughThreads || decoders.isEmpty()) {
+        then(true);
+        return;
+    }
+    auto *look = new QProcess(this);
+    QTimer::singleShot(10000, look, &QProcess::kill); // a driver that hangs
+    connect(look, &QProcess::finished, this, [=, this](int code, QProcess::ExitStatus status) {
+        look->deleteLater();
+        if (status == QProcess::NormalExit && code == 0)
+            then(false);
+        else
+            askWeak(path, decoders.mid(1), then);
+    });
+    look->start(QStandardPaths::findExecutable(QStringLiteral("ffmpeg")), hardwareArguments(decoders.first(), path));
+}
+
 void BackgroundSettings::prepareVideo(const QString &path)
 {
     const QString ffprobe = QStandardPaths::findExecutable(QStringLiteral("ffprobe"));
@@ -599,10 +633,17 @@ void BackgroundSettings::prepareVideo(const QString &path)
             size.transpose();
         probe->deleteLater();
         withScreens([=, this](const QList<QSize> &screens) {
-            const int wanted = wantedLines(size, screens);
-            const int lines = size.height() > wanted * largerBy ? wanted : size.height();
-            showVideo(path, named + QLatin1Char('-') + QString::number(lines),
-                      code == 0 && needsLighterCopy(fps, size.height(), wanted) ? lines : 0, choice);
+            const auto show = [=, this](bool weak) {
+                const int wanted = wantedLines(size, screens, weak);
+                const int lines = size.height() > wanted * largerBy ? wanted : size.height();
+                showVideo(path, named + QLatin1Char('-') + QString::number(lines),
+                          code == 0 && needsLighterCopy(fps, size.height(), wanted) ? lines : 0, choice);
+            };
+            // up to 1080 lines every PC plays it, so nothing to ask
+            if (std::min(size.height(), wantedLines(size, screens)) <= fewestLines * largerBy)
+                show(false);
+            else
+                askWeak(path, {QStringLiteral("vaapi"), QStringLiteral("cuda")}, show);
         });
     });
     probe->start(ffprobe, {QStringLiteral("-v"), QStringLiteral("error"), QStringLiteral("-select_streams"), QStringLiteral("v:0"),

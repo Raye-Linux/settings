@@ -100,14 +100,17 @@ public:
     // "30000/1001" -> 29.97 (ffprobe's rates), 0 when unreadable
     static double parseRate(const QString &rate);
     // the lines a video needs to fill the largest of the screens (in real
-    // pixels) without being enlarged, 1080 at least
-    static int wantedLines(const QSize &video, const QList<QSize> &screens);
+    // pixels) without being enlarged, 1080 at least; never more on a weak PC
+    static int wantedLines(const QSize &video, const QList<QSize> &screens, bool weak = false);
     static bool needsLighterCopy(double fps, int height, int wanted);
     // ffmpeg's arguments for the lighter copy and for its still
     static QStringList lighterArguments(const QString &in, const QString &out, int lines);
+    // one frame of the video by "vaapi" or "cuda", or a failure
+    static QStringList hardwareArguments(const QString &decoder, const QString &in);
     static QStringList stillArguments(const QString &in, const QString &out);
     // these instead of the screens of the PC
     void setScreens(const QList<QSize> &screens) { m_screens = screens; }
+    void setThreads(int threads) { m_threads = threads; }
     // the animations of a folder: name.webm|mp4|gif with name.jpg beside it,
     // names from the folder's metadata.json
     static QVariantList scanAnimations(const QStringList &folders);
@@ -145,6 +148,11 @@ private:
     // calls back with the size of every screen in use, in real pixels
     void withScreens(const std::function<void(const QList<QSize> &)> &then);
 
+    // calls back with true when the PC has few processor threads, or none of
+    // the decoders of a graphics card takes the video
+    void askWeak(const QString &path, const QStringList &decoders, const std::function<void(bool)> &then);
+
+    int m_threads;
     QString m_mode = QStringLiteral("picture");
     QUrl m_image;
     QString m_fillMode = QStringLiteral("fill");
