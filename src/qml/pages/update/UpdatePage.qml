@@ -115,8 +115,9 @@ PageScaffold {
         case "no-internet": return i18nc("@info", "We couldn't connect to the update service. Check your internet connection.")
         case "server": return i18nc("@info", "The update service didn't answer. We'll try again later.")
         case "no-space": return i18nc("@info", "There isn't enough free space to update. Free up some space and try again.")
+        case "boot-full": return i18nc("@info", "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 10 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord.")
         case "broken": return i18nc("@info", "Some updates can't be installed together. We'll try again later.")
-        case "install-failed": return i18nc("@info", "Updates couldn't be installed. Your PC was not changed.")
+        case "install-failed": return i18nc("@info", "Updates couldn't be installed. We'll try again later.")
         case "interrupted": return i18nc("@info", "An earlier update was interrupted. Raye Update is repairing it.")
         case "repair-failed": return page.status.errorDetail && page.status.errorDetail.indexOf(" ") < 0
                               ? i18nc("@info %1 is a package name", "An earlier update was interrupted and %1 couldn't be repaired yet. We'll try again.", page.status.errorDetail)

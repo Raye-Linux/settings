@@ -37,6 +37,33 @@ private Q_SLOTS:
         QVERIFY2(!r.isError(), qPrintable(r.toString()));
     }
 
+    // Each code raye-update can write (its ERROR_CODES) has its own sentence,
+    // and none promises that nothing changed: a part may have gone in.
+    void everyReasonHasItsSentence()
+    {
+        QFile f(QStringLiteral(SOURCE_DIR "/src/qml/pages/update/UpdatePage.qml"));
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const QString code = QString::fromUtf8(f.readAll());
+        const qsizetype from = code.indexOf(QStringLiteral("function errorText(code)"));
+        const qsizetype to = code.indexOf(QStringLiteral("function waitText("), from);
+        QVERIFY(from > 0 && to > from);
+        QJSEngine js;
+        QVERIFY(!js.evaluate(QStringLiteral("var page = {status: {errorDetail: ''}};"
+                                            "function i18nc(context, text) { return text }\n") + code.mid(from, to - from)).isError());
+        const auto text = [&js](const char *reason) {
+            return js.evaluate(QStringLiteral("errorText('%1')").arg(QLatin1String(reason))).toString();
+        };
+        const QString nothingKnown = text("unknown");
+        for (const char *reason : {"no-internet", "server", "no-space", "boot-full", "broken", "install-failed",
+                                   "firmware-failed", "interrupted", "repair-failed", "package-failed"}) {
+            QVERIFY2(text(reason) != nothingKnown, reason);
+            QVERIFY2(!text(reason).contains(QStringLiteral("not changed")), reason);
+        }
+        // a full disk and a full start partition need different steps
+        QVERIFY(text("boot-full") != text("no-space"));
+        QVERIFY(text("boot-full").contains(QStringLiteral("starts your PC")));
+    }
+
     // A RotationAnimator leaves the icon at the angle it stopped at: an
     // icon that both turned and showed the result came out with a tilted
     // check mark after every check. The turning icon only ever shows the
