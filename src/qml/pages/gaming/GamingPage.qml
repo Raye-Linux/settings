@@ -206,7 +206,9 @@ PageScaffold {
         iconName: "org.raye.settings-display"
         iconFallback: "video-display"
         title: i18nc("@title", "Smoother full-screen games")
-        description: smooth.screenHasVrr
+        description: !smooth.enabled
+                     ? i18nc("@info", "Games wait for the screen before showing a frame, so the picture does not tear.")
+                     : smooth.screenHasVrr
                      ? i18nc("@info", "The screen follows the game's frame rate. A game that asks may also show frames at once, which can tear.")
                      : i18nc("@info", "This screen has no variable refresh rate. A game that asks may still show frames at once, which can tear.")
         onToggled: smooth.enabled = checked
