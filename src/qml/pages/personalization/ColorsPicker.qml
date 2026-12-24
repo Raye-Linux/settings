@@ -28,6 +28,8 @@ ColumnLayout {
     // the last one asked for: applying takes a moment, accent follows
     property color asked: accent
     readonly property bool hard: tools.hardToSee(draft, Theme.night)
+    // the screen gave no colour
+    property bool noAnswer: false
     readonly property bool wide: width >= 620
 
     spacing: Theme.s5
@@ -60,6 +62,7 @@ ColumnLayout {
         id: tools
         picture: picker.picture
         onPicked: (color) => picker.use(color)
+        onPickFailed: picker.noAnswer = true
     }
 
     GridLayout {
@@ -88,14 +91,15 @@ ColumnLayout {
                 image: picker.picture
                 color: picker.background
             }
-            RowLayout {
+            // long words of a language go to a second line, the code stays whole
+            Flow {
                 Layout.fillWidth: true
                 spacing: Theme.s3
+                TextMetrics { id: longestCode; font: code.font; text: "#DDDDDD" }
                 TextField {
                     id: code
                     objectName: "hexField"
-                    Layout.fillWidth: true
-                    Layout.preferredWidth: 110
+                    width: Math.ceil(longestCode.advanceWidth) + leftPadding + rightPadding + 4
                     clearButtonEnabled: false
                     maximumLength: 7
                     text: picker.draft.toString().toUpperCase()
@@ -120,7 +124,10 @@ ColumnLayout {
                     visible: tools.canPickFromScreen
                     enabled: !tools.picking
                     text: tools.picking ? i18nc("@action:button", "Click a color…") : i18nc("@action:button", "Pick from screen")
-                    onClicked: tools.pickFromScreen()
+                    onClicked: {
+                        picker.noAnswer = false
+                        tools.pickFromScreen()
+                    }
                 }
                 Button {
                     objectName: "undoColor"
@@ -134,6 +141,14 @@ ColumnLayout {
                 }
             }
         }
+    }
+
+    InfoBar {
+        objectName: "noAnswer"
+        Layout.fillWidth: true
+        open: picker.noAnswer
+        severity: "error"
+        message: i18nc("@info", "The color of the screen could not be read. Mix it here or type its code.")
     }
 
     InfoBar {

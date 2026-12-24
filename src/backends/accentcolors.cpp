@@ -4,11 +4,12 @@
 #include <KConfigGroup>
 #include <KSharedConfig>
 #include <QCoreApplication>
+#include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
-#include <QDBusPendingReply>
+#include <QDebug>
 #include <QImageReader>
 #include <QPointer>
 #include <QRegularExpression>
@@ -27,6 +28,23 @@ const QColor dayWindow(0xf5, 0xf4, 0xf7);
 const QColor lightText(0xff, 0xff, 0xff);
 const QColor darkText(0x17, 0x15, 0x1c);
 constexpr double seen = 2.5; // a filled button against its window
+
+// KWin answers with the number inside a structure, (u)
+QColor colorOf(const QVariant &answer)
+{
+    if (answer.metaType() == QMetaType::fromType<uint>())
+        return QColor(QRgb(answer.toUInt())).toRgb();
+    if (answer.metaType() != QMetaType::fromType<QDBusArgument>())
+        return {};
+    const auto argument = answer.value<QDBusArgument>();
+    if (argument.currentSignature() != QLatin1String("(u)"))
+        return {};
+    uint rgb = 0;
+    argument.beginStructure();
+    argument >> rgb;
+    argument.endStructure();
+    return QColor(QRgb(rgb)).toRgb();
+}
 
 KConfigGroup recentGroup()
 {
@@ -206,8 +224,15 @@ void AccentColors::pickFromScreen()
         w->deleteLater();
         m_picking = false;
         Q_EMIT pickingChanged();
-        const QDBusPendingReply<uint> reply = *w;
-        if (!reply.isError())
-            Q_EMIT picked(QColor(QRgb(reply.value())).toRgb());
+        const QDBusMessage reply = w->reply();
+        if (w->isError() && w->error().name().endsWith(QLatin1String(".Cancelled")))
+            return;
+        const QColor color = w->isError() ? QColor() : colorOf(reply.arguments().value(0));
+        if (color.isValid()) {
+            Q_EMIT picked(color);
+            return;
+        }
+        qWarning() << "The window manager gave no color of the screen:" << w->error().message() << reply.signature();
+        Q_EMIT pickFailed();
     });
 }

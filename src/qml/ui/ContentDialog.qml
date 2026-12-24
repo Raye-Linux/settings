@@ -167,6 +167,17 @@ T.Dialog {
         }
     }
 
+    // one answer each time it opens: Enter in a field reaches the dialog
+    // twice, from the field and from the key itself
+    property bool _answered: false
+    onAboutToShow: _answered = false
+    function accept() {
+        if (_answered)
+            return
+        _answered = true
+        dialog.done(T.Dialog.Accepted)
+    }
+
     // Enter answers with the accent button, as it would in Windows
     function _acceptByKey() {
         if (primaryButton.visible && primaryButton.enabled)

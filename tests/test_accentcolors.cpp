@@ -5,22 +5,57 @@
 #include "accentcolors.h"
 
 #include <KLocalizedContext>
+#include <QDBusArgument>
+#include <QDBusConnection>
+#include <QDBusMessage>
 #include <QImage>
 #include <QPainter>
+#include <QProcess>
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickView>
+#include <QRegularExpression>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+
+// KWin's picker: answers with the number in a structure, as KWin does, or
+// with what a test wants
+class Dropper : public QObject
+{
+    Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.kde.kwin.ColorPicker")
+public:
+    enum Answer { Structure, Cancelled, Unknown };
+    Answer answer = Structure;
+
+public Q_SLOTS:
+    void pick(const QDBusMessage &call)
+    {
+        call.setDelayedReply(true);
+        QDBusConnection bus(QStringLiteral("kwin"));
+        if (answer == Cancelled) {
+            bus.send(call.createErrorReply(QStringLiteral("org.kde.kwin.ColorPicker.Error.Cancelled"), QStringLiteral("cancelled")));
+        } else if (answer == Unknown) {
+            bus.send(call.createReply(QStringLiteral("violet")));
+        } else {
+            QDBusArgument color;
+            color.beginStructure();
+            color << uint(0xff7b3cff);
+            color.endStructure();
+            bus.send(call.createReply(QVariant::fromValue(color)));
+        }
+    }
+};
 
 class TestAccentColors : public QObject
 {
     Q_OBJECT
 
     QTemporaryDir m_home;
+    QProcess m_bus;
 
     // the item on the page, not one that is hidden
     static QQuickItem *item(QQuickItem *root, const QString &name)
@@ -33,6 +68,9 @@ private Q_SLOTS:
     {
         QVERIFY(m_home.isValid());
         qputenv("XDG_CONFIG_HOME", m_home.path().toUtf8());
+        m_bus.start(QStringLiteral("dbus-daemon"), {QStringLiteral("--session"), QStringLiteral("--nofork"), QStringLiteral("--print-address")});
+        QVERIFY(m_bus.waitForReadyRead(10000));
+        qputenv("DBUS_SESSION_BUS_ADDRESS", m_bus.readLine().trimmed());
     }
 
     void codes_data()
@@ -47,6 +85,12 @@ private Q_SLOTS:
         QTest::newRow("empty") << QString() << QColor();
         QTest::newRow("line") << QStringLiteral("#2672d9\n[x]") << QColor();
     }
+    void cleanupTestCase()
+    {
+        m_bus.kill();
+        m_bus.waitForFinished();
+    }
+
     void codes()
     {
         QFETCH(QString, text);
@@ -128,6 +172,36 @@ private Q_SLOTS:
         }
     }
 
+    void colorOfTheScreen()
+    {
+        Dropper dropper;
+        QDBusConnection kwin = QDBusConnection::connectToBus(QString::fromLatin1(qgetenv("DBUS_SESSION_BUS_ADDRESS")), QStringLiteral("kwin"));
+        QVERIFY(kwin.registerObject(QStringLiteral("/ColorPicker"), &dropper, QDBusConnection::ExportAllSlots));
+        QVERIFY(kwin.registerService(QStringLiteral("org.kde.KWin")));
+
+        AccentColors tools;
+        QVERIFY(tools.canPickFromScreen());
+        QSignalSpy picked(&tools, &AccentColors::picked);
+        QSignalSpy failed(&tools, &AccentColors::pickFailed);
+        const auto pick = [&](Dropper::Answer answer) {
+            dropper.answer = answer;
+            tools.pickFromScreen();
+            return tools.picking() && QTest::qWaitFor([&] { return !tools.picking(); });
+        };
+        QVERIFY(pick(Dropper::Structure));
+        QCOMPARE(picked.count(), 1);
+        QCOMPARE(picked.first().first().value<QColor>().name(), QStringLiteral("#7b3cff"));
+        // cancelled: nothing changes and nothing is said
+        QVERIFY(pick(Dropper::Cancelled));
+        QCOMPARE(failed.count(), 0);
+        QTest::ignoreMessage(QtWarningMsg, QRegularExpression(QStringLiteral("gave no color of the screen")));
+        QVERIFY(pick(Dropper::Unknown));
+        QCOMPARE(failed.count(), 1);
+        QCOMPARE(picked.count(), 1);
+
+        QDBusConnection::disconnectFromBus(QStringLiteral("kwin"));
+    }
+
     void picker()
     {
         QQmlEngine engine;
@@ -174,6 +248,8 @@ private Q_SLOTS:
         // a code; nonsense changes nothing
         QQuickItem *code = item(root, QStringLiteral("hexField"));
         QVERIFY(code);
+        // the whole code fits, whatever the words beside it
+        QVERIFY(code->property("contentWidth").toReal() <= code->width() - code->property("leftPadding").toReal() - code->property("rightPadding").toReal());
         code->forceActiveFocus(Qt::TabFocusReason);
         code->setProperty("text", QStringLiteral("#101040"));
         QTest::keyClick(&view, Qt::Key_Return);

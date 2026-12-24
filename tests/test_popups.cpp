@@ -149,6 +149,24 @@ private Q_SLOTS:
         QCOMPARE(stage.popup->property("picked").toString(), QStringLiteral("uninstall"));
     }
 
+    // Enter in a field of a dialog answers once: the field says so, and the
+    // key itself goes on to the dialog
+    void enterAnswersOnce()
+    {
+        Stage stage;
+        QVERIFY(stage.build("ContentDialog { id: dialog; objectName: \"popup\"; title: \"Name\"; primaryText: \"Save\"\n"
+                            " property int answers: 0; onAccepted: answers++; onOpened: field.forceActiveFocus()\n"
+                            " TextField { id: field; onAccepted: dialog.accept() } }"));
+        for (int round = 1; round <= 2; ++round) {
+            QMetaObject::invokeMethod(stage.popup, "open");
+            QTRY_VERIFY(stage.popup->property("opened").toBool());
+            QTest::keyClick(stage.view.get(), Qt::Key_Return);
+            QTest::keyClick(stage.view.get(), Qt::Key_Return); // pressed twice
+            QCOMPARE(stage.popup->property("answers").toInt(), round);
+            QTRY_VERIFY(!stage.popup->property("visible").toBool());
+        }
+    }
+
     // Menus, lists, flyouts and tooltips open on the two Raye surfaces:
     // a bare template has no size or background, and the controls of
     // the session's style would bring their own colours.

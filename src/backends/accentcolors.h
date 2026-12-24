@@ -58,6 +58,8 @@ Q_SIGNALS:
     void recentChanged();
     void pickingChanged();
     void picked(const QColor &color);
+    // no answer that can be read; never when the person cancels
+    void pickFailed();
 
 private:
     QUrl m_picture;
