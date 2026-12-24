@@ -1,3 +1,12 @@
+raye-settings (2.0.25) resolute; urgency=medium
+
+  * An animated wallpaper is sharp on screens larger than 1080p, and dark
+    skies stay smooth. A PC with few processor threads or no video decoder
+    keeps the lighter copy of 1080 lines.
+  * Windows programs says when only the folder of a removed program is left.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 24 Dec 2026 08:14:14 +0000
+
 raye-settings (2.0.24) resolute; urgency=medium
 
   * Escape on the first page no longer types into the search.
