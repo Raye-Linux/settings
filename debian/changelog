@@ -1,3 +1,16 @@
+raye-settings (2.1.0~dev12) resolute; urgency=medium
+
+  * The looks are called Raye, Tiles, Glass and Retro. The search still finds
+    the old names.
+  * Icons has a switch that draws the app icons in one color.
+  * New switches for the notification bell, the focus timer under the calendar
+    and the clock before the password on the lock screen.
+  * The preview in Personalization shows the night picture by night.
+  * The snap switches show what the chosen look really does.
+  * The desktop always hears when the do not disturb hours start.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 24 Dec 2026 13:49:18 +0000
+
 raye-settings (2.1.0~dev11) resolute; urgency=medium
 
   * Settings offers the retro look under Personalization > Desktop style. The
