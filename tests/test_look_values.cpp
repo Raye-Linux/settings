@@ -1,0 +1,195 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The style values of a look (raye/looks/<look>/look.json, a file of the
+// theme) reach the controls of Settings: accent, glossy keys, corners,
+// menus. The default look reads no file, and an accent the person chose
+// stays.
+#include "shelllook.h"
+
+#include <KLocalizedContext>
+#include <KLocalizedString>
+#include <QDir>
+#include <QFile>
+#include <QGuiApplication>
+#include <QQmlComponent>
+#include <QQmlContext>
+#include <QQmlEngine>
+#include <QQuickItem>
+#include <QQuickView>
+#include <QTemporaryDir>
+#include <QTest>
+
+#include <memory>
+
+namespace {
+const char lookFile[] = R"({
+    "format": 1,
+    "values": { "radiusControl": 3, "radiusCard": 4, "menuRadius": 2, "menuGutter": 30, "menuItemPadding": 8, "sizeMenuItem": 24, "accent": "#2a78c8" },
+    "day": {
+        "bgBase": "#eef2f8", "strokeCard": "#c3ccd9", "menuFill": "#f4f5f8", "menuBorder": "#969ca6",
+        "menuFace": { "stops": ["#eff6fd", "#e4eefa", "#dbe8f8", "#d2e2f6"], "border": "#a5c3e4", "light": "#99ffffff", "text": "#17151c" },
+        "faceRest": { "stops": ["#f6f7f9", "#eceef1", "#dcdfe4", "#d0d4da"], "border": "#757d8a", "light": "#ccffffff", "text": "#17151c" },
+        "faceHover": { "stops": ["#ecf7fe", "#d8effc", "#bbe2fa", "#a9d8f3"], "border": "#3f82b5", "light": "#b3ffffff", "text": "#17151c" },
+        "facePressed": { "stops": ["#d9ecf6", "#bddcee", "#93c6e2", "#76b2d4"], "border": "#2b628c", "light": "#33ffffff", "text": "#17151c" },
+        "faceDefault": { "stops": ["#f1f8fd", "#dfeefa", "#c5e0f5", "#b6d6f0"], "border": "#3a7fc0", "light": "#cc9fe0fb", "text": "#17151c" },
+        "faceDisabled": { "stops": ["#f4f5f6", "#f4f5f6", "#f4f5f6", "#f4f5f6"], "border": "#aeb3ba", "light": "#00ffffff", "text": "#83868d" }
+    },
+    "night": { "bgBase": "#1c2330" }
+})";
+
+QList<QQuickItem *> under(QQuickItem *root)
+{
+    QList<QQuickItem *> items;
+    const auto children = root->childItems();
+    for (QQuickItem *child : children)
+        items << child << under(child);
+    return items;
+}
+
+QColor borderColor(QObject *rectangle)
+{
+    return rectangle->property("border").value<QObject *>()->property("color").value<QColor>();
+}
+}
+
+class TestLookValues : public QObject
+{
+    Q_OBJECT
+
+    QQmlEngine *m_engine = nullptr;
+    QObject *m_theme = nullptr;
+    std::unique_ptr<QQuickView> m_view;
+
+    QQuickItem *show(const QByteArray &qml)
+    {
+        m_view = std::make_unique<QQuickView>(m_engine, nullptr);
+        m_view->resize(700, 400);
+        auto *component = new QQmlComponent(m_engine, m_view.get());
+        component->setData("import QtQuick\nimport org.raye.settings\n" + qml, QUrl::fromLocalFile(QStringLiteral(SOURCE_DIR "/tests/look.qml")));
+        auto *root = qobject_cast<QQuickItem *>(component->create());
+        if (!root) {
+            qWarning() << component->errors();
+            return nullptr;
+        }
+        m_view->setContent(QUrl(), component, root);
+        m_view->show();
+        return QTest::qWaitForWindowExposed(m_view.get()) ? root : nullptr;
+    }
+
+    // the glossy keys drawn under an item
+    static QList<QQuickItem *> keys(QQuickItem *root)
+    {
+        QList<QQuickItem *> found;
+        for (QQuickItem *item : under(root))
+            if (item->property("face").isValid() && item->property("gradient").isValid() && item->isVisible())
+                found << item;
+        return found;
+    }
+
+private Q_SLOTS:
+    void initTestCase()
+    {
+        KLocalizedString::setApplicationDomain("raye-settings");
+        m_engine = new QQmlEngine(this);
+        m_engine->rootContext()->setContextObject(new KLocalizedContext(m_engine));
+        m_theme = m_engine->singletonInstance<QObject *>("org.raye.settings", "Theme");
+        QVERIFY(m_theme);
+        m_theme->setProperty("motionFactor", 0);
+        m_theme->setProperty("forceMode", QStringLiteral("day"));
+    }
+
+    void cleanup()
+    {
+        m_view.reset();
+        m_theme->setProperty("forceLook", QString());
+    }
+
+    void theDefaultLookReadsNoFile()
+    {
+        ShellLook look;
+        QVERIFY(look.values(QStringLiteral("windows11"), false).isEmpty());
+        QVERIFY(look.values(QStringLiteral("anything"), true).isEmpty());
+        m_theme->setProperty("forceLook", QStringLiteral("windows11"));
+        QVERIFY(!m_theme->property("glossy").toBool());
+        QCOMPARE(m_theme->property("accent").value<QColor>(), QColor(0x7b, 0x3c, 0xff));
+        QCOMPARE(m_theme->property("radiusCard").toReal(), 6.0);
+        QCOMPARE(m_theme->property("menuRadius").toReal(), 8.0);
+        QCOMPARE(m_theme->property("cardBorder").value<QColor>(), QColor(QStringLiteral("#1217151c")));
+    }
+
+    void theValuesOfTheLook()
+    {
+        ShellLook look;
+        QCOMPARE(look.values(QStringLiteral("windows7"), true).value(QStringLiteral("bgBase")).toString(), QStringLiteral("#1c2330"));
+        QCOMPARE(m_theme->property("look").toString(), QStringLiteral("windows7"));
+        QVERIFY(m_theme->property("glossy").toBool());
+        QCOMPARE(m_theme->property("accent").value<QColor>(), QColor(0x2a, 0x78, 0xc8));
+        QCOMPARE(m_theme->property("backdropSolid").value<QColor>(), QColor(0xee, 0xf2, 0xf8));
+        QCOMPARE(m_theme->property("flyout").value<QColor>(), QColor(0xf4, 0xf5, 0xf8));
+        QCOMPARE(m_theme->property("popupItemHeight").toInt(), 24);
+    }
+
+    void buttonsAndCards()
+    {
+        QQuickItem *root = show("Item { width: 700; height: 400\n"
+                                " Button { objectName: \"plain\"; x: 40; y: 20; text: \"Open\" }\n"
+                                " Button { objectName: \"main\"; x: 240; y: 20; accent: true; text: \"Save\" }\n"
+                                " Button { objectName: \"off\"; x: 440; y: 20; enabled: false; text: \"No\" }\n"
+                                " Card { objectName: \"card\"; x: 40; y: 80; width: 500; title: \"Sound\" } }");
+        QVERIFY(root);
+        const auto one = [root](const char *name) {
+            const auto found = keys(root->findChild<QQuickItem *>(QLatin1String(name)));
+            return found.size() == 1 ? found.first() : nullptr;
+        };
+        QVERIFY(one("plain") && one("main") && one("off"));
+        QCOMPARE(borderColor(one("plain")), QColor(0x75, 0x7d, 0x8a));
+        QCOMPARE(borderColor(one("main")), QColor(0x3a, 0x7f, 0xc0));
+        QCOMPARE(borderColor(one("off")), QColor(0xae, 0xb3, 0xba));
+        const qreal height = root->findChild<QQuickItem *>(QStringLiteral("plain"))->height();
+        const qreal width = root->findChild<QQuickItem *>(QStringLiteral("plain"))->width();
+        QQuickItem *fill = root->findChild<QQuickItem *>(QStringLiteral("cardFill"));
+        QVERIFY(fill);
+        QCOMPARE(fill->property("radius").toReal(), 4.0);
+
+        // the default look has no key, and the buttons keep their size
+        m_theme->setProperty("forceLook", QStringLiteral("windows11"));
+        QTRY_VERIFY(keys(root).isEmpty());
+        QCOMPARE(root->findChild<QQuickItem *>(QStringLiteral("plain"))->height(), height);
+        QCOMPARE(root->findChild<QQuickItem *>(QStringLiteral("plain"))->width(), width);
+    }
+
+    // main() leaves the accent to the look; then the person chooses one
+    void aChosenAccentStays()
+    {
+        QFile shellrc(qEnvironmentVariable("XDG_CONFIG_HOME") + QStringLiteral("/rayeshellrc"));
+        QVERIFY(shellrc.open(QIODevice::WriteOnly));
+        shellrc.write("[Appearance]\nLook=windows7\nAccentChosen=true\n");
+        shellrc.close();
+        KSharedConfig::openConfig(QStringLiteral("rayeshellrc"))->reparseConfiguration();
+        ShellLook look;
+        QVERIFY(look.accentChosen());
+    }
+};
+
+int main(int argc, char **argv)
+{
+    QTemporaryDir home;
+    if (!home.isValid())
+        return 1;
+    const QDir dir(home.path());
+    dir.mkpath(QStringLiteral("data/raye/looks/windows7"));
+    dir.mkpath(QStringLiteral("config"));
+    qputenv("XDG_CONFIG_HOME", QFile::encodeName(dir.filePath(QStringLiteral("config"))));
+    qputenv("XDG_DATA_HOME", QFile::encodeName(dir.filePath(QStringLiteral("data"))));
+    QFile look(dir.filePath(QStringLiteral("data/raye/looks/windows7/look.json")));
+    QFile shellrc(dir.filePath(QStringLiteral("config/rayeshellrc")));
+    if (!look.open(QIODevice::WriteOnly) || look.write(lookFile) < 0 || !shellrc.open(QIODevice::WriteOnly)
+        || shellrc.write("[Appearance]\nLook=windows7\n") < 0)
+        return 1;
+    look.close();
+    shellrc.close();
+    QGuiApplication app(argc, argv);
+    TestLookValues test;
+    return QTest::qExec(&test, argc, argv);
+}
+
+#include "test_look_values.moc"

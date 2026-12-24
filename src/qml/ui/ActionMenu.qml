@@ -22,8 +22,10 @@ Flyout {
     // a row picked the last time keeps its focus otherwise
     onOpened: contentItem.forceActiveFocus()
     closePolicy: T.Popup.CloseOnEscape | T.Popup.CloseOnPressOutside
-    implicitWidth: Math.max(200, _widest + 24 + leftPadding + rightPadding)
+    implicitWidth: Math.max(200, _widest + _textLeft + 12 + leftPadding + rightPadding)
 
+    // after the column a look keeps for icons
+    readonly property int _textLeft: Theme.menuGutter > 0 ? Theme.menuGutter + Theme.menuItemPadding : 12
     readonly property real _widest: {
         let widest = 0
         for (const action of actions)
@@ -37,6 +39,16 @@ Flyout {
         Keys.onDownPressed: menu._step(-1, 1)
         Keys.onUpPressed: menu._step(0, -1)
 
+        Rectangle {
+            parent: menu.contentItem?.parent ?? null
+            visible: Theme.menuGutter > 0
+            x: menu.mirrored ? parent.width - Theme.menuGutter - menu.rightPadding : menu.leftPadding + Theme.menuGutter
+            y: menu.topPadding
+            width: 1
+            height: menu.availableHeight
+            color: Theme.menuGutterLine
+        }
+
         Repeater {
             id: rows
             model: menu.actions
@@ -46,16 +58,18 @@ Flyout {
                 required property int index
                 width: menu.availableWidth
                 implicitHeight: Theme.popupItemHeight
-                leftPadding: 12
-                rightPadding: 12
+                leftPadding: mirrored ? 12 : menu._textLeft
+                rightPadding: mirrored ? menu._textLeft : 12
                 hoverEnabled: true
+                readonly property bool lit: enabled && (down || hovered || visualFocus)
                 enabled: modelData.enabled !== false
                 Accessible.role: Accessible.MenuItem
                 Accessible.name: modelData.text
                 contentItem: Text {
                     text: row.modelData.text
                     font: Theme.body
-                    color: row.enabled ? (row.down ? Theme.textSecondary : Theme.text) : Theme.textDisabled
+                    color: row.lit && Theme.menuFace ? Theme.menuFace.text
+                         : row.enabled ? (row.down ? Theme.textSecondary : Theme.text) : Theme.textDisabled
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
                     Accessible.ignored: true
@@ -63,11 +77,16 @@ Flyout {
                 background: Rectangle {
                     anchors.fill: parent
                     anchors.margins: 2
-                    radius: 4
+                    radius: Theme.menuItemRadius
                     color: !row.enabled ? "transparent"
                          : row.down ? Theme.subtlePressed
                          : row.hovered || row.visualFocus ? Theme.subtleHover : "transparent"
                     Behavior on color { ColorAnimation { duration: Theme.durationFaster } }
+                    Loader {
+                        active: Theme.menuFace !== null && row.lit
+                        anchors.fill: parent
+                        sourceComponent: GlossFace { face: Theme.menuFace; radius: Theme.menuItemRadius }
+                    }
                 }
                 Keys.onDownPressed: menu._step(index, 1)
                 Keys.onUpPressed: menu._step(index, -1)

@@ -2,6 +2,11 @@
 #include "shelllook.h"
 
 #include <KConfigGroup>
+#include <QDebug>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QStandardPaths>
 
 namespace {
 const QString appearanceGroup = QStringLiteral("Appearance");
@@ -59,6 +64,35 @@ bool ShellLook::isWindows7(const KSharedConfigPtr &shellrc)
 QString ShellLook::look() const
 {
     return readLook(m_config);
+}
+
+bool ShellLook::accentChosen() const
+{
+    return m_config->group(appearanceGroup).readEntry("AccentChosen", false);
+}
+
+QVariantMap ShellLook::values(const QString &look, bool night)
+{
+    const QString id = normalize(look);
+    if (id == lookWindows11)
+        return {};
+    const QString mode = night ? QStringLiteral("night") : QStringLiteral("day");
+    const QString key = id + QLatin1Char('/') + mode;
+    if (const auto known = m_values.constFind(key); known != m_values.constEnd())
+        return *known;
+
+    QVariantMap found;
+    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks/%1/look.json").arg(id)));
+    if (!file.fileName().isEmpty() && file.open(QIODevice::ReadOnly)) {
+        QJsonParseError error;
+        const QJsonObject data = QJsonDocument::fromJson(file.readAll(), &error).object();
+        if (error.error != QJsonParseError::NoError)
+            qWarning() << file.fileName() << "is not a look:" << error.errorString();
+        found = data.value(QLatin1String("values")).toObject().toVariantMap();
+        found.insert(data.value(mode).toObject().toVariantMap());
+    }
+    m_values.insert(key, found);
+    return found;
 }
 
 void ShellLook::setLook(const QString &look)

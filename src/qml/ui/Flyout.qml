@@ -23,17 +23,17 @@ T.Popup {
 
     background: Item {
         Glow {
-            radius: Theme.radiusOverlay
+            radius: Theme.menuRadius
             spread: 16
             offsetY: 6
             color: Qt.alpha(Theme.shadow, flyout.shadowStrength)
         }
         Rectangle {
             anchors.fill: parent
-            radius: Theme.radiusOverlay
+            radius: Theme.menuRadius
             color: Theme.flyout
             border.width: 1
-            border.color: Theme.strokeSurface
+            border.color: Theme.flyoutBorder
         }
     }
 

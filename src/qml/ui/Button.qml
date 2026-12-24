@@ -18,6 +18,9 @@ T.Button {
     readonly property bool showHover: enabled && (hovered || previewState === "hover")
     readonly property bool showPressed: enabled && (down || previewState === "pressed")
 
+    // the glossy key of the look, or null
+    readonly property var face: Theme.glossy ? Theme.face(accent, enabled, showHover, showPressed) : null
+
     // what its own text needs
     readonly property real naturalWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                                                   implicitContentWidth + leftPadding + rightPadding, 80)
@@ -89,7 +92,8 @@ T.Button {
                 anchors.verticalCenter: parent.verticalCenter
                 text: control.text
                 font: Theme.body
-                color: !control.enabled ? Theme.textDisabled
+                color: control.face ? control.face.text
+                     : !control.enabled ? Theme.textDisabled
                      : control.accent ? Theme.textOnAccent
                      : control.showPressed ? Theme.textSecondary : Theme.text
                 Accessible.ignored: true
@@ -102,7 +106,7 @@ T.Button {
         implicitHeight: Theme.controlHeight
 
         Glow {
-            visible: control.accent && control.showHover
+            visible: control.accent && control.showHover && !Theme.glossy
             radius: Theme.radiusControl
             spread: 10
         }
@@ -127,7 +131,7 @@ T.Button {
             height: 1
             y: control.accent ? 0 : parent.height - 1
             clip: true
-            visible: control.enabled && !control.showPressed
+            visible: control.enabled && !control.showPressed && !Theme.glossy
             Rectangle {
                 width: parent.width
                 height: Theme.radiusControl * 2
@@ -137,6 +141,11 @@ T.Button {
                 border.width: 1
                 border.color: control.accent ? "#1fffffff" : Theme.strokeControlBottom
             }
+        }
+        Loader {
+            active: Theme.glossy
+            anchors.fill: parent
+            sourceComponent: GlossFace { face: control.face }
         }
         FocusRing {
             shown: control.visualFocus || control.previewState === "focus"

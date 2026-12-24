@@ -7,7 +7,9 @@
 
 #include <KConfigWatcher>
 #include <KSharedConfig>
+#include <QHash>
 #include <QObject>
+#include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
 class ShellLook : public QObject
@@ -17,6 +19,8 @@ class ShellLook : public QObject
     Q_PROPERTY(QString look READ look WRITE setLook NOTIFY changed)
     Q_PROPERTY(bool windows10 READ windows10 NOTIFY changed)
     Q_PROPERTY(bool windows7 READ windows7 NOTIFY changed)
+    // the person picked the accent: it wins over the one of a look
+    Q_PROPERTY(bool accentChosen READ accentChosen NOTIFY changed)
 
 public:
     explicit ShellLook(QObject *parent = nullptr);
@@ -26,6 +30,10 @@ public:
     void setLook(const QString &look);
     bool windows10() const { return look() == QLatin1String("windows10"); }
     bool windows7() const { return look() == QLatin1String("windows7"); }
+    bool accentChosen() const;
+    // the style values of a look (raye/looks/<look>/look.json of the theme,
+    // the ones every Raye app reads); nothing for the default look
+    Q_INVOKABLE QVariantMap values(const QString &look, bool night);
 
     // a value of the key as the shell reads it: its aliases (10, win10, 7,
     // win7...) become the word they stand for, anything else is "windows11"
@@ -39,4 +47,5 @@ Q_SIGNALS:
 private:
     KSharedConfigPtr m_config;
     KConfigWatcher::Ptr m_watcher;
+    QHash<QString, QVariantMap> m_values;
 };

@@ -73,7 +73,7 @@ T.ComboBox {
             height: 1
             y: parent.height - 1
             clip: true
-            visible: control.enabled && !control.showPressed
+            visible: control.enabled && !control.showPressed && !Theme.glossy
             Rectangle {
                 width: parent.width
                 height: Theme.radiusControl * 2
@@ -83,6 +83,11 @@ T.ComboBox {
                 border.width: 1
                 border.color: Theme.strokeControlBottom
             }
+        }
+        Loader {
+            active: Theme.glossy
+            anchors.fill: parent
+            sourceComponent: GlossFace { face: Theme.face(false, control.enabled, control.showHover, control.showPressed) }
         }
         FocusRing {
             shown: control.visualFocus || control.previewState === "focus"
@@ -109,7 +114,8 @@ T.ComboBox {
             id: label
             text: control.textAt(item.index)
             font: Theme.body
-            color: item.enabled ? (item.down ? Theme.textSecondary : Theme.text) : Theme.textDisabled
+            color: rowFace.active ? Theme.menuFace.text
+                 : item.enabled ? (item.down ? Theme.textSecondary : Theme.text) : Theme.textDisabled
             horizontalAlignment: Text.AlignLeft
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
@@ -122,13 +128,21 @@ T.ComboBox {
                 anchors.rightMargin: 4
                 anchors.topMargin: 2
                 anchors.bottomMargin: 2
-                radius: 4
+                radius: Theme.menuItemRadius
+                visible: !rowFace.active
                 color: item.down ? Theme.subtlePressed
                      : item.highlighted || item.hovered ? Theme.subtleHover
                      : item.current ? Theme.subtleSelected : "transparent"
             }
+            Loader {
+                id: rowFace
+                active: Theme.menuFace !== null && (item.down || item.highlighted || item.hovered)
+                anchors.fill: parent
+                anchors.margins: 1
+                sourceComponent: GlossFace { face: Theme.menuFace; radius: Theme.menuItemRadius }
+            }
             AccentPill {
-                visible: item.current
+                visible: item.current && !Theme.glossy
                 x: control.mirrored ? parent.width - width - 4 : 4
                 anchors.verticalCenter: parent.verticalCenter
                 height: 16

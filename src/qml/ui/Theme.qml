@@ -39,7 +39,10 @@ QtObject {
     property color forceAccent: "transparent"
 
     // --- accent -------------------------------------------------------
-    readonly property color accent: forceAccent.a > 0 ? forceAccent : _scheme.accent
+    // a look may bring its own accent; one the person chose stays
+    readonly property color accent: forceAccent.a > 0 ? forceAccent
+                                  : _over.accent && !_shellLook.accentChosen && Qt.colorEqual(_scheme.accent, "#7b3cff") ? _over.accent
+                                  : _scheme.accent
     readonly property bool defaultAccent: Qt.colorEqual(accent, "#7b3cff")
     readonly property var _accent: defaultAccent ? (night ? _nightAccent : _dayAccent)
                                                  : deriveAccent(accent, night)
@@ -60,23 +63,23 @@ QtObject {
     // --- surfaces ------------------------------------------------------
     // The window: bg.base, see-through over the blurred wallpaper when
     // the window gets blur (90 % Night, 88 % Day), opaque otherwise.
-    readonly property color backdrop: _shapes.ownOpacity ? Qt.alpha(backdropSolid, 0.5 + _shapes.opacity / 200) : night ? "#e6141318" : "#e0f5f4f7"
-    readonly property color backdropSolid: night ? "#141318" : "#f5f4f7"
+    readonly property color backdrop: _shapes.ownOpacity ? Qt.alpha(backdropSolid, 0.5 + _shapes.opacity / 200) : Qt.alpha(backdropSolid, night ? 0.90 : 0.88)
+    readonly property color backdropSolid: _over.bgBase ?? (night ? "#141318" : "#f5f4f7")
     // nav pane and side areas
-    readonly property color paneSolid: night ? "#100f13" : "#eeedf1"
+    readonly property color paneSolid: _over.bgSecondary ?? (night ? "#100f13" : "#eeedf1")
     // the content area beside the nav pane (bg.layer)
-    readonly property color layer: night ? "#08ffffff" : "#99ffffff"
-    readonly property color layerSolid: night ? "#1b1a1f" : "#fbfbfc"
+    readonly property color layer: _over.bgLayer ?? (night ? "#08ffffff" : "#99ffffff")
+    readonly property color layerSolid: _over.bgLayerSolid ?? (night ? "#1b1a1f" : "#fbfbfc")
     // settings cards (bg.card, bg.card.hover; pressed one step back)
-    readonly property color card: night ? "#0dffffff" : "#d9ffffff"
-    readonly property color cardSolid: night ? "#212026" : "#ffffff"
+    readonly property color card: _over.bgCard ?? (night ? "#0dffffff" : "#d9ffffff")
+    readonly property color cardSolid: _over.bgCardSolid ?? (night ? "#212026" : "#ffffff")
     readonly property color cardHover: night ? "#14ffffff" : "#f7f7f9"
     readonly property color cardPressed: night ? "#09ffffff" : "#f2f1f4"
-    readonly property color cardBorder: night ? "#33000000" : "#1217151c"
+    readonly property color cardBorder: _over.strokeCard ?? (night ? "#33000000" : "#1217151c")
     // the 1 px lit top edge of a card, Night only (Day has its shadow)
     readonly property color cardTopEdge: night ? "#0fffffff" : "transparent"
     // popups, combo lists, dialogs: the highest solid layer
-    readonly property color flyout: night ? "#211f26" : "#ffffff"
+    readonly property color flyout: _over.menuFill ?? (night ? "#211f26" : "#ffffff")
     readonly property color flyoutFooter: night ? "#1a191f" : "#f5f4f7"
     // behind a dialog
     readonly property color smoke: night ? "#66000000" : "#4c17151c"
@@ -87,15 +90,16 @@ QtObject {
     readonly property color controlPressed: night ? "#0affffff" : "#f2f1f4"
     readonly property color controlDisabled: night ? "#1c1b20" : "#f2f1f4"
     readonly property color inputActive: night ? "#100f13" : "#ffffff"
-    readonly property color subtleHover: night ? "#0fffffff" : "#0a17151c"
-    readonly property color subtlePressed: night ? "#0affffff" : "#0617151c"
-    readonly property color subtleSelected: night ? "#17ffffff" : "#0f17151c"
-    readonly property color strokeControl: night ? "#12ffffff" : "#1417151c"
-    readonly property color strokeControlBottom: night ? "#0affffff" : "#2917151c"
+    readonly property color subtleHover: _over.fillSubtleHover ?? (night ? "#0fffffff" : "#0a17151c")
+    readonly property color subtlePressed: _over.fillSubtlePressed ?? (night ? "#0affffff" : "#0617151c")
+    readonly property color subtleSelected: _over.fillSubtleSelected ?? (night ? "#17ffffff" : "#0f17151c")
+    readonly property color strokeControl: _over.strokeControl ?? (night ? "#12ffffff" : "#1417151c")
+    readonly property color strokeControlBottom: _over.strokeControlBottom ?? (night ? "#0affffff" : "#2917151c")
     // checkbox, radio, toggle and slider rails at rest: 3:1 on any layer
     readonly property color strokeStrong: night ? "#8b8893" : "#85828d"
     readonly property color strokeSurface: night ? "#17ffffff" : "#1a17151c"
-    readonly property color divider: night ? "#14ffffff" : "#1417151c"
+    readonly property color flyoutBorder: _over.menuBorder ?? strokeSurface
+    readonly property color divider: _over.strokeDivider ?? (night ? "#14ffffff" : "#1417151c")
 
     // --- text ----------------------------------------------------------
     readonly property color text: night ? "#f1f0f4" : "#17151c"
@@ -144,15 +148,29 @@ QtObject {
     readonly property int s8: 32
 
     // --- the look: rayeshellrc [Appearance] Look ------------------------
-    // "windows11" (the default) or "windows10", the switch the taskbar,
+    // "windows11" (the default), "windows10" or "windows7", the switch the taskbar,
     // Start and every Raye app follow (raye-tokens.json "looks", the same
     // as org.raye.ui Tokens): Windows 10 squares every corner, lays the
     // launch screen out as flat tiles and marks the chosen row of the
     // pane with a full-height bar. forceLook pins it (gallery, tests).
     property string forceLook: ""
     readonly property ShellLook _shellLook: ShellLook {}
-    readonly property string look: forceLook === "windows10" || forceLook === "windows11" ? forceLook
+    readonly property string look: ["windows7", "windows10", "windows11"].includes(forceLook) ? forceLook
                                  : forceLook !== "" ? "windows11" : _shellLook.look
+    // what the look's own file changes (looks/README.md in the theme),
+    // the values every Raye app reads; nothing for the default look
+    readonly property var _over: look !== "windows11" ? _shellLook.values(look, night) : ({})
+    // glossy keys: { stops, border, light, text }, or null for flat ones
+    readonly property bool glossy: _over.faceRest !== undefined
+    function face(primary, enabled, hovered, pressed) {
+        return !glossy ? null : !enabled ? _over.faceDisabled : pressed ? _over.facePressed
+             : hovered ? _over.faceHover : primary ? _over.faceDefault : _over.faceRest
+    }
+    // the chosen row of a menu, and the column of its icons (0 for none)
+    readonly property var menuFace: _over.menuFace ?? null
+    readonly property int menuGutter: _over.menuGutter ?? 0
+    readonly property color menuGutterLine: _over.menuGutterLine ?? "transparent"
+    readonly property int menuItemPadding: _over.menuItemPadding ?? 12
     readonly property bool windows10: look === "windows10"
 
     // the person's own shapes (Personalization > Shapes) go over the look
@@ -164,8 +182,11 @@ QtObject {
         return _shapes.density === "compact" ? compact : _shapes.density === "roomy" ? roomy : usual
     }
 
-    readonly property real radiusControl: rounded(6, windows10 ? 0 : 6)   // buttons, fields, cards, info bars
-    readonly property real radiusOverlay: rounded(8, windows10 ? 0 : 8)   // popups, dialogs, tiles
+    readonly property real radiusControl: rounded(6, _over.radiusControl ?? (windows10 ? 0 : 6))   // buttons, fields, info bars
+    readonly property real radiusCard: rounded(6, _over.radiusCard ?? radiusControl)
+    readonly property real radiusOverlay: rounded(8, _over.radiusOverlay ?? (windows10 ? 0 : 8))   // popups, dialogs, tiles
+    readonly property real menuRadius: rounded(8, _over.menuRadius ?? radiusOverlay)
+    readonly property real menuItemRadius: rounded(4, _over.menuItemRadius ?? 4)
     readonly property real radiusSmall: rounded(2, windows10 ? 0 : 2)     // progress, slider rails
 
     readonly property int controlHeight: sized(32, 28, 36)
@@ -202,7 +223,7 @@ QtObject {
     readonly property int tileIconSize: 40
     readonly property int dialogMinWidth: 320
     readonly property int dialogMaxWidth: 548
-    readonly property int popupItemHeight: sized(32, 26, 38)
+    readonly property int popupItemHeight: sized(_over.sizeMenuItem ?? 32, 26, 38)
     readonly property int focusRingOffset: 3       // outer 2 + inner 1, outside the control
 
     // --- motion ------------------------------------------------------

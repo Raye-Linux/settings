@@ -114,7 +114,7 @@ T.AbstractButton {
                 objectName: "cardFill"
                 width: parent.width
                 height: parent.height + (card.squareBottom ? radius : 0)
-                radius: Theme.radiusControl
+                radius: Theme.radiusCard
                 color: Theme.windows10 ? (card.showPressed ? Theme.subtlePressed
                                           : card.showHover ? Theme.subtleHover : "transparent")
                      : card.showPressed ? Theme.cardPressed
@@ -132,8 +132,8 @@ T.AbstractButton {
             visible: Theme.night && !Theme.windows10
             Rectangle {
                 width: parent.width
-                height: Theme.radiusControl * 2
-                radius: Theme.radiusControl
+                height: Theme.radiusCard * 2
+                radius: Theme.radiusCard
                 color: "transparent"
                 border.width: 1
                 border.color: Theme.cardTopEdge
@@ -142,7 +142,7 @@ T.AbstractButton {
         Rectangle {
             id: flashFrame
             anchors.fill: parent
-            radius: Theme.radiusControl
+            radius: Theme.radiusCard
             color: "transparent"
             border.width: 2
             border.color: Theme.accent
@@ -156,7 +156,7 @@ T.AbstractButton {
         }
         FocusRing {
             shown: card.clickable && (card.visualFocus || card.previewState === "focus")
-            radius: Theme.radiusControl
+            radius: Theme.radiusCard
         }
     }
 
