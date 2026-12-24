@@ -15,6 +15,7 @@
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
 #include <QDir>
+#include <QEvent>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QJsonArray>
@@ -22,6 +23,7 @@
 #include <QJsonObject>
 #include <QCryptographicHash>
 #include <QLocale>
+#include <QPalette>
 #include <QProcess>
 #include <QScreen>
 #include <QStandardPaths>
@@ -71,9 +73,10 @@ QString localName(const QJsonObject &plugin)
     return translated.isEmpty() ? plugin.value(QStringLiteral("Name")).toString() : translated;
 }
 
-QString previewOf(const QString &package)
+QString previewOf(const QString &package, bool night)
 {
-    const QDir images(package + QLatin1String("/contents/images"));
+    const QString dark = package + QLatin1String("/contents/images_dark");
+    const QDir images(night && QFileInfo::exists(dark) ? dark : package + QLatin1String("/contents/images"));
     for (const QString &preferred : {QStringLiteral("1920x1080"), QStringLiteral("2560x1440"), QStringLiteral("3840x2160")}) {
         for (const QString &suffix : pictureSuffixes) {
             const QString path = images.filePath(preferred + QLatin1Char('.') + suffix);
@@ -88,12 +91,21 @@ QString previewOf(const QString &package)
     return all.isEmpty() ? QString() : images.filePath(all.first());
 }
 
+bool nightInUse()
+{
+    return QGuiApplication::palette().color(QPalette::Window).lightnessF() < 0.5;
+}
+
 } // namespace
 
 BackgroundSettings::BackgroundSettings(QObject *parent)
     : QObject(parent)
     , m_threads(QThread::idealThreadCount())
 {
+    // the desktop shows the night picture of a package in the dark colours
+    if (qGuiApp)
+        qGuiApp->installEventFilter(this);
+    connect(this, &BackgroundSettings::changed, this, &BackgroundSettings::previewImageChanged);
     reload();
 }
 
@@ -328,7 +340,7 @@ QVariantList BackgroundSettings::scanWallpapers(const QStringList &folders)
                 if (!f.open(QIODevice::ReadOnly))
                     continue;
                 const QJsonObject plugin = QJsonDocument::fromJson(f.readAll()).object().value(QStringLiteral("KPlugin")).toObject();
-                const QString preview = previewOf(info.filePath());
+                const QString preview = previewOf(info.filePath(), false);
                 if (preview.isEmpty())
                     continue;
                 QString name = localName(plugin);
@@ -364,9 +376,9 @@ QVariantList BackgroundSettings::scanWallpapers(const QStringList &folders)
     return list;
 }
 
-QString BackgroundSettings::packagePreview(const QString &folder)
+QString BackgroundSettings::packagePreview(const QString &folder, bool night)
 {
-    return previewOf(folder);
+    return previewOf(folder, night);
 }
 
 QUrl BackgroundSettings::previewImage() const
@@ -375,10 +387,17 @@ QUrl BackgroundSettings::previewImage() const
         return {};
     const QString path = m_image.toLocalFile();
     if (QFileInfo(path).isDir()) {
-        const QString preview = previewOf(path);
+        const QString preview = previewOf(path, nightInUse());
         return preview.isEmpty() ? QUrl() : QUrl::fromLocalFile(preview);
     }
     return m_image;
+}
+
+bool BackgroundSettings::eventFilter(QObject *watched, QEvent *event)
+{
+    if (watched == qGuiApp && event->type() == QEvent::ApplicationPaletteChange)
+        Q_EMIT previewImageChanged();
+    return QObject::eventFilter(watched, event);
 }
 
 QStringList BackgroundSettings::pushRecent(const QStringList &recent, const QString &path)

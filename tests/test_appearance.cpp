@@ -204,6 +204,16 @@ private Q_SLOTS:
                  folder + QLatin1String("/Raye/contents/images/3840x2160.png"));
     }
 
+    void previewByNight()
+    {
+        const QString folder = m_dir.filePath(QStringLiteral("two-pictures"));
+        writeFile(folder + QLatin1String("/contents/images/1920x1080.jpg"), "jpg");
+        QCOMPARE(BackgroundSettings::packagePreview(folder, true), folder + QLatin1String("/contents/images/1920x1080.jpg"));
+        writeFile(folder + QLatin1String("/contents/images_dark/1920x1080.jpg"), "jpg");
+        QCOMPARE(BackgroundSettings::packagePreview(folder, true), folder + QLatin1String("/contents/images_dark/1920x1080.jpg"));
+        QCOMPARE(BackgroundSettings::packagePreview(folder), folder + QLatin1String("/contents/images/1920x1080.jpg"));
+    }
+
     void animatedScriptOnEveryDesktop()
     {
         const QStringList log = runScript(BackgroundSettings::animatedScript(QUrl::fromLocalFile(QStringLiteral("/v/sea.webm")),

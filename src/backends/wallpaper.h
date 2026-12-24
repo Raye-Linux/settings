@@ -50,7 +50,7 @@ class BackgroundSettings : public QObject
     // a video being made lighter (30 frames a second, no larger than the screens)
     Q_PROPERTY(bool preparing READ preparing NOTIFY changed)
     // a picture of what the desktop shows (a package's best image), for previews
-    Q_PROPERTY(QUrl previewImage READ previewImage NOTIFY changed)
+    Q_PROPERTY(QUrl previewImage READ previewImage NOTIFY previewImageChanged)
     // the shell did not take the last change
     Q_PROPERTY(bool failed READ failed NOTIFY changed)
 
@@ -134,12 +134,17 @@ public:
     // wallpaper packages and pictures in these folders
     static QVariantList scanWallpapers(const QStringList &folders);
     static QStringList pushRecent(const QStringList &recent, const QString &path);
-    // the picture inside a wallpaper package folder ("" when none)
-    static QString packagePreview(const QString &folder);
+    // the picture inside a wallpaper package folder ("" when none); its night
+    // picture when it has one
+    static QString packagePreview(const QString &folder, bool night = false);
 
 Q_SIGNALS:
+    void previewImageChanged();
     void changed();
     void wallpapersChanged();
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     void run(const QString &script);

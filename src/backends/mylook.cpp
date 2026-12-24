@@ -389,7 +389,8 @@ void MyLook::reload()
         const QString picture = pathOf(id) + QLatin1Char('/') + pictureName;
         const QString wallpaper = look.value(QLatin1String("wallpaper")).toString();
         const QString shown = QFileInfo::exists(picture) ? picture : wallpaper.isEmpty() ? QString() : installedWallpaper(wallpaper);
-        const QString preview = QFileInfo(shown).isDir() ? BackgroundSettings::packagePreview(shown) : shown;
+        const bool night = look.value(QLatin1String("mode")).toString(QStringLiteral("dark")) == QLatin1String("dark");
+        const QString preview = QFileInfo(shown).isDir() ? BackgroundSettings::packagePreview(shown, night) : shown;
         const QString style = valuesOf(look).value(QStringLiteral("rayeshellrc/Appearance/Look"), QStringLiteral("windows11"));
         items << Item{QFileInfo(pathOf(id) + QLatin1Char('/') + lookName).lastModified().toMSecsSinceEpoch(),
                       {{QStringLiteral("id"), id},
