@@ -143,7 +143,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related") }
 
     NavCard {
-        iconName: "internet-web-browser"
+        iconName: "org.raye.settings-network"
         iconFallback: "applications-internet"
         title: i18nc("@title", "Join Raye Insider")
         description: i18nc("@info", "Sign up for Public Beta, or apply for Beta and Dev with your Raye account")

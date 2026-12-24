@@ -49,7 +49,7 @@ PageScaffold {
     InfoCard {
         visible: link.available
         searchId: "pc-name"
-        iconName: "computer"
+        iconName: "org.raye.settings-system"
         iconFallback: "computer"
         title: i18nc("@title", "Your phone sees this PC as")
         value: link.announcedName
@@ -64,7 +64,7 @@ PageScaffold {
     EmptyState {
         Layout.fillWidth: true
         visible: link.available && link.devices.length === 0
-        iconName: "smartphone"
+        iconName: "org.raye.settings-phone"
         title: i18nc("@title", "No phone found")
         message: i18nc("@info", "This PC is ready. On your phone, install KDE Connect, then put it on the same Wi-Fi as this PC and open the app.")
         Row {

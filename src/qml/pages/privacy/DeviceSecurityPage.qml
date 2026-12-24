@@ -186,7 +186,8 @@ PageScaffold {
         property bool enrollAttempted: false
 
         searchId: "secure-boot"
-        iconName: "security-high"
+        iconName: "org.raye.settings-device-security"
+        iconFallback: "security-high"
         title: i18nc("@label", "Secure Boot")
         description: system.secureBoot === 1 ? i18nc("@info", "On. Only trusted software can start this PC.")
                    : system.secureBoot === 0 ? i18nc("@info", "Off. Follow the steps below to stop harmful software from starting before Raye.")
@@ -273,7 +274,8 @@ PageScaffold {
     Expander {
         Layout.fillWidth: true
         searchId: "disk-encryption"
-        iconName: "drive-harddisk-encrypted"
+        iconName: "org.raye.settings-privacy-files"
+        iconFallback: "drive-harddisk-encrypted"
         title: i18nc("@label", "Device encryption")
         description: page.encryptionMoving && encryption.mode === "encrypt" ? i18nc("@info", "Encrypting the disk. You can keep using your PC.")
                    : page.encryptionMoving ? i18nc("@info", "Decrypting the disk. You can keep using your PC.")
@@ -413,7 +415,8 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         searchId: "security-chip"
-        iconName: "cpu"
+        iconName: "org.raye.settings-hardware"
+        iconFallback: "cpu"
         title: encryption.tpmVersion >= 2 ? i18nc("@label", "Security chip (TPM 2.0)")
              : encryption.tpmVersion === 1 ? i18nc("@label", "Security chip (TPM 1.2)")
              : i18nc("@label", "Security chip (TPM)")
@@ -431,7 +434,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: page.encrypted && system.recoveryKeyFile
         searchId: "recovery-key"
-        iconName: "dialog-password"
+        iconName: "org.raye.settings-sign-in"
+        iconFallback: "dialog-password"
         title: i18nc("@label", "Recovery key")
         description: i18nc("@info", "Your recovery key is still saved on this PC, in \".local/share/raye/recovery-key\". Write it down or print it, keep it somewhere away from this PC, then delete the file.")
         SecurityStatus {
@@ -452,7 +456,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: firewall.installed
         searchId: "firewall"
-        iconName: "security-medium"
+        iconName: "org.raye.settings-device-security"
+        iconFallback: "security-medium"
         title: i18nc("@label", "Firewall")
         description: checked ? i18nc("@info", "Blocks connections that other computers start to this PC. Your apps still reach the internet.")
                              : i18nc("@info", "Off. Other computers on the network can connect to this PC.")
@@ -468,7 +473,8 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         visible: !firewall.installed
-        iconName: "security-medium"
+        iconName: "org.raye.settings-device-security"
+        iconFallback: "security-medium"
         title: i18nc("@label", "Firewall")
         description: i18nc("@info", "The firewall isn't installed. Ask the person who manages this PC to install it again.")
         SecurityStatus { state: "caution"; text: i18nc("@label", "Not installed") }
@@ -477,7 +483,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: firewall.installed && firewall.canOpenRules()
         searchId: "firewall-rules"
-        iconName: "configure"
+        iconName: "org.raye.settings-advanced"
+        iconFallback: "configure"
         title: i18nc("@label", "Allow an app through the firewall")
         description: i18nc("@info", "Rules for the connections other computers may start")
         onClicked: firewall.openRules()

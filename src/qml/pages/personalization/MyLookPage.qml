@@ -44,7 +44,7 @@ PageScaffold {
 
     ButtonCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-personalization"
+        iconName: "org.raye.settings-my-look"
         iconFallback: "document-save"
         title: i18nc("@label", "Save my look")
         description: i18nc("@info", "Style, colors, shapes, taskbar, Start, windows and background. Pinned apps and files are not part of it.")

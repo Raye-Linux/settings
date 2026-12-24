@@ -445,7 +445,8 @@ PageScaffold {
         objectName: "hyprlandSettings"
         Layout.fillWidth: true
         visible: page.desktops.hyprlandInstalled
-        iconName: "document-edit"
+        iconName: "org.raye.settings-pen"
+        iconFallback: "document-edit"
         title: i18nc("@title", "Open my Hyprland settings")
         description: i18nc("@info", "Your own file: change shortcuts, gaps, animations and screens. Raye never overwrites it, and you can go back to Raye's settings.")
         searchId: "hyprland-settings"
@@ -481,7 +482,8 @@ PageScaffold {
         objectName: "hyprlandGuide"
         Layout.fillWidth: true
         visible: page.desktops.hyprlandInstalled
-        iconName: "help-contents"
+        iconName: "org.raye.settings-about"
+        iconFallback: "help-contents"
         title: i18nc("@title", "Hyprland guide")
         description: i18nc("@info", "How to change everything in Hyprland on Raye, with examples to copy, and how to try other people's setups.")
         searchId: "hyprland-guide"
@@ -495,7 +497,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: page.desktops.plasmaInstalled && page.desktops.hyprlandInstalled
         enabled: page.desktops.busy === "" && page.desktops.canRemoveHyprland
-        iconName: "edit-delete"
+        iconName: "org.raye.settings-trash"
+        iconFallback: "edit-delete"
         title: i18nc("@title", "Remove Hyprland")
         description: page.desktops.canRemoveHyprland
                      ? i18nc("@info", "Frees a little space. KDE Plasma isn't touched, and you can install Hyprland again here.")
@@ -511,7 +514,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: page.desktops.standardInstalled && (page.desktops.plasmaInstalled || page.desktops.hyprlandInstalled)
         enabled: page.desktops.busy === "" && page.desktops.canRemoveStandard
-        iconName: "edit-delete"
+        iconName: "org.raye.settings-trash"
+        iconFallback: "edit-delete"
         title: i18nc("@title", "Remove KDE Plasma (standard)")
         description: page.desktops.canRemoveStandard
                      ? i18nc("@info", "The Raye desktop isn't touched, and you can install KDE Plasma (standard) again here.")

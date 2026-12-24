@@ -187,7 +187,8 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         visible: page.stage === "pick" && transfer.listing && transfer.volumes.length === 0
-        iconName: "drive-harddisk"
+        iconName: "org.raye.settings-storage"
+        iconFallback: "drive-harddisk"
         title: i18nc("@info", "Looking for drives…")
         ProgressBar { implicitWidth: 120; indeterminate: true }
     }
@@ -213,7 +214,8 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         visible: page.stage === "pick" && !transfer.listing && transfer.volumes.length === 0
-        iconName: "drive-harddisk"
+        iconName: "org.raye.settings-storage"
+        iconFallback: "drive-harddisk"
         title: i18nc("@info", "No Windows drive found")
         description: i18nc("@info", "Plug in the USB drive or disk with your files, or choose a folder.")
         Button {
@@ -225,7 +227,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: page.stage === "pick"
         searchId: "folder"
-        iconName: "folder-open"
+        iconName: "org.raye.settings-folder"
+        iconFallback: "folder-open"
         title: i18nc("@label", "Choose a folder")
         description: i18nc("@info", "A copy of your Windows folders on a USB drive or another disk")
         clickable: true
@@ -240,7 +243,8 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         visible: page.stage === "opening" || page.stage === "scanning"
-        iconName: "drive-harddisk"
+        iconName: "org.raye.settings-storage"
+        iconFallback: "drive-harddisk"
         title: page.stage === "opening" ? i18nc("@info", "Opening the drive…")
                                         : i18nc("@info", "Looking for your files…")
         description: page.stage === "opening" ? i18nc("@info", "It's opened read-only: nothing on it can change.")
@@ -290,7 +294,8 @@ PageScaffold {
             Card {
                 Layout.fillWidth: true
                 visible: accountColumn.modelData.wallpaper > 0
-                iconName: "preferences-desktop-wallpaper"
+                iconName: "org.raye.settings-background"
+                iconFallback: "preferences-desktop-wallpaper"
                 title: i18nc("@label", "Windows wallpaper")
                 description: i18nc("@info", "Use the picture you had on Windows on Raye too")
                 clickable: true
@@ -304,7 +309,7 @@ PageScaffold {
             Card {
                 Layout.fillWidth: true
                 visible: accountColumn.modelData.browsers.length > 0
-                iconName: "bookmarks"
+                iconName: "org.raye.settings-bookmark"
                 iconFallback: "bookmark-new"
                 title: i18nc("@label", "Browser favorites")
                 description: accountColumn.modelData.browsers.map(b => b.name)
@@ -323,7 +328,8 @@ PageScaffold {
         Layout.fillWidth: true
         Layout.topMargin: Theme.s5
         visible: page.stage === "choose"
-        iconName: "edit-copy"
+        iconName: "org.raye.settings-clipboard"
+        iconFallback: "edit-copy"
         title: transfer.selectedFiles > 0
                ? i18ncp("@info %2 is a size", "%1 file to copy, %2", "%1 files to copy, %2",
                         transfer.selectedFiles, transfer.formatSize(transfer.selectedBytes))
@@ -348,7 +354,8 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         visible: page.stage === "copying"
-        iconName: "edit-copy"
+        iconName: "org.raye.settings-clipboard"
+        iconFallback: "edit-copy"
         title: transfer.totalFiles > 0
                ? i18nc("@info %1 and %2 are numbers of files", "Copying %1 of %2 files", transfer.doneFiles, transfer.totalFiles)
                : i18nc("@info", "Getting ready to copy…")
@@ -413,7 +420,8 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         visible: (page.stage === "done" || page.stage === "stopped") && (page.report.already || 0) > 0
-        iconName: "folder-sync"
+        iconName: "org.raye.settings-backup"
+        iconFallback: "folder-sync"
         title: i18ncp("@info", "%1 file was already here", "%1 files were already here", page.report.already || 0)
         description: i18nc("@info", "Copied before, so they were left as they are.")
     }
@@ -436,14 +444,15 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         visible: page.stage === "done" && (page.report.wallpaper || "") !== ""
-        iconName: "preferences-desktop-wallpaper"
+        iconName: "org.raye.settings-background"
+        iconFallback: "preferences-desktop-wallpaper"
         title: i18nc("@info", "Your Windows wallpaper is on your desktop")
         description: i18nc("@info", "It's also in your Pictures folder.")
     }
     Card {
         Layout.fillWidth: true
         visible: page.stage === "done" && (page.report.bookmarks || "") !== ""
-        iconName: "bookmarks"
+        iconName: "org.raye.settings-bookmark"
         iconFallback: "bookmark-new"
         title: i18nc("@info", "Your browser favorites are in Documents")
         description: i18nc("@info", "To add them to Firefox: Bookmarks › Manage bookmarks › Import and Backup › Import Bookmarks from HTML, then pick this file.")

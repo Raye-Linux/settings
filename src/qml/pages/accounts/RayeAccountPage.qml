@@ -80,7 +80,8 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         visible: RayeAccount.loaded && !RayeAccount.signedIn
-        iconName: "preferences-desktop-theme-global"
+        iconName: "org.raye.settings-themes"
+        iconFallback: "preferences-desktop-theme-global"
         title: i18nc("@label", "Your settings follow you")
         description: i18nc("@info", "Theme, wallpaper, taskbar, language, accessibility and the rest of Settings, on every PC you sign in to.")
     }
@@ -95,7 +96,8 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         visible: RayeAccount.loaded && !RayeAccount.signedIn
-        iconName: "computer"
+        iconName: "org.raye.settings-system"
+        iconFallback: "computer"
         title: i18nc("@label", "Your devices")
         description: i18nc("@info", "See your PCs in one list and sign out one you no longer have.")
     }
@@ -167,7 +169,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: RayeAccount.signedIn
         searchId: "account-name"
-        iconName: "edit-rename"
+        iconName: "org.raye.settings-pen"
+        iconFallback: "edit-rename"
         title: i18nc("@label", "Name")
         description: RayeAccount.displayName
         buttonText: i18nc("@action:button", "Change")
@@ -180,7 +183,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: RayeAccount.signedIn
         searchId: "account-picture"
-        iconName: "camera-photo"
+        iconName: "org.raye.settings-cameras"
+        iconFallback: "camera-photo"
         title: i18nc("@label", "Picture")
         description: i18nc("@info", "Your other devices get it too")
         buttonText: i18nc("@action:button", "Choose a picture")
@@ -205,7 +209,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: RayeAccount.signedIn
         searchId: "your-devices"
-        iconName: "computer"
+        iconName: "org.raye.settings-system"
+        iconFallback: "computer"
         title: i18nc("@title settings page", "Your devices")
         description: i18nc("@info", "The PCs signed in to your account")
         target: "accounts/your-devices"
@@ -219,7 +224,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: RayeAccount.signedIn
         searchId: "sign-out"
-        iconName: "system-log-out"
+        iconName: "org.raye.settings-sign-out"
+        iconFallback: "system-log-out"
         title: i18nc("@label", "Sign out on this PC")
         description: i18nc("@info", "Your settings stay on this PC and stop syncing.")
         buttonText: i18nc("@action:button", "Sign out")

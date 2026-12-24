@@ -25,7 +25,7 @@ PageScaffold {
         Layout.fillWidth: true
         objectName: "sideChoice"
         visible: !Router.onHyprland
-        iconName: "org.raye.settings-multitasking"
+        iconName: "org.raye.settings-window-frames"
         iconFallback: "preferences-system-windows"
         title: i18n("Side of the buttons")
         description: i18nc("@info", "Where minimize, maximize and close sit on a window")
@@ -47,7 +47,7 @@ PageScaffold {
         visible: !Router.onHyprland
         expanded: true
         searchId: "button-order"
-        iconName: "org.raye.settings-multitasking"
+        iconName: "org.raye.settings-window-frames"
         iconFallback: "preferences-system-windows"
         title: i18n("Order of the buttons")
         description: i18nc("@info", "Drag a button to its new place")
@@ -134,7 +134,7 @@ PageScaffold {
         Layout.fillWidth: true
         objectName: "buttonSizeChoice"
         visible: !Router.onHyprland && frames.rayeFrames
-        iconName: "org.raye.settings-multitasking"
+        iconName: "org.raye.settings-window-frames"
         iconFallback: "preferences-system-windows"
         title: i18n("Size of the buttons")
         description: i18nc("@info", "Medium is the size of the button style")
@@ -180,7 +180,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: !Router.onHyprland && frames.rayeFrames
         searchId: "exact-sizes"
-        iconName: "org.raye.settings-multitasking"
+        iconName: "org.raye.settings-window-frames"
         iconFallback: "preferences-system-windows"
         title: i18n("Exact sizes")
         description: i18nc("@info", "Width, height and sign of the buttons, height of the title bar")

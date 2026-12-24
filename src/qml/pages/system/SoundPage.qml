@@ -49,7 +49,8 @@ PageScaffold {
     Card {
         searchId: "volume"
         title: i18nc("@label", "Volume")
-        iconName: "audio-volume-high"
+        iconName: "org.raye.settings-sound"
+        iconFallback: "audio-volume-high"
         enabled: output.row >= 0
         SoundMuteButton {
             anchors.verticalCenter: parent ? parent.verticalCenter : undefined
@@ -81,7 +82,8 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "volume-sound"
-        iconName: "audio-volume-medium"
+        iconName: "org.raye.settings-sound"
+        iconFallback: "audio-volume-medium"
         title: i18nc("@label", "Play a sound when I change the volume")
         checked: chime.volumeChime
         onToggled: {
@@ -95,7 +97,8 @@ PageScaffold {
         visible: output.hasBalance
         title: i18nc("@label left and right speakers", "Balance")
         description: i18n("How loud the left side is next to the right side")
-        iconName: "audio-speakers-symbolic"
+        iconName: "org.raye.settings-sound-devices"
+        iconFallback: "audio-speakers-symbolic"
         ExpanderRow {
             title: i18nc("@label", "Left and right")
             Text {
@@ -142,7 +145,8 @@ PageScaffold {
     Card {
         searchId: "input-volume"
         title: i18nc("@label microphone level", "Volume")
-        iconName: "audio-input-microphone"
+        iconName: "org.raye.settings-microphone"
+        iconFallback: "audio-input-microphone"
         enabled: microphone.row >= 0
         SoundMuteButton {
             anchors.verticalCenter: parent ? parent.verticalCenter : undefined
@@ -174,7 +178,8 @@ PageScaffold {
         title: i18n("Test your microphone")
         description: meter.active ? i18n("Speak: the bar moves when Raye hears you.")
                                   : i18n("Start a test to see if your microphone picks up your voice.")
-        iconName: "audio-input-microphone"
+        iconName: "org.raye.settings-microphone"
+        iconFallback: "audio-input-microphone"
         enabled: microphone.row >= 0
         ProgressBar {
             anchors.verticalCenter: parent ? parent.verticalCenter : undefined

@@ -45,7 +45,7 @@ PageScaffold {
 
     ButtonCard {
         searchId: "picture"
-        iconName: "folder-pictures"
+        iconName: "org.raye.settings-background"
         iconFallback: "folder-pictures"
         title: i18nc("@title", "Choose a file")
         description: page.raye ? i18nc("@info", "Your other PCs get it too") : i18nc("@info", "A photo from this PC")

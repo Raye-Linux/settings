@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
   <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color: #8b8893; }</style>
-  <path d="M3.25 7.5 H5.9 L9.75 4.25 V15.75 L5.9 12.5 H3.25 Z" fill="#7b3cff" fill-opacity="0.85" fill-rule="evenodd"/>
-  <path class="ColorScheme-Text" d="M3.25 7.5 H5.9 L9.75 4.25 V15.75 L5.9 12.5 H3.25 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ColorScheme-Text" d="M12.75 7.5 Q14.25 10 12.75 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ColorScheme-Text" d="M15.25 5.25 Q18.25 10 15.25 14.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ColorScheme-Text" d="M2.75 7.75 H5.5 L9.75 4 V16 L5.5 12.25 H2.75 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.75 7.25 A4 4 0 0 1 12.75 12.75" fill="none" stroke="#7b3cff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 4.75 A7.4 7.4 0 0 1 15 15.25" fill="none" stroke="#7b3cff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -60,7 +60,8 @@ PageScaffold {
         delegate: Card {
             required property var modelData
             Layout.fillWidth: true
-            iconName: "computer"
+            iconName: "org.raye.settings-system"
+            iconFallback: "computer"
             title: modelData.this_device
                 ? i18nc("@label %1 is the PC's name", "%1 (this PC)", modelData.name) : modelData.name
             description: page.details(modelData)
@@ -79,7 +80,7 @@ PageScaffold {
         objectName: "signInFirst"
         Layout.fillWidth: true
         visible: RayeAccount.loaded && !page.signedIn
-        iconName: "computer"
+        iconName: "org.raye.settings-system"
         title: i18nc("@label", "Sign in with a Raye account")
         message: i18nc("@info", "See your PCs in one list and sign out one you no longer have.")
         Button {
@@ -93,7 +94,7 @@ PageScaffold {
         objectName: "noDevices"
         Layout.fillWidth: true
         visible: page.signedIn && !RayeAccount.devicesLoading && RayeAccount.devices.length === 0 && page.failure === ""
-        iconName: "computer"
+        iconName: "org.raye.settings-system"
         title: i18nc("@info", "No devices")
         message: i18nc("@info", "Sign in on a PC and it shows up here.")
     }

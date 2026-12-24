@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
   <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color: #8b8893; }</style>
-  <path d="M5.6 12 H14.4 A4.4 4.4 0 0 1 5.6 12 Z" fill="#7b3cff" fill-opacity="0.85" fill-rule="evenodd"/>
   <path class="ColorScheme-Text" d="M10 2.75 C12 5.5 15.25 8.5 15.25 12 A5.25 5.25 0 0 1 4.75 12 C4.75 8.5 8 5.5 10 2.75 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 11.6 H13 A3 3 0 0 1 7 11.6 Z" fill="#7b3cff"/>
 </svg>

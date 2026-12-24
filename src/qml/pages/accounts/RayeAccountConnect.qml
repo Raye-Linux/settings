@@ -27,7 +27,8 @@ ColumnLayout {
     Card {
         Layout.fillWidth: true
         visible: RayeAccount.stage === "browser"
-        iconName: "internet-web-browser"
+        iconName: "org.raye.settings-network"
+        iconFallback: "internet-web-browser"
         title: i18nc("@label", "Finish in your browser")
         description: i18nc("@info", "Sign in or create your account on the page that just opened. New account? Open the link in the email we send, then sign in on that same page.")
         Button {
@@ -39,7 +40,8 @@ ColumnLayout {
     Card {
         Layout.fillWidth: true
         visible: RayeAccount.stage === "syncing"
-        iconName: "folder-sync"
+        iconName: "org.raye.settings-backup"
+        iconFallback: "folder-sync"
         title: i18nc("@label", "Syncing your settings")
         description: i18nc("@info", "Your settings and picture are going to your Raye account. This takes a few seconds.")
     }

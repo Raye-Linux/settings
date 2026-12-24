@@ -54,7 +54,7 @@ PageScaffold {
 
     ComboCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.raye.settings-desktop-style"
         iconFallback: "preferences-desktop"
         title: i18nc("@label:listbox", "Desktop style")
         description: i18nc("@info", "The taskbar, Start and window corners, laid out like Windows 11, Windows 10 or Windows 7")
@@ -73,7 +73,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-personalization"
+        iconName: "org.raye.settings-desktop"
         iconFallback: "preferences-desktop"
         title: i18nc("@title settings page", "Desktop environment")
         description: i18nc("@info", "KDE Plasma or Hyprland, the desktop you sign in to")
@@ -97,7 +97,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-multitasking"
+        iconName: "org.raye.settings-shapes"
         iconFallback: "preferences-desktop-theme"
         title: i18nc("@title settings page", "Shapes")
         description: i18nc("@info", "Corners, transparency, density, animation speed")
@@ -113,7 +113,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-personalization"
+        iconName: "org.raye.settings-icons"
         iconFallback: "preferences-desktop-icons"
         title: i18nc("@title settings page", "Icons")
         description: i18nc("@info", "Your own picture for an app")
@@ -121,7 +121,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-personalization"
+        iconName: "org.raye.settings-my-look"
         iconFallback: "preferences-desktop-theme"
         title: i18nc("@title settings page", "My look")
         description: i18nc("@info", "Save, share or reset the whole look")
@@ -161,7 +161,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-multitasking"
+        iconName: "org.raye.settings-window-frames"
         iconFallback: "preferences-system-windows"
         title: i18nc("@title settings page", "Title bars and borders")
         description: i18nc("@info", "Window buttons, border width and color")

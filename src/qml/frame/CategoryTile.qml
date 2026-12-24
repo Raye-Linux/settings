@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // A tile of the launch screen grid, from an entry of the layout's tile
-// list ({ target, name, summary, icon }). A tile that opens a single
-// page (Windows programs) shows that page's tile glyph, drawn like the
-// category ones.
+// list ({ target, name, summary, icon }).
 import QtQuick
 import org.raye.settings
 
@@ -18,8 +16,7 @@ Tile {
     target: entry.target || ""
     title: entry.name || ""
     summary: entry.summary || ""
-    iconName: target.indexOf("/") >= 0 && (entry.icon || "").indexOf("org.raye.settings-") === 0
-              ? entry.icon + "-tile" : (entry.icon || "")
+    iconName: entry.icon || ""
     iconFallback: entry.icon || "preferences-system"
 
     Keys.onLeftPressed: moveRequested(tileIndex, LayoutMirroring.enabled ? 1 : -1, 0)

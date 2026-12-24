@@ -203,7 +203,7 @@ PageScaffold {
 
     Card {
         searchId: "cleanup"
-        iconName: "user-trash"
+        iconName: "org.raye.settings-trash"
         iconFallback: "edit-clear"
         title: i18nc("@label", "Cleanup recommendations")
         description: storage.estimating && storage.cleanupItems.length === 0
@@ -219,7 +219,8 @@ PageScaffold {
     Expander {
         visible: page.otherDisks.length > 0
         searchId: "other-drives"
-        iconName: "drive-harddisk"
+        iconName: "org.raye.settings-storage"
+        iconFallback: "drive-harddisk"
         title: i18nc("@label", "Storage used on other drives")
         description: i18nc("@info", "USB drives, Windows and your other drives")
 

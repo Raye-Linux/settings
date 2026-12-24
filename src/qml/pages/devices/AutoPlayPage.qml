@@ -36,7 +36,7 @@ PageScaffold {
 
     ComboCard {
         searchId: "removable-drive"
-        iconName: "drive-removable-media-usb"
+        iconName: "org.raye.settings-usb"
         iconFallback: "media-removable"
         title: i18nc("@title", "Removable drive")
         enabled: autoPlay.enabled
@@ -49,7 +49,7 @@ PageScaffold {
 
     ComboCard {
         searchId: "memory-card"
-        iconName: "media-flash-sd-mmc"
+        iconName: "org.raye.settings-sd-card"
         iconFallback: "media-flash"
         title: i18nc("@title", "Memory card")
         enabled: autoPlay.enabled

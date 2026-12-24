@@ -32,7 +32,8 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "usage-statistics"
-        iconName: "view-statistics"
+        iconName: "org.raye.settings-diagnostics"
+        iconFallback: "view-statistics"
         title: i18nc("@label", "Send anonymous usage statistics")
         description: i18nc("@info", "Helps KDE, who make the desktop Raye is built on, see which features are used. Nothing that identifies you is sent.")
         checked: statistics.enabled

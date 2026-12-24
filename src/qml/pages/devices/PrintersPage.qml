@@ -89,7 +89,7 @@ PageScaffold {
     EmptyState {
         Layout.fillWidth: true
         visible: printers.loaded && printers.serviceRunning && printers.printers.length === 0
-        iconName: "printer"
+        iconName: "org.raye.settings-printers"
         title: i18nc("@title", "No printers yet")
         message: i18nc("@info", "Turn your printer on and connect it to your network or to a USB port.")
     }
@@ -159,7 +159,7 @@ PageScaffold {
     EmptyState {
         Layout.fillWidth: true
         visible: printers.scannersLoaded && printers.scanners.length === 0
-        iconName: "scanner"
+        iconName: "org.raye.settings-printers"
         title: i18nc("@title", "No scanners found")
         message: i18nc("@info", "Turn your scanner on and connect it to your network or to a USB port, then look again.")
         Button {

@@ -48,7 +48,8 @@ PageScaffold {
         id: strength
         searchId: "strength"
         title: i18nc("@label how warm night light makes the screen", "Strength")
-        iconName: "color-management"
+        iconName: "org.raye.settings-colors"
+        iconFallback: "color-management"
         from: 0; to: 100; stepSize: 1
         value: night.strength
         // seen live while dragging, saved when let go
@@ -65,7 +66,8 @@ PageScaffold {
         enabled: !Router.onHyprland
         searchId: "schedule"
         title: i18n("Schedule night light")
-        iconName: "chronometer"
+        iconName: "org.raye.settings-time"
+        iconFallback: "chronometer"
         checked: night.scheduled
         onToggled: night.scheduled = checked
     }
@@ -75,7 +77,8 @@ PageScaffold {
         searchId: "schedule-kind"
         visible: night.scheduled
         title: i18n("When")
-        iconName: "clock"
+        iconName: "org.raye.settings-time"
+        iconFallback: "clock"
         model: [{ text: i18n("Sunset to sunrise"), value: "sunset" },
                 { text: i18n("Set hours"), value: "times" }]
         textRole: "text"
@@ -88,7 +91,8 @@ PageScaffold {
         searchId: "turn-on"
         visible: night.scheduled && night.schedule === "times"
         title: i18nc("@label a time", "Turn on")
-        iconName: "clock"
+        iconName: "org.raye.settings-time"
+        iconFallback: "clock"
         model: page.times
         textRole: "text"
         valueRole: "value"
@@ -100,7 +104,8 @@ PageScaffold {
         searchId: "turn-off"
         visible: night.scheduled && night.schedule === "times"
         title: i18nc("@label a time", "Turn off")
-        iconName: "clock"
+        iconName: "org.raye.settings-time"
+        iconFallback: "clock"
         model: page.times
         textRole: "text"
         valueRole: "value"

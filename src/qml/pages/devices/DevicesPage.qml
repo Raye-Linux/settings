@@ -25,7 +25,7 @@ PageScaffold {
             spacing: Theme.s4
             BluetoothDeviceTile {
                 visible: bt.available
-                iconName: "preferences-system-bluetooth"
+                iconName: "org.raye.settings-bluetooth"
                 title: i18nc("@title settings page", "Bluetooth")
                 subtitle: bt.powered ? (bt.adapterName !== "" ? i18nc("@info %1 is the name of this PC", "Discoverable as \"%1\"", bt.adapterName)
                                                               : i18nc("@label a setting that is on", "On"))
@@ -52,7 +52,7 @@ PageScaffold {
                 }
             }
             BluetoothDeviceTile {
-                iconName: "list-add"
+                iconName: "org.raye.settings-add"
                 title: i18nc("@action:button", "Add device")
                 subtitle: i18nc("@info", "Bluetooth, printers and more")
                 onClicked: addDialog.open()

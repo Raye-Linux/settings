@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
   <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color: #8b8893; }</style>
-  <path d="M6.8 10 A3.2 3.2 0 1 0 13.2 10 A3.2 3.2 0 1 0 6.8 10 Z" fill="#7b3cff" fill-opacity="0.85" fill-rule="evenodd"/>
-  <path class="ColorScheme-Text" d="M8.01 4.98 L8.37 2.93 L11.63 2.93 L11.99 4.98 L12.14 5.04 L13.85 3.85 L16.15 6.15 L14.96 7.86 L15.02 8.01 L17.07 8.37 L17.07 11.63 L15.02 11.99 L14.96 12.14 L16.15 13.85 L13.85 16.15 L12.14 14.96 L11.99 15.02 L11.63 17.07 L8.37 17.07 L8.01 15.02 L7.86 14.96 L6.15 16.15 L3.85 13.85 L5.04 12.14 L4.98 11.99 L2.93 11.63 L2.93 8.37 L4.98 8.01 L5.04 7.86 L3.85 6.15 L6.15 3.85 L7.86 5.04 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ColorScheme-Text" d="M7.6 10 A2.4 2.4 0 1 0 12.4 10 A2.4 2.4 0 1 0 7.6 10 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ColorScheme-Text" d="M8.6 2.75 H11.4 L11.9 5 L13.7 6 L15.9 5.3 L17.3 7.7 L15.6 9.2 V10.8 L17.3 12.3 L15.9 14.7 L13.7 14 L11.9 15 L11.4 17.25 H8.6 L8.1 15 L6.3 14 L4.1 14.7 L2.7 12.3 L4.4 10.8 V9.2 L2.7 7.7 L4.1 5.3 L6.3 6 L8.1 5 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.9 10 A2.1 2.1 0 1 0 12.1 10 A2.1 2.1 0 1 0 7.9 10 Z" fill="#7b3cff"/>
 </svg>

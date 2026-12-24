@@ -6,8 +6,8 @@
 # - every icon named in data/layout.json exists as
 #   data/icons/hicolor/scalable/apps/<name>.svg;
 # - the glyphs other parts of Settings ask for by name exist too (status
-#   marks, the PC pictures of About and Home, the tile of a page that is
-#   a tile of its own, Home, the app icon);
+#   marks, the PC pictures of About and Home, Home, the app icon);
+# - no two pages share an icon;
 # - every SVG is a plain drawing: square, with a viewBox, no picture
 #   embedded, no link to another file, no script, no text (a font
 #   would have to be on the computer to draw it).
@@ -59,8 +59,7 @@ def layout_icons(layout):
         if tile.get("icon"):
             names.append(("tile " + target, tile["icon"]))
         elif target in pages and pages[target].get("icon"):
-            # a page shown as a tile of the launch screen: a tile glyph
-            names.append(("tile " + target, pages[target]["icon"] + "-tile"))
+            names.append(("tile " + target, pages[target]["icon"]))
     return names
 
 
@@ -139,6 +138,16 @@ def main(argv):
                 problems.append("%s: %s" % (entry, problem))
     else:
         problems.append("%s is missing" % APPS)
+
+    # a page is told by its icon: no two may share one
+    owners = {}
+    for category in layout.get("categories", []):
+        for page in [category] + category.get("pages", []):
+            if page.get("icon"):
+                owners.setdefault(page["icon"], []).append(page.get("id", "?"))
+    for icon, ids in sorted(owners.items()):
+        if len(ids) > 1:
+            problems.append("%s is the icon of %s" % (icon, ", ".join(ids)))
 
     wanted = layout_icons(layout) + [("code", name) for name in REQUIRED]
     for owner, name in wanted:

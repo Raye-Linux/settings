@@ -16,7 +16,7 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         searchId: "screenshots-folder"
-        iconName: "folder-pictures"
+        iconName: "org.raye.settings-background"
         iconFallback: "folder"
         title: i18nc("@title", "Screenshots")
         description: captures.pathOf(captures.screenshots)
@@ -34,7 +34,7 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         searchId: "recordings-folder"
-        iconName: "folder-videos"
+        iconName: "org.raye.settings-captures"
         iconFallback: "folder"
         title: i18nc("@title", "Screen recordings")
         description: captures.pathOf(captures.recordings)

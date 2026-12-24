@@ -156,7 +156,7 @@ PageScaffold {
 
     Card {
         searchId: "fingerprint"
-        iconName: "fingerprint"
+        iconName: "org.raye.settings-fingerprint"
         iconFallback: "preferences-desktop-user-password"
         title: i18nc("@title", "Fingerprint")
         description: !fingerprint.available
@@ -181,7 +181,7 @@ PageScaffold {
 
     ToggleCard {
         visible: fingerprint.available && fingerprint.fingers.length > 0
-        iconName: "fingerprint"
+        iconName: "org.raye.settings-fingerprint"
         iconFallback: "preferences-desktop-user-password"
         title: i18nc("@title", "Accept my finger when I sign in")
         checked: fingerprint.signInEnabled
@@ -217,7 +217,7 @@ PageScaffold {
 
     ComboCard {
         searchId: "when-away"
-        iconName: "system-lock-screen"
+        iconName: "org.raye.settings-lock-screen"
         iconFallback: "system-lock-screen"
         title: i18nc("@title", "If you've been away, when should Raye ask you to sign in again?")
         model: [i18nc("@item:inlistbox", "When the screen turns off"), i18nc("@item:inlistbox", "Never")]

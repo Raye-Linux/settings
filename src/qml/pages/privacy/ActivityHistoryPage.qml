@@ -46,7 +46,8 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         searchId: "clear-history"
-        iconName: "edit-clear-history"
+        iconName: "org.raye.settings-activity-history"
+        iconFallback: "edit-clear-history"
         title: i18nc("@label", "Clear activity history")
         description: i18nc("@info", "Forget the files and apps you used recently. Your files are not deleted.")
         buttonText: i18nc("@action:button", "Clear history")

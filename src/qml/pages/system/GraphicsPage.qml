@@ -73,7 +73,7 @@ PageScaffold {
         visible: Router.has("nvidia-panel")
         title: i18n("NVIDIA Control Panel")
         description: i18n("Settings of your NVIDIA graphics card, from NVIDIA")
-        iconName: "nvidia-settings"
+        iconName: "org.raye.settings-graphics"
         iconFallback: "org.raye.settings-graphics"
         onClicked: apps.openNvidiaPanel()
     }

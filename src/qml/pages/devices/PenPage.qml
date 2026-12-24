@@ -29,7 +29,7 @@ PageScaffold {
     EmptyState {
         Layout.fillWidth: true
         visible: input.deviceNames.length === 0
-        iconName: "input-tablet"
+        iconName: "org.raye.settings-pen"
         title: i18nc("@title", "No pen or tablet found")
         message: i18nc("@info", "Plug in a drawing tablet, and it shows up here.")
     }

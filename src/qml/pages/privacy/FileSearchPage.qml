@@ -34,7 +34,8 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         searchId: "exclude-folder"
-        iconName: "folder-new"
+        iconName: "org.raye.settings-folder"
+        iconFallback: "folder-new"
         title: i18nc("@label", "Add a folder to exclude")
         description: i18nc("@info", "Files in it won't show up in search.")
         buttonText: i18nc("@action:button", "Choose a folder")
@@ -48,7 +49,8 @@ PageScaffold {
             required property string modelData
 
             Layout.fillWidth: true
-            iconName: "folder"
+            iconName: "org.raye.settings-folder"
+            iconFallback: "folder"
             title: indexing.displayPath(folderCard.modelData)
             Button {
                 text: i18nc("@action:button stop leaving this folder out of search", "Remove")
@@ -65,7 +67,8 @@ PageScaffold {
         Layout.fillWidth: true
         visible: indexing.canOpenAdvanced()
         searchId: "indexing-options"
-        iconName: "configure"
+        iconName: "org.raye.settings-advanced"
+        iconFallback: "configure"
         title: i18nc("@label", "More indexing options")
         description: i18nc("@info", "Hidden folders, file contents, and which folders are indexed")
         onClicked: indexing.openAdvanced()

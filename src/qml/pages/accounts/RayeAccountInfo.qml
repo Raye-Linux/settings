@@ -83,7 +83,8 @@ ColumnLayout {
     ButtonCard {
         Layout.fillWidth: true
         visible: RayeAccount.signedIn
-        iconName: "system-log-out"
+        iconName: "org.raye.settings-sign-out"
+        iconFallback: "system-log-out"
         title: i18nc("@label", "Stop using this account on this PC")
         description: i18nc("@info", "Sign in with this PC's account only. Your settings and files stay here.")
         buttonText: i18nc("@action:button", "Sign out")

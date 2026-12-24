@@ -55,7 +55,7 @@ PageScaffold {
 
     SliderCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-multitasking"
+        iconName: "org.raye.settings-shapes"
         iconFallback: "window"
         title: i18nc("@label:slider", "Corners")
         description: i18nc("@info", "How round windows, menus and buttons are")
@@ -143,7 +143,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-personalization"
+        iconName: "org.raye.settings-my-look"
         iconFallback: "preferences-desktop-theme"
         title: i18nc("@title settings page", "My look")
         description: i18nc("@info", "Save, share or reset the whole look")

@@ -46,7 +46,8 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         searchId: "sync-status"
-        iconName: "folder-sync"
+        iconName: "org.raye.settings-backup"
+        iconFallback: "folder-sync"
         title: RayeAccount.syncing ? i18nc("@label", "Syncing…") : page.syncedText(RayeAccount.lastSync)
         description: RayeAccount.email
         enabled: RayeAccount.signedIn
@@ -62,7 +63,8 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "sync-settings"
-        iconName: "folder-sync"
+        iconName: "org.raye.settings-backup"
+        iconFallback: "folder-sync"
         title: i18nc("@label", "Sync my settings")
         description: i18nc("@info", "Your Raye settings follow you to every PC signed in to this account. Passwords and Wi-Fi networks never leave this PC.")
         enabled: RayeAccount.signedIn
@@ -104,7 +106,8 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "sync-passwords"
-        iconName: "dialog-password"
+        iconName: "org.raye.settings-sign-in"
+        iconFallback: "dialog-password"
         title: i18nc("@label", "Passwords and Wi-Fi networks")
         description: i18nc("@info", "Coming later. They will be encrypted on this PC so only your devices can read them.")
         enabled: false

@@ -69,7 +69,7 @@ ContentDialog {
             wrapMode: Text.Wrap
         }
         KindButton {
-            iconName: "preferences-system-bluetooth"
+            iconName: "org.raye.settings-bluetooth"
             title: i18nc("@title a kind of device", "Bluetooth")
             text: i18nc("@info", "Mice, keyboards, pens, or audio and other kinds of Bluetooth devices")
             enabled: dialog.bluetooth !== null && dialog.bluetooth.available
@@ -80,7 +80,7 @@ ContentDialog {
             }
         }
         KindButton {
-            iconName: "printer"
+            iconName: "org.raye.settings-printers"
             title: i18nc("@title a kind of device", "Everything else")
             text: i18nc("@info", "Printers and scanners, cameras and more")
             onClicked: {

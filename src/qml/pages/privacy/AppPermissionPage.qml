@@ -128,7 +128,8 @@ PageScaffold {
     LinkCard {
         Layout.fillWidth: true
         visible: permissions.canOpenAppSettings()
-        iconName: "configure"
+        iconName: "org.raye.settings-advanced"
+        iconFallback: "configure"
         title: i18nc("@label", "All permissions of an app")
         description: i18nc("@info", "Files, devices and network an app from Raye Store may use")
         onClicked: permissions.openAppSettings()

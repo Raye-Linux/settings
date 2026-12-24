@@ -132,7 +132,7 @@ PageScaffold {
                    ? i18nc("@label %1 is a screen", "Brightness: %1", page.brightnessTitles[index] || modelData.label)
                    : i18n("Brightness")
             description: modelData.builtIn ? i18n("Change the brightness of the built-in display") : ""
-            iconName: "brightness-high"
+            iconName: "org.raye.settings-brightness"
             iconFallback: "video-display-brightness"
             from: 0; to: 100; stepSize: 1
             value: modelData.percent
@@ -144,7 +144,7 @@ PageScaffold {
         searchId: "brightness"
         title: i18n("Brightness")
         description: i18n("Use the buttons on your display to change its brightness.")
-        iconName: "brightness-high"
+        iconName: "org.raye.settings-brightness"
         iconFallback: "video-display-brightness"
     }
 
@@ -176,7 +176,8 @@ PageScaffold {
         visible: display.hdrCapable
         title: i18n("Use HDR")
         description: i18n("Brighter, more vivid pictures in games and videos made for it")
-        iconName: "video-display"
+        iconName: "org.raye.settings-display"
+        iconFallback: "video-display"
         checked: display.hdrEnabled
         onToggled: display.setHdrEnabled(checked)
     }
@@ -199,7 +200,8 @@ PageScaffold {
         visible: display.ready && page.several
         title: i18n("Display to adjust")
         description: i18n("Choose which screen the scale, resolution and refresh rate below apply to")
-        iconName: "video-display"
+        iconName: "org.raye.settings-display"
+        iconFallback: "video-display"
         model: page.screens.map(s => ({ text: i18nc("@item %1 number, %2 name", "%1. %2", s.number, s.name), id: s.id }))
         textRole: "text"
         currentIndex: page.screens.findIndex(s => s.id === display.selected)
@@ -210,7 +212,8 @@ PageScaffold {
         searchId: "scale"
         title: i18n("Scale")
         description: i18n("Change the size of text, apps and other items")
-        iconName: "zoom-fit-best"
+        iconName: "org.raye.settings-text-size"
+        iconFallback: "zoom-fit-best"
         enabled: display.ready
         model: display.scales
         textRole: "text"
@@ -222,7 +225,8 @@ PageScaffold {
         searchId: "resolution"
         title: i18n("Display resolution")
         description: i18n("Adjust the resolution to fit your connected display")
-        iconName: "video-display"
+        iconName: "org.raye.settings-display"
+        iconFallback: "video-display"
         enabled: display.ready
         model: display.resolutions
         textRole: "text"
@@ -232,7 +236,8 @@ PageScaffold {
     ComboCard {
         searchId: "orientation"
         title: i18n("Display orientation")
-        iconName: "object-rotate-right"
+        iconName: "org.raye.settings-rotate"
+        iconFallback: "object-rotate-right"
         enabled: display.ready
         model: [{ text: i18nc("@item screen orientation", "Landscape"), value: 0 },
                 { text: i18nc("@item screen orientation", "Portrait"), value: 90 },
@@ -251,7 +256,8 @@ PageScaffold {
         searchId: "refresh-rate"
         title: i18n("Choose a refresh rate")
         description: i18n("A higher rate gives smoother motion, but also uses more power")
-        iconName: "chronometer"
+        iconName: "org.raye.settings-time"
+        iconFallback: "chronometer"
         visible: display.refreshRates.length > 0 && display.refreshIndex >= 0
         enabled: display.ready && display.refreshRates.length > 1
         model: display.refreshRates
@@ -263,7 +269,8 @@ PageScaffold {
         searchId: "custom-resolution"
         title: i18n("Custom resolution")
         description: i18n("Use a resolution or refresh rate your screen does not list")
-        iconName: "preferences-desktop-display"
+        iconName: "org.raye.settings-display"
+        iconFallback: "preferences-desktop-display"
         enabled: display.ready
         buttonText: i18nc("@action:button", "Create")
         onButtonClicked: customDialog.start()
@@ -273,7 +280,8 @@ PageScaffold {
         visible: display.vrrCapable
         title: i18n("Adaptive sync")
         description: i18n("Matches the screen to games and videos to stop tearing")
-        iconName: "games-config-options"
+        iconName: "org.raye.settings-gaming"
+        iconFallback: "games-config-options"
         checked: display.vrrEnabled
         onToggled: display.setVrrEnabled(checked)
     }
@@ -291,7 +299,7 @@ PageScaffold {
         visible: Router.has("nvidia-panel")
         title: i18n("NVIDIA Control Panel")
         description: i18n("Settings of your NVIDIA graphics card, from NVIDIA")
-        iconName: "nvidia-settings"
+        iconName: "org.raye.settings-graphics"
         iconFallback: "org.raye.settings-graphics"
         onClicked: display.openNvidiaPanel()
     }

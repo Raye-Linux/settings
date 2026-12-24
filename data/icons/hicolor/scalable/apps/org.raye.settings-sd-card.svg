@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color: #8b8893; }</style>
+  <path class="ColorScheme-Text" d="M4.75 15.25 V7 L8.75 2.75 H13.25 A2 2 0 0 1 15.25 4.75 V15.25 A2 2 0 0 1 13.25 17.25 H6.75 A2 2 0 0 1 4.75 15.25 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9.25 5.75 V8.25" fill="none" stroke="#7b3cff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 5.75 V8.25" fill="none" stroke="#7b3cff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

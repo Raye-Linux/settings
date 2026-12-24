@@ -1200,7 +1200,7 @@
                 },
                 {
                     "id": "personalization/shapes",
-                    "icon": "org.raye.settings-multitasking",
+                    "icon": "org.raye.settings-shapes",
                     "icon_fallback": "preferences-desktop-theme",
                     "name": "Shapes",
                     "name_fr": "Formes",
@@ -1258,7 +1258,7 @@
                 },
                 {
                     "id": "personalization/icons",
-                    "icon": "org.raye.settings-personalization",
+                    "icon": "org.raye.settings-icons",
                     "icon_fallback": "preferences-desktop-icons",
                     "name": "Icons",
                     "name_fr": "Icônes",
@@ -1283,7 +1283,7 @@
                 },
                 {
                     "id": "personalization/my-look",
-                    "icon": "org.raye.settings-personalization",
+                    "icon": "org.raye.settings-my-look",
                     "icon_fallback": "preferences-desktop-theme",
                     "name": "My look",
                     "name_fr": "Mon apparence",
@@ -1308,7 +1308,7 @@
                 },
                 {
                     "id": "personalization/desktop",
-                    "icon": "org.raye.settings-personalization",
+                    "icon": "org.raye.settings-desktop",
                     "icon_fallback": "preferences-desktop",
                     "name": "Desktop environment",
                     "name_fr": "Environnement de bureau",
@@ -1461,7 +1461,7 @@
                 },
                 {
                     "id": "personalization/window-frames",
-                    "icon": "org.raye.settings-multitasking",
+                    "icon": "org.raye.settings-window-frames",
                     "icon_fallback": "preferences-system-windows",
                     "name": "Title bars and borders",
                     "name_fr": "Barres de titre et bordures",
@@ -1732,7 +1732,7 @@
                 },
                 {
                     "id": "accounts/raye-account",
-                    "icon": "org.raye.settings-your-info",
+                    "icon": "org.raye.settings-raye-account",
                     "icon_fallback": "user-identity",
                     "name": "Raye account",
                     "name_fr": "Compte Raye",
@@ -1784,7 +1784,7 @@
                 },
                 {
                     "id": "accounts/windows-files",
-                    "icon": "org.raye.settings-backup",
+                    "icon": "org.raye.settings-windows-files",
                     "icon_fallback": "folder-download",
                     "name": "Files from Windows",
                     "name_fr": "Fichiers de Windows",
@@ -1809,7 +1809,7 @@
                 },
                 {
                     "id": "accounts/your-devices",
-                    "icon": "org.raye.settings-devices",
+                    "icon": "org.raye.settings-your-devices",
                     "icon_fallback": "computer",
                     "name": "Your devices",
                     "name_fr": "Vos appareils",
@@ -2129,7 +2129,7 @@
                 },
                 {
                     "id": "gaming/anti-cheat",
-                    "icon": "org.raye.settings-device-security",
+                    "icon": "org.raye.settings-anti-cheat",
                     "icon_fallback": "security-high",
                     "name": "Online games with anti-cheat",
                     "name_fr": "Jeux en ligne avec anti-triche",
@@ -2906,7 +2906,7 @@
                 },
                 {
                     "id": "update/insider",
-                    "icon": "org.raye.settings-update",
+                    "icon": "org.raye.settings-insider",
                     "icon_fallback": "system-software-update",
                     "name": "Raye Insider",
                     "name_fr": "Raye Insider",

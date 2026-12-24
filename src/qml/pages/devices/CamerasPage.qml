@@ -22,7 +22,7 @@ PageScaffold {
     EmptyState {
         Layout.fillWidth: true
         visible: media.videoInputs.length === 0 && kernel.names.length === 0
-        iconName: "camera-web"
+        iconName: "org.raye.settings-cameras"
         title: i18nc("@title", "No camera found")
         message: i18nc("@info", "Plug in a camera, and it shows up here.")
     }

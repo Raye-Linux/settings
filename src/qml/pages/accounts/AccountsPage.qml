@@ -25,7 +25,7 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         visible: Router.isAvailable("accounts/raye-account")
-        iconName: "org.raye.settings-your-info"
+        iconName: "org.raye.settings-raye-account"
         iconFallback: "user-identity"
         title: i18nc("@title settings page", "Raye account")
         description: i18nc("@info", "Sign in, sync your settings across your PCs")
@@ -33,7 +33,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-backup"
+        iconName: "org.raye.settings-windows-files"
         iconFallback: "folder-download"
         title: i18nc("@title settings page", "Files from Windows")
         description: i18nc("@info", "Copy your documents, pictures and more from Windows")

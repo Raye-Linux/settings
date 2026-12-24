@@ -45,7 +45,8 @@ PageScaffold {
                 objectName: "deviceColumn"
                 enabled: output.row >= 0
                 title: output.title !== "" ? output.title : i18n("No output device")
-                iconName: "audio-volume-high"
+                iconName: "org.raye.settings-sound"
+                iconFallback: "audio-volume-high"
                 volume: output.volume
                 muted: output.muted
                 onVolumeMoved: (v) => outputs.setVolume(output.row, v)
@@ -77,7 +78,8 @@ PageScaffold {
         searchId: "system-volume"
         title: output.title !== "" ? output.title : i18n("No output device")
         description: i18n("The volume of everything")
-        iconName: "audio-volume-high"
+        iconName: "org.raye.settings-sound"
+        iconFallback: "audio-volume-high"
         enabled: output.row >= 0
         SoundMuteButton {
             anchors.verticalCenter: parent ? parent.verticalCenter : undefined

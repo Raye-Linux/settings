@@ -137,7 +137,8 @@ ColumnLayout {
             id: placeholder
             required property int index
             Layout.fillWidth: true
-            iconName: "folder"
+            iconName: "org.raye.settings-folder"
+            iconFallback: "folder"
             enabled: false
             Accessible.name: i18nc("@info:status something is loading", "Loading")
             Shimmer {
