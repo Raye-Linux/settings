@@ -34,6 +34,17 @@ QQuickItem *named(QQuickItem *item, const QString &name)
     return nullptr;
 }
 
+// the page goes first and what it put off deleting: later, the window it
+// points to would be gone
+struct Close {
+    void operator()(QQuickView *view) const
+    {
+        view->setSource({});
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        delete view;
+    }
+};
+
 } // namespace
 
 class TestAntiCheat : public QObject
@@ -53,9 +64,9 @@ class TestAntiCheat : public QObject
         qputenv("RAYE_EAC_STATUS", f.fileName().toUtf8());
     }
 
-    std::unique_ptr<QQuickView> page()
+    std::unique_ptr<QQuickView, Close> page()
     {
-        auto view = std::make_unique<QQuickView>();
+        std::unique_ptr<QQuickView, Close> view(new QQuickView);
         view->engine()->rootContext()->setContextObject(new KLocalizedContext(view->engine()));
         view->setResizeMode(QQuickView::SizeRootObjectToView);
         view->resize(1120, 900);
