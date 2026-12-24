@@ -526,6 +526,30 @@ private Q_SLOTS:
         QTRY_COMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "Layout"), QStringLiteral("pins"));
     }
 
+    // the shared row at the end of the page
+    void startHasUndoAndReset()
+    {
+        writeFile(QStringLiteral("config/rayeshellrc"), "[Start]\nLayout=recommendations\n");
+        KSharedConfig::openConfig(QStringLiteral("rayeshellrc"))->reparseConfiguration();
+        auto view = load(QStringLiteral("StartPage.qml"));
+        QVERIFY(view);
+        const auto layout = [this] { return readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "Layout"); };
+        QQuickItem *undo = withProperty(view->rootObject(), "objectName", QStringLiteral("undo"));
+        QQuickItem *reset = withProperty(view->rootObject(), "objectName", QStringLiteral("reset"));
+        QQuickItem *card = withProperty(view->rootObject(), "title", QStringLiteral("More pins"));
+        QVERIFY(undo && reset && card);
+        QVERIFY(!undo->isEnabled());
+        QVERIFY(QMetaObject::invokeMethod(card, "click"));
+        QTRY_COMPARE(layout(), QStringLiteral("pins"));
+        QTRY_VERIFY(undo->isEnabled());
+        QVERIFY(QMetaObject::invokeMethod(undo, "clicked"));
+        QTRY_COMPARE(layout(), QStringLiteral("recommendations"));
+        QTRY_VERIFY(!undo->isEnabled());
+        QVERIFY(QMetaObject::invokeMethod(reset, "clicked"));
+        QTRY_COMPARE(layout(), QStringLiteral("<absent>"));
+        QVERIFY(undo->isEnabled());
+    }
+
     void clickingAFolderWritesIt()
     {
         auto view = load(QStringLiteral("StartFoldersPage.qml"));

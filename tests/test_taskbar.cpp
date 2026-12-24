@@ -405,6 +405,9 @@ private Q_SLOTS:
         QVERIFY(taskbar.autoHide());
         QCOMPARE(shell.panel(3).hiding, QStringLiteral("autohide"));
         QCOMPARE(shell.panel(30).hiding, QStringLiteral("none")); // copied by the sync program
+        // the key Undo works on
+        KConfig rc(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+        QCOMPARE(rc.group(QStringLiteral("Taskbar")).readEntry("AutoHide"), QStringLiteral("true"));
         taskbar.setAutoHide(false);
         QCOMPARE(shell.panel(3).hiding, QStringLiteral("none"));
         QTRY_COMPARE(QFile(marker).size(), qint64(8));
@@ -563,7 +566,7 @@ private Q_SLOTS:
         QVERIFY(taskbar.batteryPercent());
         QCOMPARE(g.readEntry("BatteryPercent"), QStringLiteral("true"));
 
-        // auto-hide stays a panel setting
+        // auto-hide is the panel's too
         taskbar.setAutoHide(true);
         QTRY_VERIFY(taskbar.autoHide());
 

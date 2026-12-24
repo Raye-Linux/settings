@@ -397,9 +397,7 @@ PageScaffold {
                 contentItem: Item {}
                 checked: taskbar.autoHide
                 onCheckedChanged: if (checked !== taskbar.autoHide) {
-                    // on Plasma it is the panel's own, not one of the kept choices
-                    if (Router.onHyprland)
-                        myLook.remember("taskbar")
+                    myLook.remember("taskbar")
                     taskbar.autoHide = checked
                 }
             }

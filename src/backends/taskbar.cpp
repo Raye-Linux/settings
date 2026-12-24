@@ -117,9 +117,15 @@ TaskbarSettings::TaskbarSettings(Shell shell, Describe describe, QObject *parent
 {
     // the taskbar's own menus and other programs write rayeshellrc too
     m_shellWatcher = KConfigWatcher::create(m_shellrc);
-    connect(m_shellWatcher.data(), &KConfigWatcher::configChanged, this, [this] {
+    connect(m_shellWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group, const QByteArrayList &names) {
         Q_EMIT changed();
+        // the shell moves its panels on these two: read them once it did
+        if (group.name() == taskbarGroup && (names.contains("Position") || names.contains("AutoHide")))
+            m_panelsMoved.start();
     });
+    m_panelsMoved.setSingleShot(true);
+    m_panelsMoved.setInterval(600);
+    connect(&m_panelsMoved, &QTimer::timeout, this, &TaskbarSettings::reload);
     reload();
 }
 
@@ -269,6 +275,9 @@ void TaskbarSettings::setAutoHide(bool on)
             writeShell("AutoHide", on);
         return;
     }
+    // the key is what Undo and Reset work on; the shell follows it
+    if (available() && on != autoHide())
+        writeShell("AutoHide", on);
     queue([on](const State &s) { return autoHideOps(s, on); });
 }
 
@@ -598,6 +607,7 @@ void TaskbarSettings::next()
 void TaskbarSettings::take(bool ok, const QString &output, bool changing)
 {
     m_running = false;
+    const bool first = !m_ready;
     m_ready = true;
     m_reached = ok;
     if (ok) {
@@ -606,6 +616,9 @@ void TaskbarSettings::take(bool ok, const QString &output, bool changing)
         const qsizetype start = text.lastIndexOf(QLatin1String("{\"panels\""));
         m_state = parseState(start >= 0 ? text.mid(start).toUtf8() : QByteArray());
     }
+    // hidden before the key was kept: Undo has to know
+    if (ok && first && !m_hyprland && autoHide() && !m_shellrc->group(taskbarGroup).hasKey("AutoHide"))
+        writeShell("AutoHide", true);
     Q_EMIT changed();
     // the taskbars of the other screens follow the main one
     if (ok && changing) {

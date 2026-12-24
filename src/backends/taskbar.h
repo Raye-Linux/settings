@@ -43,6 +43,7 @@
 #include <QMap>
 #include <QObject>
 #include <QStringList>
+#include <QTimer>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
@@ -333,6 +334,7 @@ private:
     KSharedConfigPtr m_taskbarrc;
     KSharedConfigPtr m_shellrc;
     KConfigWatcher::Ptr m_shellWatcher;
+    QTimer m_panelsMoved;
     TaskbarLogic::State m_state;
     QList<Change> m_queue;
     // id -> name, icon of the apps with a tray icon now
