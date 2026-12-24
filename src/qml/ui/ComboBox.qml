@@ -131,12 +131,12 @@ T.ComboBox {
                 radius: Theme.menuItemRadius
                 visible: !rowFace.active
                 color: item.down ? Theme.subtlePressed
-                     : item.highlighted || item.hovered ? Theme.subtleHover
+                     : item.highlighted ? Theme.subtleHover
                      : item.current ? Theme.subtleSelected : "transparent"
             }
             Loader {
                 id: rowFace
-                active: Theme.menuFace !== null && (item.down || item.highlighted || item.hovered)
+                active: Theme.menuFace !== null && (item.down || item.highlighted)
                 anchors.fill: parent
                 anchors.margins: 1
                 sourceComponent: GlossFace { face: Theme.menuFace; radius: Theme.menuItemRadius }

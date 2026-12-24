@@ -149,6 +149,28 @@ private Q_SLOTS:
         QCOMPARE(stage.popup->property("picked").toString(), QStringLiteral("uninstall"));
     }
 
+    // the pointer rests on a row and the arrow keys go on to the next one:
+    // only that one is lit
+    void listLightsOneRow()
+    {
+        Stage stage;
+        QVERIFY(stage.build("ComboBox { x: 100; y: 200; currentIndex: 3; model: ['One', 'Two', 'Three', 'Four'];"
+                            " Component.onCompleted: popup.objectName = 'popup' }"));
+        QTest::mouseClick(stage.view.get(), Qt::LeftButton, {}, QPoint(140, 216));
+        QTRY_VERIFY(stage.popup->property("opened").toBool());
+        auto *list = stage.popup->property("contentItem").value<QQuickItem *>();
+        QVERIFY(list);
+        const qreal row = list->height() / 4;
+        const auto spot = [&](int index) { return list->mapToScene(QPointF(list->width() - 14, row * (index + 0.5))).toPoint(); };
+        QTest::mouseMove(stage.view.get(), spot(0));
+        QTest::mouseMove(stage.view.get(), spot(1));
+        const auto colour = [&](int index) { return stage.view->grabWindow().pixelColor(spot(index)); };
+        QTRY_VERIFY(colour(1) != colour(0));
+        QTest::keyClick(stage.view.get(), Qt::Key_Down);
+        QTRY_VERIFY(colour(2) != colour(0));
+        QCOMPARE(colour(1), colour(0));
+    }
+
     // Enter in a field of a dialog answers once: the field says so, and the
     // key itself goes on to the dialog
     void enterAnswersOnce()
