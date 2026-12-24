@@ -15,10 +15,13 @@
 #include <QColor>
 #include <QPointer>
 #include <QObject>
+#include <QSize>
 #include <QStringList>
 #include <QUrl>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
+
+#include <functional>
 
 class BackgroundSettings : public QObject
 {
@@ -44,7 +47,7 @@ class BackgroundSettings : public QObject
     Q_PROPERTY(QVariantList animations READ animations NOTIFY wallpapersChanged)
     Q_PROPERTY(bool pauseCovered READ pauseCovered NOTIFY changed)
     Q_PROPERTY(bool pauseOnBattery READ pauseOnBattery NOTIFY changed)
-    // a video being made lighter (30 frames a second, at most 1080 lines)
+    // a video being made lighter (30 frames a second, no larger than the screens)
     Q_PROPERTY(bool preparing READ preparing NOTIFY changed)
     // a picture of what the desktop shows (a package's best image), for previews
     Q_PROPERTY(QUrl previewImage READ previewImage NOTIFY changed)
@@ -77,8 +80,8 @@ public:
     Q_INVOKABLE void setFillMode(const QString &mode);
     Q_INVOKABLE void setColor(const QColor &color);
     Q_INVOKABLE void setSlideshow(const QUrl &folder, int intervalSeconds, bool shuffle);
-    // a GIF, mp4 or webm; a video faster than 30 frames a second or taller
-    // than 1080 lines gets a lighter copy first
+    // a GIF, mp4 or webm; a video faster than 30 frames a second or larger
+    // than the screens gets a lighter copy first
     Q_INVOKABLE void setAnimation(const QUrl &file);
     Q_INVOKABLE void setAnimationRest(bool covered, bool battery);
     // the folder the slideshow starts with (Pictures)
@@ -96,10 +99,15 @@ public:
     static QString animatedScript(const QUrl &source, const QUrl &still, bool pauseCovered, bool pauseOnBattery);
     // "30000/1001" -> 29.97 (ffprobe's rates), 0 when unreadable
     static double parseRate(const QString &rate);
-    static bool needsLighterCopy(double fps, int height);
+    // the lines a video needs to fill the largest of the screens (in real
+    // pixels) without being enlarged, 1080 at least
+    static int wantedLines(const QSize &video, const QList<QSize> &screens);
+    static bool needsLighterCopy(double fps, int height, int wanted);
     // ffmpeg's arguments for the lighter copy and for its still
-    static QStringList lighterArguments(const QString &in, const QString &out);
+    static QStringList lighterArguments(const QString &in, const QString &out, int lines);
     static QStringList stillArguments(const QString &in, const QString &out);
+    // these instead of the screens of the PC
+    void setScreens(const QList<QSize> &screens) { m_screens = screens; }
     // the animations of a folder: name.webm|mp4|gif with name.jpg beside it,
     // names from the folder's metadata.json
     static QVariantList scanAnimations(const QStringList &folders);
@@ -132,6 +140,10 @@ private:
     void remember(const QUrl &image);
     void applyAnimation(const QUrl &source, const QUrl &still);
     void prepareVideo(const QString &path);
+    // the video, or its copy of so many lines (0: no copy), goes on the desktop
+    void showVideo(const QString &path, const QString &copy, int lines, quint64 choice);
+    // calls back with the size of every screen in use, in real pixels
+    void withScreens(const std::function<void(const QList<QSize> &)> &then);
 
     QString m_mode = QStringLiteral("picture");
     QUrl m_image;
@@ -147,6 +159,7 @@ private:
     bool m_pauseCovered = true;
     bool m_pauseOnBattery = true;
     bool m_preparing = false;
+    QList<QSize> m_screens;
     // bumped by every choice: a video ready after a newer choice is dropped
     quint64 m_choice = 0;
     void choose();
