@@ -231,9 +231,18 @@ bool LookStore::isAllowed(const QString &id, const QString &value)
     return key && passes(*key, value);
 }
 
+// a look from another PC can name a pack of icons that is not here
+static bool hasIcons(const QString &theme)
+{
+    return !QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("icons/%1/index.theme").arg(theme)).isEmpty();
+}
+
 void LookStore::write(const Values &values, const QString &part)
 {
-    const Values good = checked(values);
+    Values good = checked(values);
+    const QString icons = QStringLiteral("kdeglobals/Icons/Theme");
+    if (!hasIcons(good.value(icons)))
+        good.remove(icons);
     OwnFiles own;
     QSet<QString> touched;
     bool transparency = false;

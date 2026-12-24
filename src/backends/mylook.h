@@ -71,6 +71,7 @@ public:
     Q_INVOKABLE QString error() const { return m_error; }
     Q_INVOKABLE void reload();
     // a file name for a shared look, made from its name
+    Q_INVOKABLE QUrl downloadsFolder() const;
     Q_INVOKABLE static QString fileNameFor(const QString &name);
 
     // --- the parts the tests drive ---

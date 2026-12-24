@@ -2,6 +2,7 @@
 #include "mylook.h"
 
 #include "appearance.h"
+#include "iconpacks.h"
 #include "wallpaper.h"
 
 #include <QBuffer>
@@ -134,8 +135,9 @@ QString MyLook::cleanName(const QString &name)
     QString clean;
     for (const char32_t c : name.toUcs4()) {
         const QChar::Category kind = QChar::category(c);
-        // no line breaks, no signs that turn the direction of the text
-        if (kind != QChar::Other_Control && kind != QChar::Other_Format && kind != QChar::Other_Surrogate && kind != QChar::Other_PrivateUse
+        // no line breaks, no signs that turn the direction of the text, and no
+        // tags: the questions of the page are styled text
+        if (c != U'<' && c != U'>' && c != U'&' && kind != QChar::Other_Control && kind != QChar::Other_Format && kind != QChar::Other_Surrogate && kind != QChar::Other_PrivateUse
             && kind != QChar::Separator_Line && kind != QChar::Separator_Paragraph)
             clean += QString::fromUcs4(&c, 1);
     }
@@ -143,6 +145,11 @@ QString MyLook::cleanName(const QString &name)
     if (clean.size() > 60)
         clean = clean.left(clean.at(59).isHighSurrogate() ? 59 : 60).trimmed();
     return clean;
+}
+
+QUrl MyLook::downloadsFolder() const
+{
+    return QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
 }
 
 QString MyLook::fileNameFor(const QString &name)
@@ -237,6 +244,7 @@ bool MyLook::ownPicture() const
 void MyLook::applyLook(const QJsonObject &look, const QString &pictureFile)
 {
     LookStore::write(valuesOf(look));
+    IconPacks::refit();
 
     const QString wallpaper = look.value(QLatin1String("wallpaper")).toString();
     const QColor color(look.value(QLatin1String("backgroundColor")).toString());

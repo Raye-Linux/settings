@@ -247,6 +247,7 @@ PageScaffold {
     }
     FileDialog {
         id: exportDialog
+        currentFolder: look.downloadsFolder()
         title: i18nc("@title:window", "Save the look as a file")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "rayelook"
@@ -264,6 +265,7 @@ PageScaffold {
     }
     FileDialog {
         id: importDialog
+        currentFolder: look.downloadsFolder()
         title: i18nc("@title:window", "Choose a look")
         fileMode: FileDialog.OpenFile
         nameFilters: [i18nc("@item:inlistbox file type", "Raye look (*.rayelook)")]

@@ -135,6 +135,22 @@ private Q_SLOTS:
             QVERIFY2(!LookStore::isAllowed(QString::fromLatin1(id), QString::fromLatin1(value)), id);
     }
 
+    // the icons of a look from another PC may not be here: Raye's own stay
+    void iconsThatAreNotHere()
+    {
+        const QString key = QStringLiteral("kdeglobals/Icons/Theme");
+        LookStore::write({{key, QStringLiteral("Greens")}});
+        QVERIFY(LookStore::read(QStringLiteral("icons")).isEmpty());
+        const QString folder = m_home.filePath(QStringLiteral("data/icons/Greens"));
+        QVERIFY(QDir().mkpath(folder));
+        QFile index(folder + QStringLiteral("/index.theme"));
+        QVERIFY(index.open(QIODevice::WriteOnly));
+        index.write("[Icon Theme]\nName=Greens\n");
+        index.close();
+        LookStore::write({{key, QStringLiteral("Greens")}});
+        QCOMPARE(LookStore::read(QStringLiteral("icons")).value(key), QStringLiteral("Greens"));
+    }
+
     void aWindowKeepsItsCloseButton()
     {
         const QString left = QStringLiteral("kwinrc/org.kde.kdecoration2/ButtonsOnLeft"), right = QStringLiteral("kwinrc/org.kde.kdecoration2/ButtonsOnRight");
@@ -210,7 +226,7 @@ private Q_SLOTS:
                                   {QStringLiteral("rayeshellrc/Shapes/Density"), 4},
                                   {QStringLiteral("kdeglobals/General/TerminalApplication"), QStringLiteral("evil")},
                                   {QStringLiteral("../x/y/z"), QStringLiteral("1")}});
-        given.insert(QStringLiteral("name"), QString(QStringLiteral("a\u202eb\nc") + QString(300, QLatin1Char('x'))));
+        given.insert(QStringLiteral("name"), QString(QStringLiteral("a\u202eb\n<img src=x>c") + QString(300, QLatin1Char('x'))));
         given.insert(QStringLiteral("wallpaper"), QStringLiteral("../../etc"));
         given.insert(QStringLiteral("accent"), QStringLiteral("red;"));
         given.insert(QStringLiteral("extra"), QStringLiteral("dropped"));
@@ -223,7 +239,7 @@ private Q_SLOTS:
         for (const char *gone : {"wallpaper", "accent", "extra", "picture"})
             QVERIFY2(!stored.contains(QLatin1String(gone)), gone);
         const QString name = stored.value(QStringLiteral("name")).toString();
-        QVERIFY(name.size() <= 60 && name.startsWith(QLatin1String("ab")) && !name.contains(QLatin1Char('\n')));
+        QVERIFY(name.size() <= 60 && name.startsWith(QLatin1String("abimg src=x")) && !name.contains(QLatin1Char('<')) && !name.contains(QLatin1Char('\n')));
         // adding a look does not use it
         QVERIFY(!shapes().hasKey("Corners"));
         QVERIFY(look.remove(id));
