@@ -13809,7 +13809,7 @@ msgstr "Színes pöttyök"
 # Machine translation (2026-12), please review.
 msgctxt "@item:inlistbox style of the window buttons"
 msgid "Glass"
-msgstr "Üveg"
+msgstr "Glass"
 
 # Machine translation (2026-12), please review.
 msgctxt "@item:inlistbox style of the window buttons"

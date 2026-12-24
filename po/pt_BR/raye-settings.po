@@ -13796,7 +13796,7 @@ msgstr "Pontos coloridos"
 # Machine translation (2026-12), please review.
 msgctxt "@item:inlistbox style of the window buttons"
 msgid "Glass"
-msgstr "Vidro"
+msgstr "Glass"
 
 # Machine translation (2026-12), please review.
 msgctxt "@item:inlistbox style of the window buttons"
