@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "multitasking.h"
+#include "shelllook.h"
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -93,9 +94,16 @@ void MultitaskingSettings::setSnapLayoutsOnHover(bool on)
         writeKwin(kwinSnap, QStringLiteral("SnapLayoutsOnHover"), on);
 }
 
+// Nothing chosen: the same defaults as the window manager's snap script. The
+// older looks have no snap bar, 7 and retro do not offer other windows either.
 bool MultitaskingSettings::snapBar() const
 {
-    return m_kwin->group(kwinSnap).readEntry("SnapBar", true);
+    return m_kwin->group(kwinSnap).readEntry("SnapBar", !ShellLook::isWindows10(m_shell) && !classicLook());
+}
+
+bool MultitaskingSettings::classicLook() const
+{
+    return ShellLook::isWindows7(m_shell) || ShellLook::isRetro(m_shell);
 }
 
 void MultitaskingSettings::setSnapBar(bool on)
@@ -106,7 +114,7 @@ void MultitaskingSettings::setSnapBar(bool on)
 
 bool MultitaskingSettings::snapAssist() const
 {
-    return m_kwin->group(kwinSnap).readEntry("SnapAssist", true);
+    return m_kwin->group(kwinSnap).readEntry("SnapAssist", !classicLook());
 }
 
 void MultitaskingSettings::setSnapAssist(bool on)

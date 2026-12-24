@@ -67,6 +67,8 @@ Q_SIGNALS:
 private:
     void writeKwin(const QString &group, const QString &key, const QVariant &value);
 
+    bool classicLook() const;
+
     KSharedConfigPtr m_kwin;
     KSharedConfigPtr m_shell;
 };

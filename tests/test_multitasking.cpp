@@ -109,6 +109,25 @@ private Q_SLOTS:
         QVERIFY(!m.taskbarAllDesktopsAvailable());
     }
 
+    // the older looks start without the snap bar, 7 and retro without the
+    // offer of other windows; what the person turned on stays on
+    void snapFollowsTheLook()
+    {
+        for (const char *look : {"windows7", "retro", "windows10"}) {
+            clean();
+            writeFile(user(QStringLiteral("rayeshellrc")), QByteArray("[Appearance]\nLook=") + look + '\n');
+            MultitaskingSettings m;
+            QVERIFY(m.snapWindows());
+            QVERIFY(!m.snapBar());
+            QCOMPARE(m.snapAssist(), qstrcmp(look, "windows10") == 0);
+            m.setSnapBar(true);
+            m.setSnapAssist(true);
+            QVERIFY(m.snapBar() && m.snapAssist());
+            const QString snap = QStringLiteral("Script-org.raye.snap");
+            QCOMPARE(entry(user(QStringLiteral("kwinrc")), snap, QStringLiteral("SnapBar")), QStringLiteral("true"));
+        }
+    }
+
     // Raye's defaults in /etc/xdg are read, the user's copy wins
     void multitaskingSystemDefaults()
     {
