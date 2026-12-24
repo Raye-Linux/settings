@@ -263,6 +263,7 @@ private Q_SLOTS:
         QCOMPARE(BackgroundSettings::wantedLines(wide, {QSize(1080, 1920)}), 1920);
         QCOMPARE(BackgroundSettings::wantedLines(QSize(2160, 3840), {QSize(1920, 1080)}), 3414);
         QCOMPARE(BackgroundSettings::wantedLines(QSize(0, 0), {QSize(1920, 1080)}), 1080);
+        QCOMPARE(BackgroundSettings::wantedLines(wide, {QSize(3840, 2160)}, true), 1080);
     }
 
     void videoReadyAfterANewerChoiceIsDropped()
@@ -278,7 +279,10 @@ private Q_SLOTS:
         };
         // a 4K video at 60 frames: a lighter copy is made first, slowly
         tool("ffprobe", "printf 'width=3840\\nheight=2160\\navg_frame_rate=60/1\\n'\n");
-        tool("ffmpeg", "sleep 1\nfor last; do :; done\n: > \"$last\"\n");
+        // its graphics card decodes the video when RAYE_TEST_DECODER names one
+        tool("ffmpeg", "[ \"$3\" = -hwaccel ] && { [ \"$4\" = \"$RAYE_TEST_DECODER\" ]; exit; }\n"
+                       "sleep 1\nfor last; do :; done\n: > \"$last\"\n");
+        qputenv("RAYE_TEST_DECODER", "cuda");
         const QString video = m_dir.filePath(QStringLiteral("sea.mp4"));
         QFile v(video);
         QVERIFY(v.open(QIODevice::WriteOnly));
@@ -288,6 +292,7 @@ private Q_SLOTS:
 
         BackgroundSettings background;
         background.setScreens({QSize(2560, 1440)});
+        background.setThreads(4);
         background.setAnimation(QUrl::fromLocalFile(video));
         QVERIFY(background.preparing());
         background.setColor(QColor(0x20, 0x20, 0x20));
@@ -305,6 +310,23 @@ private Q_SLOTS:
         // the copy says its size, so another screen gets one of its own
         QVERIFY(background.animation().toLocalFile().endsWith(QLatin1String("-1440.mp4")));
         QVERIFY(!background.preparing());
+
+        // a weak PC with the same screen keeps to 1080 lines: no decoder in
+        // the graphics card, or few processor threads
+        const auto linesWith = [&](const char *decoder, int threads) {
+            qputenv("PATH", bin.toUtf8());
+            qputenv("RAYE_TEST_DECODER", decoder);
+            background.setColor(QColor(0x20, 0x20, 0x20));
+            background.setThreads(threads);
+            background.setAnimation(QUrl::fromLocalFile(video));
+            const bool shown = QTest::qWaitFor([&] { return background.mode() == QLatin1String("animated"); }, 8000);
+            qputenv("PATH", path);
+            return shown ? background.animation().toLocalFile().section(QLatin1Char('-'), -1) : QString();
+        };
+        QCOMPARE(linesWith("none", 16), QStringLiteral("1080.mp4"));
+        QCOMPARE(linesWith("vaapi", 3), QStringLiteral("1080.mp4"));
+        QCOMPARE(linesWith("vaapi", 4), QStringLiteral("1440.mp4"));
+        qunsetenv("RAYE_TEST_DECODER");
     }
 
     void animationsWithNames()
