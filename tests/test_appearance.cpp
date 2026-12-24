@@ -233,16 +233,34 @@ private Q_SLOTS:
         QCOMPARE(BackgroundSettings::parseRate(QStringLiteral("60/1")), 60.0);
         QCOMPARE(BackgroundSettings::parseRate(QStringLiteral("0/0")), 0.0);
         QCOMPARE(BackgroundSettings::parseRate(QStringLiteral("junk")), 0.0);
-        QVERIFY(!BackgroundSettings::needsLighterCopy(29.97, 1080));
-        QVERIFY(!BackgroundSettings::needsLighterCopy(24, 720));
-        QVERIFY(BackgroundSettings::needsLighterCopy(60, 1080));
-        QVERIFY(BackgroundSettings::needsLighterCopy(24, 2160));
-        const QStringList args = BackgroundSettings::lighterArguments(QStringLiteral("/v/in.mkv"), QStringLiteral("/o/out.mp4"));
+        QVERIFY(!BackgroundSettings::needsLighterCopy(29.97, 1080, 1080));
+        QVERIFY(!BackgroundSettings::needsLighterCopy(24, 720, 1080));
+        QVERIFY(!BackgroundSettings::needsLighterCopy(24, 1152, 1080)); // hardly larger
+        QVERIFY(!BackgroundSettings::needsLighterCopy(30, 2160, 2160));
+        QVERIFY(BackgroundSettings::needsLighterCopy(60, 1080, 1080));
+        QVERIFY(BackgroundSettings::needsLighterCopy(24, 2160, 1440));
+        const QStringList args = BackgroundSettings::lighterArguments(QStringLiteral("/v/in.mkv"), QStringLiteral("/o/out.mp4"), 1440);
         QVERIFY(args.contains(QStringLiteral("-an")));
         QCOMPARE(args.last(), QStringLiteral("/o/out.mp4"));
         const QString filter = args.at(args.indexOf(QStringLiteral("-vf")) + 1);
-        QVERIFY(filter.contains(QLatin1String("min(1080,ih)")));
+        QVERIFY(filter.contains(QLatin1String("min(1440,ih)")));
         QVERIFY(filter.contains(QLatin1String("min(30,source_fps)")));
+    }
+
+    // a video on a 1440p or 4K screen was cut to 1080 lines and looked blurred
+    void linesOfTheLargestScreen()
+    {
+        const QSize wide(3840, 2160);
+        QCOMPARE(BackgroundSettings::wantedLines(wide, {}), 1080);
+        QCOMPARE(BackgroundSettings::wantedLines(wide, {QSize(1366, 768)}), 1080);
+        QCOMPARE(BackgroundSettings::wantedLines(wide, {QSize(1920, 1080), QSize(2560, 1440)}), 1440);
+        QCOMPARE(BackgroundSettings::wantedLines(wide, {QSize(3840, 2160)}), 2160);
+        // filled, not fitted: a wide screen shows a part of the height
+        QCOMPARE(BackgroundSettings::wantedLines(wide, {QSize(3440, 1440)}), 1936);
+        // a screen on its side, and a phone's video on a usual screen
+        QCOMPARE(BackgroundSettings::wantedLines(wide, {QSize(1080, 1920)}), 1920);
+        QCOMPARE(BackgroundSettings::wantedLines(QSize(2160, 3840), {QSize(1920, 1080)}), 3414);
+        QCOMPARE(BackgroundSettings::wantedLines(QSize(0, 0), {QSize(1920, 1080)}), 1080);
     }
 
     void videoReadyAfterANewerChoiceIsDropped()
@@ -257,7 +275,7 @@ private Q_SLOTS:
             f.setPermissions(f.permissions() | QFileDevice::ExeOwner);
         };
         // a 4K video at 60 frames: a lighter copy is made first, slowly
-        tool("ffprobe", "printf 'avg_frame_rate=60/1\\nheight=2160\\n'\n");
+        tool("ffprobe", "printf 'width=3840\\nheight=2160\\navg_frame_rate=60/1\\n'\n");
         tool("ffmpeg", "sleep 1\nfor last; do :; done\n: > \"$last\"\n");
         const QString video = m_dir.filePath(QStringLiteral("sea.mp4"));
         QFile v(video);
@@ -267,6 +285,7 @@ private Q_SLOTS:
         qputenv("PATH", bin.toUtf8());
 
         BackgroundSettings background;
+        background.setScreens({QSize(2560, 1440)});
         background.setAnimation(QUrl::fromLocalFile(video));
         QVERIFY(background.preparing());
         background.setColor(QColor(0x20, 0x20, 0x20));
@@ -281,6 +300,8 @@ private Q_SLOTS:
         background.setAnimation(QUrl::fromLocalFile(video));
         QTRY_COMPARE_WITH_TIMEOUT(background.mode(), QStringLiteral("animated"), 5000);
         qputenv("PATH", path);
+        // the copy says its size, so another screen gets one of its own
+        QVERIFY(background.animation().toLocalFile().endsWith(QLatin1String("-1440.mp4")));
         QVERIFY(!background.preparing());
     }
 

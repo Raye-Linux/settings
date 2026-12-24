@@ -171,7 +171,7 @@ PageScaffold {
             visible: page.mode === "animated"
             title: i18nc("@label", "Choose a video or a GIF")
             description: wallpaperSettings.preparing ? i18nc("@info", "Making a lighter copy for the desktop…")
-                         : i18nc("@info", "Videos play at up to 30 frames per second, in 1080p")
+                         : i18nc("@info", "Videos play at up to 30 frames per second, as sharp as your display")
             searchId: "browse-animation"
             Button {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined

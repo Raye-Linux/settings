@@ -3,6 +3,10 @@
 
 #include <KConfig>
 #include <KConfigGroup>
+#include <KScreen/Config>
+#include <KScreen/GetConfigOperation>
+#include <KScreen/Mode>
+#include <KScreen/Output>
 #include <KSharedConfig>
 #include <QCollator>
 #include <QDBusConnection>
@@ -10,15 +14,18 @@
 #include <QDBusPendingCallWatcher>
 #include <QDir>
 #include <QFileInfo>
+#include <QGuiApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QCryptographicHash>
 #include <QLocale>
 #include <QProcess>
+#include <QScreen>
 #include <QStandardPaths>
 
 #include <algorithm>
+#include <cmath>
 
 namespace {
 
@@ -27,9 +34,12 @@ const QString colorPlugin = QStringLiteral("org.kde.color");
 const QString slideshowPlugin = QStringLiteral("org.kde.slideshow");
 const QString animatedPlugin = QStringLiteral("org.raye.animated");
 const QStringList animationSuffixes{QStringLiteral("webm"), QStringLiteral("mp4"), QStringLiteral("gif")};
-// what a wallpaper video is cut down to
+// what a wallpaper video is cut down to: the lines are those of the largest
+// screen, but never fewer than these
 constexpr double lightFps = 30;
-constexpr int lightHeight = 1080;
+constexpr int fewestLines = 1080;
+// a little larger than the screen is not worth another encoding
+constexpr double largerBy = 1.1;
 constexpr int recentCount = 5;
 
 const QStringList pictureSuffixes{QStringLiteral("png"), QStringLiteral("jpg"), QStringLiteral("jpeg"),
@@ -172,18 +182,30 @@ double BackgroundSettings::parseRate(const QString &rate)
     return ok && den > 0 ? num / den : 0;
 }
 
-bool BackgroundSettings::needsLighterCopy(double fps, int height)
+int BackgroundSettings::wantedLines(const QSize &video, const QList<QSize> &screens)
 {
-    return fps > lightFps + 0.5 || height > lightHeight;
+    double lines = fewestLines;
+    for (const QSize &screen : screens) {
+        // the wallpaper fills the screen: a wide one asks for more lines than it has
+        const double filled = video.width() > 0 ? double(screen.width()) * video.height() / video.width() : 0;
+        lines = std::max({lines, double(screen.height()), filled});
+    }
+    return int(std::ceil(lines / 2)) * 2;
 }
 
-QStringList BackgroundSettings::lighterArguments(const QString &in, const QString &out)
+bool BackgroundSettings::needsLighterCopy(double fps, int height, int wanted)
 {
-    // fps only ever goes down: a 24 fps film stays at 24
+    return fps > lightFps + 0.5 || height > wanted * largerBy;
+}
+
+QStringList BackgroundSettings::lighterArguments(const QString &in, const QString &out, int lines)
+{
+    // fps only ever goes down: a 24 fps film stays at 24. aq-mode 3 keeps
+    // blocks out of dark skies
     return {QStringLiteral("-y"), QStringLiteral("-loglevel"), QStringLiteral("error"), QStringLiteral("-i"), in, QStringLiteral("-an"),
-            QStringLiteral("-vf"), QStringLiteral("scale=-2:'min(%1,ih)',fps=fps='min(%2,source_fps)'").arg(lightHeight).arg(lightFps),
+            QStringLiteral("-vf"), QStringLiteral("scale=-2:'trunc(min(%1,ih)/2)*2',fps=fps='min(%2,source_fps)'").arg(lines).arg(lightFps),
             QStringLiteral("-c:v"), QStringLiteral("libx264"), QStringLiteral("-preset"), QStringLiteral("veryfast"),
-            QStringLiteral("-crf"), QStringLiteral("23"), QStringLiteral("-pix_fmt"), QStringLiteral("yuv420p"),
+            QStringLiteral("-crf"), QStringLiteral("18"), QStringLiteral("-aq-mode"), QStringLiteral("3"), QStringLiteral("-pix_fmt"), QStringLiteral("yuv420p"),
             QStringLiteral("-movflags"), QStringLiteral("+faststart"), out};
 }
 
@@ -512,6 +534,31 @@ void BackgroundSettings::setAnimationRest(bool covered, bool battery)
     Q_EMIT changed();
 }
 
+void BackgroundSettings::withScreens(const std::function<void(const QList<QSize> &)> &then)
+{
+    if (!m_screens.isEmpty()) {
+        then(m_screens);
+        return;
+    }
+    // Qt rounds the scale of a Wayland screen up: its real size is KScreen's
+    auto *operation = new KScreen::GetConfigOperation(KScreen::ConfigOperation::NoEDID);
+    connect(operation, &KScreen::ConfigOperation::finished, this, [then](KScreen::ConfigOperation *op) {
+        QList<QSize> sizes;
+        const KScreen::ConfigPtr config = op->hasError() ? KScreen::ConfigPtr() : qobject_cast<KScreen::GetConfigOperation *>(op)->config();
+        const KScreen::OutputList outputs = config ? config->connectedOutputs() : KScreen::OutputList();
+        for (const KScreen::OutputPtr &output : outputs) {
+            const KScreen::ModePtr mode = output->isEnabled() ? output->currentMode() : KScreen::ModePtr();
+            if (mode)
+                sizes << (output->isHorizontal() ? mode->size() : mode->size().transposed());
+        }
+        if (sizes.isEmpty()) {
+            for (const QScreen *screen : QGuiApplication::screens())
+                sizes << screen->size() * screen->devicePixelRatio();
+        }
+        then(sizes);
+    });
+}
+
 void BackgroundSettings::prepareVideo(const QString &path)
 {
     const QString ffprobe = QStandardPaths::findExecutable(QStringLiteral("ffprobe"));
@@ -520,63 +567,81 @@ void BackgroundSettings::prepareVideo(const QString &path)
         applyAnimation(QUrl::fromLocalFile(path), {});
         return;
     }
-    // the copy and its still are named after the file and its date, so the
-    // same video chosen again is not converted again
+    // the copy and its still are named after the file, its date and the lines,
+    // so the same video chosen again is not converted again
     const QFileInfo info(path);
     const QString key = QString::fromLatin1(QCryptographicHash::hash((path + info.lastModified().toString(Qt::ISODate)).toUtf8(),
                                                                      QCryptographicHash::Sha1).toHex().left(10));
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QLatin1String("/raye/wallpapers");
     QDir().mkpath(dir);
-    const QString light = dir + QLatin1Char('/') + info.completeBaseName() + QLatin1Char('-') + key + QLatin1String(".mp4");
-    const QString still = dir + QLatin1Char('/') + info.completeBaseName() + QLatin1Char('-') + key + QLatin1String(".jpg");
+    const QString named = dir + QLatin1Char('/') + info.completeBaseName() + QLatin1Char('-') + key;
 
     m_preparing = true;
     Q_EMIT changed();
-    QPointer<BackgroundSettings> self(this);
     const quint64 choice = m_choice;
     auto *probe = new QProcess(this);
-    connect(probe, &QProcess::finished, this, [=](int code) {
+    connect(probe, &QProcess::finished, this, [=, this](int code) {
         double fps = 0;
-        int height = 0;
+        QSize size(0, 0);
+        bool turned = false;
         for (const QString &line : QString::fromUtf8(probe->readAllStandardOutput()).split(QLatin1Char('\n'))) {
+            const QString value = line.section(QLatin1Char('='), 1);
             if (line.startsWith(QLatin1String("avg_frame_rate=")))
-                fps = parseRate(line.section(QLatin1Char('='), 1));
+                fps = parseRate(value);
+            else if (line.startsWith(QLatin1String("width=")))
+                size.setWidth(value.toInt());
             else if (line.startsWith(QLatin1String("height=")))
-                height = line.section(QLatin1Char('='), 1).toInt();
+                size.setHeight(value.toInt());
+            else if (line.startsWith(QLatin1String("rotation=")))
+                turned = value.toInt() % 180 != 0;
         }
+        if (turned) // a phone held upright
+            size.transpose();
         probe->deleteLater();
-        const bool lighter = code == 0 && needsLighterCopy(fps, height);
-        const QString shown = lighter ? light : path;
-        auto finish = [=] {
-            if (!self)
-                return;
-            auto *grab = new QProcess(self);
-            connect(grab, &QProcess::finished, self, [=](int c) {
-                grab->deleteLater();
-                if (self && self->m_choice == choice)
-                    self->applyAnimation(QUrl::fromLocalFile(shown), c == 0 ? QUrl::fromLocalFile(still) : QUrl());
-            });
-            grab->start(ffmpeg, stillArguments(shown, still));
-        };
-        if (!lighter || QFileInfo::exists(light)) {
+        withScreens([=, this](const QList<QSize> &screens) {
+            const int wanted = wantedLines(size, screens);
+            const int lines = size.height() > wanted * largerBy ? wanted : size.height();
+            showVideo(path, named + QLatin1Char('-') + QString::number(lines),
+                      code == 0 && needsLighterCopy(fps, size.height(), wanted) ? lines : 0, choice);
+        });
+    });
+    probe->start(ffprobe, {QStringLiteral("-v"), QStringLiteral("error"), QStringLiteral("-select_streams"), QStringLiteral("v:0"),
+                           QStringLiteral("-show_entries"), QStringLiteral("stream=avg_frame_rate,width,height:stream_side_data=rotation"),
+                           QStringLiteral("-of"), QStringLiteral("default=noprint_wrappers=1"), path});
+}
+
+void BackgroundSettings::showVideo(const QString &path, const QString &copy, int lines, quint64 choice)
+{
+    const QString ffmpeg = QStandardPaths::findExecutable(QStringLiteral("ffmpeg"));
+    const QString light = copy + QLatin1String(".mp4");
+    const QString shown = lines > 0 ? light : path;
+    const auto finish = [=, this] {
+        const QString still = copy + QLatin1String(".jpg");
+        auto *grab = new QProcess(this);
+        connect(grab, &QProcess::finished, this, [=, this](int c) {
+            grab->deleteLater();
+            if (m_choice == choice)
+                applyAnimation(QUrl::fromLocalFile(shown), c == 0 ? QUrl::fromLocalFile(still) : QUrl());
+        });
+        grab->start(ffmpeg, stillArguments(shown, still));
+    };
+    if (lines <= 0 || QFileInfo::exists(light)) {
+        finish();
+        return;
+    }
+    // under another name until it is whole
+    const QString part = copy + QLatin1String(".part.mp4");
+    auto *cut = new QProcess(this);
+    connect(cut, &QProcess::finished, this, [=, this](int c) {
+        cut->deleteLater();
+        if (c == 0 && QFile::rename(part, light)) {
             finish();
             return;
         }
-        auto *cut = new QProcess(this);
-        connect(cut, &QProcess::finished, this, [=](int c) {
-            cut->deleteLater();
-            if (c != 0) {
-                // keep the original rather than nothing
-                QFile::remove(light);
-                if (m_choice == choice)
-                    applyAnimation(QUrl::fromLocalFile(path), {});
-                return;
-            }
-            finish();
-        });
-        cut->start(ffmpeg, lighterArguments(path, light));
+        // keep the original rather than nothing
+        QFile::remove(part);
+        if (m_choice == choice)
+            applyAnimation(QUrl::fromLocalFile(path), {});
     });
-    probe->start(ffprobe, {QStringLiteral("-v"), QStringLiteral("error"), QStringLiteral("-select_streams"), QStringLiteral("v:0"),
-                           QStringLiteral("-show_entries"), QStringLiteral("stream=avg_frame_rate,height"),
-                           QStringLiteral("-of"), QStringLiteral("default=noprint_wrappers=1"), path});
+    cut->start(ffmpeg, lighterArguments(path, part, lines));
 }
