@@ -23,6 +23,8 @@
 #include <QThreadPool>
 
 #include <algorithm>
+#include <cstdlib>
+#include <limits>
 #include <memory>
 
 namespace
@@ -388,6 +390,34 @@ QString IconPacks::current()
     return globals->group(QStringLiteral("Icons")).readEntry("Theme", QString());
 }
 
+// the folder icon of a pack, the size nearest to a card's
+static QUrl folderPicture(const QString &pack, const KConfig &index)
+{
+    constexpr int wanted = 48;
+    QUrl best;
+    int distance = std::numeric_limits<int>::max();
+    const QStringList folders = index.group(QStringLiteral("Icon Theme")).readEntry("Directories", QStringList());
+    for (const QString &folder : folders) {
+        const int away = std::abs(index.group(folder).readEntry("Size", 0) - wanted);
+        if (away >= distance)
+            continue;
+        for (const char *type : {".svg", ".png"}) {
+            const QString file = pack + QLatin1Char('/') + folder + QLatin1String("/folder") + QLatin1String(type);
+            if (!QFileInfo(file).isFile())
+                continue;
+            best = QUrl::fromLocalFile(file);
+            distance = away;
+            break;
+        }
+    }
+    return best;
+}
+
+QUrl IconPacks::downloadsFolder() const
+{
+    return QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
+}
+
 QVariantList IconPacks::packs() const
 {
     const QString now = current();
@@ -402,7 +432,8 @@ QVariantList IconPacks::packs() const
         found = found || id == now;
         list << QVariantMap{{QStringLiteral("id"), id},
                             {QStringLiteral("name"), index.group(QStringLiteral("Icon Theme")).readEntry("Name", id)},
-                            {QStringLiteral("current"), id == now}};
+                            {QStringLiteral("current"), id == now},
+                            {QStringLiteral("picture"), folderPicture(path, index)}};
     }
     list.prepend(QVariantMap{{QStringLiteral("id"), QString()}, {QStringLiteral("name"), QString()}, {QStringLiteral("current"), !found}});
     return list;
@@ -444,13 +475,31 @@ void IconPacks::add(const QUrl &file)
     });
 }
 
+// Raye's own come in two: for dark and for light windows
+static QString rayesForWindows()
+{
+    const QColor window = KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("Colors:Window")).readEntry("BackgroundNormal", QColor(0x14, 0x13, 0x18));
+    return window.lightness() < 128 ? rayeDark : rayeLight;
+}
+
+// an icon that a pack does not have is Raye's, in the lines that show on
+// these windows: dark lines can not be seen on dark ones
+static void fillWithRayes(const QString &pack)
+{
+    KConfig index(pack + QLatin1Char('/') + indexName, KConfig::SimpleConfig);
+    KConfigGroup head = index.group(QStringLiteral("Icon Theme"));
+    QStringList behind = head.readEntry("Inherits", QStringList());
+    for (const QString &name : {rayeDark, rayeLight, QStringLiteral("breeze"), QStringLiteral("breeze-dark"), QStringLiteral("hicolor")})
+        behind.removeAll(name);
+    behind << rayesForWindows() << QStringLiteral("hicolor");
+    head.writeEntry("Inherits", behind);
+}
+
 void IconPacks::use(const QString &id)
 {
     QString theme = id;
     if (id.isEmpty()) {
-        // Raye's own come in two: for dark and for light windows
-        const QColor window = KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("Colors:Window")).readEntry("BackgroundNormal", QColor(0x14, 0x13, 0x18));
-        theme = window.lightness() < 128 ? rayeDark : rayeLight;
+        theme = rayesForWindows();
     } else if (!AppIcons::isIconName(id) || !isPack(iconsHome() + QLatin1Char('/') + id)) {
         return;
     } else {
@@ -466,8 +515,16 @@ bool IconPacks::isRayes(const QString &theme)
     return theme == rayeDark || theme == rayeLight;
 }
 
+void IconPacks::refit()
+{
+    if (const QString theme = current(); !theme.isEmpty() && !isRayes(theme))
+        write(theme);
+}
+
 void IconPacks::write(const QString &theme)
 {
+    if (const QString pack = iconsHome() + QLatin1Char('/') + theme; AppIcons::isIconName(theme) && isPack(pack))
+        fillWithRayes(pack);
     KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
     globals->group(QStringLiteral("Icons")).writeEntry("Theme", theme, KConfig::Notify);
     globals->sync();

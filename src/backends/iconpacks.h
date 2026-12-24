@@ -19,7 +19,7 @@ class IconPacks : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
-    // {id, name, current, removable}: Raye's own icons (id "") first
+    // {id, name, current, picture (a folder of the pack)}: Raye's own icons (id "") first
     Q_PROPERTY(QVariantList packs READ packs NOTIFY changed)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
 
@@ -34,6 +34,8 @@ public:
     // "" for Raye's own icons
     Q_INVOKABLE void use(const QString &id);
     Q_INVOKABLE void remove(const QString &id);
+    // where packs from the web are
+    Q_INVOKABLE QUrl downloadsFolder() const;
 
     // --- the parts the tests drive ---
     struct Limits {
@@ -55,6 +57,8 @@ public:
     static QString current();
     static bool isRayes(const QString &theme);
     static void write(const QString &theme);
+    // the pack in use, if one is, goes with the dark or light windows of now
+    static void refit();
 
 Q_SIGNALS:
     void changed();

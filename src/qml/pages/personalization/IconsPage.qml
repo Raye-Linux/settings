@@ -147,6 +147,7 @@ PageScaffold {
 
     FileDialog {
         id: pictureDialog
+        currentFolder: icons.picturesFolder()
         title: i18nc("@title:window", "Choose a picture")
         nameFilters: [i18nc("@item:inlistbox", "Pictures (%1)", "*.png *.jpg *.jpeg *.webp")]
         onAccepted: page.give(page.subject, selectedFile)

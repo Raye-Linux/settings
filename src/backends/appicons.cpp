@@ -308,6 +308,11 @@ void AppIcons::reset(const QString &icon)
     Q_EMIT appsChanged();
 }
 
+QUrl AppIcons::picturesFolder() const
+{
+    return QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::PicturesLocation));
+}
+
 void AppIcons::resetAll()
 {
     const QFileInfoList pictures = QDir(folder()).entryInfoList({QStringLiteral("*.png")}, QDir::Files);

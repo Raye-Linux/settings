@@ -4,8 +4,10 @@
 
 #include <KConfig>
 #include <KConfigGroup>
+#include <KSharedConfig>
 #include <KTar>
 #include <KZip>
+#include <QColor>
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
@@ -168,9 +170,23 @@ private Q_SLOTS:
         QCOMPARE(install(file(QStringLiteral("c.tar"))), QStringLiteral("Pack"));
         IconPacks packs;
         QCOMPARE(packs.packs().size(), 2);
+        // a card shows the folder of the pack, when it has one
+        QVERIFY(packs.packs().at(1).toMap().value(QStringLiteral("picture")).toUrl().isEmpty());
+        const QString folder = icons() + QStringLiteral("/Pack/48/apps/folder.svg");
+        QVERIFY(QFile::copy(icons() + QStringLiteral("/Pack/48/apps/one.svg"), folder));
+        QCOMPARE(packs.packs().at(1).toMap().value(QStringLiteral("picture")).toUrl(), QUrl::fromLocalFile(folder));
         QVERIFY(packs.packs().at(0).toMap().value(QStringLiteral("current")).toBool());
         packs.use(QStringLiteral("Pack"));
         QVERIFY(packs.packs().at(1).toMap().value(QStringLiteral("current")).toBool());
+        // what it lacks comes from Raye's icons, those for the windows of now
+        const auto behind = [this] {
+            return KConfig(icons() + QStringLiteral("/Pack/index.theme"), KConfig::SimpleConfig).group(QStringLiteral("Icon Theme")).readEntry("Inherits");
+        };
+        QCOMPARE(behind(), QStringLiteral("Papirus,Raye-Dark,hicolor"));
+        KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
+        globals->group(QStringLiteral("Colors:Window")).writeEntry("BackgroundNormal", QColor(0xf5, 0xf4, 0xf7));
+        packs.use(QStringLiteral("Pack"));
+        QCOMPARE(behind(), QStringLiteral("Papirus,Raye,hicolor"));
         // folders that are not packs can not be used or removed
         QVERIFY(QDir().mkpath(icons() + QStringLiteral("/mine")));
         packs.remove(QStringLiteral("mine"));

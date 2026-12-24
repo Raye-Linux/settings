@@ -34,6 +34,7 @@ public:
     Q_INVOKABLE QString setPicture(const QString &icon, const QUrl &file);
     Q_INVOKABLE void reset(const QString &icon);
     Q_INVOKABLE void resetAll();
+    Q_INVOKABLE QUrl picturesFolder() const;
 
     // --- the parts the tests drive ---
     static constexpr int pictureSize = 256;

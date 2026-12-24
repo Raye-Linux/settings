@@ -15,6 +15,11 @@ PageScaffold {
 
     AppearanceSettings { id: appearance }
     BackgroundSettings { id: background }
+    // Automatic: a new background picture brings an accent while the page is open
+    Connections {
+        target: Theme
+        function onAccentChanged() { appearance.reload() }
+    }
 
     readonly property url rayeWallpaper: background.wallpapers.length > 0 ? background.wallpapers[0].preview : ""
 

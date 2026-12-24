@@ -57,6 +57,7 @@ ColumnLayout {
             Layout.fillWidth: true
             iconName: "org.raye.settings-themes"
             iconFallback: "preferences-desktop-icons"
+            iconSource: modelData.picture ?? ""
             title: modelData.id === "" ? i18nc("@label the icons that come with Raye", "Raye's own icons") : modelData.name
             description: modelData.current ? i18nc("@info these icons are the ones shown", "In use") : ""
             Button {
@@ -76,6 +77,7 @@ ColumnLayout {
 
     FileDialog {
         id: packDialog
+        currentFolder: packs.downloadsFolder()
         title: i18nc("@title:window", "Add an icon pack")
         nameFilters: [i18nc("@item:inlistbox", "Icon packs (%1)", "*.zip *.tar *.tar.gz *.tgz *.tar.xz *.tar.bz2 *.tar.zst")]
         onAccepted: packs.add(selectedFile)

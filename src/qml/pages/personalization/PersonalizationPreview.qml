@@ -103,13 +103,13 @@ Item {
                 x: preview.windows10 ? 6 * win.unit : (parent.width - width) / 2
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 6 * win.unit
-                // Start: the Raye eye's colours
+                // Start, in the accent as on the taskbar
                 Rectangle {
                     width: 12 * win.unit; height: width; radius: preview.windows10 ? 0 : 3 * win.unit
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
-                        GradientStop { position: 0; color: Theme.brandViolet }
-                        GradientStop { position: 1; color: Theme.brandMagenta }
+                        GradientStop { position: 0; color: preview.accent }
+                        GradientStop { position: 1; color: Qt.lighter(preview.accent, 1.3) }
                     }
                 }
                 Repeater {
