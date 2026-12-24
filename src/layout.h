@@ -66,6 +66,8 @@ struct Layout {
     const Page *page(const QString &id) const;
     // The page a module id belongs to, by its own id or by an alias.
     const Page *pageForModule(const QString &kcm) const;
+    // the id of the only page whose own name this is ("recovery"), or nothing
+    QString pageNamed(const QString &name) const;
     // Row of the category holding this page id, module id or category
     // id; -1 when nothing matches.
     int categoryIndexOf(const QString &target) const;

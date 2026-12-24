@@ -377,7 +377,7 @@ QString Router::resolve(const QString &target) const
         if (m_layout.page(rest) || m_layout.category(rest))
             return rest;
     }
-    return {};
+    return m_layout.pageNamed(id);
 }
 
 QString Router::moduleFor(const QString &target) const

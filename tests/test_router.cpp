@@ -809,6 +809,20 @@ private Q_SLOTS:
         QVERIFY(r.atHome());
     }
 
+    // "settings:recovery", typed by hand: the one page of that name
+    void findsAPageByItsShortName()
+    {
+        QFile f(QStringLiteral(LAYOUT_FILE));
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        Router r;
+        r.setLayout(parseLayout(f.readAll(), QStringLiteral("en")));
+        QCOMPARE(r.resolve(QStringLiteral("settings:recovery")), QStringLiteral("system/recovery"));
+        QCOMPARE(r.resolve(QStringLiteral("recovery")), QStringLiteral("system/recovery"));
+        // two pages end in "advanced": neither is picked
+        QCOMPARE(r.resolve(QStringLiteral("advanced")), QString());
+        QCOMPARE(r.resolve(QStringLiteral("nothing")), QString());
+    }
+
     // what a browser or a shell may put in a settings: address
     void readsEncodedSettingsAddresses()
     {

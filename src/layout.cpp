@@ -103,6 +103,21 @@ const Page *Layout::pageForModule(const QString &kcm) const
     return nullptr;
 }
 
+QString Layout::pageNamed(const QString &name) const
+{
+    QString found;
+    for (const Category &c : categories) {
+        for (const Page &p : c.pages) {
+            if (p.id.section(QLatin1Char('/'), 1) != name)
+                continue;
+            if (!found.isEmpty())
+                return {};
+            found = p.id;
+        }
+    }
+    return found;
+}
+
 int Layout::categoryIndexOf(const QString &target) const
 {
     for (int i = 0; i < categories.size(); ++i) {
