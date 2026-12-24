@@ -187,6 +187,10 @@ private Q_SLOTS:
         globals->group(QStringLiteral("Colors:Window")).writeEntry("BackgroundNormal", QColor(0xf5, 0xf4, 0xf7));
         packs.use(QStringLiteral("Pack"));
         QCOMPARE(behind(), QStringLiteral("Papirus,Raye,hicolor"));
+        // a pack added by an older Settings had no icons of Raye behind it
+        KConfig(icons() + QStringLiteral("/Pack/index.theme"), KConfig::SimpleConfig).group(QStringLiteral("Icon Theme")).writeEntry("Inherits", QStringLiteral("breeze,hicolor"));
+        IconPacks::refit();
+        QCOMPARE(behind(), QStringLiteral("Raye,hicolor"));
         // folders that are not packs can not be used or removed
         QVERIFY(QDir().mkpath(icons() + QStringLiteral("/mine")));
         packs.remove(QStringLiteral("mine"));

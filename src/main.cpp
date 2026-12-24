@@ -6,6 +6,7 @@
 
 #include "categorymodel.h"
 #include "graphicscard.h"
+#include "iconpacks.h"
 #include "modulehost.h"
 #include "network.h"
 #include "router.h"
@@ -32,6 +33,7 @@
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQuickView>
+#include <QTimer>
 #include <QWindow>
 
 #include <memory>
@@ -327,6 +329,9 @@ int main(int argc, char *argv[])
                              open(engine, router.handOff(page));
                          raise(engine);
                      });
+
+    // a pack added before Raye's icons stood behind it: once the window is there
+    QTimer::singleShot(2000, &app, &IconPacks::refit);
 
     return app.exec();
 }

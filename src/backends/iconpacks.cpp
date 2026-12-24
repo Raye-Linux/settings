@@ -484,15 +484,19 @@ static QString rayesForWindows()
 
 // an icon that a pack does not have is Raye's, in the lines that show on
 // these windows: dark lines can not be seen on dark ones
-static void fillWithRayes(const QString &pack)
+static bool fillWithRayes(const QString &pack)
 {
     KConfig index(pack + QLatin1Char('/') + indexName, KConfig::SimpleConfig);
     KConfigGroup head = index.group(QStringLiteral("Icon Theme"));
-    QStringList behind = head.readEntry("Inherits", QStringList());
+    const QStringList now = head.readEntry("Inherits", QStringList());
+    QStringList behind = now;
     for (const QString &name : {rayeDark, rayeLight, QStringLiteral("breeze"), QStringLiteral("breeze-dark"), QStringLiteral("hicolor")})
         behind.removeAll(name);
     behind << rayesForWindows() << QStringLiteral("hicolor");
+    if (behind == now)
+        return false;
     head.writeEntry("Inherits", behind);
+    return index.sync();
 }
 
 void IconPacks::use(const QString &id)
@@ -517,7 +521,9 @@ bool IconPacks::isRayes(const QString &theme)
 
 void IconPacks::refit()
 {
-    if (const QString theme = current(); !theme.isEmpty() && !isRayes(theme))
+    const QString theme = current();
+    const QString pack = iconsHome() + QLatin1Char('/') + theme;
+    if (AppIcons::isIconName(theme) && isPack(pack) && fillWithRayes(pack))
         write(theme);
 }
 

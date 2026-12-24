@@ -239,6 +239,8 @@ bool AppearanceSettings::applyTheme(const QString &id)
         // Raye for day and Raye for night name Raye's icons: a pack of the person stays
         if (IconPacks::isRayes(IconPacks::current()) && !icons.isEmpty() && !IconPacks::isRayes(icons))
             IconPacks::write(icons);
+        else
+            IconPacks::refit();
         m_applying = false;
         if (automatic) {
             setAccentFromWallpaper(true);
