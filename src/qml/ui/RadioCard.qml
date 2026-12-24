@@ -96,9 +96,13 @@ T.AbstractButton {
             Layout.bottomMargin: Theme.s4
             implicitHeight: childrenRect.height
         }
-        RowLayout {
+        GridLayout {
             id: texts
-            spacing: Theme.s4
+            // in a narrow card the radio mark goes above the text: beside
+            // it, long words would break in the middle
+            columns: card.hasPreview && card.width < 180 ? 1 : 3
+            rowSpacing: Theme.s2
+            columnSpacing: Theme.s4
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignTop
             RadioIndicator {

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// German and Russian words are long: in a narrow window no text of these
+// German, Russian, Hungarian and Ukrainian words are long: in a narrow window no text of these
 // pages leaves the window, is squeezed to nothing or is cut short.
+#include <QFontMetricsF>
+#include <QRegularExpression>
 #include <KLocalizedContext>
 #include <KLocalizedString>
 #include <QQmlContext>
@@ -58,8 +60,16 @@ QStringList misfits(QQuickView *view)
         const qreal x = align == Qt::AlignRight ? item->width() - drawn
                       : align == Qt::AlignHCenter ? (item->width() - drawn) / 2 : 0;
         const QRectF rect = item->mapRectToScene(QRectF(x, 0, drawn, 1));
+        // Text.Wrap splits a word that does not fit its line in two
+        const QFontMetricsF metrics(item->property("font").value<QFont>());
+        bool broken = false;
+        if (item->property("wrapMode").toInt() == 4 /* Text.Wrap */)
+            for (const QString &word : text.split(QRegularExpression(QStringLiteral("[\\s-]+")), Qt::SkipEmptyParts))
+                broken = broken || metrics.horizontalAdvance(word) > item->width() + 1.5;
         QString why;
-        if (item->property("truncated").toBool())
+        if (broken)
+            why = QStringLiteral("word broken");
+        else if (item->property("truncated").toBool())
             why = QStringLiteral("cut");
         else if (drawn > item->width() + 1.5)
             why = QStringLiteral("wider than its place");
@@ -107,8 +117,22 @@ private Q_SLOTS:
             {"fonts", "pages/personalization/FontsPage.qml", 520},
             {"focus", "pages/system/FocusPage.qml", 520},
             {"network", "pages/network/NetworkPage.qml", 520},
+            {"gaming", "pages/gaming/GamingPage.qml", 520},
+            {"touchpad", "pages/devices/TouchpadPage.qml", 520},
+            {"update", "pages/update/UpdatePage.qml", 520},
+            {"colors", "pages/personalization/ColorsPage.qml", 520},
+            {"shapes", "pages/personalization/ShapesPage.qml", 520},
+            {"start", "pages/personalization/StartPage.qml", 520},
+            {"title-bars", "pages/personalization/WindowFramesPage.qml", 520},
+            {"icons", "pages/personalization/IconsPage.qml", 520},
+            {"my-look", "pages/personalization/MyLookPage.qml", 520},
+            {"background", "pages/personalization/BackgroundPage.qml", 520},
+            {"windows-programs", "pages/gaming/WindowsProgramsPage.qml", 520},
+            {"anticheat", "pages/gaming/AntiCheatPage.qml", 520},
+            {"controllers", "pages/gaming/ControllersPage.qml", 520},
+            {"troubleshoot", "pages/system/TroubleshootPage.qml", 520},
         };
-        for (const QString language : {QStringLiteral("de"), QStringLiteral("ru")})
+        for (const QString language : {QStringLiteral("de"), QStringLiteral("fr"), QStringLiteral("ru"), QStringLiteral("hu"), QStringLiteral("uk")})
             for (const auto &page : pages)
                 QTest::addRow("%s-%s", qPrintable(language), page.name)
                     << language << QString::fromLatin1(page.file) << page.width << QString();
@@ -146,6 +170,10 @@ private Q_SLOTS:
             if (item->property("expanded").typeId() == QMetaType::Bool)
                 item->setProperty("expanded", true);
         QTest::qWait(500);
+        // one picture per page for a person to look at, when asked for
+        const QString shots = qEnvironmentVariable("RAYE_TEXTFIT_SHOTS");
+        if (!shots.isEmpty())
+            view.grabWindow().save(shots + QLatin1Char('/') + QString::fromLatin1(QTest::currentDataTag()) + QStringLiteral(".png"));
         const QStringList found = misfits(&view);
         QVERIFY2(found.isEmpty(), qPrintable(QLatin1Char('\n') + found.join(QLatin1Char('\n'))));
     }

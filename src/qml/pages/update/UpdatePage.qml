@@ -204,11 +204,16 @@ PageScaffold {
         Accessible.role: Accessible.StaticText
         Accessible.name: heroTitle.text + ", " + heroMessage.text + (heroNotice.text !== "" ? ", " + heroNotice.text : "")
 
-        RowLayout {
+        GridLayout {
             id: heroRow
             anchors.fill: parent
             anchors.margins: Theme.s7
-            spacing: Theme.s6
+            columnSpacing: Theme.s6
+            rowSpacing: Theme.s4
+            // in a narrow window long button words would squeeze the text:
+            // the buttons then go under it
+            readonly property bool stacked: width - heroButtons.implicitWidth < 320
+            columns: stacked ? 2 : 3
 
             // two icons: the spinner turns, the status never does. One
             // icon for both kept the angle the animation stopped at, and
@@ -362,7 +367,10 @@ PageScaffold {
             }
 
             RowLayout {
+                id: heroButtons
                 Layout.alignment: Qt.AlignVCenter
+                Layout.row: heroRow.stacked ? 1 : 0
+                Layout.column: heroRow.stacked ? 1 : 2
                 spacing: Theme.s2
                 Button {
                     visible: page.state_ === "restart" || page.state_ === "armed"
