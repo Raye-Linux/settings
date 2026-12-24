@@ -580,6 +580,37 @@ private Q_SLOTS:
         QCOMPARE(TaskbarLogic::multiDisplayApps(QStringLiteral("x")), QStringLiteral("all"));
     }
 
+    // the 7 and retro looks have no bell and no focus timer, until chosen
+    void bellAndFocusTimerFollowTheLook()
+    {
+        const QString file = m_home + QStringLiteral("/rayeshellrc");
+        for (const QString &look : {QStringLiteral("windows11"), QStringLiteral("windows10"), QStringLiteral("windows7"), QStringLiteral("retro")}) {
+            QFile::remove(file);
+            {
+                KConfig config(file, KConfig::SimpleConfig);
+                config.group(QStringLiteral("Appearance")).writeEntry("Look", look);
+            }
+            FakeShell shell;
+            shell.store = R"({"panels": [{"id": 3, "screen": 0, "location": "bottom", "hiding": "none", "widgets": [
+                {"id": 5, "plugin": "org.raye.start", "general": {}, "root": {}},
+                {"id": 6, "plugin": "org.raye.taskbar", "general": {}, "root": {}},
+                {"id": 20, "plugin": "org.raye.clock", "general": {}, "root": {}}]}]})";
+            KSharedConfig::openConfig(QStringLiteral("rayeshellrc"))->reparseConfiguration();
+            TaskbarSettings taskbar(shell.shell(), describe);
+            const bool classic = look == QLatin1String("windows7") || look == QLatin1String("retro");
+            QCOMPARE(taskbar.bell(), !classic);
+            QCOMPARE(taskbar.focusTimer(), !classic);
+            QCOMPARE(taskbar.alignment(), look == QLatin1String("windows11") ? QStringLiteral("center") : QStringLiteral("left"));
+            taskbar.setBell(classic);
+            taskbar.setFocusTimer(classic);
+            QCOMPARE(taskbar.bell(), classic);
+            QCOMPARE(taskbar.focusTimer(), classic);
+            const KConfig config(file, KConfig::SimpleConfig);
+            QCOMPARE(config.group(QStringLiteral("Taskbar")).readEntry("Bell", QString()), classic ? QStringLiteral("true") : QStringLiteral("false"));
+            QCOMPARE(config.group(QStringLiteral("Clock")).readEntry("FocusTimer", QString()), classic ? QStringLiteral("true") : QStringLiteral("false"));
+        }
+    }
+
     void smallButtonsAndRecentSearches()
     {
         FakeShell shell;

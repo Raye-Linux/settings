@@ -59,6 +59,7 @@ constexpr Key Table[] = {
     {"taskbar", "rayeshellrc", "Taskbar", "Position", Kind::Words, "bottom,top,left,right"},
     {"taskbar", "rayeshellrc", "Taskbar", "Search", Kind::Words, "auto,box,iconlabel,icon,hidden"},
     {"taskbar", "rayeshellrc", "Taskbar", "TaskView", Kind::Words, "auto,true,false"},
+    {"taskbar", "rayeshellrc", "Taskbar", "Bell", Kind::Words, "auto,true,false"},
     {"taskbar", "rayeshellrc", "Taskbar", "AutoHide", Kind::Bool},
     {"taskbar", "rayeshellrc", "Taskbar", "Badges", Kind::Bool},
     {"taskbar", "rayeshellrc", "Taskbar", "BatteryPercent", Kind::Bool},
@@ -70,6 +71,7 @@ constexpr Key Table[] = {
     {"taskbar", "rayeshellrc", "Clock", "Use24h", Kind::Words, "auto,true,false"},
     {"taskbar", "rayeshellrc", "Clock", "DateFormat", Kind::Words, "short,weekday,medium,long,iso"},
     {"taskbar", "rayeshellrc", "Clock", "Lines", Kind::Words, "two,one"},
+    {"taskbar", "rayeshellrc", "Clock", "FocusTimer", Kind::Words, "auto,true,false"},
 
     {"start", "rayeshellrc", "Start", "Style", Kind::Words, "auto,grid,tiles,columns"},
     {"start", "rayeshellrc", "Start", "Size", Kind::Words, "small,normal,large"},

@@ -182,7 +182,8 @@ QString TaskbarSettings::shellOr(const char *key, const QString &looks) const
     return value.isEmpty() || value == QLatin1String("auto") ? looks : value;
 }
 
-// the Windows 7 and retro looks have search in Start and no Task view on the taskbar
+// the Windows 7 and retro looks have search in Start, and no Task view, bell or
+// focus timer
 bool TaskbarSettings::offInClassic() const
 {
     return ShellLook::isWindows7(m_shellrc) || ShellLook::isRetro(m_shellrc);
@@ -228,6 +229,17 @@ void TaskbarSettings::setTaskView(bool on)
     queue([on, url](const State &s) { return taskViewOps(s, on, url); });
 }
 
+bool TaskbarSettings::bell() const
+{
+    return shellOr("Bell", QString()).isEmpty() ? !offInClassic() : shellBool("Bell", true);
+}
+
+void TaskbarSettings::setBell(bool on)
+{
+    if (on != bell())
+        writeShell("Bell", on);
+}
+
 // Raye's own taskbar (on Plasma, or the Hyprland shell) is set through
 // rayeshellrc; a stock Plasma panel through the panel itself
 bool TaskbarSettings::layoutAvailable() const
@@ -241,7 +253,7 @@ QString TaskbarSettings::alignment() const
         const QString own = shellValue("AlignIcons", QStringLiteral("auto"));
         if (own == QLatin1String("center") || own == QLatin1String("left"))
             return own;
-        if (ShellLook::isWindows10(m_shellrc))
+        if (ShellLook::isWindows10(m_shellrc) || offInClassic())
             return QStringLiteral("left");
         return shellAlignment(shellValue("Alignment", QStringLiteral("center")));
     }
@@ -366,6 +378,20 @@ void TaskbarSettings::setClockOneLine(bool on)
 {
     if (on != clockOneLine())
         writeClock("Lines", on ? QStringLiteral("one") : QStringLiteral("two"));
+}
+
+bool TaskbarSettings::focusTimer() const
+{
+    const QString own = m_shellrc->group(clockGroup).readEntry("FocusTimer", QString()).trimmed();
+    if (own.isEmpty() || own == QLatin1String("auto"))
+        return !offInClassic();
+    return m_shellrc->group(clockGroup).readEntry("FocusTimer", true);
+}
+
+void TaskbarSettings::setFocusTimer(bool on)
+{
+    if (on != focusTimer())
+        writeClock("FocusTimer", on ? QStringLiteral("true") : QStringLiteral("false"));
 }
 
 void TaskbarSettings::writeClock(const char *key, const QString &value)

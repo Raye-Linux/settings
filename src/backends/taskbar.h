@@ -205,6 +205,8 @@ class TaskbarSettings : public QObject
     Q_PROPERTY(QString logo READ logo WRITE setLogo NOTIFY changed)
     Q_PROPERTY(QString clockDate READ clockDate WRITE setClockDate NOTIFY changed)
     Q_PROPERTY(bool clockOneLine READ clockOneLine WRITE setClockOneLine NOTIFY changed)
+    Q_PROPERTY(bool bell READ bell WRITE setBell NOTIFY changed)
+    Q_PROPERTY(bool focusTimer READ focusTimer WRITE setFocusTimer NOTIFY changed)
     Q_PROPERTY(bool hyprland READ hyprland NOTIFY changed)
     Q_PROPERTY(bool autoHide READ autoHide WRITE setAutoHide NOTIFY changed)
     Q_PROPERTY(bool showDesktopCorner READ showDesktopCorner WRITE setShowDesktopCorner NOTIFY changed)
@@ -264,6 +266,10 @@ public:
     void setClockDate(const QString &format);
     bool clockOneLine() const;
     void setClockOneLine(bool on);
+    bool bell() const;
+    void setBell(bool on);
+    bool focusTimer() const;
+    void setFocusTimer(bool on);
     // whether the shell is Raye's own on Hyprland (no Plasma panel to ask)
     bool hyprland() const { return m_hyprland; }
     void setHyprland(bool on) { m_hyprland = on; Q_EMIT changed(); }

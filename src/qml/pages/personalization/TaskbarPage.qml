@@ -25,9 +25,9 @@ PageScaffold {
         function onAnchorRequested(anchor) {
             if (["taskbar-style", "taskbar-order", "start-logo"].indexOf(anchor) >= 0)
                 looks.expanded = true
-            else if (["clock-date", "clock-one-line"].indexOf(anchor) >= 0)
+            else if (["clock-date", "clock-one-line", "clock-focus-timer"].indexOf(anchor) >= 0)
                 clockLook.expanded = true
-            else if (["search", "task-view", "widgets"].indexOf(anchor) >= 0)
+            else if (["search", "task-view", "notification-bell", "widgets"].indexOf(anchor) >= 0)
                 items.expanded = true
             else if (["taskbar-alignment", "taskbar-position", "icon-size", "bar-height", "auto-hide", "badges", "battery-percent", "flashing", "all-displays",
                       "multi-display-apps", "show-desktop-corner", "combine"].indexOf(anchor) >= 0)
@@ -177,6 +177,19 @@ PageScaffold {
                 }
             }
         }
+        ExpanderRow {
+            searchId: "clock-focus-timer"
+            title: i18nc("@option:check", "Focus timer under the calendar")
+            NotificationsCheckBox {
+                text: i18nc("@option:check", "Focus timer under the calendar")
+                contentItem: Item {}
+                checked: taskbar.focusTimer
+                onCheckedChanged: if (checked !== taskbar.focusTimer) {
+                    myLook.remember("taskbar")
+                    taskbar.focusTimer = checked
+                }
+            }
+        }
     }
 
     Expander {
@@ -239,6 +252,22 @@ PageScaffold {
                 onCheckedChanged: if (checked !== taskbar.taskView) {
                     myLook.remember("taskbar")
                     taskbar.taskView = checked
+                }
+            }
+        }
+        ExpanderRow {
+            searchId: "notification-bell"
+            visible: taskbar.rayeClock
+            title: i18n("Notification bell")
+            description: i18n("Without it, Win+N opens your notifications")
+            ToggleSwitch {
+                objectName: "bellSwitch"
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                text: i18n("Notification bell")
+                checked: taskbar.bell
+                onCheckedChanged: if (checked !== taskbar.bell) {
+                    myLook.remember("taskbar")
+                    taskbar.bell = checked
                 }
             }
         }
