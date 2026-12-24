@@ -111,5 +111,9 @@ case $current in
         ;;
 esac
 
-kwriteconfig6 --file plasmanotifyrc --group DoNotDisturb --key Until --notify \
+kwriteconfig6 --file plasmanotifyrc --group DoNotDisturb --key Until \
     "$(date -d "@$until_s" +%Y,%-m,%-d,%-H,%-M,0)"
+# kwriteconfig6 --notify may end before its message left: busctl waits.
+# The numbers are the letters of "Until".
+busctl --user emit /plasmanotifyrc org.kde.kconfig.notify ConfigChanged 'a{saay}' \
+    1 DoNotDisturb 1 5 85 110 116 105 108

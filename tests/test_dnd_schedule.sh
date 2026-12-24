@@ -27,10 +27,14 @@ cat > "$tmp/bin/kreadconfig6" <<'EOF'
 #!/bin/sh
 sed -n 's/^Until=//p' "$HOME/.config/plasmanotifyrc" 2>/dev/null
 EOF
-chmod +x "$tmp/bin/kwriteconfig6" "$tmp/bin/kreadconfig6"
+cat > "$tmp/bin/busctl" <<'EOF'
+#!/bin/sh
+[ -s "$HOME/.config/plasmanotifyrc" ] && echo "$*" >> "$HOME/bus.log"
+EOF
+chmod +x "$tmp/bin/kwriteconfig6" "$tmp/bin/kreadconfig6" "$tmp/bin/busctl"
 
 conf() { printf '[DoNotDisturbSchedule]\n%s\n' "$1" > "$H/.config/raye-settingsrc"; }
-fresh() { rm -f "$H/.config/plasmanotifyrc" "$H/kwrite.log"; }
+fresh() { rm -f "$H/.config/plasmanotifyrc" "$H/kwrite.log" "$H/bus.log"; }
 run() { env -u XDG_CONFIG_HOME HOME="$H" PATH="$tmp/bin:$PATH" sh "$helper" --now "$1"; }
 until_is() { [ "$(sed -n 's/^Until=//p' "$H/.config/plasmanotifyrc" 2>/dev/null)" = "$1" ]; }
 
@@ -41,7 +45,7 @@ End=07:00
 Days=everyday"
 fresh; run "2026-11-19 22:00"
 check "until_is 2026,11,20,7,0,0" "start of a night window"
-check "grep -q -- '--notify' \"\$H/kwrite.log\"" "written without --notify"
+check "grep -qx -- \"--user emit /plasmanotifyrc org.kde.kconfig.notify ConfigChanged a{saay} 1 DoNotDisturb 1 5 85 110 116 105 108\" \"\$H/bus.log\"" "Plasma was not told"
 fresh; run "2026-11-20 03:15"
 check "until_is 2026,11,20,7,0,0" "after midnight, window started yesterday"
 fresh; run "2026-11-20 07:00"
