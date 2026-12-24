@@ -12530,3 +12530,1727 @@ msgstr "Если дата установлена в прошлом, сайты �
 msgctxt "@option:check"
 msgid "Show the battery percentage on the taskbar"
 msgstr "Показывать заряд батареи в процентах на панели задач"
+
+# Machine translation (2026-12), please review.
+msgid "An update didn't finish"
+msgstr "Обновление не было завершено"
+
+# Machine translation (2026-12), please review.
+msgid "An update was stuck"
+msgstr "Обновление зависло"
+
+# Machine translation (2026-12), please review.
+msgid "Border around windows"
+msgstr "Рамка вокруг окон"
+
+# Machine translation (2026-12), please review.
+msgid "Border color"
+msgstr "Цвет рамки"
+
+# Machine translation (2026-12), please review.
+msgid "Border width"
+msgstr "Толщина рамки"
+
+# Machine translation (2026-12), please review.
+msgid "Bring back the taskbar and Start"
+msgstr "Вернуть панель задач и «Пуск»"
+
+# Machine translation (2026-12), please review.
+msgid "Button height"
+msgstr "Высота кнопок"
+
+# Machine translation (2026-12), please review.
+msgid "Button style"
+msgstr "Стиль кнопок"
+
+# Machine translation (2026-12), please review.
+msgid "Button width"
+msgstr "Ширина кнопок"
+
+# Machine translation (2026-12), please review.
+msgid "Checking Wi-Fi and network…"
+msgstr "Проверка Wi-Fi и сети…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking printing…"
+msgstr "Проверка печати…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking that websites can be found…"
+msgstr "Проверка поиска сайтов…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking that your disk saves files…"
+msgstr "Проверка записи файлов на диск…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the date and time…"
+msgstr "Проверка даты и времени…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the room for the next big update…"
+msgstr "Проверка места для следующего крупного обновления…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the sound…"
+msgstr "Проверка звука…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the space on your disk…"
+msgstr "Проверка места на диске…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the taskbar and Start…"
+msgstr "Проверка панели задач и «Пуска»…"
+
+# Machine translation (2026-12), please review.
+msgid "Clock on the taskbar"
+msgstr "Часы на панели задач"
+
+# Machine translation (2026-12), please review.
+msgid "Close button"
+msgstr "Кнопка «Закрыть»"
+
+# Machine translation (2026-12), please review.
+msgid "Close button color"
+msgstr "Цвет кнопки «Закрыть»"
+
+# Machine translation (2026-12), please review.
+msgid "Date and time"
+msgstr "Дата и время"
+
+# Machine translation (2026-12), please review.
+msgid "Date format"
+msgstr "Формат даты"
+
+# Machine translation (2026-12), please review.
+msgid "Disk"
+msgstr "Диск"
+
+# Machine translation (2026-12), please review.
+msgid "Exact sizes"
+msgstr "Точные размеры"
+
+# Machine translation (2026-12), please review.
+msgid "Finish the update that stopped"
+msgstr "Завершить прерванное обновление"
+
+# Machine translation (2026-12), please review.
+msgid "Floating or attached, the order of its items, and the Start button"
+msgstr "Плавающая или прикреплённая, порядок элементов и кнопка «Пуск»"
+
+# Machine translation (2026-12), please review.
+msgid "How the date and the time are written"
+msgstr "Как записываются дата и время"
+
+# Machine translation (2026-12), please review.
+msgid "Look for the most common problems and repair them. Your files are not touched."
+msgstr "Найти и исправить самые частые неполадки. Ваши файлы не затрагиваются."
+
+# Machine translation (2026-12), please review.
+msgid "Make websites reachable by their name again"
+msgstr "Снова открывать сайты по имени"
+
+# Machine translation (2026-12), please review.
+msgid "No problem found with Wi-Fi and network."
+msgstr "Неполадок с Wi-Fi и сетью не найдено."
+
+# Machine translation (2026-12), please review.
+msgid "No problem found with printing."
+msgstr "Неполадок с печатью не найдено."
+
+# Machine translation (2026-12), please review.
+msgid "No problem found with the sound."
+msgstr "Неполадок со звуком не найдено."
+
+# Machine translation (2026-12), please review.
+msgid "No problems so far"
+msgstr "Пока неполадок не было"
+
+# Machine translation (2026-12), please review.
+msgid "No room for the next big update"
+msgstr "Нет места для следующего крупного обновления"
+
+# Machine translation (2026-12), please review.
+msgid "Old downloads and temporary files were removed."
+msgstr "Старые загрузки и временные файлы удалены."
+
+# Machine translation (2026-12), please review.
+msgid "Order of the buttons"
+msgstr "Порядок кнопок"
+
+# Machine translation (2026-12), please review.
+msgid "Order of the items"
+msgstr "Порядок элементов"
+
+# Machine translation (2026-12), please review.
+msgid "Pinned apps"
+msgstr "Закреплённые приложения"
+
+# Machine translation (2026-12), please review.
+msgid "Printing"
+msgstr "Печать"
+
+# Machine translation (2026-12), please review.
+msgid "Printing stopped"
+msgstr "Печать остановилась"
+
+# Machine translation (2026-12), please review.
+msgid "Printing stopped after a problem."
+msgstr "Печать остановилась после сбоя."
+
+# Machine translation (2026-12), please review.
+msgid "Printing works again."
+msgstr "Печать снова работает."
+
+# Machine translation (2026-12), please review.
+msgid "Raye looks for problems by itself and repairs what it can. What it did shows here."
+msgstr "Raye сам ищет неполадки и исправляет, что может. Здесь видно, что он сделал."
+
+# Machine translation (2026-12), please review.
+msgid "Recommended apps and files"
+msgstr "Рекомендуемые приложения и файлы"
+
+# Machine translation (2026-12), please review.
+msgid "Remove old downloads and temporary files"
+msgstr "Удалить старые загрузки и временные файлы"
+
+# Machine translation (2026-12), please review.
+msgid "Remove old system versions that are no longer used"
+msgstr "Удалить ненужные старые версии системы"
+
+# Machine translation (2026-12), please review.
+msgid "Room for big updates"
+msgstr "Место для крупных обновлений"
+
+# Machine translation (2026-12), please review.
+msgid "Sections of Start"
+msgstr "Разделы меню «Пуск»"
+
+# Machine translation (2026-12), please review.
+msgid "Set the date and time by themselves again"
+msgstr "Снова устанавливать дату и время автоматически"
+
+# Machine translation (2026-12), please review.
+msgid "Show Maximize"
+msgstr "Показывать «Развернуть»"
+
+# Machine translation (2026-12), please review.
+msgid "Show Minimize"
+msgstr "Показывать «Свернуть»"
+
+# Machine translation (2026-12), please review.
+msgid "Side of the buttons"
+msgstr "Сторона кнопок"
+
+# Machine translation (2026-12), please review.
+msgid "Size of the buttons"
+msgstr "Размер кнопок"
+
+# Machine translation (2026-12), please review.
+msgid "Size of the sign"
+msgstr "Размер знака"
+
+# Machine translation (2026-12), please review.
+msgid "Sound stopped working"
+msgstr "Перестал работать звук"
+
+# Machine translation (2026-12), please review.
+msgid "Space on the disk"
+msgstr "Место на диске"
+
+# Machine translation (2026-12), please review.
+msgid "Start Wi-Fi and network again"
+msgstr "Перезапустить Wi-Fi и сеть"
+
+# Machine translation (2026-12), please review.
+msgid "Start button"
+msgstr "Кнопка «Пуск»"
+
+# Machine translation (2026-12), please review.
+msgid "Start printing again"
+msgstr "Перезапустить печать"
+
+# Machine translation (2026-12), please review.
+msgid "Start size"
+msgstr "Размер меню «Пуск»"
+
+# Machine translation (2026-12), please review.
+msgid "Start style"
+msgstr "Стиль меню «Пуск»"
+
+# Machine translation (2026-12), please review.
+msgid "Start the sound again"
+msgstr "Перезапустить звук"
+
+# Machine translation (2026-12), please review.
+msgid "Taskbar and Start"
+msgstr "Панель задач и «Пуск»"
+
+# Machine translation (2026-12), please review.
+msgid "Taskbar look"
+msgstr "Вид панели задач"
+
+# Machine translation (2026-12), please review.
+msgid "Taskbar style"
+msgstr "Стиль панели задач"
+
+# Machine translation (2026-12), please review.
+msgid "The clock was wrong"
+msgstr "Часы показывали неверное время"
+
+# Machine translation (2026-12), please review.
+msgid "The date and time are kept right."
+msgstr "Дата и время поддерживаются точными."
+
+# Machine translation (2026-12), please review.
+msgid "The date and time are set by themselves again."
+msgstr "Дата и время снова устанавливаются автоматически."
+
+# Machine translation (2026-12), please review.
+msgid "The date or time is wrong."
+msgstr "Дата или время неверны."
+
+# Machine translation (2026-12), please review.
+msgid "The disk reported errors, so it stopped saving files to protect them. Copy your important files to another drive, then restart your PC."
+msgstr "Диск сообщил об ошибках и перестал сохранять файлы, чтобы защитить их. Скопируйте важные файлы на другой накопитель и перезагрузите ПК."
+
+# Machine translation (2026-12), please review.
+msgid "The disk stopped saving files"
+msgstr "Диск перестал сохранять файлы"
+
+# Machine translation (2026-12), please review.
+msgid "The disk stopped saving files to protect them."
+msgstr "Диск перестал сохранять файлы, чтобы защитить их."
+
+# Machine translation (2026-12), please review.
+msgid "The disk was nearly full"
+msgstr "Диск был почти заполнен"
+
+# Machine translation (2026-12), please review.
+msgid "The next big update doesn't fit on the part that starts your PC."
+msgstr "Следующее крупное обновление не помещается в раздел, с которого запускается ПК."
+
+# Machine translation (2026-12), please review.
+msgid "The next big update fits again."
+msgstr "Для следующего крупного обновления снова хватает места."
+
+# Machine translation (2026-12), please review.
+msgid "The next big update fits."
+msgstr "Для следующего крупного обновления места хватает."
+
+# Machine translation (2026-12), please review.
+msgid "The sound stopped working."
+msgstr "Звук перестал работать."
+
+# Machine translation (2026-12), please review.
+msgid "The sound works again."
+msgstr "Звук снова работает."
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start are back."
+msgstr "Панель задач и «Пуск» вернулись."
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start stopped"
+msgstr "Панель задач и «Пуск» перестали работать"
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start stopped."
+msgstr "Панель задач и «Пуск» перестали работать."
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start work."
+msgstr "Панель задач и «Пуск» работают."
+
+# Machine translation (2026-12), please review.
+msgid "There is enough space on your disk."
+msgstr "На диске достаточно места."
+
+# Machine translation (2026-12), please review.
+msgid "Title bar height"
+msgstr "Высота заголовка окна"
+
+# Machine translation (2026-12), please review.
+msgid "Websites"
+msgstr "Сайты"
+
+# Machine translation (2026-12), please review.
+msgid "Websites can be found again."
+msgstr "Сайты снова открываются."
+
+# Machine translation (2026-12), please review.
+msgid "Websites can be found by their name."
+msgstr "Сайты открываются по имени."
+
+# Machine translation (2026-12), please review.
+msgid "Websites can't be found by their name."
+msgstr "Сайты не открываются по имени."
+
+# Machine translation (2026-12), please review.
+msgid "Websites couldn't be found"
+msgstr "Сайты не открывались"
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network"
+msgstr "Wi-Fi и сеть"
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network stopped working"
+msgstr "Перестали работать Wi-Fi и сеть"
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network stopped working."
+msgstr "Wi-Fi и сеть перестали работать."
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network work again."
+msgstr "Wi-Fi и сеть снова работают."
+
+# Machine translation (2026-12), please review.
+msgid "Wider than the others"
+msgstr "Шире остальных"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC had trouble starting"
+msgstr "У ПК были проблемы с запуском"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC started slower than usual"
+msgstr "ПК запустился медленнее обычного"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC went back to an earlier state"
+msgstr "ПК вернулся к более раннему состоянию"
+
+# Machine translation (2026-12), please review.
+msgid "Your disk is nearly full."
+msgstr "Диск почти заполнен."
+
+# Machine translation (2026-12), please review.
+msgid "Your disk saves files again."
+msgstr "Диск снова сохраняет файлы."
+
+# Machine translation (2026-12), please review.
+msgid "Your disk saves files."
+msgstr "Диск сохраняет файлы."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Choose a file…"
+msgstr "Выбрать файл…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Choose a picture for %1"
+msgstr "Выбрать картинку для «%1»"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Choose a picture…"
+msgstr "Выбрать картинку…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Click a color…"
+msgstr "Щёлкните по цвету…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Delete"
+msgstr "Удалить"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Delete the look %1"
+msgstr "Удалить оформление «%1»"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Delete…"
+msgstr "Удалить…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Give %1 its own icon back"
+msgstr "Вернуть «%1» собственный значок"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Pick from screen"
+msgstr "Взять с экрана"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Remove the icon pack %1"
+msgstr "Удалить набор значков «%1»"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Rename the look %1"
+msgstr "Переименовать оформление «%1»"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Rename…"
+msgstr "Переименовать…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Reset all"
+msgstr "Сбросить всё"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Reset this page"
+msgstr "Сбросить эту страницу"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Save…"
+msgstr "Сохранить…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Share the look %1"
+msgstr "Поделиться оформлением «%1»"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Share…"
+msgstr "Поделиться…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Start again"
+msgstr "Начать заново"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Use %1"
+msgstr "Использовать %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Use a clearer shade"
+msgstr "Взять более читаемый оттенок"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Use the look %1"
+msgstr "Применить оформление «%1»"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button a vibration"
+msgid "Light"
+msgstr "Слабая"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button a vibration"
+msgid "Strong"
+msgstr "Сильная"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button look for problems now"
+msgid "Check now"
+msgstr "Проверить сейчас"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button sample in a preview"
+msgid "Cancel"
+msgstr "Отмена"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button sample in a preview"
+msgid "Open"
+msgstr "Открыть"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button use this icon pack"
+msgid "Use"
+msgstr "Применить"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button use this look"
+msgid "Use"
+msgstr "Применить"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A .zip or .tar file with an icon theme for Linux"
+msgstr "Файл .zip или .tar с темой значков для Linux"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A floating taskbar keeps a gap to the edges of the screen, and joins them when a window touches it"
+msgstr "Плавающая панель задач отступает от краёв экрана и прижимается к ним, когда её касается окно"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A game can still refuse to start."
+msgstr "Игра всё равно может отказаться запускаться."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A look somebody shared with you. It is added to your looks, not used right away."
+msgstr "Оформление, которым с вами поделились. Оно добавляется в ваши оформления, но не применяется сразу."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Add Raye's key, then turn on Secure Boot, step by step"
+msgstr "Добавить ключ Raye, затем включить Secure Boot, шаг за шагом"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Adding the icons…"
+msgstr "Добавление значков…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Automatic follows the desktop style"
+msgstr "«Автоматически» следует стилю рабочего стола"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Choose your own picture for an app, or drop a picture on it. It shows on the taskbar, in Start and everywhere else."
+msgstr "Выберите свою картинку для приложения или перетащите картинку на него. Она появится на панели задач, в меню «Пуск» и везде."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Corners, transparency, density, animation speed"
+msgstr "Углы, прозрачность, плотность, скорость анимации"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Drag a button to its new place"
+msgstr "Перетащите кнопку на новое место"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Drag an item to its new place"
+msgstr "Перетащите элемент на новое место"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Every button works."
+msgstr "Все кнопки работают."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Folders, the Start logo and the icons of Raye's own apps. Icons of other apps never change"
+msgstr "Папки, логотип меню «Пуск» и значки приложений Raye. Значки других приложений не меняются"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "For the style with pins and recommendations"
+msgstr "Для стиля с закреплёнными и рекомендуемыми"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Forget which buttons were pressed."
+msgstr "Забыть, какие кнопки были нажаты."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Hold the controller, then choose one."
+msgstr "Возьмите геймпад в руки и выберите один из вариантов."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "How fast windows and menus open and move"
+msgstr "Как быстро открываются и движутся окна и меню"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "How much shows through menus, panels and the taskbar"
+msgstr "Насколько просвечивают меню, панели и панель задач"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "How round windows, menus and buttons are"
+msgstr "Насколько скруглены окна, меню и кнопки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Icons with this name are already on this PC. Nothing was changed."
+msgstr "Значки с таким названием уже есть на этом ПК. Ничего не изменено."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Its width and its color"
+msgstr "Её толщина и цвет"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Let go of them: each dot goes back to the middle."
+msgstr "Отпустите их: каждая точка вернётся в центр."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Links and buttons of this color are hard to read on dark windows."
+msgstr "Ссылки и кнопки этого цвета плохо читаются в тёмных окнах."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Links and buttons of this color are hard to read on light windows."
+msgstr "Ссылки и кнопки этого цвета плохо читаются в светлых окнах."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Looks you save or add show up here."
+msgstr "Сохранённые и добавленные оформления появятся здесь."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Medium is the size of the button style"
+msgstr "«Средний» — это размер стиля кнопок"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Move them: each bar follows one of them."
+msgstr "Двигайте их: каждая полоса следует за одним из них."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "No app has that name."
+msgstr "Приложения с таким названием нет."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Not found. In the BIOS, look for TPM, Intel PTT or AMD fTPM and turn it on. Some older PCs do not have one."
+msgstr "Не найден. Найдите в BIOS TPM, Intel PTT или AMD fTPM и включите. В некоторых старых ПК его нет."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Nothing can change the running system from the inside."
+msgstr "Ничто не может изменить работающую систему изнутри."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Nothing on your PC was changed."
+msgstr "На вашем ПК ничего не изменено."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Off. Do not turn it on in the BIOS first: Raye's key has to be added before. Device security, below, takes you through it."
+msgstr "Выключена. Не включайте её сначала в BIOS: перед этим нужно добавить ключ Raye. «Безопасность устройства» ниже проведёт вас по шагам."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Off. In the BIOS, look for Intel VT-d or AMD IOMMU and turn it on."
+msgstr "Выключена. Найдите в BIOS Intel VT-d или AMD IOMMU и включите."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "On, and it follows how the PC starts."
+msgstr "Включён и отслеживает, как запускается ПК."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "On."
+msgstr "Включено."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Press Ctrl with the left or right arrow key to move it"
+msgstr "Нажмите Ctrl со стрелкой влево или вправо, чтобы переместить"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Press each button: it lights up here."
+msgstr "Нажимайте каждую кнопку: она загорится здесь."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Preview of a window, a menu and the taskbar with these shapes"
+msgstr "Предпросмотр окна, меню и панели задач с этими формами"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Preview of this color on a window, a folder and the taskbar"
+msgstr "Предпросмотр этого цвета на окне, папке и панели задач"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye does this by itself once Secure Boot is on."
+msgstr "Raye сделает это сам, когда Secure Boot будет включён."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye does this when the PC starts. Restart it, then check again."
+msgstr "Raye делает это при запуске ПК. Перезагрузите его и проверьте снова."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye's own look is back. Undo gives you yours again."
+msgstr "Вернулось оформление Raye. «Отменить» вернёт ваше."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Resets the style, colors, shapes, taskbar, Start and windows. Your background, dark or light mode and pinned apps stay."
+msgstr "Сбрасывает стиль, цвета, формы, панель задач, «Пуск» и окна. Фон, светлый или тёмный режим и закреплённые приложения остаются."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Save, share or reset the whole look"
+msgstr "Сохранить, передать или сбросить всё оформление"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Shown on the window you are using"
+msgstr "Показывается на активном окне"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Style, colors, shapes, taskbar, Start, windows and background. Pinned apps and files are not part of it."
+msgstr "Стиль, цвета, формы, панель задач, «Пуск», окна и фон. Закреплённые приложения и файлы сюда не входят."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The PC checks this only when Secure Boot is on."
+msgstr "ПК проверяет это только при включённой Secure Boot."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The PC started with a version Raye did not sign. Restart and choose the first line of the start menu."
+msgstr "ПК запустился с версией, не подписанной Raye. Перезагрузите и выберите первую строку меню загрузки."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The accent color follows your background picture. Choose a color to set it yourself."
+msgstr "Цвет элементов подстраивается под фон. Выберите цвет, чтобы задать его самим."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The background of this look is a picture of your own. Everybody who gets the file can see it if you put it in."
+msgstr "Фон этого оформления — ваша картинка. Если добавить её в файл, её увидят все, кто его получит."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The chip is there, but the BIOS does not record how the PC starts. A BIOS update from the maker of your PC can add this."
+msgstr "Чип есть, но BIOS не записывает ход запуска ПК. Это может добавить обновление BIOS от производителя."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The color of the screen could not be read. Mix it here or type its code."
+msgstr "Не удалось считать цвет с экрана. Подберите его здесь или введите код."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The controller did not answer. Connect it again, then try once more."
+msgstr "Геймпад не ответил. Подключите его заново и повторите."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The file could not be written there."
+msgstr "Не удалось записать файл в это место."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The file is ready to share."
+msgstr "Файл готов для отправки."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The height of rows, menus and buttons. Some open apps follow after they are opened again."
+msgstr "Высота строк, меню и кнопок. Некоторые открытые приложения изменятся после повторного запуска."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The icon pack could not be saved. Check that there is free space."
+msgstr "Не удалось сохранить набор значков. Проверьте, есть ли свободное место."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The icon pack was added. Choose Use to see it."
+msgstr "Набор значков добавлен. Нажмите «Применить», чтобы увидеть его."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The line at the edge of every window"
+msgstr "Линия по краю каждого окна"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The look could not be saved. Check that there is free space."
+msgstr "Не удалось сохранить оформление. Проверьте, есть ли свободное место."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The look from before is back."
+msgstr "Прежнее оформление возвращено."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The look is added to your looks. Choose Use to try it."
+msgstr "Оформление добавлено к вашим. Нажмите «Применить», чтобы попробовать."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The part of Raye that starts first is signed, and the PC checked it."
+msgstr "Часть Raye, которая запускается первой, подписана, и ПК проверил её."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The picture could not be saved. Check that there is free space."
+msgstr "Не удалось сохранить картинку. Проверьте, есть ли свободное место."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The screen follows the game's frame rate. A game that asks may also show frames at once, which can tear."
+msgstr "Экран следует за частотой кадров игры. Игра по своему запросу может выводить кадры сразу, из-за чего возможны разрывы изображения."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This controller has no vibration that this PC can use."
+msgstr "У этого геймпада нет вибрации, доступной этому ПК."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file could not be opened."
+msgstr "Не удалось открыть этот файл."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is not a Raye look, or it is damaged. Nothing was changed."
+msgstr "Этот файл не является оформлением Raye или повреждён. Ничего не изменено."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is not a picture Raye can use. Choose a PNG, JPEG or WebP picture."
+msgstr "Raye не может использовать этот файл как картинку. Выберите изображение PNG, JPEG или WebP."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is not an icon pack, or it is damaged. Nothing was changed."
+msgstr "Этот файл не является набором значков или повреждён. Ничего не изменено."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is too large to be a look."
+msgstr "Файл слишком большой для оформления."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is too large to be an icon pack."
+msgstr "Файл слишком большой для набора значков."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This page checks your PC only. Each game's maker decides whether the game starts on Linux, and Raye cannot change that. Fortnite, Valorant and League of Legends do not run on Raye today."
+msgstr "Эта страница проверяет только ваш ПК. Запускать ли игру в Linux, решает её разработчик, и Raye не может это изменить. Fortnite, Valorant и League of Legends сейчас не работают на Raye."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This screen has no variable refresh rate. A game that asks may still show frames at once, which can tear."
+msgstr "У этого экрана нет переменной частоты обновления. Игра по своему запросу всё равно может выводить кадры сразу, из-за чего возможны разрывы изображения."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Turn a section off, or drag it to its new place. With both off, Start opens on all apps."
+msgstr "Отключите раздел или перетащите его на новое место. Если отключены оба, «Пуск» открывается со всеми приложениями."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Turn on Transparency effects in Colors to use this"
+msgstr "Чтобы использовать это, включите эффекты прозрачности в разделе «Цвета»"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Videos play at up to 30 frames per second, as sharp as your display"
+msgstr "Видео идёт до 30 кадров в секунду с чёткостью вашего экрана"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "What this PC has, and what is missing"
+msgstr "Что есть на этом ПК и чего не хватает"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Where minimize, maximize and close sit on a window"
+msgstr "Где в окне кнопки свернуть, развернуть и закрыть"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Width, height and sign of the buttons, height of the title bar"
+msgstr "Ширина, высота и знак кнопок, высота заголовка"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Window buttons, border width and color"
+msgstr "Кнопки окна, толщина и цвет рамки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You only need this for online games with a strict anti-cheat. Everything else works without it."
+msgstr "Это нужно только для сетевых игр со строгим античитом. Всё остальное работает и без этого."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your look is now “%1”."
+msgstr "Теперь у вас оформление «%1»."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your look is saved."
+msgstr "Ваше оформление сохранено."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your own picture for an app"
+msgstr "Своя картинка для приложения"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "“%1” is removed from your looks. What you see now stays as it is."
+msgstr "«%1» удалено из ваших оформлений. То, что вы видите сейчас, не изменится."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 are numbers"
+msgid "%1 of %2 buttons work so far. Press the others."
+msgstr "Пока работают %1 из %2 кнопок. Нажмите остальные."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a folder left behind by a Windows program that was uninstalled"
+msgid "No program is installed here. Some files and settings are left."
+msgstr "Здесь не установлено ни одной программы. Остались файлы и настройки."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a problem"
+msgid "Raye couldn't repair it."
+msgstr "Raye не смог это исправить."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a problem"
+msgid "Raye repaired it."
+msgstr "Raye это исправил."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: OK"
+msgstr "Заряд: нормальный"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: almost empty"
+msgstr "Заряд: почти разряжен"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: full"
+msgstr "Заряд: полный"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: low"
+msgstr "Заряд: низкий"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller, %1 a number"
+msgid "Battery: %1%"
+msgstr "Заряд: %1 %"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller, %1 a number"
+msgid "Battery: %1%, charging"
+msgstr "Заряд: %1 %, заряжается"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info sample link in a preview"
+msgid "Open folder"
+msgstr "Открыть папку"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info sample text in a preview"
+msgid "Pictures"
+msgstr "Изображения"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info these icons are the ones shown"
+msgid "In use"
+msgstr "Используется"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info width of the border"
+msgid "No border"
+msgstr "Без рамки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder the name of a look"
+msgid "Name, for example Evening"
+msgstr "Название, например «Вечер»"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status this PC does not have it"
+msgid "Missing"
+msgstr "Отсутствует"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status this PC has it"
+msgid "Yes"
+msgstr "Да"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip"
+msgid "Strength %1, lightness %2. Left and Right change the strength, Up and Down the lightness."
+msgstr "Насыщенность %1, яркость %2. Влево и вправо меняют насыщенность, вверх и вниз — яркость."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip a controller button that was pressed"
+msgid "%1, works"
+msgstr "%1, работает"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip a hue on the color wheel"
+msgid "%1 of 360"
+msgstr "%1 из 360"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item a level in percent"
+msgid "%1%"
+msgstr "%1 %"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Fast"
+msgstr "Быстрая"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Normal"
+msgstr "Обычная"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Off"
+msgstr "Отключена"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Slow"
+msgstr "Медленная"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Very fast"
+msgstr "Очень быстрая"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Very slow"
+msgstr "Очень медленная"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Round"
+msgstr "Скруглённые"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Slightly round"
+msgstr "Слегка скруглённые"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Square"
+msgstr "Прямые"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Very round"
+msgstr "Сильно скруглённые"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item density of rows and buttons"
+msgid "Compact"
+msgstr "Компактная"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item density of rows and buttons"
+msgid "Normal"
+msgstr "Обычная"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item density of rows and buttons"
+msgid "Roomy"
+msgstr "Просторная"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Dots"
+msgstr "Точки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Raye logo"
+msgstr "Логотип Raye"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Ring"
+msgstr "Кольцо"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Star"
+msgstr "Звезда"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Triangle"
+msgstr "Треугольник"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item taskbar style"
+msgid "Attached"
+msgstr "Прикреплённая"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item taskbar style"
+msgid "Floating"
+msgstr "Плавающая"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Icon packs (%1)"
+msgstr "Наборы значков (%1)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Pictures (%1)"
+msgstr "Изображения (%1)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the close button"
+msgid "My color"
+msgstr "Свой цвет"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the close button"
+msgid "Red"
+msgstr "Красный"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the window border"
+msgid "Accent color"
+msgstr "Цвет элементов"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the window border"
+msgid "Automatic"
+msgstr "Автоматически"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the window border"
+msgid "My color"
+msgstr "Свой цвет"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox file type"
+msgid "Raye look (*.rayelook)"
+msgstr "Оформление Raye (*.rayelook)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox side of the window"
+msgid "Left"
+msgstr "Слева"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox side of the window"
+msgid "Right"
+msgstr "Справа"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the Start menu"
+msgid "Large"
+msgstr "Большой"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the Start menu"
+msgid "Normal"
+msgstr "Обычный"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the Start menu"
+msgid "Small"
+msgstr "Маленький"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "Large"
+msgstr "Большой"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "Medium"
+msgstr "Средний"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "My size"
+msgstr "Свой размер"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "Small"
+msgstr "Маленький"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "App list and tiles"
+msgstr "Список приложений и плитки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "Automatic"
+msgstr "Автоматически"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "Pins and recommendations"
+msgstr "Закреплённые и рекомендации"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "Two columns"
+msgstr "Два столбца"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Automatic"
+msgstr "Автоматически"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Colored dots"
+msgstr "Цветные точки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Glass"
+msgstr "Стекло"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Round"
+msgstr "Круглые"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Wide"
+msgstr "Широкие"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Add a look from a file"
+msgstr "Добавить оформление из файла"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Add an icon pack from a file"
+msgstr "Добавить набор значков из файла"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Give every app its own icon back"
+msgstr "Вернуть всем приложениям их значки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Go back to Raye's own look"
+msgstr "Вернуться к оформлению Raye"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Left stick"
+msgstr "Левый стик"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Locked while running"
+msgstr "Защита работающей системы"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Memory protection (IOMMU)"
+msgstr "Защита памяти (IOMMU)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Order of the sections of Start"
+msgstr "Порядок разделов меню «Пуск»"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Order of the taskbar items"
+msgstr "Порядок элементов панели задач"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Other controls"
+msgstr "Другие элементы управления"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Raye icons follow my accent color"
+msgstr "Значки Raye в цвете элементов"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Right stick"
+msgstr "Правый стик"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Save my look"
+msgstr "Сохранить моё оформление"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Signed system"
+msgstr "Подписанная система"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Start the test again"
+msgstr "Начать проверку заново"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Sticks"
+msgstr "Стики"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Vibration"
+msgstr "Вибрация"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a button of a window"
+msgid "Close"
+msgstr "Закрыть"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a button of a window"
+msgid "Maximize"
+msgstr "Развернуть"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a button of a window"
+msgid "Minimize"
+msgstr "Свернуть"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item and its place in a row"
+msgid "%1, %2 of %3"
+msgstr "%1, %2 из %3"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of a row that is not shown"
+msgid "hidden"
+msgstr "скрыт"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Apps"
+msgstr "Приложения"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Clock"
+msgstr "Часы"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Hidden icons"
+msgstr "Скрытые значки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Network, sound, battery"
+msgstr "Сеть, звук, батарея"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Start and search"
+msgstr "«Пуск» и поиск"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Circle"
+msgstr "Круг"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Cross"
+msgstr "Крест"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Square"
+msgstr "Квадрат"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Triangle"
+msgstr "Треугольник"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a game controller"
+msgid "Home"
+msgstr "Home"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Down"
+msgstr "Вниз"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Left"
+msgstr "Влево"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Right"
+msgstr "Вправо"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Up"
+msgstr "Вверх"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label pressing the stick of a game controller"
+msgid "Left stick"
+msgstr "Левый стик"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label pressing the stick of a game controller"
+msgid "Right stick"
+msgstr "Правый стик"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the icons that come with Raye"
+msgid "Raye's own icons"
+msgstr "Значки Raye"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Animation speed"
+msgstr "Скорость анимации"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Corners"
+msgstr "Углы"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Density"
+msgstr "Плотность"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Transparency"
+msgstr "Прозрачность"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider a color"
+msgid "Strength and lightness"
+msgstr "Насыщенность и яркость"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider the hue of a color"
+msgid "Hue"
+msgstr "Оттенок"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:textbox"
+msgid "Code of the color, for example #2672D9"
+msgstr "Код цвета, например #2672D9"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:textbox"
+msgid "Name of the look"
+msgstr "Название оформления"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Date and time on one line"
+msgstr "Дата и время в одну строку"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Put my background picture in the file"
+msgstr "Добавить мой фон в файл"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:radio a color, by its code"
+msgid "%1, color %2"
+msgstr "%1, цвет %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Checking this PC…"
+msgstr "Проверка этого ПК…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Smoother full-screen games"
+msgstr "Более плавные игры на весь экран"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Something on the list is missing"
+msgstr "Чего-то из списка не хватает"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "The check could not finish"
+msgstr "Проверку не удалось завершить"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "The check is not installed on this PC"
+msgstr "Проверка не установлена на этом ПК"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "This PC has everything on the list"
+msgstr "На этом ПК есть всё из списка"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "This does not mean Fortnite runs"
+msgstr "Это не значит, что Fortnite заработает"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Icons"
+msgstr "Значки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "My look"
+msgstr "Моё оформление"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Online games with anti-cheat"
+msgstr "Сетевые игры с античитом"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Shapes"
+msgstr "Формы"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Title bars and borders"
+msgstr "Заголовки и рамки окон"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title troubleshooter"
+msgid "Check my PC"
+msgstr "Проверить мой ПК"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "App icons"
+msgstr "Значки приложений"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Border"
+msgstr "Рамка"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Buttons"
+msgstr "Кнопки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Done by Raye"
+msgstr "Сделано Raye"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "From your background"
+msgstr "Из вашего фона"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Icon packs"
+msgstr "Наборы значков"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "In your PC's BIOS"
+msgstr "В BIOS вашего ПК"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Problems Raye looked after"
+msgstr "Неполадки, замеченные Raye"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Raye colors"
+msgstr "Цвета Raye"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Recent colors"
+msgstr "Недавние цвета"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Your looks"
+msgstr "Ваши оформления"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Add an icon pack"
+msgstr "Добавить набор значков"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose a border color"
+msgstr "Выбор цвета рамки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose a color for Close"
+msgstr "Выбор цвета кнопки «Закрыть»"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose a look"
+msgstr "Выбор оформления"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Delete this look?"
+msgstr "Удалить это оформление?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Rename this look"
+msgstr "Переименовать оформление"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Save my look"
+msgstr "Сохранить моё оформление"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Save the look as a file"
+msgstr "Сохранить оформление в файл"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Share this look"
+msgstr "Поделиться оформлением"

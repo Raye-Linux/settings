@@ -12511,3 +12511,1727 @@ msgstr "Múltbeli dátummal a webhelyek és a frissítések leállhatnak."
 msgctxt "@option:check"
 msgid "Show the battery percentage on the taskbar"
 msgstr "Akkumulátor töltöttségének megjelenítése a tálcán (%)"
+
+# Machine translation (2026-12), please review.
+msgid "An update didn't finish"
+msgstr "Egy frissítés nem fejeződött be"
+
+# Machine translation (2026-12), please review.
+msgid "An update was stuck"
+msgstr "Egy frissítés elakadt"
+
+# Machine translation (2026-12), please review.
+msgid "Border around windows"
+msgstr "Keret az ablakok körül"
+
+# Machine translation (2026-12), please review.
+msgid "Border color"
+msgstr "Keret színe"
+
+# Machine translation (2026-12), please review.
+msgid "Border width"
+msgstr "Keret vastagsága"
+
+# Machine translation (2026-12), please review.
+msgid "Bring back the taskbar and Start"
+msgstr "A tálca és a Start visszaállítása"
+
+# Machine translation (2026-12), please review.
+msgid "Button height"
+msgstr "Gombok magassága"
+
+# Machine translation (2026-12), please review.
+msgid "Button style"
+msgstr "Gombok stílusa"
+
+# Machine translation (2026-12), please review.
+msgid "Button width"
+msgstr "Gombok szélessége"
+
+# Machine translation (2026-12), please review.
+msgid "Checking Wi-Fi and network…"
+msgstr "Wi-Fi és hálózat ellenőrzése…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking printing…"
+msgstr "Nyomtatás ellenőrzése…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking that websites can be found…"
+msgstr "Annak ellenőrzése, hogy a webhelyek elérhetők-e…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking that your disk saves files…"
+msgstr "Annak ellenőrzése, hogy a lemez ment-e fájlokat…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the date and time…"
+msgstr "Dátum és idő ellenőrzése…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the room for the next big update…"
+msgstr "A következő nagy frissítéshez szükséges hely ellenőrzése…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the sound…"
+msgstr "Hang ellenőrzése…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the space on your disk…"
+msgstr "Szabad lemezterület ellenőrzése…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the taskbar and Start…"
+msgstr "A tálca és a Start ellenőrzése…"
+
+# Machine translation (2026-12), please review.
+msgid "Clock on the taskbar"
+msgstr "Óra a tálcán"
+
+# Machine translation (2026-12), please review.
+msgid "Close button"
+msgstr "Bezárás gomb"
+
+# Machine translation (2026-12), please review.
+msgid "Close button color"
+msgstr "A Bezárás gomb színe"
+
+# Machine translation (2026-12), please review.
+msgid "Date and time"
+msgstr "Dátum és idő"
+
+# Machine translation (2026-12), please review.
+msgid "Date format"
+msgstr "Dátumformátum"
+
+# Machine translation (2026-12), please review.
+msgid "Disk"
+msgstr "Lemez"
+
+# Machine translation (2026-12), please review.
+msgid "Exact sizes"
+msgstr "Pontos méretek"
+
+# Machine translation (2026-12), please review.
+msgid "Finish the update that stopped"
+msgstr "A megszakadt frissítés befejezése"
+
+# Machine translation (2026-12), please review.
+msgid "Floating or attached, the order of its items, and the Start button"
+msgstr "Lebegő vagy rögzített, az elemek sorrendje és a Start gomb"
+
+# Machine translation (2026-12), please review.
+msgid "How the date and the time are written"
+msgstr "A dátum és az idő írásmódja"
+
+# Machine translation (2026-12), please review.
+msgid "Look for the most common problems and repair them. Your files are not touched."
+msgstr "A leggyakoribb hibák megkeresése és javítása. A fájljai érintetlenek maradnak."
+
+# Machine translation (2026-12), please review.
+msgid "Make websites reachable by their name again"
+msgstr "A webhelyek újra elérhetővé tétele név alapján"
+
+# Machine translation (2026-12), please review.
+msgid "No problem found with Wi-Fi and network."
+msgstr "Nem találtunk hibát a Wi-Fi-ben és a hálózatban."
+
+# Machine translation (2026-12), please review.
+msgid "No problem found with printing."
+msgstr "Nem találtunk nyomtatási hibát."
+
+# Machine translation (2026-12), please review.
+msgid "No problem found with the sound."
+msgstr "Nem találtunk hanghibát."
+
+# Machine translation (2026-12), please review.
+msgid "No problems so far"
+msgstr "Eddig nincs hiba"
+
+# Machine translation (2026-12), please review.
+msgid "No room for the next big update"
+msgstr "Nincs hely a következő nagy frissítéshez"
+
+# Machine translation (2026-12), please review.
+msgid "Old downloads and temporary files were removed."
+msgstr "A régi letöltések és az ideiglenes fájlok törölve lettek."
+
+# Machine translation (2026-12), please review.
+msgid "Order of the buttons"
+msgstr "Gombok sorrendje"
+
+# Machine translation (2026-12), please review.
+msgid "Order of the items"
+msgstr "Elemek sorrendje"
+
+# Machine translation (2026-12), please review.
+msgid "Pinned apps"
+msgstr "Rögzített alkalmazások"
+
+# Machine translation (2026-12), please review.
+msgid "Printing"
+msgstr "Nyomtatás"
+
+# Machine translation (2026-12), please review.
+msgid "Printing stopped"
+msgstr "A nyomtatás leállt"
+
+# Machine translation (2026-12), please review.
+msgid "Printing stopped after a problem."
+msgstr "A nyomtatás egy hiba után leállt."
+
+# Machine translation (2026-12), please review.
+msgid "Printing works again."
+msgstr "A nyomtatás újra működik."
+
+# Machine translation (2026-12), please review.
+msgid "Raye looks for problems by itself and repairs what it can. What it did shows here."
+msgstr "A Raye magától keresi a hibákat, és kijavítja, amit tud. Itt látható, mit csinált."
+
+# Machine translation (2026-12), please review.
+msgid "Recommended apps and files"
+msgstr "Ajánlott alkalmazások és fájlok"
+
+# Machine translation (2026-12), please review.
+msgid "Remove old downloads and temporary files"
+msgstr "Régi letöltések és ideiglenes fájlok törlése"
+
+# Machine translation (2026-12), please review.
+msgid "Remove old system versions that are no longer used"
+msgstr "A már nem használt régi rendszerverziók törlése"
+
+# Machine translation (2026-12), please review.
+msgid "Room for big updates"
+msgstr "Hely a nagy frissítésekhez"
+
+# Machine translation (2026-12), please review.
+msgid "Sections of Start"
+msgstr "A Start szakaszai"
+
+# Machine translation (2026-12), please review.
+msgid "Set the date and time by themselves again"
+msgstr "A dátum és az idő ismét automatikus beállítása"
+
+# Machine translation (2026-12), please review.
+msgid "Show Maximize"
+msgstr "Teljes méret gomb megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgid "Show Minimize"
+msgstr "Kis méret gomb megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgid "Side of the buttons"
+msgstr "Gombok oldala"
+
+# Machine translation (2026-12), please review.
+msgid "Size of the buttons"
+msgstr "Gombok mérete"
+
+# Machine translation (2026-12), please review.
+msgid "Size of the sign"
+msgstr "A jel mérete"
+
+# Machine translation (2026-12), please review.
+msgid "Sound stopped working"
+msgstr "A hang elnémult"
+
+# Machine translation (2026-12), please review.
+msgid "Space on the disk"
+msgstr "Lemezterület"
+
+# Machine translation (2026-12), please review.
+msgid "Start Wi-Fi and network again"
+msgstr "Wi-Fi és hálózat újraindítása"
+
+# Machine translation (2026-12), please review.
+msgid "Start button"
+msgstr "Start gomb"
+
+# Machine translation (2026-12), please review.
+msgid "Start printing again"
+msgstr "Nyomtatás újraindítása"
+
+# Machine translation (2026-12), please review.
+msgid "Start size"
+msgstr "A Start mérete"
+
+# Machine translation (2026-12), please review.
+msgid "Start style"
+msgstr "A Start stílusa"
+
+# Machine translation (2026-12), please review.
+msgid "Start the sound again"
+msgstr "Hang újraindítása"
+
+# Machine translation (2026-12), please review.
+msgid "Taskbar and Start"
+msgstr "Tálca és Start"
+
+# Machine translation (2026-12), please review.
+msgid "Taskbar look"
+msgstr "A tálca kinézete"
+
+# Machine translation (2026-12), please review.
+msgid "Taskbar style"
+msgstr "A tálca stílusa"
+
+# Machine translation (2026-12), please review.
+msgid "The clock was wrong"
+msgstr "Rossz volt az óra"
+
+# Machine translation (2026-12), please review.
+msgid "The date and time are kept right."
+msgstr "A dátum és az idő pontos marad."
+
+# Machine translation (2026-12), please review.
+msgid "The date and time are set by themselves again."
+msgstr "A dátum és az idő ismét automatikusan áll be."
+
+# Machine translation (2026-12), please review.
+msgid "The date or time is wrong."
+msgstr "A dátum vagy az idő hibás."
+
+# Machine translation (2026-12), please review.
+msgid "The disk reported errors, so it stopped saving files to protect them. Copy your important files to another drive, then restart your PC."
+msgstr "A lemez hibákat jelzett, ezért a fájlok védelmében nem ment többet. Másolja fontos fájljait egy másik meghajtóra, majd indítsa újra a gépet."
+
+# Machine translation (2026-12), please review.
+msgid "The disk stopped saving files"
+msgstr "A lemez nem ment több fájlt"
+
+# Machine translation (2026-12), please review.
+msgid "The disk stopped saving files to protect them."
+msgstr "A lemez a fájlok védelmében nem ment többet."
+
+# Machine translation (2026-12), please review.
+msgid "The disk was nearly full"
+msgstr "A lemez majdnem megtelt"
+
+# Machine translation (2026-12), please review.
+msgid "The next big update doesn't fit on the part that starts your PC."
+msgstr "A következő nagy frissítés nem fér el a számítógépet indító részen."
+
+# Machine translation (2026-12), please review.
+msgid "The next big update fits again."
+msgstr "A következő nagy frissítés ismét elfér."
+
+# Machine translation (2026-12), please review.
+msgid "The next big update fits."
+msgstr "A következő nagy frissítés elfér."
+
+# Machine translation (2026-12), please review.
+msgid "The sound stopped working."
+msgstr "A hang elnémult."
+
+# Machine translation (2026-12), please review.
+msgid "The sound works again."
+msgstr "A hang újra működik."
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start are back."
+msgstr "A tálca és a Start visszatért."
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start stopped"
+msgstr "A tálca és a Start leállt"
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start stopped."
+msgstr "A tálca és a Start leállt."
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start work."
+msgstr "A tálca és a Start működik."
+
+# Machine translation (2026-12), please review.
+msgid "There is enough space on your disk."
+msgstr "Van elég hely a lemezen."
+
+# Machine translation (2026-12), please review.
+msgid "Title bar height"
+msgstr "A címsor magassága"
+
+# Machine translation (2026-12), please review.
+msgid "Websites"
+msgstr "Webhelyek"
+
+# Machine translation (2026-12), please review.
+msgid "Websites can be found again."
+msgstr "A webhelyek ismét elérhetők."
+
+# Machine translation (2026-12), please review.
+msgid "Websites can be found by their name."
+msgstr "A webhelyek név alapján elérhetők."
+
+# Machine translation (2026-12), please review.
+msgid "Websites can't be found by their name."
+msgstr "A webhelyek név alapján nem érhetők el."
+
+# Machine translation (2026-12), please review.
+msgid "Websites couldn't be found"
+msgstr "A webhelyek nem voltak elérhetők"
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network"
+msgstr "Wi-Fi és hálózat"
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network stopped working"
+msgstr "A Wi-Fi és a hálózat leállt"
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network stopped working."
+msgstr "A Wi-Fi és a hálózat leállt."
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network work again."
+msgstr "A Wi-Fi és a hálózat újra működik."
+
+# Machine translation (2026-12), please review.
+msgid "Wider than the others"
+msgstr "Szélesebb a többinél"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC had trouble starting"
+msgstr "A számítógép nehezen indult el"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC started slower than usual"
+msgstr "A számítógép a szokásosnál lassabban indult"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC went back to an earlier state"
+msgstr "A számítógép visszaállt egy korábbi állapotra"
+
+# Machine translation (2026-12), please review.
+msgid "Your disk is nearly full."
+msgstr "A lemez majdnem megtelt."
+
+# Machine translation (2026-12), please review.
+msgid "Your disk saves files again."
+msgstr "A lemez újra ment fájlokat."
+
+# Machine translation (2026-12), please review.
+msgid "Your disk saves files."
+msgstr "A lemez menti a fájlokat."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Choose a file…"
+msgstr "Fájl kiválasztása…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Choose a picture for %1"
+msgstr "Kép választása: %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Choose a picture…"
+msgstr "Kép kiválasztása…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Click a color…"
+msgstr "Kattintson egy színre…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Delete"
+msgstr "Törlés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Delete the look %1"
+msgstr "A(z) %1 megjelenés törlése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Delete…"
+msgstr "Törlés…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Give %1 its own icon back"
+msgstr "%1 saját ikonjának visszaállítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Pick from screen"
+msgstr "Felvétel a képernyőről"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Remove the icon pack %1"
+msgstr "A(z) %1 ikoncsomag eltávolítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Rename the look %1"
+msgstr "A(z) %1 megjelenés átnevezése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Rename…"
+msgstr "Átnevezés…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Reset all"
+msgstr "Minden visszaállítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Reset this page"
+msgstr "Az oldal visszaállítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Save…"
+msgstr "Mentés…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Share the look %1"
+msgstr "A(z) %1 megjelenés megosztása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Share…"
+msgstr "Megosztás…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Start again"
+msgstr "Újrakezdés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Use %1"
+msgstr "%1 használata"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Use a clearer shade"
+msgstr "Jobban olvasható árnyalat"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Use the look %1"
+msgstr "A(z) %1 megjelenés használata"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button a vibration"
+msgid "Light"
+msgstr "Gyenge"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button a vibration"
+msgid "Strong"
+msgstr "Erős"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button look for problems now"
+msgid "Check now"
+msgstr "Ellenőrzés most"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button sample in a preview"
+msgid "Cancel"
+msgstr "Mégse"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button sample in a preview"
+msgid "Open"
+msgstr "Megnyitás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button use this icon pack"
+msgid "Use"
+msgstr "Használat"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button use this look"
+msgid "Use"
+msgstr "Használat"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A .zip or .tar file with an icon theme for Linux"
+msgstr "Linuxos ikontémát tartalmazó .zip vagy .tar fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A floating taskbar keeps a gap to the edges of the screen, and joins them when a window touches it"
+msgstr "A lebegő tálca hézagot hagy a képernyő széleinél, és odasimul, ha egy ablak hozzáér"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A game can still refuse to start."
+msgstr "Egy játék ettől még megtagadhatja az indulást."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A look somebody shared with you. It is added to your looks, not used right away."
+msgstr "Valaki által megosztott megjelenés. A megjelenései közé kerül, de nem lép azonnal érvénybe."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Add Raye's key, then turn on Secure Boot, step by step"
+msgstr "A Raye kulcsának hozzáadása, majd a biztonságos rendszerindítás bekapcsolása lépésről lépésre"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Adding the icons…"
+msgstr "Ikonok hozzáadása…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Automatic follows the desktop style"
+msgstr "Az Automatikus az asztal stílusát követi"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Choose your own picture for an app, or drop a picture on it. It shows on the taskbar, in Start and everywhere else."
+msgstr "Válasszon saját képet egy alkalmazáshoz, vagy húzzon rá egyet. Megjelenik a tálcán, a Startban és mindenhol máshol."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Corners, transparency, density, animation speed"
+msgstr "Sarkok, átlátszóság, sűrűség, animációsebesség"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Drag a button to its new place"
+msgstr "Húzzon egy gombot az új helyére"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Drag an item to its new place"
+msgstr "Húzzon egy elemet az új helyére"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Every button works."
+msgstr "Minden gomb működik."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Folders, the Start logo and the icons of Raye's own apps. Icons of other apps never change"
+msgstr "Mappák, a Start emblémája és a Raye saját alkalmazásainak ikonjai. Más alkalmazások ikonjai soha nem változnak"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "For the style with pins and recommendations"
+msgstr "A rögzített elemeket és ajánlásokat mutató stílushoz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Forget which buttons were pressed."
+msgstr "A megnyomott gombok elfelejtése."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Hold the controller, then choose one."
+msgstr "Fogja meg a kontrollert, majd válasszon egyet."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "How fast windows and menus open and move"
+msgstr "Milyen gyorsan nyílnak és mozognak az ablakok és menük"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "How much shows through menus, panels and the taskbar"
+msgstr "Mennyi látszik át a menükön, paneleken és a tálcán"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "How round windows, menus and buttons are"
+msgstr "Mennyire lekerekítettek az ablakok, menük és gombok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Icons with this name are already on this PC. Nothing was changed."
+msgstr "Ilyen nevű ikonok már vannak ezen a gépen. Semmi sem változott."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Its width and its color"
+msgstr "Vastagsága és színe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Let go of them: each dot goes back to the middle."
+msgstr "Engedje el őket: minden pont visszatér középre."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Links and buttons of this color are hard to read on dark windows."
+msgstr "Az ilyen színű hivatkozások és gombok sötét ablakokon nehezen olvashatók."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Links and buttons of this color are hard to read on light windows."
+msgstr "Az ilyen színű hivatkozások és gombok világos ablakokon nehezen olvashatók."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Looks you save or add show up here."
+msgstr "A mentett vagy hozzáadott megjelenések itt láthatók."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Medium is the size of the button style"
+msgstr "A Közepes a gombstílus mérete"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Move them: each bar follows one of them."
+msgstr "Mozgassa őket: minden sáv az egyiket követi."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "No app has that name."
+msgstr "Nincs ilyen nevű alkalmazás."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Not found. In the BIOS, look for TPM, Intel PTT or AMD fTPM and turn it on. Some older PCs do not have one."
+msgstr "Nem található. A BIOS-ban keresse a TPM, Intel PTT vagy AMD fTPM beállítást, és kapcsolja be. Néhány régebbi gépben nincs ilyen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Nothing can change the running system from the inside."
+msgstr "A futó rendszert belülről semmi sem módosíthatja."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Nothing on your PC was changed."
+msgstr "A számítógépén semmi sem változott."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Off. Do not turn it on in the BIOS first: Raye's key has to be added before. Device security, below, takes you through it."
+msgstr "Ki van kapcsolva. Ne kapcsolja be először a BIOS-ban: előbb a Raye kulcsát kell hozzáadni. Ebben a lenti Eszközbiztonság vezeti végig."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Off. In the BIOS, look for Intel VT-d or AMD IOMMU and turn it on."
+msgstr "Ki van kapcsolva. A BIOS-ban keresse az Intel VT-d vagy AMD IOMMU beállítást, és kapcsolja be."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "On, and it follows how the PC starts."
+msgstr "Bekapcsolva, és követi, hogyan indul a gép."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "On."
+msgstr "Bekapcsolva."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Press Ctrl with the left or right arrow key to move it"
+msgstr "A mozgatáshoz nyomja le a Ctrl és a bal vagy jobb nyíl billentyűt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Press each button: it lights up here."
+msgstr "Nyomja meg az egyes gombokat: itt felvillannak."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Preview of a window, a menu and the taskbar with these shapes"
+msgstr "Ablak, menü és tálca előnézete ezekkel a formákkal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Preview of this color on a window, a folder and the taskbar"
+msgstr "A szín előnézete ablakon, mappán és a tálcán"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye does this by itself once Secure Boot is on."
+msgstr "A Raye magától elvégzi, amint a biztonságos rendszerindítás be van kapcsolva."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye does this when the PC starts. Restart it, then check again."
+msgstr "A Raye ezt a gép indulásakor végzi el. Indítsa újra, majd ellenőrizze ismét."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye's own look is back. Undo gives you yours again."
+msgstr "Visszaállt a Raye saját megjelenése. A Visszavonás visszaadja az Önét."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Resets the style, colors, shapes, taskbar, Start and windows. Your background, dark or light mode and pinned apps stay."
+msgstr "Visszaállítja a stílust, a színeket, a formákat, a tálcát, a Startot és az ablakokat. A háttér, a világos vagy sötét mód és a rögzített alkalmazások megmaradnak."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Save, share or reset the whole look"
+msgstr "A teljes megjelenés mentése, megosztása vagy visszaállítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Shown on the window you are using"
+msgstr "Az éppen használt ablakon látható"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Style, colors, shapes, taskbar, Start, windows and background. Pinned apps and files are not part of it."
+msgstr "Stílus, színek, formák, tálca, Start, ablakok és háttér. A rögzített alkalmazások és a fájlok nem részei."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The PC checks this only when Secure Boot is on."
+msgstr "A gép ezt csak bekapcsolt biztonságos rendszerindítás mellett ellenőrzi."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The PC started with a version Raye did not sign. Restart and choose the first line of the start menu."
+msgstr "A gép egy nem a Raye által aláírt verzióval indult. Indítsa újra, és válassza az indítómenü első sorát."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The accent color follows your background picture. Choose a color to set it yourself."
+msgstr "A kiemelőszín a háttérképet követi. Válasszon színt, ha maga szeretné beállítani."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The background of this look is a picture of your own. Everybody who gets the file can see it if you put it in."
+msgstr "A megjelenés háttere az Ön saját képe. Ha beleteszi, mindenki láthatja, aki megkapja a fájlt."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The chip is there, but the BIOS does not record how the PC starts. A BIOS update from the maker of your PC can add this."
+msgstr "A chip megvan, de a BIOS nem rögzíti a gép indulását. A gyártó BIOS-frissítése pótolhatja."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The color of the screen could not be read. Mix it here or type its code."
+msgstr "A képernyő színét nem sikerült kiolvasni. Keverje ki itt, vagy írja be a kódját."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The controller did not answer. Connect it again, then try once more."
+msgstr "A kontroller nem válaszolt. Csatlakoztassa újra, majd próbálja meg ismét."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The file could not be written there."
+msgstr "A fájlt nem sikerült oda írni."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The file is ready to share."
+msgstr "A fájl megosztásra kész."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The height of rows, menus and buttons. Some open apps follow after they are opened again."
+msgstr "A sorok, menük és gombok magassága. Néhány nyitott alkalmazás az újbóli megnyitás után követi."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The icon pack could not be saved. Check that there is free space."
+msgstr "Az ikoncsomagot nem sikerült menteni. Ellenőrizze, van-e szabad hely."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The icon pack was added. Choose Use to see it."
+msgstr "Az ikoncsomag hozzáadva. A megtekintéséhez válassza a Használat gombot."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The line at the edge of every window"
+msgstr "A vonal minden ablak szélén"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The look could not be saved. Check that there is free space."
+msgstr "A megjelenést nem sikerült menteni. Ellenőrizze, van-e szabad hely."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The look from before is back."
+msgstr "Visszaállt a korábbi megjelenés."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The look is added to your looks. Choose Use to try it."
+msgstr "A megjelenés a többi közé került. Kipróbálásához válassza a Használat gombot."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The part of Raye that starts first is signed, and the PC checked it."
+msgstr "A Raye elsőként induló része alá van írva, és a gép ellenőrizte."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The picture could not be saved. Check that there is free space."
+msgstr "A képet nem sikerült menteni. Ellenőrizze, van-e szabad hely."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The screen follows the game's frame rate. A game that asks may also show frames at once, which can tear."
+msgstr "A képernyő a játék képkockasebességét követi. Ha a játék kéri, a képkockákat azonnal is megjelenítheti, ami képtöréssel járhat."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This controller has no vibration that this PC can use."
+msgstr "Ennek a kontrollernek nincs a gép által használható rezgése."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file could not be opened."
+msgstr "Ezt a fájlt nem sikerült megnyitni."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is not a Raye look, or it is damaged. Nothing was changed."
+msgstr "Ez a fájl nem Raye-megjelenés, vagy sérült. Semmi sem változott."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is not a picture Raye can use. Choose a PNG, JPEG or WebP picture."
+msgstr "Ez a fájl nem a Raye által használható kép. Válasszon PNG, JPEG vagy WebP képet."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is not an icon pack, or it is damaged. Nothing was changed."
+msgstr "Ez a fájl nem ikoncsomag, vagy sérült. Semmi sem változott."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is too large to be a look."
+msgstr "Ez a fájl túl nagy ahhoz, hogy megjelenés legyen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is too large to be an icon pack."
+msgstr "Ez a fájl túl nagy ahhoz, hogy ikoncsomag legyen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This page checks your PC only. Each game's maker decides whether the game starts on Linux, and Raye cannot change that. Fortnite, Valorant and League of Legends do not run on Raye today."
+msgstr "Ez az oldal csak a számítógépét ellenőrzi. Hogy egy játék elindul-e Linuxon, azt a készítője dönti el, ezen a Raye nem tud változtatni. A Fortnite, a Valorant és a League of Legends jelenleg nem fut a Rayen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This screen has no variable refresh rate. A game that asks may still show frames at once, which can tear."
+msgstr "Ennek a képernyőnek nincs változó képfrissítése. Ha a játék kéri, a képkockákat így is azonnal megjelenítheti, ami képtöréssel járhat."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Turn a section off, or drag it to its new place. With both off, Start opens on all apps."
+msgstr "Kapcsoljon ki egy szakaszt, vagy húzza új helyre. Ha mindkettő ki van kapcsolva, a Start az összes alkalmazással nyílik meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Turn on Transparency effects in Colors to use this"
+msgstr "Ehhez kapcsolja be az átlátszósági effekteket a Színek oldalon"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Videos play at up to 30 frames per second, as sharp as your display"
+msgstr "A videók legfeljebb 30 képkocka/másodperccel futnak, a kijelző élességével"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "What this PC has, and what is missing"
+msgstr "Mi van meg ezen a gépen, és mi hiányzik"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Where minimize, maximize and close sit on a window"
+msgstr "Hol vannak a kis méret, teljes méret és bezárás gombok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Width, height and sign of the buttons, height of the title bar"
+msgstr "A gombok szélessége, magassága és jele, a címsor magassága"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Window buttons, border width and color"
+msgstr "Ablakgombok, keret vastagsága és színe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You only need this for online games with a strict anti-cheat. Everything else works without it."
+msgstr "Erre csak a szigorú csalásvédelmű online játékokhoz van szükség. Minden más enélkül is működik."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your look is now “%1”."
+msgstr "A megjelenése most: „%1”."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your look is saved."
+msgstr "A megjelenése mentve."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your own picture for an app"
+msgstr "Saját kép egy alkalmazáshoz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "“%1” is removed from your looks. What you see now stays as it is."
+msgstr "A(z) „%1” törölve a megjelenések közül. Amit most lát, az így marad."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 are numbers"
+msgid "%1 of %2 buttons work so far. Press the others."
+msgstr "Eddig %2 gombból %1 működik. Nyomja meg a többit."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a folder left behind by a Windows program that was uninstalled"
+msgid "No program is installed here. Some files and settings are left."
+msgstr "Itt nincs telepített program. Néhány fájl és beállítás maradt."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a problem"
+msgid "Raye couldn't repair it."
+msgstr "A Raye nem tudta megjavítani."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a problem"
+msgid "Raye repaired it."
+msgstr "A Raye megjavította."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: OK"
+msgstr "Akkumulátor: rendben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: almost empty"
+msgstr "Akkumulátor: majdnem lemerült"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: full"
+msgstr "Akkumulátor: feltöltve"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: low"
+msgstr "Akkumulátor: alacsony"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller, %1 a number"
+msgid "Battery: %1%"
+msgstr "Akkumulátor: %1%"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller, %1 a number"
+msgid "Battery: %1%, charging"
+msgstr "Akkumulátor: %1%, töltés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info sample link in a preview"
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info sample text in a preview"
+msgid "Pictures"
+msgstr "Képek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info these icons are the ones shown"
+msgid "In use"
+msgstr "Használatban"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info width of the border"
+msgid "No border"
+msgstr "Nincs keret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder the name of a look"
+msgid "Name, for example Evening"
+msgstr "Név, például Este"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status this PC does not have it"
+msgid "Missing"
+msgstr "Hiányzik"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status this PC has it"
+msgid "Yes"
+msgstr "Igen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip"
+msgid "Strength %1, lightness %2. Left and Right change the strength, Up and Down the lightness."
+msgstr "Erősség: %1, világosság: %2. A bal és jobb nyíl az erősséget, a fel és le a világosságot módosítja."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip a controller button that was pressed"
+msgid "%1, works"
+msgstr "%1, működik"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip a hue on the color wheel"
+msgid "%1 of 360"
+msgstr "%1 / 360"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item a level in percent"
+msgid "%1%"
+msgstr "%1%"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Fast"
+msgstr "Gyors"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Normal"
+msgstr "Normál"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Off"
+msgstr "Ki"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Slow"
+msgstr "Lassú"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Very fast"
+msgstr "Nagyon gyors"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Very slow"
+msgstr "Nagyon lassú"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Round"
+msgstr "Lekerekített"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Slightly round"
+msgstr "Enyhén lekerekített"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Square"
+msgstr "Szögletes"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Very round"
+msgstr "Erősen lekerekített"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item density of rows and buttons"
+msgid "Compact"
+msgstr "Tömör"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item density of rows and buttons"
+msgid "Normal"
+msgstr "Normál"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item density of rows and buttons"
+msgid "Roomy"
+msgstr "Tágas"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Dots"
+msgstr "Pöttyök"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Raye logo"
+msgstr "Raye-embléma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Ring"
+msgstr "Gyűrű"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Star"
+msgstr "Csillag"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Triangle"
+msgstr "Háromszög"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item taskbar style"
+msgid "Attached"
+msgstr "Rögzített"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item taskbar style"
+msgid "Floating"
+msgstr "Lebegő"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Icon packs (%1)"
+msgstr "Ikoncsomagok (%1)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Pictures (%1)"
+msgstr "Képek (%1)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the close button"
+msgid "My color"
+msgstr "Saját szín"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the close button"
+msgid "Red"
+msgstr "Piros"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the window border"
+msgid "Accent color"
+msgstr "Kiemelőszín"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the window border"
+msgid "Automatic"
+msgstr "Automatikus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the window border"
+msgid "My color"
+msgstr "Saját szín"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox file type"
+msgid "Raye look (*.rayelook)"
+msgstr "Raye-megjelenés (*.rayelook)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox side of the window"
+msgid "Left"
+msgstr "Bal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox side of the window"
+msgid "Right"
+msgstr "Jobb"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the Start menu"
+msgid "Large"
+msgstr "Nagy"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the Start menu"
+msgid "Normal"
+msgstr "Normál"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the Start menu"
+msgid "Small"
+msgstr "Kicsi"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "Large"
+msgstr "Nagy"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "Medium"
+msgstr "Közepes"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "My size"
+msgstr "Saját méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "Small"
+msgstr "Kicsi"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "App list and tiles"
+msgstr "Alkalmazáslista és csempék"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "Automatic"
+msgstr "Automatikus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "Pins and recommendations"
+msgstr "Rögzített elemek és ajánlások"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "Two columns"
+msgstr "Két oszlop"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Automatic"
+msgstr "Automatikus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Colored dots"
+msgstr "Színes pöttyök"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Glass"
+msgstr "Üveg"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Round"
+msgstr "Kerek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Wide"
+msgstr "Széles"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Add a look from a file"
+msgstr "Megjelenés hozzáadása fájlból"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Add an icon pack from a file"
+msgstr "Ikoncsomag hozzáadása fájlból"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Give every app its own icon back"
+msgstr "Minden alkalmazás saját ikonjának visszaállítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Go back to Raye's own look"
+msgstr "Vissza a Raye saját megjelenéséhez"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Left stick"
+msgstr "Bal kar"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Locked while running"
+msgstr "Futás közben zárolva"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Memory protection (IOMMU)"
+msgstr "Memóriavédelem (IOMMU)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Order of the sections of Start"
+msgstr "A Start szakaszainak sorrendje"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Order of the taskbar items"
+msgstr "A tálca elemeinek sorrendje"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Other controls"
+msgstr "Egyéb vezérlők"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Raye icons follow my accent color"
+msgstr "A Raye ikonjai a kiemelőszínemet követik"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Right stick"
+msgstr "Jobb kar"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Save my look"
+msgstr "Megjelenésem mentése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Signed system"
+msgstr "Aláírt rendszer"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Start the test again"
+msgstr "Teszt újrakezdése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Sticks"
+msgstr "Karok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Vibration"
+msgstr "Rezgés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a button of a window"
+msgid "Close"
+msgstr "Bezárás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a button of a window"
+msgid "Maximize"
+msgstr "Teljes méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a button of a window"
+msgid "Minimize"
+msgstr "Kis méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item and its place in a row"
+msgid "%1, %2 of %3"
+msgstr "%1, %2/%3"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of a row that is not shown"
+msgid "hidden"
+msgstr "rejtett"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Apps"
+msgstr "Alkalmazások"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Clock"
+msgstr "Óra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Hidden icons"
+msgstr "Rejtett ikonok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Network, sound, battery"
+msgstr "Hálózat, hang, akkumulátor"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Start and search"
+msgstr "Start és keresés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Circle"
+msgstr "Kör"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Cross"
+msgstr "Kereszt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Square"
+msgstr "Négyzet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Triangle"
+msgstr "Háromszög"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a game controller"
+msgid "Home"
+msgstr "Kezdőgomb"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Down"
+msgstr "Le"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Left"
+msgstr "Balra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Right"
+msgstr "Jobbra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Up"
+msgstr "Fel"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label pressing the stick of a game controller"
+msgid "Left stick"
+msgstr "Bal kar"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label pressing the stick of a game controller"
+msgid "Right stick"
+msgstr "Jobb kar"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the icons that come with Raye"
+msgid "Raye's own icons"
+msgstr "A Raye saját ikonjai"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Animation speed"
+msgstr "Animációsebesség"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Corners"
+msgstr "Sarkok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Density"
+msgstr "Sűrűség"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Transparency"
+msgstr "Átlátszóság"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider a color"
+msgid "Strength and lightness"
+msgstr "Erősség és világosság"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider the hue of a color"
+msgid "Hue"
+msgstr "Árnyalat"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:textbox"
+msgid "Code of the color, for example #2672D9"
+msgstr "A szín kódja, például #2672D9"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:textbox"
+msgid "Name of the look"
+msgstr "A megjelenés neve"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Date and time on one line"
+msgstr "Dátum és idő egy sorban"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Put my background picture in the file"
+msgstr "A háttérképem is kerüljön a fájlba"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:radio a color, by its code"
+msgid "%1, color %2"
+msgstr "%1, szín: %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Checking this PC…"
+msgstr "A számítógép ellenőrzése…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Smoother full-screen games"
+msgstr "Simább teljes képernyős játékok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Something on the list is missing"
+msgstr "Valami hiányzik a listáról"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "The check could not finish"
+msgstr "Az ellenőrzés nem fejeződött be"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "The check is not installed on this PC"
+msgstr "Az ellenőrzés nincs telepítve ezen a gépen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "This PC has everything on the list"
+msgstr "Ezen a gépen a lista minden eleme megvan"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "This does not mean Fortnite runs"
+msgstr "Ez nem jelenti, hogy a Fortnite fut"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Icons"
+msgstr "Ikonok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "My look"
+msgstr "Megjelenésem"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Online games with anti-cheat"
+msgstr "Online játékok csalás elleni védelemmel"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Shapes"
+msgstr "Formák"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Title bars and borders"
+msgstr "Címsorok és keretek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title troubleshooter"
+msgid "Check my PC"
+msgstr "Számítógépem ellenőrzése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "App icons"
+msgstr "Alkalmazásikonok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Border"
+msgstr "Keret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Buttons"
+msgstr "Gombok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Done by Raye"
+msgstr "A Raye elvégezte"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "From your background"
+msgstr "A háttérképből"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Icon packs"
+msgstr "Ikoncsomagok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "In your PC's BIOS"
+msgstr "A számítógép BIOS-ában"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Problems Raye looked after"
+msgstr "A Raye által kezelt hibák"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Raye colors"
+msgstr "Raye-színek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Recent colors"
+msgstr "Legutóbbi színek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Your looks"
+msgstr "Saját megjelenések"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Add an icon pack"
+msgstr "Ikoncsomag hozzáadása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose a border color"
+msgstr "Keretszín kiválasztása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose a color for Close"
+msgstr "Szín a Bezárás gombhoz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose a look"
+msgstr "Megjelenés kiválasztása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Delete this look?"
+msgstr "Törli ezt a megjelenést?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Rename this look"
+msgstr "Megjelenés átnevezése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Save my look"
+msgstr "Megjelenésem mentése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Save the look as a file"
+msgstr "Megjelenés mentése fájlba"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Share this look"
+msgstr "Megjelenés megosztása"

@@ -12461,3 +12461,1727 @@ msgstr "Mit einem Datum in der Vergangenheit funktionieren Websites und Updates 
 msgctxt "@option:check"
 msgid "Show the battery percentage on the taskbar"
 msgstr "Akkustand in Prozent in der Taskleiste anzeigen"
+
+# Machine translation (2026-12), please review.
+msgid "An update didn't finish"
+msgstr "Ein Update wurde nicht abgeschlossen"
+
+# Machine translation (2026-12), please review.
+msgid "An update was stuck"
+msgstr "Ein Update hing fest"
+
+# Machine translation (2026-12), please review.
+msgid "Border around windows"
+msgstr "Rahmen um Fenster"
+
+# Machine translation (2026-12), please review.
+msgid "Border color"
+msgstr "Rahmenfarbe"
+
+# Machine translation (2026-12), please review.
+msgid "Border width"
+msgstr "Rahmenbreite"
+
+# Machine translation (2026-12), please review.
+msgid "Bring back the taskbar and Start"
+msgstr "Taskleiste und Start zurückholen"
+
+# Machine translation (2026-12), please review.
+msgid "Button height"
+msgstr "Höhe der Schaltflächen"
+
+# Machine translation (2026-12), please review.
+msgid "Button style"
+msgstr "Stil der Schaltflächen"
+
+# Machine translation (2026-12), please review.
+msgid "Button width"
+msgstr "Breite der Schaltflächen"
+
+# Machine translation (2026-12), please review.
+msgid "Checking Wi-Fi and network…"
+msgstr "WLAN und Netzwerk werden geprüft…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking printing…"
+msgstr "Drucken wird geprüft…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking that websites can be found…"
+msgstr "Erreichbarkeit von Websites wird geprüft…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking that your disk saves files…"
+msgstr "Speichern auf dem Datenträger wird geprüft…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the date and time…"
+msgstr "Datum und Uhrzeit werden geprüft…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the room for the next big update…"
+msgstr "Platz für das nächste große Update wird geprüft…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the sound…"
+msgstr "Ton wird geprüft…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the space on your disk…"
+msgstr "Speicherplatz wird geprüft…"
+
+# Machine translation (2026-12), please review.
+msgid "Checking the taskbar and Start…"
+msgstr "Taskleiste und Start werden geprüft…"
+
+# Machine translation (2026-12), please review.
+msgid "Clock on the taskbar"
+msgstr "Uhr in der Taskleiste"
+
+# Machine translation (2026-12), please review.
+msgid "Close button"
+msgstr "Schließen-Schaltfläche"
+
+# Machine translation (2026-12), please review.
+msgid "Close button color"
+msgstr "Farbe der Schließen-Schaltfläche"
+
+# Machine translation (2026-12), please review.
+msgid "Date and time"
+msgstr "Datum und Uhrzeit"
+
+# Machine translation (2026-12), please review.
+msgid "Date format"
+msgstr "Datumsformat"
+
+# Machine translation (2026-12), please review.
+msgid "Disk"
+msgstr "Datenträger"
+
+# Machine translation (2026-12), please review.
+msgid "Exact sizes"
+msgstr "Genaue Größen"
+
+# Machine translation (2026-12), please review.
+msgid "Finish the update that stopped"
+msgstr "Das abgebrochene Update abschließen"
+
+# Machine translation (2026-12), please review.
+msgid "Floating or attached, the order of its items, and the Start button"
+msgstr "Schwebend oder angedockt, die Reihenfolge der Elemente und die Start-Schaltfläche"
+
+# Machine translation (2026-12), please review.
+msgid "How the date and the time are written"
+msgstr "Schreibweise von Datum und Uhrzeit"
+
+# Machine translation (2026-12), please review.
+msgid "Look for the most common problems and repair them. Your files are not touched."
+msgstr "Nach den häufigsten Problemen suchen und sie beheben. Ihre Dateien bleiben unberührt."
+
+# Machine translation (2026-12), please review.
+msgid "Make websites reachable by their name again"
+msgstr "Websites wieder über ihren Namen erreichbar machen"
+
+# Machine translation (2026-12), please review.
+msgid "No problem found with Wi-Fi and network."
+msgstr "Kein Problem mit WLAN und Netzwerk gefunden."
+
+# Machine translation (2026-12), please review.
+msgid "No problem found with printing."
+msgstr "Kein Problem beim Drucken gefunden."
+
+# Machine translation (2026-12), please review.
+msgid "No problem found with the sound."
+msgstr "Kein Problem mit dem Ton gefunden."
+
+# Machine translation (2026-12), please review.
+msgid "No problems so far"
+msgstr "Bisher keine Probleme"
+
+# Machine translation (2026-12), please review.
+msgid "No room for the next big update"
+msgstr "Kein Platz für das nächste große Update"
+
+# Machine translation (2026-12), please review.
+msgid "Old downloads and temporary files were removed."
+msgstr "Alte Downloads und temporäre Dateien wurden entfernt."
+
+# Machine translation (2026-12), please review.
+msgid "Order of the buttons"
+msgstr "Reihenfolge der Schaltflächen"
+
+# Machine translation (2026-12), please review.
+msgid "Order of the items"
+msgstr "Reihenfolge der Elemente"
+
+# Machine translation (2026-12), please review.
+msgid "Pinned apps"
+msgstr "Angeheftete Apps"
+
+# Machine translation (2026-12), please review.
+msgid "Printing"
+msgstr "Drucken"
+
+# Machine translation (2026-12), please review.
+msgid "Printing stopped"
+msgstr "Das Drucken wurde angehalten"
+
+# Machine translation (2026-12), please review.
+msgid "Printing stopped after a problem."
+msgstr "Das Drucken wurde nach einem Problem angehalten."
+
+# Machine translation (2026-12), please review.
+msgid "Printing works again."
+msgstr "Das Drucken funktioniert wieder."
+
+# Machine translation (2026-12), please review.
+msgid "Raye looks for problems by itself and repairs what it can. What it did shows here."
+msgstr "Raye sucht selbst nach Problemen und behebt, was möglich ist. Was getan wurde, steht hier."
+
+# Machine translation (2026-12), please review.
+msgid "Recommended apps and files"
+msgstr "Empfohlene Apps und Dateien"
+
+# Machine translation (2026-12), please review.
+msgid "Remove old downloads and temporary files"
+msgstr "Alte Downloads und temporäre Dateien entfernen"
+
+# Machine translation (2026-12), please review.
+msgid "Remove old system versions that are no longer used"
+msgstr "Nicht mehr genutzte alte Systemversionen entfernen"
+
+# Machine translation (2026-12), please review.
+msgid "Room for big updates"
+msgstr "Platz für große Updates"
+
+# Machine translation (2026-12), please review.
+msgid "Sections of Start"
+msgstr "Bereiche von Start"
+
+# Machine translation (2026-12), please review.
+msgid "Set the date and time by themselves again"
+msgstr "Datum und Uhrzeit wieder automatisch einstellen"
+
+# Machine translation (2026-12), please review.
+msgid "Show Maximize"
+msgstr "Maximieren anzeigen"
+
+# Machine translation (2026-12), please review.
+msgid "Show Minimize"
+msgstr "Minimieren anzeigen"
+
+# Machine translation (2026-12), please review.
+msgid "Side of the buttons"
+msgstr "Seite der Schaltflächen"
+
+# Machine translation (2026-12), please review.
+msgid "Size of the buttons"
+msgstr "Größe der Schaltflächen"
+
+# Machine translation (2026-12), please review.
+msgid "Size of the sign"
+msgstr "Größe des Symbols"
+
+# Machine translation (2026-12), please review.
+msgid "Sound stopped working"
+msgstr "Der Ton funktionierte nicht mehr"
+
+# Machine translation (2026-12), please review.
+msgid "Space on the disk"
+msgstr "Speicherplatz"
+
+# Machine translation (2026-12), please review.
+msgid "Start Wi-Fi and network again"
+msgstr "WLAN und Netzwerk neu starten"
+
+# Machine translation (2026-12), please review.
+msgid "Start button"
+msgstr "Start-Schaltfläche"
+
+# Machine translation (2026-12), please review.
+msgid "Start printing again"
+msgstr "Drucken neu starten"
+
+# Machine translation (2026-12), please review.
+msgid "Start size"
+msgstr "Größe von Start"
+
+# Machine translation (2026-12), please review.
+msgid "Start style"
+msgstr "Stil von Start"
+
+# Machine translation (2026-12), please review.
+msgid "Start the sound again"
+msgstr "Ton neu starten"
+
+# Machine translation (2026-12), please review.
+msgid "Taskbar and Start"
+msgstr "Taskleiste und Start"
+
+# Machine translation (2026-12), please review.
+msgid "Taskbar look"
+msgstr "Aussehen der Taskleiste"
+
+# Machine translation (2026-12), please review.
+msgid "Taskbar style"
+msgstr "Stil der Taskleiste"
+
+# Machine translation (2026-12), please review.
+msgid "The clock was wrong"
+msgstr "Die Uhr ging falsch"
+
+# Machine translation (2026-12), please review.
+msgid "The date and time are kept right."
+msgstr "Datum und Uhrzeit werden richtig gehalten."
+
+# Machine translation (2026-12), please review.
+msgid "The date and time are set by themselves again."
+msgstr "Datum und Uhrzeit werden wieder automatisch eingestellt."
+
+# Machine translation (2026-12), please review.
+msgid "The date or time is wrong."
+msgstr "Datum oder Uhrzeit ist falsch."
+
+# Machine translation (2026-12), please review.
+msgid "The disk reported errors, so it stopped saving files to protect them. Copy your important files to another drive, then restart your PC."
+msgstr "Der Datenträger hat Fehler gemeldet und speichert zum Schutz der Dateien nichts mehr. Kopieren Sie wichtige Dateien auf ein anderes Laufwerk und starten Sie den PC neu."
+
+# Machine translation (2026-12), please review.
+msgid "The disk stopped saving files"
+msgstr "Der Datenträger speichert keine Dateien mehr"
+
+# Machine translation (2026-12), please review.
+msgid "The disk stopped saving files to protect them."
+msgstr "Der Datenträger speichert zum Schutz der Dateien nichts mehr."
+
+# Machine translation (2026-12), please review.
+msgid "The disk was nearly full"
+msgstr "Der Datenträger war fast voll"
+
+# Machine translation (2026-12), please review.
+msgid "The next big update doesn't fit on the part that starts your PC."
+msgstr "Das nächste große Update passt nicht auf den Teil, der Ihren PC startet."
+
+# Machine translation (2026-12), please review.
+msgid "The next big update fits again."
+msgstr "Das nächste große Update passt wieder."
+
+# Machine translation (2026-12), please review.
+msgid "The next big update fits."
+msgstr "Das nächste große Update passt."
+
+# Machine translation (2026-12), please review.
+msgid "The sound stopped working."
+msgstr "Der Ton funktionierte nicht mehr."
+
+# Machine translation (2026-12), please review.
+msgid "The sound works again."
+msgstr "Der Ton funktioniert wieder."
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start are back."
+msgstr "Taskleiste und Start sind wieder da."
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start stopped"
+msgstr "Taskleiste und Start wurden beendet"
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start stopped."
+msgstr "Taskleiste und Start wurden beendet."
+
+# Machine translation (2026-12), please review.
+msgid "The taskbar and Start work."
+msgstr "Taskleiste und Start funktionieren."
+
+# Machine translation (2026-12), please review.
+msgid "There is enough space on your disk."
+msgstr "Auf dem Datenträger ist genug Platz."
+
+# Machine translation (2026-12), please review.
+msgid "Title bar height"
+msgstr "Höhe der Titelleiste"
+
+# Machine translation (2026-12), please review.
+msgid "Websites"
+msgstr "Websites"
+
+# Machine translation (2026-12), please review.
+msgid "Websites can be found again."
+msgstr "Websites werden wieder gefunden."
+
+# Machine translation (2026-12), please review.
+msgid "Websites can be found by their name."
+msgstr "Websites werden über ihren Namen gefunden."
+
+# Machine translation (2026-12), please review.
+msgid "Websites can't be found by their name."
+msgstr "Websites werden nicht über ihren Namen gefunden."
+
+# Machine translation (2026-12), please review.
+msgid "Websites couldn't be found"
+msgstr "Websites wurden nicht gefunden"
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network"
+msgstr "WLAN und Netzwerk"
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network stopped working"
+msgstr "WLAN und Netzwerk funktionierten nicht mehr"
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network stopped working."
+msgstr "WLAN und Netzwerk funktionierten nicht mehr."
+
+# Machine translation (2026-12), please review.
+msgid "Wi-Fi and network work again."
+msgstr "WLAN und Netzwerk funktionieren wieder."
+
+# Machine translation (2026-12), please review.
+msgid "Wider than the others"
+msgstr "Breiter als die anderen"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC had trouble starting"
+msgstr "Ihr PC hatte Probleme beim Starten"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC started slower than usual"
+msgstr "Ihr PC ist langsamer als sonst gestartet"
+
+# Machine translation (2026-12), please review.
+msgid "Your PC went back to an earlier state"
+msgstr "Ihr PC ist zu einem früheren Stand zurückgekehrt"
+
+# Machine translation (2026-12), please review.
+msgid "Your disk is nearly full."
+msgstr "Ihr Datenträger ist fast voll."
+
+# Machine translation (2026-12), please review.
+msgid "Your disk saves files again."
+msgstr "Ihr Datenträger speichert wieder Dateien."
+
+# Machine translation (2026-12), please review.
+msgid "Your disk saves files."
+msgstr "Ihr Datenträger speichert Dateien."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Choose a file…"
+msgstr "Datei wählen…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Choose a picture for %1"
+msgstr "Bild für %1 wählen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Choose a picture…"
+msgstr "Bild wählen…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Click a color…"
+msgstr "Auf eine Farbe klicken…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Delete"
+msgstr "Löschen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Delete the look %1"
+msgstr "Design %1 löschen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Delete…"
+msgstr "Löschen…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Give %1 its own icon back"
+msgstr "%1 das eigene Symbol zurückgeben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Pick from screen"
+msgstr "Vom Bildschirm aufnehmen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Remove the icon pack %1"
+msgstr "Symbolpaket %1 entfernen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Rename the look %1"
+msgstr "Design %1 umbenennen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Rename…"
+msgstr "Umbenennen…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Reset all"
+msgstr "Alles zurücksetzen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Reset this page"
+msgstr "Diese Seite zurücksetzen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Save…"
+msgstr "Speichern…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Share the look %1"
+msgstr "Design %1 teilen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Share…"
+msgstr "Teilen…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Start again"
+msgstr "Neu beginnen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Use %1"
+msgstr "%1 verwenden"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Use a clearer shade"
+msgstr "Deutlicheren Farbton verwenden"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Use the look %1"
+msgstr "Design %1 verwenden"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button a vibration"
+msgid "Light"
+msgstr "Leicht"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button a vibration"
+msgid "Strong"
+msgstr "Stark"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button look for problems now"
+msgid "Check now"
+msgstr "Jetzt prüfen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button sample in a preview"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button sample in a preview"
+msgid "Open"
+msgstr "Öffnen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button use this icon pack"
+msgid "Use"
+msgstr "Verwenden"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button use this look"
+msgid "Use"
+msgstr "Verwenden"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A .zip or .tar file with an icon theme for Linux"
+msgstr "Eine .zip- oder .tar-Datei mit einem Symbolthema für Linux"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A floating taskbar keeps a gap to the edges of the screen, and joins them when a window touches it"
+msgstr "Eine schwebende Taskleiste hält Abstand zu den Bildschirmrändern und dockt an, wenn ein Fenster sie berührt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A game can still refuse to start."
+msgstr "Ein Spiel kann trotzdem den Start verweigern."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A look somebody shared with you. It is added to your looks, not used right away."
+msgstr "Ein mit Ihnen geteiltes Design. Es wird Ihren Designs hinzugefügt, aber nicht sofort verwendet."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Add Raye's key, then turn on Secure Boot, step by step"
+msgstr "Den Raye-Schlüssel hinzufügen und dann Sicheren Start aktivieren, Schritt für Schritt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Adding the icons…"
+msgstr "Symbole werden hinzugefügt…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Automatic follows the desktop style"
+msgstr "Automatisch folgt dem Desktop-Stil"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Choose your own picture for an app, or drop a picture on it. It shows on the taskbar, in Start and everywhere else."
+msgstr "Wählen Sie ein eigenes Bild für eine App oder ziehen Sie ein Bild darauf. Es erscheint in der Taskleiste, in Start und überall sonst."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Corners, transparency, density, animation speed"
+msgstr "Ecken, Transparenz, Dichte, Animationstempo"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Drag a button to its new place"
+msgstr "Ziehen Sie eine Schaltfläche an ihren neuen Platz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Drag an item to its new place"
+msgstr "Ziehen Sie ein Element an seinen neuen Platz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Every button works."
+msgstr "Alle Tasten funktionieren."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Folders, the Start logo and the icons of Raye's own apps. Icons of other apps never change"
+msgstr "Ordner, das Start-Logo und die Symbole der Raye-Apps. Symbole anderer Apps ändern sich nie"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "For the style with pins and recommendations"
+msgstr "Für den Stil mit angehefteten Apps und Empfehlungen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Forget which buttons were pressed."
+msgstr "Vergessen, welche Tasten gedrückt wurden."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Hold the controller, then choose one."
+msgstr "Halten Sie den Controller und wählen Sie dann eine."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "How fast windows and menus open and move"
+msgstr "Wie schnell sich Fenster und Menüs öffnen und bewegen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "How much shows through menus, panels and the taskbar"
+msgstr "Wie viel durch Menüs, Leisten und die Taskleiste durchscheint"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "How round windows, menus and buttons are"
+msgstr "Wie rund Fenster, Menüs und Schaltflächen sind"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Icons with this name are already on this PC. Nothing was changed."
+msgstr "Symbole mit diesem Namen sind bereits auf diesem PC. Nichts wurde geändert."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Its width and its color"
+msgstr "Breite und Farbe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Let go of them: each dot goes back to the middle."
+msgstr "Lassen Sie los: Jeder Punkt kehrt zur Mitte zurück."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Links and buttons of this color are hard to read on dark windows."
+msgstr "Links und Schaltflächen in dieser Farbe sind in dunklen Fenstern schwer lesbar."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Links and buttons of this color are hard to read on light windows."
+msgstr "Links und Schaltflächen in dieser Farbe sind in hellen Fenstern schwer lesbar."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Looks you save or add show up here."
+msgstr "Gespeicherte oder hinzugefügte Designs erscheinen hier."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Medium is the size of the button style"
+msgstr "Mittel ist die Größe des Schaltflächenstils"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Move them: each bar follows one of them."
+msgstr "Bewegen Sie sie: Jeder Balken folgt einem davon."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "No app has that name."
+msgstr "Keine App hat diesen Namen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Not found. In the BIOS, look for TPM, Intel PTT or AMD fTPM and turn it on. Some older PCs do not have one."
+msgstr "Nicht gefunden. Suchen Sie im BIOS nach TPM, Intel PTT oder AMD fTPM und aktivieren Sie es. Manche älteren PCs haben keins."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Nothing can change the running system from the inside."
+msgstr "Nichts kann das laufende System von innen verändern."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Nothing on your PC was changed."
+msgstr "An Ihrem PC wurde nichts geändert."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Off. Do not turn it on in the BIOS first: Raye's key has to be added before. Device security, below, takes you through it."
+msgstr "Aus. Aktivieren Sie ihn nicht zuerst im BIOS: Vorher muss der Raye-Schlüssel hinzugefügt werden. Die Gerätesicherheit unten führt Sie durch."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Off. In the BIOS, look for Intel VT-d or AMD IOMMU and turn it on."
+msgstr "Aus. Suchen Sie im BIOS nach Intel VT-d oder AMD IOMMU und aktivieren Sie es."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "On, and it follows how the PC starts."
+msgstr "Ein, und es verfolgt, wie der PC startet."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "On."
+msgstr "Ein."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Press Ctrl with the left or right arrow key to move it"
+msgstr "Mit Strg und der linken oder rechten Pfeiltaste verschieben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Press each button: it lights up here."
+msgstr "Drücken Sie jede Taste: Sie leuchtet hier auf."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Preview of a window, a menu and the taskbar with these shapes"
+msgstr "Vorschau eines Fensters, eines Menüs und der Taskleiste mit diesen Formen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Preview of this color on a window, a folder and the taskbar"
+msgstr "Vorschau dieser Farbe an einem Fenster, einem Ordner und der Taskleiste"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye does this by itself once Secure Boot is on."
+msgstr "Raye erledigt das selbst, sobald Sicherer Start aktiv ist."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye does this when the PC starts. Restart it, then check again."
+msgstr "Raye erledigt das beim Start des PCs. Starten Sie neu und prüfen Sie erneut."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Raye's own look is back. Undo gives you yours again."
+msgstr "Das Raye-Design ist zurück. Rückgängig stellt Ihres wieder her."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Resets the style, colors, shapes, taskbar, Start and windows. Your background, dark or light mode and pinned apps stay."
+msgstr "Setzt Stil, Farben, Formen, Taskleiste, Start und Fenster zurück. Hintergrund, heller oder dunkler Modus und angeheftete Apps bleiben."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Save, share or reset the whole look"
+msgstr "Das ganze Design speichern, teilen oder zurücksetzen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Shown on the window you are using"
+msgstr "Am gerade verwendeten Fenster angezeigt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Style, colors, shapes, taskbar, Start, windows and background. Pinned apps and files are not part of it."
+msgstr "Stil, Farben, Formen, Taskleiste, Start, Fenster und Hintergrund. Angeheftete Apps und Dateien gehören nicht dazu."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The PC checks this only when Secure Boot is on."
+msgstr "Der PC prüft das nur, wenn Sicherer Start aktiv ist."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The PC started with a version Raye did not sign. Restart and choose the first line of the start menu."
+msgstr "Der PC wurde mit einer nicht von Raye signierten Version gestartet. Starten Sie neu und wählen Sie die erste Zeile im Startmenü."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The accent color follows your background picture. Choose a color to set it yourself."
+msgstr "Die Akzentfarbe folgt Ihrem Hintergrundbild. Wählen Sie eine Farbe, um sie selbst festzulegen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The background of this look is a picture of your own. Everybody who gets the file can see it if you put it in."
+msgstr "Der Hintergrund dieses Designs ist ein eigenes Bild. Wenn Sie es mitgeben, kann es jeder sehen, der die Datei erhält."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The chip is there, but the BIOS does not record how the PC starts. A BIOS update from the maker of your PC can add this."
+msgstr "Der Chip ist vorhanden, aber das BIOS zeichnet den Start nicht auf. Ein BIOS-Update des Herstellers kann das ergänzen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The color of the screen could not be read. Mix it here or type its code."
+msgstr "Die Bildschirmfarbe konnte nicht gelesen werden. Mischen Sie sie hier oder geben Sie ihren Code ein."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The controller did not answer. Connect it again, then try once more."
+msgstr "Der Controller hat nicht geantwortet. Schließen Sie ihn erneut an und versuchen Sie es noch einmal."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The file could not be written there."
+msgstr "Die Datei konnte dort nicht geschrieben werden."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The file is ready to share."
+msgstr "Die Datei kann jetzt geteilt werden."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The height of rows, menus and buttons. Some open apps follow after they are opened again."
+msgstr "Die Höhe von Zeilen, Menüs und Schaltflächen. Manche geöffneten Apps folgen erst nach erneutem Öffnen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The icon pack could not be saved. Check that there is free space."
+msgstr "Das Symbolpaket konnte nicht gespeichert werden. Prüfen Sie, ob genug Platz frei ist."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The icon pack was added. Choose Use to see it."
+msgstr "Das Symbolpaket wurde hinzugefügt. Mit „Verwenden“ sehen Sie es."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The line at the edge of every window"
+msgstr "Die Linie am Rand jedes Fensters"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The look could not be saved. Check that there is free space."
+msgstr "Das Design konnte nicht gespeichert werden. Prüfen Sie, ob genug Platz frei ist."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The look from before is back."
+msgstr "Das vorherige Design ist wieder da."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The look is added to your looks. Choose Use to try it."
+msgstr "Das Design wurde Ihren Designs hinzugefügt. Mit „Verwenden“ probieren Sie es aus."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The part of Raye that starts first is signed, and the PC checked it."
+msgstr "Der Teil von Raye, der zuerst startet, ist signiert, und der PC hat ihn geprüft."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The picture could not be saved. Check that there is free space."
+msgstr "Das Bild konnte nicht gespeichert werden. Prüfen Sie, ob genug Platz frei ist."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The screen follows the game's frame rate. A game that asks may also show frames at once, which can tear."
+msgstr "Der Bildschirm folgt der Bildrate des Spiels. Ein Spiel kann Bilder auch sofort anzeigen, wenn es das verlangt; dabei kann das Bild reißen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This controller has no vibration that this PC can use."
+msgstr "Dieser Controller hat keine Vibration, die dieser PC nutzen kann."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file could not be opened."
+msgstr "Diese Datei konnte nicht geöffnet werden."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is not a Raye look, or it is damaged. Nothing was changed."
+msgstr "Diese Datei ist kein Raye-Design oder ist beschädigt. Nichts wurde geändert."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is not a picture Raye can use. Choose a PNG, JPEG or WebP picture."
+msgstr "Diese Datei ist kein Bild, das Raye verwenden kann. Wählen Sie ein PNG-, JPEG- oder WebP-Bild."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is not an icon pack, or it is damaged. Nothing was changed."
+msgstr "Diese Datei ist kein Symbolpaket oder ist beschädigt. Nichts wurde geändert."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is too large to be a look."
+msgstr "Diese Datei ist zu groß für ein Design."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This file is too large to be an icon pack."
+msgstr "Diese Datei ist zu groß für ein Symbolpaket."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This page checks your PC only. Each game's maker decides whether the game starts on Linux, and Raye cannot change that. Fortnite, Valorant and League of Legends do not run on Raye today."
+msgstr "Diese Seite prüft nur Ihren PC. Ob ein Spiel unter Linux startet, entscheidet sein Hersteller, und Raye kann das nicht ändern. Fortnite, Valorant und League of Legends laufen derzeit nicht auf Raye."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This screen has no variable refresh rate. A game that asks may still show frames at once, which can tear."
+msgstr "Dieser Bildschirm hat keine variable Bildwiederholrate. Ein Spiel kann Bilder trotzdem sofort anzeigen, wenn es das verlangt; dabei kann das Bild reißen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Turn a section off, or drag it to its new place. With both off, Start opens on all apps."
+msgstr "Schalten Sie einen Bereich aus oder ziehen Sie ihn an eine neue Stelle. Sind beide aus, öffnet Start alle Apps."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Turn on Transparency effects in Colors to use this"
+msgstr "Aktivieren Sie dafür die Transparenzeffekte unter Farben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Videos play at up to 30 frames per second, as sharp as your display"
+msgstr "Videos laufen mit bis zu 30 Bildern pro Sekunde, so scharf wie Ihr Bildschirm"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "What this PC has, and what is missing"
+msgstr "Was dieser PC hat und was fehlt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Where minimize, maximize and close sit on a window"
+msgstr "Wo Minimieren, Maximieren und Schließen im Fenster sitzen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Width, height and sign of the buttons, height of the title bar"
+msgstr "Breite, Höhe und Symbol der Schaltflächen, Höhe der Titelleiste"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Window buttons, border width and color"
+msgstr "Fensterschaltflächen, Rahmenbreite und -farbe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You only need this for online games with a strict anti-cheat. Everything else works without it."
+msgstr "Das brauchen Sie nur für Onlinespiele mit strengem Anti-Cheat. Alles andere funktioniert ohne."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your look is now “%1”."
+msgstr "Ihr Design ist jetzt „%1“."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your look is saved."
+msgstr "Ihr Design ist gespeichert."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your own picture for an app"
+msgstr "Ein eigenes Bild für eine App"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "“%1” is removed from your looks. What you see now stays as it is."
+msgstr "„%1“ wurde aus Ihren Designs entfernt. Was Sie jetzt sehen, bleibt so."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 and %2 are numbers"
+msgid "%1 of %2 buttons work so far. Press the others."
+msgstr "Bisher funktionieren %1 von %2 Tasten. Drücken Sie die übrigen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a folder left behind by a Windows program that was uninstalled"
+msgid "No program is installed here. Some files and settings are left."
+msgstr "Hier ist kein Programm installiert. Es sind noch Dateien und Einstellungen übrig."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a problem"
+msgid "Raye couldn't repair it."
+msgstr "Raye konnte es nicht beheben."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a problem"
+msgid "Raye repaired it."
+msgstr "Raye hat es behoben."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: OK"
+msgstr "Akku: in Ordnung"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: almost empty"
+msgstr "Akku: fast leer"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: full"
+msgstr "Akku: voll"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller"
+msgid "Battery: low"
+msgstr "Akku: schwach"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller, %1 a number"
+msgid "Battery: %1%"
+msgstr "Akku: %1 %"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info battery of a game controller, %1 a number"
+msgid "Battery: %1%, charging"
+msgstr "Akku: %1 %, wird geladen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info sample link in a preview"
+msgid "Open folder"
+msgstr "Ordner öffnen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info sample text in a preview"
+msgid "Pictures"
+msgstr "Bilder"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info these icons are the ones shown"
+msgid "In use"
+msgstr "In Verwendung"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info width of the border"
+msgid "No border"
+msgstr "Kein Rahmen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder the name of a look"
+msgid "Name, for example Evening"
+msgstr "Name, zum Beispiel Abend"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status this PC does not have it"
+msgid "Missing"
+msgstr "Fehlt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status this PC has it"
+msgid "Yes"
+msgstr "Ja"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip"
+msgid "Strength %1, lightness %2. Left and Right change the strength, Up and Down the lightness."
+msgstr "Stärke %1, Helligkeit %2. Links und Rechts ändern die Stärke, Oben und Unten die Helligkeit."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip a controller button that was pressed"
+msgid "%1, works"
+msgstr "%1, funktioniert"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip a hue on the color wheel"
+msgid "%1 of 360"
+msgstr "%1 von 360"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item a level in percent"
+msgid "%1%"
+msgstr "%1 %"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Fast"
+msgstr "Schnell"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Normal"
+msgstr "Normal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Off"
+msgstr "Aus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Slow"
+msgstr "Langsam"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Very fast"
+msgstr "Sehr schnell"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item animation speed"
+msgid "Very slow"
+msgstr "Sehr langsam"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Round"
+msgstr "Rund"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Slightly round"
+msgstr "Leicht gerundet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Square"
+msgstr "Eckig"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item corners"
+msgid "Very round"
+msgstr "Sehr rund"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item density of rows and buttons"
+msgid "Compact"
+msgstr "Kompakt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item density of rows and buttons"
+msgid "Normal"
+msgstr "Normal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item density of rows and buttons"
+msgid "Roomy"
+msgstr "Großzügig"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Dots"
+msgstr "Punkte"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Raye logo"
+msgstr "Raye-Logo"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Ring"
+msgstr "Ring"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Star"
+msgstr "Stern"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picture on the Start button"
+msgid "Triangle"
+msgstr "Dreieck"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item taskbar style"
+msgid "Attached"
+msgstr "Angedockt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item taskbar style"
+msgid "Floating"
+msgstr "Schwebend"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Icon packs (%1)"
+msgstr "Symbolpakete (%1)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox"
+msgid "Pictures (%1)"
+msgstr "Bilder (%1)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the close button"
+msgid "My color"
+msgstr "Meine Farbe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the close button"
+msgid "Red"
+msgstr "Rot"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the window border"
+msgid "Accent color"
+msgstr "Akzentfarbe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the window border"
+msgid "Automatic"
+msgstr "Automatisch"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox color of the window border"
+msgid "My color"
+msgstr "Meine Farbe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox file type"
+msgid "Raye look (*.rayelook)"
+msgstr "Raye-Design (*.rayelook)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox side of the window"
+msgid "Left"
+msgstr "Links"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox side of the window"
+msgid "Right"
+msgstr "Rechts"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the Start menu"
+msgid "Large"
+msgstr "Groß"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the Start menu"
+msgid "Normal"
+msgstr "Normal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the Start menu"
+msgid "Small"
+msgstr "Klein"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "Large"
+msgstr "Groß"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "Medium"
+msgstr "Mittel"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "My size"
+msgstr "Meine Größe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox size of the window buttons"
+msgid "Small"
+msgstr "Klein"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "App list and tiles"
+msgstr "App-Liste und Kacheln"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "Automatic"
+msgstr "Automatisch"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "Pins and recommendations"
+msgstr "Angeheftet und Empfehlungen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the Start menu"
+msgid "Two columns"
+msgstr "Zwei Spalten"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Automatic"
+msgstr "Automatisch"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Colored dots"
+msgstr "Farbige Punkte"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Glass"
+msgstr "Glas"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Round"
+msgstr "Rund"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox style of the window buttons"
+msgid "Wide"
+msgstr "Breit"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Add a look from a file"
+msgstr "Design aus einer Datei hinzufügen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Add an icon pack from a file"
+msgstr "Symbolpaket aus einer Datei hinzufügen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Give every app its own icon back"
+msgstr "Jeder App das eigene Symbol zurückgeben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Go back to Raye's own look"
+msgstr "Zurück zum Raye-Design"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Left stick"
+msgstr "Linker Stick"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Locked while running"
+msgstr "Im Betrieb gesperrt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Memory protection (IOMMU)"
+msgstr "Speicherschutz (IOMMU)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Order of the sections of Start"
+msgstr "Reihenfolge der Bereiche von Start"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Order of the taskbar items"
+msgstr "Reihenfolge der Taskleistenelemente"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Other controls"
+msgstr "Weitere Bedienelemente"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Raye icons follow my accent color"
+msgstr "Raye-Symbole folgen meiner Akzentfarbe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Right stick"
+msgstr "Rechter Stick"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Save my look"
+msgstr "Mein Design speichern"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Signed system"
+msgstr "Signiertes System"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Start the test again"
+msgstr "Test neu starten"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Sticks"
+msgstr "Sticks"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Vibration"
+msgstr "Vibration"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a button of a window"
+msgid "Close"
+msgstr "Schließen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a button of a window"
+msgid "Maximize"
+msgstr "Maximieren"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a button of a window"
+msgid "Minimize"
+msgstr "Minimieren"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item and its place in a row"
+msgid "%1, %2 of %3"
+msgstr "%1, %2 von %3"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of a row that is not shown"
+msgid "hidden"
+msgstr "ausgeblendet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Apps"
+msgstr "Apps"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Clock"
+msgstr "Uhr"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Hidden icons"
+msgstr "Ausgeblendete Symbole"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Network, sound, battery"
+msgstr "Netzwerk, Ton, Akku"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label an item of the taskbar"
+msgid "Start and search"
+msgstr "Start und Suche"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Circle"
+msgstr "Kreis"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Cross"
+msgstr "Kreuz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Square"
+msgstr "Quadrat"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a PlayStation controller"
+msgid "Triangle"
+msgstr "Dreieck"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label button of a game controller"
+msgid "Home"
+msgstr "Home"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Down"
+msgstr "Unten"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Left"
+msgstr "Links"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Right"
+msgstr "Rechts"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label direction on the cross of a game controller"
+msgid "Up"
+msgstr "Oben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label pressing the stick of a game controller"
+msgid "Left stick"
+msgstr "Linker Stick"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label pressing the stick of a game controller"
+msgid "Right stick"
+msgstr "Rechter Stick"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the icons that come with Raye"
+msgid "Raye's own icons"
+msgstr "Raye-eigene Symbole"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Animation speed"
+msgstr "Animationstempo"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Corners"
+msgstr "Ecken"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Density"
+msgstr "Dichte"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider"
+msgid "Transparency"
+msgstr "Transparenz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider a color"
+msgid "Strength and lightness"
+msgstr "Stärke und Helligkeit"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:slider the hue of a color"
+msgid "Hue"
+msgstr "Farbton"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:textbox"
+msgid "Code of the color, for example #2672D9"
+msgstr "Farbcode, zum Beispiel #2672D9"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:textbox"
+msgid "Name of the look"
+msgstr "Name des Designs"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Date and time on one line"
+msgstr "Datum und Uhrzeit in einer Zeile"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Put my background picture in the file"
+msgstr "Mein Hintergrundbild in die Datei aufnehmen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:radio a color, by its code"
+msgid "%1, color %2"
+msgstr "%1, Farbe %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Checking this PC…"
+msgstr "Dieser PC wird geprüft…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Smoother full-screen games"
+msgstr "Flüssigere Vollbildspiele"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Something on the list is missing"
+msgstr "Etwas auf der Liste fehlt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "The check could not finish"
+msgstr "Die Prüfung konnte nicht abgeschlossen werden"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "The check is not installed on this PC"
+msgstr "Die Prüfung ist auf diesem PC nicht installiert"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "This PC has everything on the list"
+msgstr "Dieser PC hat alles auf der Liste"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "This does not mean Fortnite runs"
+msgstr "Das heißt nicht, dass Fortnite läuft"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Icons"
+msgstr "Symbole"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "My look"
+msgstr "Mein Design"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Online games with anti-cheat"
+msgstr "Onlinespiele mit Anti-Cheat"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Shapes"
+msgstr "Formen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title settings page"
+msgid "Title bars and borders"
+msgstr "Titelleisten und Rahmen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title troubleshooter"
+msgid "Check my PC"
+msgstr "Meinen PC prüfen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "App icons"
+msgstr "App-Symbole"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Border"
+msgstr "Rahmen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Buttons"
+msgstr "Schaltflächen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Done by Raye"
+msgstr "Von Raye erledigt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "From your background"
+msgstr "Aus Ihrem Hintergrund"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Icon packs"
+msgstr "Symbolpakete"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "In your PC's BIOS"
+msgstr "Im BIOS Ihres PCs"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Problems Raye looked after"
+msgstr "Von Raye behandelte Probleme"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Raye colors"
+msgstr "Raye-Farben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Recent colors"
+msgstr "Zuletzt verwendete Farben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Your looks"
+msgstr "Ihre Designs"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Add an icon pack"
+msgstr "Symbolpaket hinzufügen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose a border color"
+msgstr "Rahmenfarbe wählen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose a color for Close"
+msgstr "Farbe für Schließen wählen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose a look"
+msgstr "Design wählen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Delete this look?"
+msgstr "Dieses Design löschen?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Rename this look"
+msgstr "Design umbenennen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Save my look"
+msgstr "Mein Design speichern"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Save the look as a file"
+msgstr "Design als Datei speichern"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Share this look"
+msgstr "Dieses Design teilen"
