@@ -261,6 +261,42 @@ rm "$dir/sessions"
 fresh; : > "$dir/systemctl-calls"; wl 9000 3
 check "only the failed account's programs are stopped" sh -c "! grep -v -- '--user -M $me@\|is-system-running\|list-units' '$dir/systemctl-calls'"
 
+# What is typed, on a real terminal
+keys() { : > "$dir/systemctl-calls"; RAYE_GUARD_PAGE_WAIT=1 python3 "$SOURCE_DIR/tests/guard/page_keys.py" "$guard" "$@" > "$dir/shown"; }
+keys greeter 'abc\n'
+check "typed letters are not shown" sh -c "! grep -q abc '$dir/shown'"
+keys greeter "$(printf '\003\034\032\nx')"
+check "Ctrl-C and its like do not end the page" test "$(grep sddm "$dir/systemctl-calls")" = "stop sddm.service
+--no-block start sddm.service"
+check "Ctrl-C alone leaves the page open" sh -c "RAYE_GUARD_PAGE_WAIT=1 python3 '$SOURCE_DIR/tests/guard/page_keys.py' '$guard' session '$(printf '\003')' | grep -q 'STILL OPEN'"
+keys session '
+' 'Rr'
+check "R typed before the page is there restarts nothing" sh -c "! grep -q reboot '$dir/systemctl-calls'"
+check "and is not shown" sh -c "! grep -q Rr '$dir/shown'"
+keys greeter TERM
+check "a page that is ended starts the sign-in screen again" test "$(grep -c 'start sddm.service' "$dir/systemctl-calls")" = 1
+echo stopping > "$dir/pc"; keys greeter TERM; rm "$dir/pc"
+check "but not while the PC is turned off" test "$(grep -c 'start sddm.service' "$dir/systemctl-calls")" = 0
+
+# R never ends somebody's work or an update
+for them in "other user tty active yes" "other user tty online no"; do
+    echo "$them" > "$dir/sessions"
+    check "R is not offered with somebody on a text screen or over the network ($them)" sh -c "! echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Press R' && ! grep -q reboot '$dir/systemctl-calls'"
+done
+echo "other user tty closing no" > "$dir/sessions"
+check "somebody who has left does not count" sh -c "echo '$(shown session '\n' | tr -d "'")' | grep -q 'Press R'"
+echo "other background unspecified active yes" > "$dir/sessions"
+check "nor does a program in the background" sh -c "echo '$(shown session '\n' | tr -d "'")' | grep -q 'Press R'"
+rm "$dir/sessions"
+printf '#!/bin/sh\ncat "${0%%/*}/blocked" 2>/dev/null\n' > "$dir/fake-busctl"; chmod +x "$dir/fake-busctl"
+export RAYE_BUSCTL=$dir/fake-busctl
+echo 's "shutdown:sleep"' > "$dir/blocked"
+check "nor is it during an update" sh -c "! echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Press R' && ! grep -q reboot '$dir/systemctl-calls'"
+check "and pressing it says why" sh -c "echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'busy'"
+echo 's "handle-power-key:sleep"' > "$dir/blocked"
+check "another hold does not matter" sh -c "echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Press R' && grep -qx reboot '$dir/systemctl-calls'"
+rm "$dir/blocked"
+
 # The password of a disk comes first
 mkdir "$dir/ask"; : > "$dir/ask/ask.x"
 check "no page while the password of a disk is asked" test -z "$(RAYE_ASK_PASSWORD_DIR=$dir/ask shown greeter '\n')"
