@@ -25,6 +25,9 @@ def test_the_socket_is_per_connection_and_the_service_is_locked_down():
     socket_unit = (DATA / "units" / "raye-signind.socket").read_text()
     service = (DATA / "units" / "raye-signind@.service").read_text()
     assert "Accept=yes" in socket_unit and "SocketMode=0666" in socket_unit
+    limits = dict(line.split("=", 1) for line in socket_unit.splitlines() if line.startswith("MaxConnections"))
+    # one account can never take every place
+    assert 0 < int(limits["MaxConnectionsPerSource"]) < int(limits["MaxConnections"])
     for want in ("StandardInput=socket", "ProtectHome=yes", "PrivateNetwork=yes", "StateDirectory=raye-signin",
                  "StateDirectoryMode=0700", "RuntimeMaxSec="):
         assert want in service
