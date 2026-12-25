@@ -216,6 +216,14 @@ QtObject {
     readonly property int cardWrapWidth: 476       // below this the control goes under
     readonly property int cardWrapWidthNoIcon: 286
     readonly property int cardTextMin: 120         // the same when less is left for the text
+    // controls: a switch is a "pill", an "outline" (a pill of lines) or a
+    // "check" (a box with a check mark); a slider has a "round" handle, a
+    // "bar" or a "key" (the glossy key); progress is a "line" or a "block"
+    readonly property string switchStyle: _over.switchStyle ?? "pill"
+    readonly property string sliderStyle: _over.sliderStyle ?? "round"
+    readonly property string progressStyle: _over.progressStyle ?? "line"
+    // a round choice: "filled" with the accent, or a "ring" with a dot
+    readonly property string radioStyle: _over.radioStyle ?? "filled"
     readonly property int cardSpacing: rowStyle === "line" ? 0 : 4
     readonly property int expanderRowHeight: sized(52, 44, 60)
     readonly property int sectionHeaderTop: 28
@@ -227,7 +235,7 @@ QtObject {
     readonly property int sliderWidth: 240
     readonly property int sliderTrack: 4
     readonly property int sliderThumb: 20
-    readonly property int progressHeight: 3
+    readonly property int progressHeight: _over.progressHeight ?? 3
     readonly property int pillWidth: 3
     readonly property int pillHeight: 18
     readonly property int contentMaxWidth: 1000
