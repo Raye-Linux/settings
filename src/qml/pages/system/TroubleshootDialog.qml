@@ -44,8 +44,8 @@ ContentDialog {
     function ordered(steps, state) {
         if (state === "checking")
             return steps
-        const quiet = s => s.status === "ok"
-        return steps.filter(s => !quiet(s)).concat(steps.filter(quiet))
+        const last = ["unknown", "ok"]
+        return [...steps].sort((a, b) => last.indexOf(a.status) - last.indexOf(b.status))
     }
 
     function headline() {
