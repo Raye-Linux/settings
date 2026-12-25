@@ -149,7 +149,7 @@ tell() { # session|greeter|disk
     # these stop SDDM: it comes back even when the page is killed
     case $which in greeter|disk) set -- -p "ExecStopPost=$0 ended" "$@" ;; esac
     # nothing is shown for a disk
-    [ "$which" = disk ] || set -- -p StandardInput=tty-force -p StandardOutput=tty \
+    [ "$which" = disk ] || set -- -p StandardInput=tty-force -p StandardOutput=tty -p StandardError=journal \
         -p "TTYPath=/dev/tty$page_tty" -p TTYReset=yes -p TTYVTDisallocate=yes "$@"
     "${RAYE_SYSTEMD_RUN:-systemd-run}" "$hold" --collect --quiet --unit="$unit" "$@" >/dev/null 2>&1 && return 0
     [ "$which" = again ] || return 0

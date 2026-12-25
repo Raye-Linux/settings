@@ -335,6 +335,7 @@ check "a page that is killed: SDDM starts when its service ends" back
 check "once" sh -c "! grep -q sddm '$dir/systemctl-calls'"
 rm -f "$dir/runs"; fresh; screen 5 0
 check "its service knows that" grep -q "ExecStopPost=.* ended" "$dir/runs"
+check "what programs say about errors goes to the journal, not on the page" grep -q "StandardError=journal" "$dir/runs"
 
 # The password of a disk comes first
 mkdir "$dir/ask"; : > "$dir/ask/ask.x"
