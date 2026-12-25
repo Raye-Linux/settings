@@ -97,7 +97,8 @@ QVariantMap ShellLook::values(const QString &look, bool night)
     const QJsonObject data = RayeLook::read(id);
     QVariantMap found = data.value(QLatin1String("values")).toObject().toVariantMap();
     found.insert(data.value(mode).toObject().toVariantMap());
-    m_values.insert(key, found);
+    if (!data.isEmpty()) // else the file could not be read, or not yet
+        m_values.insert(key, found);
     return found;
 }
 

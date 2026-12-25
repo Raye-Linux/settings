@@ -254,6 +254,15 @@ private Q_SLOTS:
             QVERIFY(file.open(QIODevice::WriteOnly));
             file.write(text);
         };
+        // read while it is being written: the next reading gets it right
+        add(QStringLiteral("test-late"), QByteArray(1, '{') + "\"like\":\"wind");
+        ShellLook late;
+        QCOMPARE(ShellLook::base(QStringLiteral("test-late")), QStringLiteral("windows11"));
+        QVERIFY(late.values(QStringLiteral("test-late"), false).isEmpty());
+        add(QStringLiteral("test-late"), R"({"like":"windows10","values":{"barTint":0.4}})");
+        QCOMPARE(ShellLook::base(QStringLiteral("test-late")), QStringLiteral("windows10"));
+        QCOMPARE(late.values(QStringLiteral("test-late"), false).value(QStringLiteral("barTint")).toDouble(), 0.4);
+        QDir(looks + QStringLiteral("test-late")).removeRecursively();
         add(QStringLiteral("test-flat"), R"({"name":"Flat","like":"windows10","values":{"barTint":0.5}})");
         add(QStringLiteral("test-nameless"), R"({"like":"windows10"})");
         const QVariantList others = ShellLook::others();
