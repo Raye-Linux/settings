@@ -85,9 +85,9 @@ QtObject {
     readonly property color smoke: night ? "#66000000" : "#4c17151c"
 
     // --- controls ------------------------------------------------------
-    readonly property color control: night ? "#12ffffff" : "#d9ffffff"
-    readonly property color controlHover: night ? "#1affffff" : "#f7f7f9"
-    readonly property color controlPressed: night ? "#0affffff" : "#f2f1f4"
+    readonly property color control: _over.fillControl ?? (night ? "#12ffffff" : "#d9ffffff")
+    readonly property color controlHover: _over.fillControlHover ?? (night ? "#1affffff" : "#f7f7f9")
+    readonly property color controlPressed: _over.fillControlPressed ?? (night ? "#0affffff" : "#f2f1f4")
     readonly property color controlDisabled: night ? "#1c1b20" : "#f2f1f4"
     readonly property color inputActive: night ? "#100f13" : "#ffffff"
     readonly property color subtleHover: _over.fillSubtleHover ?? (night ? "#0fffffff" : "#0a17151c")
@@ -224,6 +224,14 @@ QtObject {
     readonly property string progressStyle: _over.progressStyle ?? "line"
     // a round choice: "filled" with the accent, or a "ring" with a dot
     readonly property string radioStyle: _over.radioStyle ?? "filled"
+    // the line around a field (accent when it has the keyboard) and around
+    // a plain button under the pointer; 0 for Raye's own edges
+    readonly property int fieldFrame: _over.fieldFrame ?? 0
+    readonly property int buttonFrame: _over.buttonFrame ?? 0
+    // scroll bars: a thin "line" that hides, or a "bar" that stays
+    readonly property string scrollStyle: _over.scrollStyle ?? "line"
+    // the tiles of the first page rise under the pointer
+    readonly property bool tilesRise: _over.tilesRise ?? !windows10
     readonly property int cardSpacing: rowStyle === "line" ? 0 : 4
     readonly property int expanderRowHeight: sized(52, 44, 60)
     readonly property int sectionHeaderTop: 28

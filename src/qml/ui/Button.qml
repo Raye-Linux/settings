@@ -120,8 +120,8 @@ T.Button {
                    : (!control.enabled ? Theme.controlDisabled
                       : control.showPressed ? Theme.controlPressed
                       : control.showHover ? Theme.controlHover : Theme.control)
-            border.width: control.accent ? 0 : 1
-            border.color: Theme.strokeControl
+            border.width: Theme.buttonFrame > 0 ? (control.showHover ? Theme.buttonFrame : 0) : control.accent ? 0 : 1
+            border.color: Theme.buttonFrame > 0 ? Theme.strokeStrong : Theme.strokeControl
             Behavior on color { ColorAnimation { duration: Theme.durationFaster } }
         }
         // the elevation edge: a darker bottom line on a plain button,
@@ -131,7 +131,7 @@ T.Button {
             height: 1
             y: control.accent ? 0 : parent.height - 1
             clip: true
-            visible: control.enabled && !control.showPressed && !Theme.glossy
+            visible: control.enabled && !control.showPressed && !Theme.glossy && Theme.buttonFrame === 0
             Rectangle {
                 width: parent.width
                 height: Theme.radiusControl * 2
