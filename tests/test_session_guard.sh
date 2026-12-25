@@ -4,7 +4,7 @@
 # EGL) makes the next sign-in of that account open Plasma on X11, once per
 # boot, and the X11 session then says why, once.
 set -u
-guard=$SOURCE_DIR/data/libexec/session-guard
+guard=$SOURCE_DIR/data/libexec/session-guard-script
 helper=$SOURCE_DIR/data/libexec/desktop-session
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
