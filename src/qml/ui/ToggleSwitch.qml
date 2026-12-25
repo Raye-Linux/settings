@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The on/off switch: a 40 x 20 track, a knob that grows on hover and
 // slides across in 167 ms, the accent gradient when on. Space toggles.
+// A look may draw a pill of lines or a check box (Theme.switchStyle); the
+// place it takes stays the same.
 import QtQuick
 import QtQuick.Templates as T
 
@@ -35,17 +37,24 @@ T.AbstractButton {
         implicitWidth: Theme.toggleWidth
         implicitHeight: Theme.toggleHeight
 
+        Loader {
+            active: Theme.switchStyle === "check"
+            anchors.right: parent.right
+            sourceComponent: checkBox
+        }
         Glow {
-            visible: control.checked && control.enabled && control.showHover
+            visible: track.visible && control.checked && control.enabled && control.showHover
             radius: height / 2
             spread: 6
         }
         Rectangle {
             id: track
+            readonly property bool lines: Theme.switchStyle === "outline"
+            visible: Theme.switchStyle !== "check"
             anchors.fill: parent
             radius: height / 2
-            border.width: control.checked ? 0 : 1
-            border.color: control.enabled ? Theme.strokeStrong : Theme.textDisabled
+            border.width: control.checked ? 0 : lines ? 2 : 1
+            border.color: !control.enabled ? Theme.textDisabled : lines ? Theme.text : Theme.strokeStrong
             color: control.checked ? "transparent"
                  : control.showPressed ? Theme.controlPressed
                  : control.showHover ? Theme.controlHover : Theme.controlPressed
@@ -66,9 +75,10 @@ T.AbstractButton {
 
         Rectangle {
             id: knob
-            readonly property real size: control.showHover && !control.showPressed ? Theme.toggleKnobHover : Theme.toggleKnob
-            width: control.showPressed ? 17 : size
-            height: control.showPressed ? 14 : size
+            visible: track.visible
+            readonly property real size: track.lines ? 10 : control.showHover && !control.showPressed ? Theme.toggleKnobHover : Theme.toggleKnob
+            width: control.showPressed && !track.lines ? 17 : size
+            height: control.showPressed && !track.lines ? 14 : size
             radius: height / 2
             anchors.verticalCenter: parent.verticalCenter
             // 4 px from the end at rest, 3 px when it grows
@@ -78,7 +88,7 @@ T.AbstractButton {
                 return onRight ? parent.width - width - margin : margin
             }
             color: control.checked ? (control.enabled ? Theme.textOnAccent : Theme.textDisabled)
-                                   : (control.enabled ? Theme.textSecondary : Theme.textDisabled)
+                                   : (!control.enabled ? Theme.textDisabled : track.lines ? Theme.text : Theme.textSecondary)
             Behavior on x { NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easingFast } }
             Behavior on width { NumberAnimation { duration: Theme.durationFaster } }
             Behavior on height { NumberAnimation { duration: Theme.durationFaster } }
@@ -86,7 +96,30 @@ T.AbstractButton {
 
         FocusRing {
             shown: control.visualFocus || control.previewState === "focus"
-            radius: Theme.toggleHeight / 2
+            radius: track.visible ? Theme.toggleHeight / 2 : Theme.radiusCheck
+        }
+    }
+
+    Component {
+        id: checkBox
+        Rectangle {
+            objectName: "checkBox"
+            readonly property var face: Theme.glossy ? Theme.face(false, control.enabled, control.showHover, control.showPressed) : null
+            width: Theme.toggleHeight
+            height: Theme.toggleHeight
+            radius: Theme.radiusCheck
+            color: !control.enabled ? Theme.controlDisabled : control.showPressed ? Theme.controlPressed : Theme.inputActive
+            border.width: 1
+            border.color: !control.enabled ? Theme.textDisabled
+                        : control.showHover ? Theme.accent : face && !Theme.night ? face.border : Theme.strokeStrong
+            Glyph {
+                visible: control.checked
+                anchors.centerIn: parent
+                name: "check"
+                size: 14
+                weight: 2.5
+                color: control.enabled ? Theme.accentText : Theme.textDisabled
+            }
         }
     }
 }

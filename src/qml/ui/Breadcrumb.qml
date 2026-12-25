@@ -12,7 +12,7 @@ Item {
 
     // [{ text, target }]: the last one is the page shown
     property var crumbs: []
-    property font font: Theme.title
+    property font font: Theme.heading
 
     // a parent was clicked; its target ("system")
     signal activated(string target)
@@ -96,7 +96,7 @@ Item {
                         font.family: crumbsBar.font.family
                         font.pointSize: crumbsBar.font.pointSize
                         font.weight: crumbsBar.font.weight
-                        color: step.last ? Theme.text : crumb.down ? Theme.textTertiary : Theme.textSecondary
+                        color: step.last ? Theme.headingColor : crumb.down ? Theme.textTertiary : Theme.textSecondary
                         font.underline: crumb.hovered
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.titleLineHeight

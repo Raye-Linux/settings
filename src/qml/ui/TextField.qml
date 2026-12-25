@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // A one-line text field, 32 px high. Focused, it darkens and shows a
 // 2 px accent line along its bottom edge; an "x" clears what was typed.
+// A look may put an even line around it instead (Theme.fieldFrame).
 import QtQuick
 import QtQuick.Templates as T
 import org.raye.settings
@@ -92,13 +93,15 @@ T.TextField {
             anchors.fill: parent
             radius: Theme.radiusControl
             color: !control.enabled ? Theme.controlDisabled
-                 : control.showFocus ? Theme.inputActive
+                 : control.showFocus || Theme.fieldFrame > 0 ? Theme.inputActive
                  : control.showHover ? Theme.controlHover : Theme.control
-            border.width: 1
-            border.color: Theme.strokeControl
+            border.width: Math.max(1, Theme.fieldFrame)
+            border.color: Theme.fieldFrame > 0 && control.showFocus ? Theme.accent
+                        : Theme.fieldFrame > 0 && control.showHover ? Theme.strokeStrong : Theme.strokeControl
         }
         // the bottom edge: a quiet line at rest, the accent when focused
         Item {
+            visible: Theme.fieldFrame === 0
             width: parent.width
             height: control.showFocus ? 2 : 1
             y: parent.height - height

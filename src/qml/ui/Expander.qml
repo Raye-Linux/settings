@@ -72,10 +72,18 @@ Item {
                 width: parent.width
                 height: parent.height + radius
                 radius: Theme.radiusControl
-                color: Theme.card
-                border.width: 1
+                color: Theme.rowStyle === "card" ? Theme.card : "transparent"
+                border.width: Theme.rowStyle === "card" ? 1 : 0
                 border.color: Theme.cardBorder
             }
+        }
+
+        Rectangle {
+            visible: Theme.rowStyle === "line"
+            width: parent.width
+            height: 1
+            y: parent.height - 1
+            color: Theme.divider
         }
 
         ColumnLayout {
