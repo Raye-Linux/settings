@@ -138,10 +138,10 @@ AppIcons::AppIcons(QObject *parent)
     connect(&m_drawn, &QTimer::timeout, this, &AppIcons::appsChanged);
     QDBusConnection::sessionBus().connect(QString(), QStringLiteral("/KIconLoader"), QStringLiteral("org.kde.KIconLoader"), QStringLiteral("iconChanged"), this,
                                           SLOT(iconsDrawn()));
-    // a pack chosen above, a look put on: the switch follows
+    // a pack chosen above, a look put on: the page follows
     connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
         if (group.name() == QLatin1String("Icons") || group.name() == QLatin1String("Raye"))
-            Q_EMIT oneColorChanged();
+            Q_EMIT styleChanged();
         if (group.name() == QLatin1String("Icons"))
             iconsDrawn();
     });
@@ -152,26 +152,82 @@ void AppIcons::iconsDrawn()
     m_drawn.start();
 }
 
-// --- one colour ----------------------------------------------------------------
+// --- the icon style -------------------------------------------------------------
 
-bool AppIcons::oneColor() const
+namespace
 {
-    return KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("Raye")).readEntry("OneColorIcons", false);
+KConfigGroup styleGroup()
+{
+    return KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("Raye"));
 }
 
-void AppIcons::setOneColor(bool on)
+// the word of the file, or the usual one for a word nobody knows
+QString wordOf(const char *key, const QStringList &known)
 {
-    if (on == oneColor())
+    const QString word = styleGroup().readEntry(key, QString());
+    return known.contains(word) ? word : known.constFirst();
+}
+
+const QStringList allColors{QStringLiteral("normal"), QStringLiteral("dark"), QStringLiteral("one")};
+const QStringList allOutlines{QStringLiteral("off"), QStringLiteral("thin"), QStringLiteral("thick")};
+const QStringList allOutlineColors{QStringLiteral("auto"), QStringLiteral("accent"), QStringLiteral("white"), QStringLiteral("black")};
+}
+
+QString AppIcons::colors() const
+{
+    const KConfigGroup g = styleGroup();
+    return g.readEntry("OneColorIcons", false) ? QStringLiteral("one") : g.readEntry("DarkIcons", false) ? QStringLiteral("dark") : QStringLiteral("normal");
+}
+
+QString AppIcons::outline() const
+{
+    const QString outline = wordOf("IconOutline", allOutlines);
+    // icons in one colour are lines: they always have one
+    return outline == QLatin1String("off") && colors() == QLatin1String("one") ? QStringLiteral("thin") : outline;
+}
+
+QString AppIcons::outlineColor() const
+{
+    // and it is in the accent until another one is chosen
+    if (colors() == QLatin1String("one") && wordOf("IconOutline", allOutlines) == QLatin1String("off"))
+        return QStringLiteral("accent");
+    return wordOf("IconOutlineColor", allOutlineColors);
+}
+
+bool AppIcons::styled() const
+{
+    return colors() != QLatin1String("normal") || outline() != QLatin1String("off");
+}
+
+void AppIcons::setStyle(const QString &colors, const QString &outline, const QString &outlineColor)
+{
+    if (!allColors.contains(colors) || !allOutlines.contains(outline) || !allOutlineColors.contains(outlineColor))
         return;
+    const bool one = colors == QLatin1String("one");
+    // the usual line of one colour needs no key, as before there was a choice
+    const bool line = outline != QLatin1String("off") && !(one && outline == QLatin1String("thin") && outlineColor == QLatin1String("accent"));
+    const QList<std::pair<const char *, QString>> wanted{
+        {"OneColorIcons", one ? QStringLiteral("true") : QString()},
+        {"DarkIcons", colors == QLatin1String("dark") ? QStringLiteral("true") : QString()},
+        {"IconOutline", line ? outline : QString()},
+        {"IconOutlineColor", line && outlineColor != QLatin1String("auto") ? outlineColor : QString()},
+    };
     // raye-icons watches this file and draws the icons
-    KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
-    KConfigGroup g = globals->group(QStringLiteral("Raye"));
-    if (on)
-        g.writeEntry("OneColorIcons", true, KConfig::Notify);
-    else
-        g.deleteEntry("OneColorIcons", KConfig::Notify);
-    globals->sync();
-    Q_EMIT oneColorChanged();
+    KConfigGroup g = styleGroup();
+    bool changed = false;
+    for (const auto &[key, value] : wanted) {
+        if (g.readEntry(key, QString()) == value)
+            continue;
+        changed = true;
+        if (value.isEmpty())
+            g.deleteEntry(key, KConfig::Notify);
+        else
+            g.writeEntry(key, value, KConfig::Notify);
+    }
+    if (!changed)
+        return;
+    g.sync();
+    Q_EMIT styleChanged();
 }
 
 bool AppIcons::rayeIcons() const
@@ -223,9 +279,9 @@ void AppIcons::readApps()
 QVariantList AppIcons::apps() const
 {
     QVariantList list;
-    QString drawn; // the folder of the icons in one colour, for day or night
+    QString drawn; // the folder of the icons in a style, for day or night
     QSet<QString> drawnHere;
-    if (oneColor() && rayeIcons()) {
+    if (styled() && rayeIcons()) {
         const QString theme = KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("Icons")).readEntry("Theme", QStringLiteral("Raye"));
         drawn = theme + QLatin1String("/apps/24/");
         drawnHere = drawnInAccent();

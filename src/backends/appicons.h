@@ -21,10 +21,13 @@ class AppIcons : public QObject
     // {name, icon, own (bool), picture (url, "" without an own one)}, by name
     Q_PROPERTY(QVariantList apps READ apps NOTIFY appsChanged)
     Q_PROPERTY(int changedCount READ changedCount NOTIFY appsChanged)
-    // every app drawn in one colour (raye-icons does it); off as shipped
-    Q_PROPERTY(bool oneColor READ oneColor WRITE setOneColor NOTIFY oneColorChanged)
+    // how raye-icons draws the icons; as shipped "normal" without an outline
+    Q_PROPERTY(QString colors READ colors NOTIFY styleChanged) // normal, dark, one
+    Q_PROPERTY(QString outline READ outline NOTIFY styleChanged) // off, thin, thick
+    Q_PROPERTY(QString outlineColor READ outlineColor NOTIFY styleChanged) // auto, accent, white, black
+    Q_PROPERTY(bool styled READ styled NOTIFY styleChanged)
     // false with a pack of icons: the drawings are for Raye's own icons
-    Q_PROPERTY(bool rayeIcons READ rayeIcons NOTIFY oneColorChanged)
+    Q_PROPERTY(bool rayeIcons READ rayeIcons NOTIFY styleChanged)
     Q_PROPERTY(QString searchText READ searchText WRITE setSearchText NOTIFY appsChanged)
 
 public:
@@ -32,8 +35,13 @@ public:
 
     QVariantList apps() const;
     int changedCount() const;
-    bool oneColor() const;
-    void setOneColor(bool on);
+    QString colors() const;
+    QString outline() const;
+    QString outlineColor() const;
+    bool styled() const;
+    // all three at once: drawing the icons takes seconds. A word it does not
+    // know changes nothing.
+    Q_INVOKABLE void setStyle(const QString &colors, const QString &outline, const QString &outlineColor);
     bool rayeIcons() const;
     QString searchText() const { return m_search; }
     void setSearchText(const QString &text);
@@ -62,7 +70,7 @@ public:
 
 Q_SIGNALS:
     void appsChanged();
-    void oneColorChanged();
+    void styleChanged();
 
 private Q_SLOTS:
     void iconsDrawn();

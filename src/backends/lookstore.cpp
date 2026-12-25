@@ -100,6 +100,9 @@ constexpr Key Table[] = {
 
     {"icons", "kdeglobals", "Icons", "Theme", Kind::Name},
     {"icons", "kdeglobals", "Raye", "OneColorIcons", Kind::Bool},
+    {"icons", "kdeglobals", "Raye", "DarkIcons", Kind::Bool},
+    {"icons", "kdeglobals", "Raye", "IconOutline", Kind::Words, "thin,thick"},
+    {"icons", "kdeglobals", "Raye", "IconOutlineColor", Kind::Words, "auto,accent,white,black"},
 };
 
 QString idOf(const Key &k)

@@ -137,17 +137,42 @@ private Q_SLOTS:
         QVERIFY(written().isEmpty());
     }
 
-    void oneColor()
+    void iconStyle()
     {
+        const QString normal = QStringLiteral("normal"), dark = QStringLiteral("dark"), one = QStringLiteral("one"), off = QStringLiteral("off"),
+                      thin = QStringLiteral("thin"), thick = QStringLiteral("thick"), automatic = QStringLiteral("auto"), accent = QStringLiteral("accent"),
+                      white = QStringLiteral("white");
+        const auto keys = [] {
+            return KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("Raye")).entryMap();
+        };
         AppIcons icons;
-        QSignalSpy changed(&icons, &AppIcons::oneColorChanged);
+        QSignalSpy changed(&icons, &AppIcons::styleChanged);
         // off as shipped, and a look at the page writes nothing
-        QVERIFY(!icons.oneColor() && icons.rayeIcons());
-        icons.setOneColor(false);
+        QVERIFY(!icons.styled() && icons.rayeIcons());
+        QCOMPARE(icons.colors(), normal);
+        icons.setStyle(normal, off, white);
+        icons.setStyle(QStringLiteral("neon"), off, automatic);
+        icons.setStyle(dark, QStringLiteral("2px"), automatic);
+        icons.setStyle(dark, thin, QStringLiteral("#ff0000"));
         QCOMPARE(changed.count(), 0);
-        icons.setOneColor(true);
-        QVERIFY(icons.oneColor() && AppIcons().oneColor());
+        QVERIFY(keys().isEmpty());
+        // one colour is a thin line in the accent, and the key it always had
+        icons.setStyle(one, thin, accent);
+        QCOMPARE(keys(), (QMap<QString, QString>{{QStringLiteral("OneColorIcons"), QStringLiteral("true")}}));
+        QVERIFY(AppIcons().styled());
+        QCOMPARE(QStringList({icons.colors(), icons.outline(), icons.outlineColor()}), QStringList({one, thin, accent}));
         QVERIFY(changed.count() >= 1);
+        // every choice is read as it was made
+        for (const QString &colors : {normal, dark, one}) {
+            for (const QString &outline : {thin, thick}) {
+                for (const QString &line : {automatic, accent, white, QStringLiteral("black")}) {
+                    icons.setStyle(colors, outline, line);
+                    QCOMPARE(QStringList({icons.colors(), icons.outline(), icons.outlineColor()}), QStringList({colors, outline, line}));
+                }
+            }
+        }
+        icons.setStyle(dark, off, white);
+        QCOMPARE(keys(), (QMap<QString, QString>{{QStringLiteral("DarkIcons"), QStringLiteral("true")}}));
         // the list shows the drawing raye-icons noted, and only such a one
         const QString drawn = m_home.filePath(QStringLiteral("share/icons/Raye/apps/24/one.svg"));
         const QString notes = m_home.filePath(QStringLiteral("share/raye/accent-icons"));
@@ -170,15 +195,14 @@ private Q_SLOTS:
         };
         QCOMPARE(pictures().value(QStringLiteral("one")).toUrl(), QUrl::fromLocalFile(drawn));
         QVERIFY(pictures().value(QStringLiteral("two")).toUrl().isEmpty());
-        icons.setOneColor(false);
+        icons.setStyle(normal, off, automatic);
         QVERIFY(pictures().contains(QStringLiteral("one")) && pictures().value(QStringLiteral("one")).toUrl().isEmpty());
         QVERIFY(list.remove() && QDir(m_system.filePath(QStringLiteral("applications"))).removeRecursively());
-        icons.setOneColor(true);
-        // off again leaves no key behind
-        icons.setOneColor(false);
-        QVERIFY(!icons.oneColor());
+        icons.setStyle(dark, thin, automatic);
+        // back to normal leaves no key behind
+        icons.setStyle(normal, off, automatic);
+        QVERIFY(!icons.styled() && keys().isEmpty());
         KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
-        QVERIFY(!globals->group(QStringLiteral("Raye")).hasKey("OneColorIcons"));
         // not with a pack of icons
         globals->group(QStringLiteral("Icons")).writeEntry("Theme", QStringLiteral("Papirus"));
         QVERIFY(!icons.rayeIcons());
