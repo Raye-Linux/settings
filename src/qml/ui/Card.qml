@@ -51,7 +51,10 @@ T.AbstractButton {
     readonly property bool hasIcon: iconName !== "" || iconSource.toString() !== ""
     readonly property bool hasControl: trailing.children.length > 0 && trailing.childrenRect.width > 0
     readonly property bool wrapped: hasControl
-                                    && width < (hasIcon ? Theme.cardWrapWidth : Theme.cardWrapWidthNoIcon)
+                                    && (width < (hasIcon ? Theme.cardWrapWidth : Theme.cardWrapWidthNoIcon)
+                                        || textRoom < Theme.cardTextMin)
+    // what a wide control (two buttons in a long language) leaves for the text beside it
+    readonly property real textRoom: width - textLeft - Theme.cardPadding - controlWidth - Theme.cardHeaderGap - controlInset
     readonly property bool showHover: clickable && enabled && (hovered || previewState === "hover")
     readonly property bool showPressed: clickable && enabled && (down || previewState === "pressed")
     readonly property real textLeft: hasIcon ? Theme.cardTextLeft : Theme.cardPadding

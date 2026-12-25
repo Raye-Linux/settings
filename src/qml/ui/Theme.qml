@@ -204,6 +204,7 @@ QtObject {
     readonly property int cardActionGap: 14        // control to chevron
     readonly property int cardWrapWidth: 476       // below this the control goes under
     readonly property int cardWrapWidthNoIcon: 286
+    readonly property int cardTextMin: 120         // the same when less is left for the text
     readonly property int cardSpacing: 4
     readonly property int expanderRowHeight: sized(52, 44, 60)
     readonly property int sectionHeaderTop: 28
