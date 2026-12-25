@@ -14395,3 +14395,8 @@ msgstr "Color del contorno"
 msgctxt "@title:group"
 msgid "Icon style"
 msgstr "Estilo de iconos"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7, Blocks is like Windows 8"
+msgstr "La barra de tareas, Inicio y las ventanas. Tiles es como Windows 10, Glass como Windows 7, Blocks como Windows 8"
