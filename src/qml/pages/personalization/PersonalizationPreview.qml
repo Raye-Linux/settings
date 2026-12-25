@@ -17,6 +17,10 @@ Item {
     readonly property bool night: mode === "" ? Theme.night : mode === "night"
     // the Windows 10 style: taskbar on the left, square corners
     property bool windows10: false
+    // a flat frame in the accent around the window, and how much of the
+    // accent the taskbar takes ("frame" and "barTint" of a look)
+    property bool framed: false
+    property real barTint: 0
 
     implicitWidth: 320
     implicitHeight: 200
@@ -51,6 +55,18 @@ Item {
             color: preview.night ? "#212026" : "#ffffff"
             border.width: 1
             border.color: preview.night ? "#33ffffff" : "#1a17151c"
+            Rectangle {
+                visible: preview.framed
+                anchors { fill: parent; margins: -4 * parent.unit; topMargin: -16 * parent.unit }
+                z: -1
+                color: preview.accent
+                Rectangle {
+                    anchors { right: parent.right; rightMargin: 4 * win.unit; top: parent.top }
+                    width: 18 * win.unit
+                    height: 10 * win.unit
+                    color: "#c22a44"
+                }
+            }
             // everything inside scales with the window, so a small preview
             // (a theme card) looks like the big one
             readonly property real unit: width / 186
@@ -98,7 +114,8 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             height: Math.round(22 * win.unit)
-            color: preview.night ? "#d9141318" : "#e6f5f4f7"
+            color: preview.barTint > 0 ? Qt.tint(preview.night ? "#141318" : "#f5f4f7", Qt.alpha(preview.accent, preview.barTint))
+                                       : preview.night ? "#d9141318" : "#e6f5f4f7"
             Row {
                 x: preview.windows10 ? 6 * win.unit : (parent.width - width) / 2
                 anchors.verticalCenter: parent.verticalCenter

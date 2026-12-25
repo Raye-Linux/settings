@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Desktop style: rayeshellrc [Appearance] Look. The
 // taskbar, Start and the window frames follow it at once (KConfig::Notify):
-// "windows11" (the default), "windows10", "windows7" or "retro".
+// "windows11" (the default), "windows10", "windows7" "retro" or a
+// look of the theme that is only a file (looks/README.md there).
 #pragma once
 
 #include <KConfigWatcher>
@@ -28,11 +29,15 @@ public:
     QString look() const;
     // anything but a known word or alias is ignored
     void setLook(const QString &look);
-    bool windows10() const { return look() == QLatin1String("windows10"); }
-    bool windows7() const { return look() == QLatin1String("windows7"); }
+    bool windows10() const { return base(look()) == QLatin1String("windows10"); }
+    bool windows7() const { return base(look()) == QLatin1String("windows7"); }
     bool accentChosen() const;
     // the style values of a look (raye/looks/<look>/look.json of the theme,
     // the ones every Raye app reads); nothing for the default look
+    // the one of Raye's first four looks whose layout a look has
+    Q_INVOKABLE static QString base(const QString &look);
+    // the looks that are only a file: [{ text: name, value: id }]
+    Q_INVOKABLE static QVariantList others();
     Q_INVOKABLE QVariantMap values(const QString &look, bool night);
 
     // the picture of a look ("wallpaper" in its file), or Raye's own by night or day

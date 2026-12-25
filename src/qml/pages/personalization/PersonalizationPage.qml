@@ -27,6 +27,8 @@ PageScaffold {
                 id: preview
                 Layout.alignment: Qt.AlignTop
                 windows10: shellLook.windows10
+                framed: Theme._over.frame !== undefined
+                barTint: Theme._over.barTint ?? 0
                 image: background.mode === "picture" ? (background.previewImage.toString() !== "" ? background.previewImage : page.rayeWallpaper) : ""
                 color: background.mode === "color" ? background.color : Theme.backdropSolid
             }
@@ -65,7 +67,7 @@ PageScaffold {
         model: [{ text: "Raye", value: "windows11" },
                 { text: "Tiles", value: "windows10" },
                 { text: "Glass", value: "windows7" },
-                { text: "Retro", value: "retro" }]
+                { text: "Retro", value: "retro" }].concat(shellLook.others())
         currentIndex: Math.max(0, indexOfValue(shellLook.look))
         onActivated: (index) => {
             const before = shellLook.look

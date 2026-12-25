@@ -1,47 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "shelllook.h"
 
+#include "lookfile.h"
+
 #include <KConfigGroup>
-#include <QDebug>
-#include <QFile>
-#include <QJsonDocument>
-#include <QJsonObject>
+#include <QDir>
+#include <QSet>
 #include <QStandardPaths>
 
 namespace {
 const QString appearanceGroup = QStringLiteral("Appearance");
 const QString lookWindows11 = QStringLiteral("windows11");
-const QString lookWindows10 = QStringLiteral("windows10");
-const QString lookWindows7 = QStringLiteral("windows7");
-const QString lookRetro = QStringLiteral("retro");
-
-// the word a value stands for, or "" for one the shell does not know
-QString word(const QString &value)
-{
-    const QString v = value.trimmed().toLower();
-    if (v == lookWindows10 || v == QLatin1String("10") || v == QLatin1String("win10"))
-        return lookWindows10;
-    if (v == lookWindows7 || v == QLatin1String("7") || v == QLatin1String("win7"))
-        return lookWindows7;
-    if (v == lookRetro)
-        return lookRetro;
-    if (v == lookWindows11 || v == QLatin1String("11") || v == QLatin1String("win11"))
-        return lookWindows11;
-    return QString();
-}
-
-// what the theme says of a look; empty when it has no file
-QJsonObject readFile(const QString &id)
-{
-    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks/%1/look.json").arg(id)));
-    if (file.fileName().isEmpty() || !file.open(QIODevice::ReadOnly))
-        return {};
-    QJsonParseError error;
-    const QJsonObject data = QJsonDocument::fromJson(file.readAll(), &error).object();
-    if (error.error != QJsonParseError::NoError)
-        qWarning() << file.fileName() << "is not a look:" << error.errorString();
-    return data;
-}
 
 QString readLook(const KSharedConfigPtr &config)
 {
@@ -63,23 +32,45 @@ ShellLook::ShellLook(QObject *parent)
 // the same table as the shell's (ShellSettings, [Appearance] Look)
 QString ShellLook::normalize(const QString &value)
 {
-    const QString w = word(value);
-    return w.isEmpty() ? lookWindows11 : w;
+    return RayeLook::normalize(value);
+}
+
+QString ShellLook::base(const QString &look)
+{
+    return RayeLook::base(look);
+}
+
+QVariantList ShellLook::others()
+{
+    QVariantList found;
+    QSet<QString> seen;
+    const QStringList folders = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks"), QStandardPaths::LocateDirectory);
+    for (const QString &folder : folders) {
+        const QStringList ids = QDir(folder).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+        for (const QString &id : ids) {
+            const QString name = RayeLook::builtIn(id) || RayeLook::path(id).isEmpty() ? QString() : RayeLook::own(id).value(QLatin1String("name")).toString();
+            if (name.isEmpty() || seen.contains(id))
+                continue;
+            seen.insert(id);
+            found << QVariantMap{{QStringLiteral("text"), name}, {QStringLiteral("value"), id}};
+        }
+    }
+    return found;
 }
 
 bool ShellLook::isWindows10(const KSharedConfigPtr &shellrc)
 {
-    return readLook(shellrc) == lookWindows10;
+    return base(readLook(shellrc)) == QLatin1String("windows10");
 }
 
 bool ShellLook::isWindows7(const KSharedConfigPtr &shellrc)
 {
-    return readLook(shellrc) == lookWindows7;
+    return base(readLook(shellrc)) == QLatin1String("windows7");
 }
 
 bool ShellLook::isRetro(const KSharedConfigPtr &shellrc)
 {
-    return readLook(shellrc) == lookRetro;
+    return base(readLook(shellrc)) == QLatin1String("retro");
 }
 
 QString ShellLook::look() const
@@ -102,7 +93,7 @@ QVariantMap ShellLook::values(const QString &look, bool night)
     if (const auto known = m_values.constFind(key); known != m_values.constEnd())
         return *known;
 
-    const QJsonObject data = readFile(id);
+    const QJsonObject data = RayeLook::read(id);
     QVariantMap found = data.value(QLatin1String("values")).toObject().toVariantMap();
     found.insert(data.value(mode).toObject().toVariantMap());
     m_values.insert(key, found);
@@ -111,7 +102,7 @@ QVariantMap ShellLook::values(const QString &look, bool night)
 
 QUrl ShellLook::wallpaper(const QString &look, bool night)
 {
-    QString name = readFile(normalize(look)).value(QLatin1String("wallpaper")).toString();
+    QString name = RayeLook::read(normalize(look)).value(QLatin1String("wallpaper")).toString();
     if (name.isEmpty() || name.contains(QLatin1Char('/')))
         name = night ? QStringLiteral("Raye") : QStringLiteral("Raye-Lumen");
     const QString folder = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("wallpapers/") + name, QStandardPaths::LocateDirectory);
@@ -120,8 +111,10 @@ QUrl ShellLook::wallpaper(const QString &look, bool night)
 
 void ShellLook::setLook(const QString &look)
 {
-    const QString value = word(look);
-    if (value.isEmpty())
+    const QString value = normalize(look);
+    // a word nobody knows is not the default look
+    static const QStringList plain{lookWindows11, QStringLiteral("11"), QStringLiteral("win11")};
+    if (value == lookWindows11 && !plain.contains(look.trimmed().toLower()))
         return;
     if (value == this->look() && m_config->group(appearanceGroup).hasKey("Look"))
         return;

@@ -240,7 +240,7 @@ QString WindowFrames::look() const
 
 int WindowFrames::ownBar() const
 {
-    const QString look = this->look();
+    const QString look = ShellLook::base(this->look());
     return look == QLatin1String("windows7") || look == QLatin1String("retro") ? 30 : 32;
 }
 
@@ -249,7 +249,7 @@ QString WindowFrames::drawnStyle() const
     const QString style = buttonStyle();
     if (style != QLatin1String("auto"))
         return style;
-    const QString look = this->look();
+    const QString look = ShellLook::base(this->look());
     return look == QLatin1String("windows7") ? QStringLiteral("glass")
         : look == QLatin1String("retro")     ? look
                                              : QStringLiteral("wide");

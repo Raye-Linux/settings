@@ -245,6 +245,34 @@ private Q_SLOTS:
         QCOMPARE(written("Taskbar", "Alignment"), QStringLiteral("<absent>"));
     }
 
+    void looksThatAreAFile()
+    {
+        const QString looks = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye/looks/");
+        const auto add = [&](const QString &id, const QByteArray &text) {
+            QDir().mkpath(looks + id);
+            QFile file(looks + id + QStringLiteral("/look.json"));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            file.write(text);
+        };
+        add(QStringLiteral("test-flat"), R"({"name":"Flat","like":"windows10","values":{"barTint":0.5}})");
+        add(QStringLiteral("test-nameless"), R"({"like":"windows10"})");
+        const QVariantList others = ShellLook::others();
+        const QVariantMap flat{{QStringLiteral("text"), QStringLiteral("Flat")}, {QStringLiteral("value"), QStringLiteral("test-flat")}};
+        QVERIFY(others.contains(flat));
+        QVERIFY(std::none_of(others.cbegin(), others.cend(), [](const QVariant &v) {
+            return v.toMap().value(QStringLiteral("value")) == QLatin1String("test-nameless");
+        }));
+
+        ShellLook look;
+        look.setLook(QStringLiteral("test-flat"));
+        QCOMPARE(look.look(), QStringLiteral("test-flat"));
+        QVERIFY(look.windows10());
+        QVERIFY(!look.windows7());
+        QCOMPARE(look.values(look.look(), false).value(QStringLiteral("barTint")).toDouble(), 0.5);
+        QDir(looks + QStringLiteral("test-flat")).removeRecursively();
+        QDir(looks + QStringLiteral("test-nameless")).removeRecursively();
+    }
+
     void writeNotifies()
     {
         if (!m_hasBus)
@@ -354,7 +382,8 @@ private Q_SLOTS:
             QCOMPARE(card->property("currentValue").toString(), QStringLiteral("windows10"));
             auto *combo = card->property("comboBox").value<QObject *>();
             QVERIFY(combo);
-            QCOMPARE(combo->property("count").toInt(), 4);
+            // and the looks that are only a file
+            QCOMPARE(combo->property("count").toInt(), 4 + ShellLook::others().size());
 
             // choosing in the list writes the key
             QVERIFY(QMetaObject::invokeMethod(card, "activated", Q_ARG(int, 0)));
