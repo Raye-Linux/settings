@@ -32,7 +32,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         anchors.margins: 2
-        radius: ring.radius + 1
+        radius: Math.max(0, ring.radius + 1)
         color: "transparent"
         border.width: 1
         border.color: Theme.focusInner
