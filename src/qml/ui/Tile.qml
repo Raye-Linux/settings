@@ -42,16 +42,16 @@ T.AbstractButton {
     // drawn flat (Theme.windows10)
     readonly property bool flat: Theme.windows10
 
-    scale: showPressed && !flat ? 0.98 : 1
+    scale: showPressed && Theme.tilesRise ? 0.98 : 1
     Behavior on scale { NumberAnimation { duration: Theme.durationFaster } }
     transform: Translate {
-        y: tile.showHover && !tile.showPressed && !tile.flat ? -2 : 0
+        y: tile.showHover && !tile.showPressed && Theme.tilesRise ? -2 : 0
         Behavior on y { NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easingFast } }
     }
 
     background: Item {
         Glow {
-            visible: tile.showHover && !tile.flat
+            visible: tile.showHover && Theme.tilesRise
             radius: Theme.radiusOverlay
             spread: 14
             offsetY: 4

@@ -14,12 +14,12 @@ Text {
     Layout.fillWidth: true
     topPadding: first ? 0 : Theme.sectionHeaderTop - Theme.cardSpacing
     bottomPadding: Theme.sectionHeaderBottom - Theme.cardSpacing
-    font: Theme.bodyStrong
+    font: Theme.section
     horizontalAlignment: Text.AlignLeft
-    color: Theme.text
+    color: Theme.sectionColor
     wrapMode: Text.Wrap
     lineHeightMode: Text.FixedHeight
-    lineHeight: Theme.bodyLineHeight
+    lineHeight: Math.max(Theme.bodyLineHeight, Math.ceil(font.pointSize * 1.9))
     Accessible.role: Accessible.Heading
     Accessible.name: text
 }

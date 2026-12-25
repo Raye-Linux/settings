@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // "Find a setting": the search box of Settings. On the launch screen it
-// is a pill 48 px high (the one place Raye is rounder than Windows); in
+// is a pill 48 px high (the one place Raye is rounder than Windows), or a
+// plain field in a look that frames its fields (Theme.fieldFrame); in
 // the navigation pane, compact, a 36 px field. Typing drops the
 // suggestions under it. Up and Down walk them, Enter opens the one
 // chosen, or the results page when none is; Esc closes them, then
@@ -35,7 +36,8 @@ FocusScope {
 
     readonly property bool showFocus: input.activeFocus || previewState === "focus"
     readonly property bool showHover: hover.hovered || previewState === "hover"
-    readonly property real radius: compact ? Theme.radiusControl : height / 2
+    readonly property bool framed: Theme.fieldFrame > 0
+    readonly property real radius: compact || framed ? Theme.radiusControl : height / 2
 
     implicitWidth: compact ? 268 : 640
     implicitHeight: compact ? 36 : 48
@@ -81,23 +83,25 @@ FocusScope {
 
     // the magenta light of the focused pill
     Glow {
-        visible: field.showFocus && !field.compact
+        visible: field.showFocus && !field.compact && !field.framed
         radius: field.radius
         spread: 12
     }
 
     Rectangle {
         id: frame
+        objectName: "searchFrame"
         anchors.fill: parent
         radius: field.radius
-        color: field.showFocus ? Theme.inputActive : field.showHover ? Theme.controlHover : Theme.control
-        border.width: field.showFocus && !field.compact ? 2 : 1
-        border.color: field.showFocus && !field.compact ? Theme.accent : Theme.strokeControl
+        color: field.showFocus || field.framed ? Theme.inputActive : field.showHover ? Theme.controlHover : Theme.control
+        border.width: field.framed ? Theme.fieldFrame : field.showFocus && !field.compact ? 2 : 1
+        border.color: field.showFocus && (field.framed || !field.compact) ? Theme.accent
+                    : field.framed && field.showHover ? Theme.strokeStrong : Theme.strokeControl
         Behavior on color { ColorAnimation { duration: Theme.durationFaster } }
 
         // the compact field says it has the focus the way text fields do
         Rectangle {
-            visible: field.compact
+            visible: field.compact && !field.framed
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom

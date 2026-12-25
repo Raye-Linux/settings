@@ -5,8 +5,8 @@
 // button). Below 476 px (286 without an icon) the control moves under
 // the text. NavCard, LinkCard, ToggleCard, ComboCard, ButtonCard,
 // SliderCard and InfoCard are this card with their control in place.
-// In the Windows 10 look (Theme.windows10) the row is flat, as those
-// pages were: nothing drawn at rest, a soft fill under the pointer.
+// The look may draw the rows flat (Theme.rowStyle "flat": nothing at
+// rest, a soft fill under the pointer) or as one list ("line").
 //
 //   Card {
 //       iconName: "org.raye.settings-display"
@@ -118,11 +118,11 @@ T.AbstractButton {
                 width: parent.width
                 height: parent.height + (card.squareBottom ? radius : 0)
                 radius: Theme.radiusCard
-                color: Theme.windows10 ? (card.showPressed ? Theme.subtlePressed
+                color: Theme.rowStyle !== "card" ? (card.showPressed ? Theme.subtlePressed
                                           : card.showHover ? Theme.subtleHover : "transparent")
                      : card.showPressed ? Theme.cardPressed
                      : card.showHover ? Theme.cardHover : Theme.card
-                border.width: Theme.windows10 ? 0 : 1
+                border.width: Theme.rowStyle === "card" ? 1 : 0
                 border.color: Theme.cardBorder
                 Behavior on color { ColorAnimation { duration: Theme.durationFaster } }
             }
@@ -132,7 +132,7 @@ T.AbstractButton {
             width: parent.width
             height: 1
             clip: true
-            visible: Theme.night && !Theme.windows10
+            visible: Theme.night && Theme.rowStyle === "card"
             Rectangle {
                 width: parent.width
                 height: Theme.radiusCard * 2
@@ -141,6 +141,13 @@ T.AbstractButton {
                 border.width: 1
                 border.color: Theme.cardTopEdge
             }
+        }
+        Rectangle {
+            visible: Theme.rowStyle === "line" && !card.squareBottom
+            width: parent.width
+            height: 1
+            y: parent.height - 1
+            color: Theme.divider
         }
         Rectangle {
             id: flashFrame

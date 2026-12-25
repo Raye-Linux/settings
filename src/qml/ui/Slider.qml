@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // A slider: a 4 px rail, the accent part up to the thumb, and a 20 px
 // thumb with an accent centre that grows on hover and shrinks while
-// held. The value shows above the thumb while it is dragged.
+// held. The value shows above the thumb while it is dragged. A look may
+// give it a flat bar or a glossy key as its handle (Theme.sliderStyle).
 import QtQuick
 import QtQuick.Templates as T
 
@@ -54,12 +55,19 @@ T.Slider {
         width: Theme.sliderThumb
         height: Theme.sliderThumb
 
+        Loader {
+            id: ownHandle
+            active: Theme.sliderStyle !== "round"
+            anchors.centerIn: parent
+            sourceComponent: Theme.sliderStyle === "key" && Theme.glossy ? keyHandle : barHandle
+        }
         Glow {
-            visible: Theme.night && control.showHover
+            visible: !ownHandle.active && Theme.night && control.showHover
             radius: width / 2
             spread: 6
         }
         Rectangle {
+            visible: !ownHandle.active
             anchors.fill: parent
             radius: width / 2
             color: control.enabled ? Theme.layerSolid : Theme.controlDisabled
@@ -67,6 +75,7 @@ T.Slider {
             border.color: Theme.strokeControl
         }
         Rectangle {
+            visible: !ownHandle.active
             anchors.centerIn: parent
             property real size: control.showPressed ? 10 : control.showHover ? 14 : 12
             width: size
@@ -77,7 +86,7 @@ T.Slider {
         }
         FocusRing {
             shown: control.visualFocus || control.previewState === "focus"
-            radius: Theme.sliderThumb / 2
+            radius: ownHandle.active ? Theme.radiusCheck : Theme.sliderThumb / 2
         }
 
         // the value, above the thumb while it moves
@@ -99,6 +108,29 @@ T.Slider {
                 font: Theme.caption
                 color: Theme.text
             }
+        }
+    }
+
+    // across the rail: high on a level slider, wide on an upright one
+    Component {
+        id: barHandle
+        Rectangle {
+            objectName: "sliderBar"
+            width: control.horizontal ? 8 : 24
+            height: control.horizontal ? 24 : 8
+            radius: Math.min(4, Theme.radiusControl > 0 ? Theme.radiusControl : 4)
+            color: !control.enabled ? Theme.textDisabled : control.showPressed ? Theme.accentPressed
+                 : control.showHover ? Theme.text : Theme.accent
+        }
+    }
+    Component {
+        id: keyHandle
+        GlossFace {
+            objectName: "sliderKey"
+            width: control.horizontal ? 11 : 21
+            height: control.horizontal ? 21 : 11
+            radius: Theme.radiusCheck
+            face: Theme.face(false, control.enabled, control.showHover, control.showPressed)
         }
     }
 }

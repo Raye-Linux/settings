@@ -88,6 +88,10 @@ QtObject {
     readonly property color control: night ? "#12ffffff" : "#d9ffffff"
     readonly property color controlHover: night ? "#1affffff" : "#f7f7f9"
     readonly property color controlPressed: night ? "#0affffff" : "#f2f1f4"
+    // plain buttons, where a look fills them more than its fields
+    readonly property color button: _over.fillButton ?? control
+    readonly property color buttonHover: _over.fillButtonHover ?? controlHover
+    readonly property color buttonPressed: _over.fillButtonPressed ?? controlPressed
     readonly property color controlDisabled: night ? "#1c1b20" : "#f2f1f4"
     readonly property color inputActive: night ? "#100f13" : "#ffffff"
     readonly property color subtleHover: _over.fillSubtleHover ?? (night ? "#0fffffff" : "#0a17151c")
@@ -172,6 +176,17 @@ QtObject {
     readonly property color menuGutterLine: _over.menuGutterLine ?? "transparent"
     readonly property int menuItemPadding: _over.menuItemPadding ?? 12
     readonly property bool windows10: look === "windows10"
+    // headings: the title of a page and the name over a group of rows
+    readonly property color headingColor: _over.headingColor ?? text
+    readonly property font heading: Qt.font({ family: "Inter Display", pointSize: _over.headingSize ?? 20.25, weight: _over.headingWeight ?? Font.DemiBold })
+    readonly property color sectionColor: _over.sectionColor ?? text
+    readonly property font section: Qt.font({ family: "Inter", pointSize: _over.sectionSize ?? 10, weight: _over.sectionWeight ?? Font.DemiBold })
+    // rows: "card" (each on its own card), "flat" (nothing at rest) or
+    // "line" (one list, a thin line between two rows)
+    readonly property string rowStyle: _over.rowStyle ?? (windows10 ? "flat" : "card")
+    // the chosen row of the list at the left: "pill", "bar" or "plain"
+    // (no mark, filled like the chosen row of a menu)
+    readonly property string navStyle: _over.navStyle ?? (windows10 ? "bar" : "pill")
 
     // the person's own shapes (Personalization > Shapes) go over the look
     readonly property ShapesSettings _shapes: ShapesSettings {}
@@ -205,7 +220,23 @@ QtObject {
     readonly property int cardWrapWidth: 476       // below this the control goes under
     readonly property int cardWrapWidthNoIcon: 286
     readonly property int cardTextMin: 120         // the same when less is left for the text
-    readonly property int cardSpacing: 4
+    // controls: a switch is a "pill", an "outline" (a pill of lines) or a
+    // "check" (a box with a check mark); a slider has a "round" handle, a
+    // "bar" or a "key" (the glossy key); progress is a "line" or a "block"
+    readonly property string switchStyle: _over.switchStyle ?? "pill"
+    readonly property string sliderStyle: _over.sliderStyle ?? "round"
+    readonly property string progressStyle: _over.progressStyle ?? "line"
+    // a round choice: "filled" with the accent, or a "ring" with a dot
+    readonly property string radioStyle: _over.radioStyle ?? "filled"
+    // the line around a field (accent when it has the keyboard) and around
+    // a plain button under the pointer; 0 for Raye's own edges
+    readonly property int fieldFrame: _over.fieldFrame ?? 0
+    readonly property int buttonFrame: _over.buttonFrame ?? 0
+    // scroll bars: a thin "line" that hides, or a "bar" that stays
+    readonly property string scrollStyle: _over.scrollStyle ?? "line"
+    // the tiles of the first page rise under the pointer
+    readonly property bool tilesRise: _over.tilesRise ?? !windows10
+    readonly property int cardSpacing: rowStyle === "line" ? 0 : 4
     readonly property int expanderRowHeight: sized(52, 44, 60)
     readonly property int sectionHeaderTop: 28
     readonly property int sectionHeaderBottom: 8
@@ -216,7 +247,7 @@ QtObject {
     readonly property int sliderWidth: 240
     readonly property int sliderTrack: 4
     readonly property int sliderThumb: 20
-    readonly property int progressHeight: 3
+    readonly property int progressHeight: _over.progressHeight ?? 3
     readonly property int pillWidth: 3
     readonly property int pillHeight: 18
     readonly property int contentMaxWidth: 1000

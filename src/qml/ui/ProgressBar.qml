@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // A 3 px progress bar on a thin rail. Indeterminate: a glowing segment
 // slides across every two seconds. `status` "caution" (paused) or
-// "critical" (failed) colours it like Windows does.
+// "critical" (failed) colours it like Windows does. A look may draw a
+// block in a frame instead of the line (Theme.progressStyle).
 import QtQuick
 import QtQuick.Templates as T
 
@@ -13,6 +14,8 @@ T.ProgressBar {
     readonly property color barColor: !enabled ? Theme.textDisabled
                                     : status === "" ? Theme.accent : Theme.statusColor(status)
 
+    readonly property real rounding: Theme.progressStyle === "block" ? Theme.radiusCheck : height / 2
+
     implicitWidth: 200
     implicitHeight: Theme.progressHeight
     Accessible.role: Accessible.ProgressBar
@@ -22,11 +25,12 @@ T.ProgressBar {
         implicitWidth: 200
         implicitHeight: Theme.progressHeight
         Rectangle {
+            readonly property bool block: Theme.progressStyle === "block"
             width: parent.width
-            height: 1
+            height: block ? parent.height : 1
             anchors.verticalCenter: parent.verticalCenter
-            radius: 0.5
-            color: Theme.strokeStrong
+            radius: block ? Theme.radiusCheck : 0.5
+            color: block ? Qt.alpha(Theme.strokeStrong, 0.25) : Theme.strokeStrong
         }
     }
 
@@ -38,8 +42,16 @@ T.ProgressBar {
             width: control.visualPosition * parent.width
             x: control.mirrored ? parent.width - width : 0
             height: parent.height
-            radius: height / 2
+            radius: control.rounding
             color: control.barColor
+            // the light on the upper half of a glossy block
+            Rectangle {
+                visible: Theme.glossy && Theme.progressStyle === "block"
+                width: parent.width
+                height: parent.height / 2
+                radius: parent.radius
+                color: Qt.rgba(1, 1, 1, 0.28)
+            }
             Behavior on width { NumberAnimation { duration: Theme.durationNormal; easing.type: Theme.easingEnter } }
         }
 
@@ -48,7 +60,7 @@ T.ProgressBar {
             visible: control.indeterminate
             width: parent.width * 0.4
             height: parent.height
-            radius: height / 2
+            radius: control.rounding
             x: Theme.animationsOff ? parent.width * 0.3 : -width
             gradient: Gradient {
                 orientation: Gradient.Horizontal
