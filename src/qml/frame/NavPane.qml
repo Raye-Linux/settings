@@ -217,6 +217,9 @@ FocusScope {
                 height: Theme.iconSize
                 source: button.iconName
                 fallback: button.iconFallback
+                // white on a dark face, like the name beside it
+                isMask: chosenFace.active && !Qt.colorEqual(Theme.menuFace.text, Theme.text)
+                color: isMask ? Theme.menuFace.text : "transparent"
             }
             Glyph {
                 visible: button.glyph !== ""
@@ -224,7 +227,7 @@ FocusScope {
                 size: 16
                 x: pane.compact ? (parent.width - width) / 2 : Theme.s4 + 2
                 anchors.verticalCenter: parent.verticalCenter
-                color: Theme.text
+                color: chosenFace.active ? Theme.menuFace.text : Theme.text
             }
             Text {
                 visible: !pane.compact

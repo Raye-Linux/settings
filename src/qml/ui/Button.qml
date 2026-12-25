@@ -118,8 +118,8 @@ T.Button {
                       : control.showPressed ? Theme.accentPressed
                       : control.showHover ? Theme.accentHover : Theme.accent)
                    : (!control.enabled ? Theme.controlDisabled
-                      : control.showPressed ? Theme.controlPressed
-                      : control.showHover ? Theme.controlHover : Theme.control)
+                      : control.showPressed ? Theme.buttonPressed
+                      : control.showHover ? Theme.buttonHover : Theme.button)
             border.width: Theme.buttonFrame > 0 ? (control.showHover ? Theme.buttonFrame : 0) : control.accent ? 0 : 1
             border.color: Theme.buttonFrame > 0 ? Theme.strokeStrong : Theme.strokeControl
             Behavior on color { ColorAnimation { duration: Theme.durationFaster } }

@@ -111,7 +111,7 @@ T.AbstractButton {
             color: !control.enabled ? Theme.controlDisabled : control.showPressed ? Theme.controlPressed : Theme.inputActive
             border.width: 1
             border.color: !control.enabled ? Theme.textDisabled
-                        : face ? face.border : control.showHover ? Theme.accent : Theme.strokeStrong
+                        : control.showHover ? Theme.accent : face && !Theme.night ? face.border : Theme.strokeStrong
             Glyph {
                 visible: control.checked
                 anchors.centerIn: parent

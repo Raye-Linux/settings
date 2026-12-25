@@ -30,7 +30,7 @@ const char lookFile[] = R"({
         "headingSize": 14, "headingWeight": 400, "rowStyle": "line", "navStyle": "plain", "switchStyle": "check", "sliderStyle": "key",
         "progressStyle": "block", "progressHeight": 14, "radioStyle": "ring", "fieldFrame": 1, "scrollStyle": "bar" },
     "day": {
-        "bgBase": "#eef2f8", "headingColor": "#1f4f8f", "strokeCard": "#c3ccd9", "menuFill": "#f4f5f8", "menuBorder": "#969ca6",
+        "bgBase": "#eef2f8", "headingColor": "#1f4f8f", "fillButton": "#cdccd1", "strokeCard": "#c3ccd9", "menuFill": "#f4f5f8", "menuBorder": "#969ca6",
         "menuFace": { "stops": ["#eff6fd", "#e4eefa", "#dbe8f8", "#d2e2f6"], "border": "#a5c3e4", "light": "#99ffffff", "text": "#17151c" },
         "faceRest": { "stops": ["#f6f7f9", "#eceef1", "#dcdfe4", "#d0d4da"], "border": "#757d8a", "light": "#ccffffff", "text": "#17151c" },
         "faceHover": { "stops": ["#ecf7fe", "#d8effc", "#bbe2fa", "#a9d8f3"], "border": "#3f82b5", "light": "#b3ffffff", "text": "#17151c" },
@@ -38,7 +38,7 @@ const char lookFile[] = R"({
         "faceDefault": { "stops": ["#f1f8fd", "#dfeefa", "#c5e0f5", "#b6d6f0"], "border": "#3a7fc0", "light": "#cc9fe0fb", "text": "#17151c" },
         "faceDisabled": { "stops": ["#f4f5f6", "#f4f5f6", "#f4f5f6", "#f4f5f6"], "border": "#aeb3ba", "light": "#00ffffff", "text": "#83868d" }
     },
-    "night": { "bgBase": "#1c2330" }
+    "night": { "bgBase": "#1c2330", "faceRest": { "stops": ["#566277", "#465166", "#364055", "#3d485d"], "border": "#10151e", "light": "#33ffffff", "text": "#f1f0f4" } }
 })";
 
 QList<QQuickItem *> under(QQuickItem *root)
@@ -189,6 +189,22 @@ private Q_SLOTS:
         QCOMPARE(m_theme->property("headingColor").value<QColor>(), QColor(0x1f, 0x4f, 0x8f));
         QCOMPARE(m_theme->property("heading").value<QFont>().pointSizeF(), 14.0);
 
+        // buttons have their own fill, fields and boxes stay as light as the page
+        QCOMPARE(m_theme->property("button").value<QColor>(), QColor(0xcd, 0xcc, 0xd1));
+        QVERIFY(m_theme->property("control") != m_theme->property("button"));
+        QCOMPARE(item("searchFrame")->property("color"), m_theme->property("inputActive"));
+
+        // at night the edge of a key is near black: a check box has a line one can see
+        const auto boxLine = [root] {
+            const auto all = under(root);
+            const auto box = std::find_if(all.begin(), all.end(), [](QQuickItem *i) { return i->objectName() == QLatin1String("checkBox"); });
+            return box == all.end() ? QColor() : borderColor(*box);
+        };
+        QCOMPARE(boxLine(), QColor(0x75, 0x7d, 0x8a));
+        m_theme->setProperty("forceMode", QStringLiteral("night"));
+        QTRY_COMPARE(boxLine(), m_theme->property("strokeStrong").value<QColor>());
+        m_theme->setProperty("forceMode", QStringLiteral("day"));
+
         // Raye's own: a pill, a round handle, a thin line, cards; everything keeps its place
         m_theme->setProperty("forceLook", QStringLiteral("windows11"));
         QTRY_VERIFY(!drawn("checkBox") && !drawn("sliderKey"));
@@ -196,6 +212,7 @@ private Q_SLOTS:
         QCOMPARE(searchRadius(), 24.0);
         QCOMPARE(cardLine(), 1.0);
         QCOMPARE(m_theme->property("headingColor"), m_theme->property("text"));
+        QCOMPARE(m_theme->property("button"), m_theme->property("control"));
         QCOMPARE(m_theme->property("heading").value<QFont>(), m_theme->property("title").value<QFont>());
         QCOMPARE(item("switch")->size(), switchSize);
         QCOMPARE(item("slider")->size(), sliderSize);

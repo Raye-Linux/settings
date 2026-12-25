@@ -26,7 +26,7 @@ Item {
              : mark.pressed ? Theme.controlPressed : mark.hovered ? Theme.controlHover : Theme.controlPressed
         border.width: mark.ring ? (Theme.glossy ? 1 : 2) : mark.checked ? 0 : 1
         border.color: !mark.enabled ? Theme.textDisabled
-                    : mark.ring && (mark.checked || mark.hovered) ? Theme.accent : Theme.strokeStrong
+                    : mark.ring && (mark.checked || mark.hovered) ? (Theme.night ? Theme.accentText : Theme.accent) : Theme.strokeStrong
         Behavior on color { ColorAnimation { duration: Theme.durationFaster } }
     }
     Rectangle {

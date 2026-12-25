@@ -93,7 +93,7 @@ FocusScope {
         objectName: "searchFrame"
         anchors.fill: parent
         radius: field.radius
-        color: field.showFocus ? Theme.inputActive : field.showHover ? Theme.controlHover : Theme.control
+        color: field.showFocus || field.framed ? Theme.inputActive : field.showHover ? Theme.controlHover : Theme.control
         border.width: field.framed ? Theme.fieldFrame : field.showFocus && !field.compact ? 2 : 1
         border.color: field.showFocus && (field.framed || !field.compact) ? Theme.accent
                     : field.framed && field.showHover ? Theme.strokeStrong : Theme.strokeControl

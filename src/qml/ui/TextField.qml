@@ -93,7 +93,7 @@ T.TextField {
             anchors.fill: parent
             radius: Theme.radiusControl
             color: !control.enabled ? Theme.controlDisabled
-                 : control.showFocus ? Theme.inputActive
+                 : control.showFocus || Theme.fieldFrame > 0 ? Theme.inputActive
                  : control.showHover ? Theme.controlHover : Theme.control
             border.width: Math.max(1, Theme.fieldFrame)
             border.color: Theme.fieldFrame > 0 && control.showFocus ? Theme.accent

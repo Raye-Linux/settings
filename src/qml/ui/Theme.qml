@@ -85,9 +85,13 @@ QtObject {
     readonly property color smoke: night ? "#66000000" : "#4c17151c"
 
     // --- controls ------------------------------------------------------
-    readonly property color control: _over.fillControl ?? (night ? "#12ffffff" : "#d9ffffff")
-    readonly property color controlHover: _over.fillControlHover ?? (night ? "#1affffff" : "#f7f7f9")
-    readonly property color controlPressed: _over.fillControlPressed ?? (night ? "#0affffff" : "#f2f1f4")
+    readonly property color control: night ? "#12ffffff" : "#d9ffffff"
+    readonly property color controlHover: night ? "#1affffff" : "#f7f7f9"
+    readonly property color controlPressed: night ? "#0affffff" : "#f2f1f4"
+    // plain buttons, where a look fills them more than its fields
+    readonly property color button: _over.fillButton ?? control
+    readonly property color buttonHover: _over.fillButtonHover ?? controlHover
+    readonly property color buttonPressed: _over.fillButtonPressed ?? controlPressed
     readonly property color controlDisabled: night ? "#1c1b20" : "#f2f1f4"
     readonly property color inputActive: night ? "#100f13" : "#ffffff"
     readonly property color subtleHover: _over.fillSubtleHover ?? (night ? "#0fffffff" : "#0a17151c")
