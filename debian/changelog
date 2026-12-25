@@ -1,3 +1,9 @@
+raye-settings (2.0.25.1) resolute; urgency=medium
+
+  * The sign-in guard starts with a clean environment.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 10:39:34 +0000
+
 raye-settings (2.0.25) resolute; urgency=medium
 
   * An animated wallpaper is sharp on screens larger than 1080p, and dark
