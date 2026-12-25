@@ -31,7 +31,7 @@ export RAYE_SYSTEMCTL=$dir/fake-systemctl RAYE_GUARD_WAIT_STEP=0
 cat > "$RAYE_SYSTEMCTL" <<'S'
 #!/bin/sh
 d=${0%/*}; echo "$*" >> "$d/systemctl-calls"
-case $* in *is-system-running*) cat "$d/pc" 2>/dev/null; exit 0 ;; *"-p Id -p Result"*) cat "$d/kwin" 2>/dev/null; exit 0 ;; *list-units*) cat "$d/unlock" 2>/dev/null; exit 0 ;; *is-active*) ;; *) exit 0 ;; esac
+case $* in *is-system-running*) cat "$d/pc" 2>/dev/null; exit 0 ;; *"-p Id -p Result"*) cat "$d/kwin" 2>/dev/null; exit 0 ;; *list-units*raye-update*) cat "$d/updating" 2>/dev/null; exit 0 ;; *reboot*) [ ! -e "$d/no-reboot" ]; exit ;; *list-units*) cat "$d/unlock" 2>/dev/null; exit 0 ;; *is-active*) ;; *) exit 0 ;; esac
 n=$(cat "$d/stopping" 2>/dev/null || echo 0)
 if [ "$n" -gt 0 ]; then echo $((n - 1)) > "$d/stopping"; echo deactivating; exit 3; fi
 echo inactive; exit 3
@@ -160,6 +160,9 @@ check "no message about a change that did not happen" test ! -s "$dir/notices"
 # A plain page says it when nothing opens (systemd-run starts it)
 export RAYE_SYSTEMD_RUN=$dir/fake-run RAYE_LOGINCTL=$dir/fake-loginctl RAYE_CHVT=$dir/fake-chvt
 export RAYE_LOCALE_FILE=$dir/locale RAYE_ACTIVE_TTY=$dir/active RAYE_GUARD_PAGE_WAIT=0 RAYE_SETFONT=true
+# without a terminal: nothing to set, and what is typed is there at once
+export RAYE_STTY=true RAYE_GUARD_QUIET=0
+printf '#!/bin/sh\necho "s \\"\\""\n' > "$dir/fake-busctl"; chmod +x "$dir/fake-busctl"; export RAYE_BUSCTL=$dir/fake-busctl
 printf '#!/bin/sh\necho "$*" >> "${0%%/*}/runs"; while [ "$1" != page ]; do shift; done; echo "$2" >> "${0%%/*}/pages"\n' > "$RAYE_SYSTEMD_RUN"
 printf '#!/bin/sh\necho "$*" >> "${0%%/*}/screens"\n' > "$RAYE_CHVT"
 # the sessions: a line "name class type state active" each, in $dir/sessions
@@ -219,11 +222,12 @@ echo 'LANG=en_CA.UTF-8' > "$dir/locale"
 check "the page says it in plain words" sh -c "printf '\\n' | sh '$guard' page session | grep -q 'Your files and apps are as before'"
 page session '\n' > /dev/null
 check "Enter goes back to the sign-in screen" test "$(tail -n 1 "$dir/screens")" = 3
-page session 'xr' > /dev/null
-check "R restarts the PC, another key does nothing" grep -qx reboot "$dir/systemctl-calls"
+page session 'x\nr\n' > /dev/null
+check "R and Enter restart the PC, another word does nothing" grep -qx reboot "$dir/systemctl-calls"
 echo 'LANG="fr_CA.UTF-8"' > "$dir/locale"; page greeter '\n' > "$dir/shown"
 check "in French too" grep -q "ne peut pas s'ouvrir pour l'instant" "$dir/shown"
 check "the sign-in screen is stopped, then tried again" test "$(grep sddm "$dir/systemctl-calls")" = "stop sddm.service
+reset-failed sddm.service
 --no-block start sddm.service"
 
 # The sign-in screen that ends again and again is stopped, with the page
@@ -251,24 +255,25 @@ shown() { : > "$dir/systemctl-calls"; printf "$2" | timeout 5 sh "$guard" page "
 echo 'LANG=en_CA.UTF-8' > "$dir/locale"
 echo "other user wayland online no" > "$dir/sessions"
 check "with another desktop open the sign-in screen is not stopped" sh -c "[ -z '$(shown greeter '\n')' ] && ! grep -q sddm '$dir/systemctl-calls'"
-check "and R is neither offered nor taken" sh -c "! echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Press R' && ! grep -q reboot '$dir/systemctl-calls'"
+check "and R is neither offered nor taken" sh -c "! echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Type R' && ! grep -q reboot '$dir/systemctl-calls'"
 echo "other user wayland active yes" > "$dir/sessions"
 check "the page waits while their desktop is on the screen" test -z "$(shown session '\n')"
 echo "$me user wayland active yes" > "$dir/sessions"
 check "and gives up after a while" sh -c "RAYE_GUARD_PAGE_WAIT=0 sh '$guard' page session someone_else < /dev/null | grep -c . | grep -qx 0"
-check "not for the desktop that failed" sh -c "echo '$(shown again '\n' | tr -d "'")' | grep -q 'Press R to restart the PC'"
+check "not for the desktop that failed" sh -c "echo '$(shown again '\n' | tr -d "'")' | grep -q 'Type R, then press Enter, to restart the PC'"
 rm "$dir/sessions"
 fresh; : > "$dir/systemctl-calls"; wl 9000 3
 check "only the failed account's programs are stopped" sh -c "! grep -v -- '--user -M $me@\|is-system-running\|list-units' '$dir/systemctl-calls'"
 
 # What is typed, on a real terminal
-keys() { : > "$dir/systemctl-calls"; RAYE_GUARD_PAGE_WAIT=1 python3 "$SOURCE_DIR/tests/guard/page_keys.py" "$guard" "$@" > "$dir/shown"; }
+keys() { : > "$dir/systemctl-calls"; RAYE_GUARD_PAGE_WAIT=1 RAYE_STTY=stty RAYE_GUARD_QUIET=2 python3 "$SOURCE_DIR/tests/guard/page_keys.py" "$guard" "$@" > "$dir/shown"; }
 keys greeter 'abc\n'
 check "typed letters are not shown" sh -c "! grep -q abc '$dir/shown'"
-keys greeter "$(printf '\003\034\032\nx')"
+keys greeter "$(printf '\003\034\032')\\n\\n"
 check "Ctrl-C and its like do not end the page" test "$(grep sddm "$dir/systemctl-calls")" = "stop sddm.service
+reset-failed sddm.service
 --no-block start sddm.service"
-check "Ctrl-C alone leaves the page open" sh -c "RAYE_GUARD_PAGE_WAIT=1 python3 '$SOURCE_DIR/tests/guard/page_keys.py' '$guard' session '$(printf '\003')' | grep -q 'STILL OPEN'"
+check "Ctrl-C alone leaves the page open" sh -c "RAYE_GUARD_PAGE_WAIT=1 RAYE_STTY=stty RAYE_GUARD_QUIET=2 python3 '$SOURCE_DIR/tests/guard/page_keys.py' '$guard' session '$(printf '\003')' | grep -q 'STILL OPEN'"
 keys session '
 ' 'Rr'
 check "R typed before the page is there restarts nothing" sh -c "! grep -q reboot '$dir/systemctl-calls'"
@@ -281,21 +286,55 @@ check "but not while the PC is turned off" test "$(grep -c 'start sddm.service' 
 # R never ends somebody's work or an update
 for them in "other user tty active yes" "other user tty online no"; do
     echo "$them" > "$dir/sessions"
-    check "R is not offered with somebody on a text screen or over the network ($them)" sh -c "! echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Press R' && ! grep -q reboot '$dir/systemctl-calls'"
+    check "R is not offered with somebody on a text screen or over the network ($them)" sh -c "! echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Type R' && ! grep -q reboot '$dir/systemctl-calls'"
 done
 echo "other user tty closing no" > "$dir/sessions"
-check "somebody who has left does not count" sh -c "echo '$(shown session '\n' | tr -d "'")' | grep -q 'Press R'"
+check "somebody who has left does not count" sh -c "echo '$(shown session '\n' | tr -d "'")' | grep -q 'Type R'"
 echo "other background unspecified active yes" > "$dir/sessions"
-check "nor does a program in the background" sh -c "echo '$(shown session '\n' | tr -d "'")' | grep -q 'Press R'"
+check "nor does a program in the background" sh -c "echo '$(shown session '\n' | tr -d "'")' | grep -q 'Type R'"
 rm "$dir/sessions"
-printf '#!/bin/sh\ncat "${0%%/*}/blocked" 2>/dev/null\n' > "$dir/fake-busctl"; chmod +x "$dir/fake-busctl"
-export RAYE_BUSCTL=$dir/fake-busctl
+printf '#!/bin/sh\ncat "${0%%/*}/blocked" 2>/dev/null\n' > "$dir/fake-busctl"
 echo 's "shutdown:sleep"' > "$dir/blocked"
-check "nor is it during an update" sh -c "! echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Press R' && ! grep -q reboot '$dir/systemctl-calls'"
+check "nor is it during an update" sh -c "! echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Type R' && ! grep -q reboot '$dir/systemctl-calls'"
 check "and pressing it says why" sh -c "echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'busy'"
 echo 's "handle-power-key:sleep"' > "$dir/blocked"
-check "another hold does not matter" sh -c "echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Press R' && grep -qx reboot '$dir/systemctl-calls'"
+check "another hold does not matter" sh -c "echo '$(shown session 'r\n' | tr -d "'")' | grep -q 'Type R' && grep -qx reboot '$dir/systemctl-calls'"
 rm "$dir/blocked"
+check "a question that fails counts as busy" sh -c "echo '$(shown session 'r\n' | tr -d "'")' | grep -q busy && ! grep -q reboot '$dir/systemctl-calls'"
+echo 's ""' > "$dir/blocked"
+printf '#!/bin/sh\nexit 1\n' > "$dir/no-answer"; chmod +x "$dir/no-answer"
+check "so does one about who is signed in" sh -c "echo '$(RAYE_LOGINCTL=$dir/no-answer shown again 'r\n' | tr -d "'")' | grep -q . ; ! grep -q reboot '$dir/systemctl-calls'"
+check "and the sign-in screen is not stopped then" sh -c "RAYE_LOGINCTL=$dir/no-answer sh '$guard' page greeter < /dev/null; ! grep -q 'stop sddm' '$dir/systemctl-calls'"
+echo "raye-update-live@x.service loaded activating start" > "$dir/updating"
+check "Raye Update at work between two installs counts too" sh -c "echo '$(shown session 'r\n' | tr -d "'")' | grep -q busy && ! grep -q reboot '$dir/systemctl-calls'"
+rm "$dir/updating"
+
+# A password is not an answer to the page
+nothing_done() { grep -q 'STILL OPEN' "$dir/shown" && ! grep -q 'reboot\|start sddm' "$dir/systemctl-calls"; }
+keys greeter 'secret-word\n'; check "a password with an r in it does nothing" nothing_done
+keys greeter 'r'; check "nor does an r without Enter" nothing_done
+keys greeter 'xr\nrr\n'; check "nor do other words with r" nothing_done
+keys greeter 'x' '' 'a-long-secret-word-of-forty-letters-abcd\nr\n\n'; check "nor what is typed as the page comes up" nothing_done
+keys greeter NUL; check "nor Ctrl and Space" nothing_done
+keys greeter 'r\n'; check "r and Enter do restart" grep -qx reboot "$dir/systemctl-calls"
+
+# Whatever fails, the sign-in screen comes back
+back() { grep -q -- '--no-block start sddm' "$dir/systemctl-calls"; }
+: > "$dir/no-reboot"; page greeter 'r\n' > "$dir/shown"; rm "$dir/no-reboot"
+check "a restart that fails: the page says busy, and SDDM starts when it ends" sh -c "grep -q -i 'busy' '$dir/shown' && grep -q -- '--no-block start sddm' '$dir/systemctl-calls'"
+RAYE_CHVT=$dir/no-answer page greeter 'r\n' > "$dir/shown"
+check "a text screen that cannot be shown: no key counts, SDDM starts" sh -c "! grep -q reboot '$dir/systemctl-calls' && grep -q -- '--no-block start sddm' '$dir/systemctl-calls'"
+printf '#!/bin/sh\nsleep 60\n' > "$dir/hangs"; chmod +x "$dir/hangs"
+: > "$dir/systemctl-calls"; RAYE_CHVT=$dir/hangs timeout 20 sh "$guard" page greeter < /dev/null > /dev/null
+check "one that hangs too" sh -c "[ $? != 124 ] && grep -q -- '--no-block start sddm' '$dir/systemctl-calls'"
+RAYE_STTY=false page greeter 'r\n' > "$dir/shown"
+check "a terminal that would show what is typed: no page" sh -c "[ ! -s '$dir/shown' ] && ! grep -q 'reboot\|stop sddm' '$dir/systemctl-calls'"
+keys greeter KILL; : > "$dir/systemctl-calls"; sh "$guard" ended
+check "a page that is killed: SDDM starts when its service ends" back
+: > "$dir/systemctl-calls"; sh "$guard" ended
+check "once" sh -c "! grep -q sddm '$dir/systemctl-calls'"
+rm -f "$dir/runs"; fresh; screen 5 0
+check "its service knows that" grep -q "ExecStopPost=.* ended" "$dir/runs"
 
 # The password of a disk comes first
 mkdir "$dir/ask"; : > "$dir/ask/ask.x"
@@ -312,6 +351,18 @@ for which in disk greeter; do
     RAYE_ASK_PASSWORD_DIR=$dir/ask page "$which" '' > "$dir/shown"; wait
     check "$which: SDDM is stopped until the disk is open, without a page" sh -c "grep -q 'stop sddm' '$dir/before' && ! grep -q start '$dir/before' && grep -q -- '--no-block start sddm' '$dir/systemctl-calls' && [ ! -s '$dir/shown' ]"
 done
+for which in disk greeter; do
+    : > "$dir/ask/ask.x"; : > "$dir/systemctl-calls"
+    RAYE_ASK_PASSWORD_DIR=$dir/ask timeout 20 sh "$guard" page $which < /dev/null > /dev/null
+    check "$which: a question that never ends does not keep the sign-in screen away" sh -c "[ $? != 124 ] && grep -q -- '--no-block start sddm' '$dir/systemctl-calls'"
+done
+echo "PID=999999999" > "$dir/ask/ask.x"
+check "a question whose program is gone does not count" sh -c "echo '$(RAYE_ASK_PASSWORD_DIR=$dir/ask shown session '\n' | tr -d "'")' | grep -q 'Press Enter'"
+rm "$dir/ask/ask.x"
+echo "$me user wayland active yes" > "$dir/sessions"; echo "systemd-cryptsetup@data.service loaded activating start" > "$dir/unlock"
+: > "$dir/systemctl-calls"; timeout 20 sh "$guard" page disk "$me" < /dev/null
+check "the failed desktop itself, still ending, does not keep SDDM on" grep -q 'stop sddm' "$dir/systemctl-calls"
+rm "$dir/unlock"
 echo "other user wayland online no" > "$dir/sessions"; : > "$dir/systemctl-calls"; page disk '' > /dev/null; rm "$dir/sessions"
 check "SDDM is not stopped under somebody else's desktop" sh -c "! grep -q sddm '$dir/systemctl-calls'"
 
@@ -325,6 +376,14 @@ auto false
 check "automatic sign-in that fails: the page, over the sign-in screen" sh -c "[ '$(pages)' = session ] && grep -q -- --no-block '$dir/runs'"
 auto true
 check "repeated by SDDM: each try waits for a key" sh -c "[ '$(pages)' = again ] && grep -q -- '--wait' '$dir/runs'"
+
+names() { sed -n 's/.*--unit=\([^ ]*\).*/\1/p' "$dir/runs"; }
+one=$(names); auto false
+check "a waiting page does not take the place of another kind" test "$one" != "$(names)"
+printf '#!/bin/sh\nexit 1\n' > "$dir/fake-run"; auto true
+check "a page that is there already is waited for" grep -q "is-active raye-screen-page-again.service" "$dir/systemctl-calls"
+fresh; wl 9000 -500
+check "a clock set back is no failure" test -z "$(calls)"
 
 # KWin that never started: the session that waits for it is ended
 cp "$(readlink -f /bin/sh)" "$dir/waits"

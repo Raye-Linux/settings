@@ -1,8 +1,8 @@
 #!/usr/bin/python3
-"""The plain page on a real terminal: page_keys.py SCRIPT WHICH KEYS [EARLY]
+"""The plain page on a real terminal: page_keys.py SCRIPT WHICH KEYS [EARLY [SOON]]
 
-Types EARLY before the page is there and KEYS once it is, then prints what
-the terminal showed."""
+Types EARLY before the page is there, SOON when it has just come up and KEYS
+once it says which keys it takes, then prints what the terminal showed."""
 import os
 import pty
 import select
@@ -12,6 +12,7 @@ import time
 
 script, which, keys = sys.argv[1:4]
 early = sys.argv[4] if len(sys.argv) > 4 else ""
+soon = sys.argv[5] if len(sys.argv) > 5 else ""
 master, slave = pty.openpty()
 
 
@@ -27,7 +28,7 @@ shown, typed = b"", False
 # nobody can type there before the page's program runs
 time.sleep(0.5 if early else 0)
 os.write(master, early.encode())
-end = time.monotonic() + 8
+end = time.monotonic() + 15
 while time.monotonic() < end:
     if select.select([master], [], [], 0.1)[0]:
         try:
@@ -36,13 +37,20 @@ while time.monotonic() < end:
             break
     elif page.poll() is not None:
         break
-    if not typed and b"files and apps" in shown:
+    if soon and b"files and apps" in shown:
+        # key by key, as a person does
+        for key in soon.replace("\\n", "\n"):
+            os.write(master, key.encode())
+            time.sleep(0.1)
+        soon = ""
+    if not typed and b"Press Enter" in shown:
         typed = True
         time.sleep(0.8)
-        if keys == "TERM":
-            subprocess.run(["pkill", "-TERM", "-g", str(page.pid)], check=False)
+        end = min(end, time.monotonic() + 3)
+        if keys in ("TERM", "KILL"):
+            subprocess.run(["pkill", "-" + keys, "-g", str(page.pid)], check=False)
         else:
-            os.write(master, keys.encode())
+            os.write(master, b"\0" if keys == "NUL" else keys.replace("\\n", "\n").encode())
 if page.poll() is None:
     subprocess.run(["pkill", "-KILL", "-g", str(page.pid)], check=False)
     print("STILL OPEN")

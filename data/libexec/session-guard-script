@@ -26,14 +26,17 @@
 # nobody signed in to a desktop, is stopped and gets that page too.
 #
 # The page waits while the password of a disk is asked, a disk is being
-# unlocked or somebody else's desktop is on the screen. With somebody else
-# signed in, also on a text screen or over the network, or during an update,
-# it does not restart the PC. The question of a disk holds the
-# text screen SDDM needs, so what ends meanwhile proves nothing: SDDM is
-# stopped and starts again once the disk is open. An automatic sign-in that SDDM
-# repeats by itself (Relogin) waits for the page's key: no endless loop.
+# unlocked or somebody else's desktop is on the screen, a few minutes at most.
+# It takes whole lines, once the keyboard is quiet: a password typed as it
+# comes up is no answer. With somebody else signed in, also on a text screen
+# or over the network, or during an update, it does not restart the PC. The
+# question of a disk holds the text screen SDDM needs, so what ends meanwhile
+# proves nothing: SDDM is stopped and starts again once the disk is open. An
+# automatic sign-in that SDDM repeats by itself (Relogin) waits for the
+# page's key: no endless loop.
 #
 #   session-guard page WHICH USER   the page, as a service of its own (tell)
+#   session-guard ended        as that service ends, however it ends
 #   session-guard compositor   from plasma-kwin_wayland.service as it stops:
 #                              KWin that never started leaves a session that
 #                              waits for it for ever, on a black screen
@@ -62,6 +65,15 @@ locale=${RAYE_LOCALE_FILE:-/etc/default/locale}
 page_tty=12
 # seconds for somebody else's desktop to leave the screen
 page_wait=120
+# seconds a disk may hold the sign-in screen back
+disk_wait=300
+# seconds without a key before the page takes one, and how long to wait for that
+quiet=${RAYE_GUARD_QUIET:-2}
+quiet_wait=30
+# seconds a restart may take to begin
+restart_wait=60
+stty=${RAYE_STTY:-stty}
+page_unit=raye-screen-page
 sddm_conf=${RAYE_SDDM_CONF:-/usr/lib/sddm/sddm.conf.d /etc/sddm.conf.d /etc/sddm.conf}
 asked=${RAYE_ASK_PASSWORD_DIR:-/run/systemd/ask-password}
 
@@ -84,7 +96,7 @@ settle() {
     ticks=$(awk -v l="$wait" -v s="$step" 'BEGIN { n = (s > 0 ? int(l / s) : int(l)); print (n < 1 ? 1 : n) }')
     i=0
     while [ "$i" -lt "$ticks" ]; do
-        case $("$systemctl" --user -M "$1@" is-active graphical-session.target 2>/dev/null) in
+        case $(timeout 5 "$systemctl" --user -M "$1@" is-active graphical-session.target 2>/dev/null) in
         active|activating|deactivating|reloading|refreshing) ;;
         *) return 0 ;;
         esac
@@ -124,15 +136,30 @@ relogin() {
         END { exit value != "true" }'
 }
 
+is_stopping() { [ "$(timeout 5 "$systemctl" is-system-running 2>/dev/null)" = stopping ]; }
+
 # the plain page; it needs neither KWin nor a graphics driver that draws
 tell() { # session|greeter|disk
     which=$1; hold=--no-block
     # SDDM goes on when this script ends
     if [ "$1" = session ] && relogin; then which=again; hold=--wait; fi
-    "${RAYE_SYSTEMD_RUN:-systemd-run}" "$hold" --collect --quiet --unit=raye-screen-page \
-        -p StandardInput=tty-force -p StandardOutput=tty -p "TTYPath=/dev/tty$page_tty" \
-        -p TTYReset=yes -p TTYVTDisallocate=yes "$0" page "$which" "${user:-}" >/dev/null 2>&1
-    return 0
+    # one name for each kind: a page that still waits keeps no other away
+    unit=$page_unit-$which
+    set -- "$0" page "$which" "${user:-}"
+    # these stop SDDM: it comes back even when the page is killed
+    case $which in greeter|disk) set -- -p "ExecStopPost=$0 ended" "$@" ;; esac
+    # nothing is shown for a disk
+    [ "$which" = disk ] || set -- -p StandardInput=tty-force -p StandardOutput=tty \
+        -p "TTYPath=/dev/tty$page_tty" -p TTYReset=yes -p TTYVTDisallocate=yes "$@"
+    "${RAYE_SYSTEMD_RUN:-systemd-run}" "$hold" --collect --quiet --unit="$unit" "$@" >/dev/null 2>&1 && return 0
+    [ "$which" = again ] || return 0
+    # the page is there already: its key counts for this try as well
+    while :; do
+        case $(timeout 5 "$systemctl" is-active "$unit.service" 2>/dev/null) in
+        active|activating|deactivating) sleep "$step" ;;
+        *) return 0 ;;
+        esac
+    done
 }
 
 # how the desktop of the session that ended went: bad, good (it was up and
@@ -188,10 +215,18 @@ other_failed() { # desktop
     settle "$user"
 }
 
+# the numbers of the sessions; fails when logind does not answer
+sessions() {
+    listed=$(timeout 5 "$loginctl" list-sessions --no-legend 2>/dev/null) || return 1
+    echo "$listed" | awk '{ print $1 }'
+}
+
 # a desktop that is open, of anybody but USER; "yes" after Active=: on the screen
+# without an answer there may be one
 desktop_of_others() { # user [yes]
-    for s in $("$loginctl" list-sessions --no-legend 2>/dev/null | awk '{print $1}'); do
-        info=$("$loginctl" show-session "$s" -p Name -p Class -p Type -p State -p Active 2>/dev/null) || continue
+    all=$(sessions) || return 0
+    for s in $all; do
+        info=$(timeout 5 "$loginctl" show-session "$s" -p Name -p Class -p Type -p State -p Active 2>/dev/null) || continue
         echo "$info" | awk -F= -v user="$1" -v shown="${2:-}" '
             { v[$1] = $2 }
             END { exit !(v["Class"] ~ /^user/ && v["Type"] ~ /^(wayland|x11)$/ && v["State"] != "closing" &&
@@ -209,7 +244,10 @@ greeter() {
     close_session)
         read -r opened 2>/dev/null < "$run/greeter.open" || return 0
         rm -f "$run/greeter.open"
-        if [ $(( $(now) - opened )) -ge "$quick" ]; then
+        lived=$(( $(now) - opened ))
+        # the clock was set back: nothing is known
+        [ "$lived" -ge 0 ] || return 0
+        if [ "$lived" -ge "$quick" ]; then
             rm -f "$fails"
             return 0
         fi
@@ -264,6 +302,8 @@ pam() {
         read -r opened was 2>/dev/null < "$run/$user.open" || return 0
         rm -f "$run/$user.open"
         lived=$(( $(now) - opened ))
+        # the clock was set back: nothing is known
+        [ "$lived" -ge 0 ] || return 0
         # asked only when it can matter: an ordinary sign-out waits for nothing
         case $was in
         plasma) [ "$lived" -ge "$quick_failed" ] || ended=$(desktop_was wayland) ;;
@@ -274,7 +314,7 @@ pam() {
         good) [ "$lived" -ge "$quick" ] || return 0 ;;
         esac
         # the PC is being restarted or turned off
-        [ "$lived" -ge "$quick" ] || [ "$("$systemctl" is-system-running 2>/dev/null)" != stopping ] || return 0
+        [ "$lived" -ge "$quick" ] || ! is_stopping || return 0
         if [ "$lived" -ge "$quick" ]; then
             case $was in
             plasma) rm -f "$state/$user" ;;
@@ -364,44 +404,82 @@ x11_notice() {
 }
 
 disk_is_locked() {
-    ls "$asked"/ask.* >/dev/null 2>&1 && return 0
-    "$systemctl" list-units --no-legend --plain --state=activating 'systemd-cryptsetup@*' 'cryptdisks*' 2>/dev/null | grep -q .
+    for ask in "$asked"/ask.*; do
+        [ -e "$ask" ] || continue
+        # a question whose program is gone gets no answer
+        asker=$(sed -n 's/^PID=\([0-9][0-9]*\)$/\1/p' "$ask" 2>/dev/null)
+        [ -n "$asker" ] && [ ! -d "/proc/$asker" ] || return 0
+    done
+    timeout 5 "$systemctl" list-units --no-legend --plain --state=activating 'systemd-cryptsetup@*' 'cryptdisks*' 2>/dev/null | grep -q .
 }
 
-# somebody else at work here: a desktop, a text screen or over the network
+# fails when it is not open after $disk_wait
+disk_opens() {
+    n=0
+    while disk_is_locked; do
+        [ "$n" -lt "$disk_wait" ] || return 1
+        sleep "${RAYE_GUARD_PAGE_WAIT:-1}"
+        n=$((n + 1))
+    done
+}
+
+# somebody else at work here: a desktop, a text screen or over the network;
+# without an answer there may be somebody
 others_at_work() { # user
-    for s in $("$loginctl" list-sessions --no-legend 2>/dev/null | awk '{print $1}'); do
-        "$loginctl" show-session "$s" -p Name -p Class -p State 2>/dev/null | awk -F= -v user="$1" '
+    all=$(sessions) || return 0
+    for s in $all; do
+        info=$(timeout 5 "$loginctl" show-session "$s" -p Name -p Class -p State 2>/dev/null) || return 0
+        echo "$info" | awk -F= -v user="$1" '
             { v[$1] = $2 }
             END { exit !(v["Class"] ~ /^user/ && v["State"] != "closing" && (user == "" || v["Name"] != user)) }' && return 0
     done
     return 1
 }
 
-# apt and Raye Update hold off a restart while they work
+# apt and Raye Update hold off a restart while they work, Raye Update not
+# between two installs; without an answer it is held
 restart_is_held() {
-    timeout 5 "$busctl" get-property org.freedesktop.login1 /org/freedesktop/login1 \
-        org.freedesktop.login1.Manager BlockInhibited 2>/dev/null | grep -Eq '[":]shutdown[":]'
+    held=$(timeout 5 "$busctl" get-property org.freedesktop.login1 /org/freedesktop/login1 \
+        org.freedesktop.login1.Manager BlockInhibited 2>/dev/null) || return 0
+    ! echo "$held" | grep -Eq '[":]shutdown[":]' || return 0
+    updating=$(timeout 5 "$systemctl" list-units --no-legend --plain --state=activating,active \
+        'raye-update-live@*' raye-update-kernel-switch.service 2>/dev/null) || return 0
+    [ -n "$updating" ]
 }
 
 no_restart() { others_at_work "$1" || restart_is_held; }
+
+# fails when the PC does not restart
+restart_pc() {
+    timeout 30 "$systemctl" reboot || return 1
+    # it ends this page as well
+    n=0
+    while [ "$n" -lt "$restart_wait" ]; do
+        sleep "${RAYE_GUARD_PAGE_WAIT:-1}"
+        n=$((n + 1))
+    done
+    return 1
+}
 
 # the page stopped SDDM: whatever ends the page, SDDM comes back
 stop_sddm() {
     trap 'start_sddm' EXIT
     trap 'exit 1' HUP INT QUIT TERM
-    "$systemctl" stop sddm.service
+    mkdir -p -m 700 "$run" 2>/dev/null && : > "$run/sddm.stopped"
+    timeout 120 "$systemctl" stop sddm.service
 }
 start_sddm() {
     trap - EXIT
-    [ "$("$systemctl" is-system-running 2>/dev/null)" != stopping ] || return 0
-    "$systemctl" --no-block start sddm.service
+    ! is_stopping || return 0
+    # after quick failures systemd would refuse to start it
+    timeout 30 "$systemctl" reset-failed sddm.service 2>/dev/null
+    timeout 30 "$systemctl" --no-block start sddm.service && rm -f "$run/sddm.stopped"
 }
 
 # waits until the page takes the screen from nothing; too late, it says nothing
 screen_is_free() { # user
     i=0
-    while disk_is_locked; do sleep "${RAYE_GUARD_PAGE_WAIT:-1}"; done
+    disk_opens || return 1
     while desktop_of_others "$1" yes; do
         [ "$i" -lt "$page_wait" ] || return 1
         sleep "${RAYE_GUARD_PAGE_WAIT:-1}"
@@ -411,22 +489,60 @@ screen_is_free() { # user
 }
 
 # SDDM does not try again and again behind the question of a disk
-after_disk() {
+after_disk() { # user, whose desktop failed and may still be ending
     # SDDM ends with every desktop it opened
-    desktop_of_others "" && return 0
+    desktop_of_others "$1" && return 0
     stop_sddm
-    while disk_is_locked; do sleep "${RAYE_GUARD_PAGE_WAIT:-1}"; done
+    disk_opens
     start_sddm
 }
 
-# on the text screen, as root: says what happens and waits for a key
+show_screen() { timeout 5 "${RAYE_CHVT:-chvt}" "$1" 2>/dev/null; }
+
+# seconds since the start: the clock may be set meanwhile
+uptime_now() { cut -d. -f1 /proc/uptime; }
+
+# what is typed as the page comes up is meant for something else
+quiet_keyboard() {
+    [ "$quiet" -gt 0 ] || return 0
+    "$stty" min 0 time $((quiet * 10)) 2>/dev/null || return 1
+    end=$(( $(uptime_now) + quiet_wait ))
+    # Enter alone counts too: the shell would drop it
+    while [ -n "$(dd bs=4096 count=1 2>/dev/null | LC_ALL=C tr -c x x)" ]; do
+        [ "$(uptime_now)" -lt "$end" ] || break
+    done
+    "$stty" min 1 time 0 2>/dev/null
+}
+
+# waits for a line: an empty one ends the page, r alone restarts the PC.
+# Fails when the terminal is gone
+answer() { # user
+    line=
+    while :; do
+        # as a number: the shell drops Enter and Ctrl+Space
+        case $(dd bs=1 count=1 2>/dev/null | od -An -tu1 | tr -d ' \n') in
+        '') return 1 ;;
+        10|13)
+            case $line in
+            '') return 0 ;;
+            r) { ! no_restart "$1" && restart_pc; } || printf '\r   %s' "$busy" ;;
+            esac
+            line=
+            ;;
+        82|114) if [ -z "$line" ]; then line=r; else line=other; fi ;;
+        *) line=other ;;
+        esac
+    done
+}
+
+# on the text screen, as root: says what happens and waits for a line
 page() { # session|again|greeter|disk user
     if [ "$1" = disk ] || { [ "$1" = greeter ] && disk_is_locked; }; then
-        after_disk
+        after_disk "${2:-}"
         return 0
     fi
     # nothing typed is shown, and no key ends the page
-    stty -icanon -echo -isig 2>/dev/null
+    "$stty" -icanon -echo -isig 2>/dev/null || return 0
     screen_is_free "${2:-}" || return 0
     if [ "$1" = greeter ]; then
         # SDDM ends with every desktop it opened
@@ -450,14 +566,14 @@ page() { # session|again|greeter|disk user
     LANG=$(sed -n 's/^LANG=//p' "$locale" 2>/dev/null | tr -d '"' | tail -n 1)
     LANGUAGE=$(sed -n 's/^LANGUAGE=//p' "$locale" 2>/dev/null | tr -d '"' | tail -n 1)
     unset LC_ALL LC_MESSAGES
-    "${RAYE_CHVT:-chvt}" "$page_tty" 2>/dev/null
+    show_screen "$page_tty" || { show_screen "${from:-1}"; return 0; }
     if french; then
         what="Votre bureau ne peut pas s'ouvrir sur ce PC pour l'instant."
         again="Appuyez sur Entrée pour revenir à l'écran de connexion."
         [ "$1" != greeter ] || what="L'écran de connexion ne peut pas s'ouvrir pour l'instant."
         [ "$1" = session ] || again="Appuyez sur Entrée pour réessayer."
         safe="Vos fichiers et applications n'ont pas changé."
-        restart="Appuyez sur R pour redémarrer le PC."
+        restart="Tapez R, puis Entrée, pour redémarrer le PC."
         busy="Le PC est occupé (mise à jour ou autre personne). Réessayez plus tard."
     else
         what="Your desktop can't open on this PC right now."
@@ -465,7 +581,7 @@ page() { # session|again|greeter|disk user
         [ "$1" != greeter ] || what="The sign-in screen can't open right now."
         [ "$1" = session ] || again="Press Enter to try again."
         safe="Your files and apps are as before."
-        restart="Press R to restart the PC."
+        restart="Type R, then press Enter, to restart the PC."
         busy="This PC is busy (an update or another person). Try again later."
     fi
     # a restart would end somebody else's work or an update
@@ -477,31 +593,14 @@ page() { # session|again|greeter|disk user
     read -r width _ 2>/dev/null < "${RAYE_SCREEN_SIZE:-/sys/class/graphics/fb0/virtual_size}" || width=0
     width=${width%%,*}
     [ "$width" -lt 1280 ] || "${RAYE_SETFONT:-setfont}" Uni2-TerminusBold32x16 2>/dev/null
-    printf '\033[2J\033[H\n\n   Raye\n\n   %s\n   %s\n\n   %s\n   %s\n\n   ' "$what" "$safe" "$again" "$restart"
-    # what was typed before the page was there is not an answer to it
-    if stty min 0 time 0 2>/dev/null; then
-        dd bs=4096 count=1 >/dev/null 2>&1
-        stty min 1 time 0
-    fi
-    # one key, without Enter after it
-    while :; do
-        case $(dd bs=1 count=1 2>/dev/null) in
-        r|R)
-            if no_restart "${2:-}"; then
-                printf '\r   %s' "$busy"
-            else
-                trap - EXIT
-                "$systemctl" reboot
-                return 0
-            fi
-            ;;
-        '') break ;;
-        esac
-    done
+    printf '\033[2J\033[H\n\n   Raye\n\n   %s\n   %s\n\n' "$what" "$safe"
+    quiet_keyboard || return 0
+    printf '   %s\n   %s\n\n   ' "$again" "$restart"
+    answer "${2:-}" || return 0
     if [ "$1" = greeter ]; then
         start_sddm
     else
-        "${RAYE_CHVT:-chvt}" "${from:-1}" 2>/dev/null
+        show_screen "${from:-1}"
     fi
     return 0
 }
@@ -519,6 +618,7 @@ case ${1:-} in
 pam) pam ;;
 notice) notice ;;
 compositor) compositor ;;
+ended) [ ! -e "$run/sddm.stopped" ] || start_sddm ;;
 page) page "${2:-session}" "${3:-}" ;;
 esac
 exit 0
