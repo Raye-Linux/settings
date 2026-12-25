@@ -9,7 +9,9 @@ T.ScrollBar {
     id: bar
 
     readonly property bool wide: hovered || pressed
-    readonly property bool stays: Theme.scrollStyle === "bar"
+    // false where 12 px are too many, beside the narrow list of icons
+    property bool mayStay: true
+    readonly property bool stays: mayStay && Theme.scrollStyle === "bar"
 
     implicitWidth: orientation === Qt.Vertical ? 12 : 200
     implicitHeight: orientation === Qt.Vertical ? 200 : 12
