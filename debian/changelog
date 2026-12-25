@@ -1,3 +1,10 @@
+raye-settings (2.1.0~dev18) resolute; urgency=medium
+
+  * The Settings window follows the look you chose: headings, rows, the list
+    at the left, switches, sliders, fields, buttons and scroll bars.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 13:13:37 +0000
+
 raye-settings (2.1.0~dev17) resolute; urgency=medium
 
   * Check my PC shows the problem first, then what it could not check, and
