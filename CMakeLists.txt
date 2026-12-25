@@ -248,7 +248,7 @@ install(FILES data/sddm/00-raye-autologin-defaults.conf DESTINATION ${CMAKE_INST
 install(FILES data/pam-configs/raye-session-guard DESTINATION ${CMAKE_INSTALL_PREFIX}/share/pam-configs)
 # session-guard starts session-guard-script with a clean environment.
 add_executable(session-guard src/guard/session_guard.c)
-set_target_properties(session-guard PROPERTIES C_STANDARD 11)
+set_target_properties(session-guard PROPERTIES C_STANDARD 11 AUTOMOC OFF LINKER_LANGUAGE C)
 target_link_options(session-guard PRIVATE -static)
 install(TARGETS session-guard DESTINATION ${RAYE_LIBEXECDIR})
 
@@ -362,7 +362,7 @@ if(BUILD_TESTING)
     add_test(NAME pam-raye-pin COMMAND test-pam-raye-pin $<TARGET_FILE:pam_raye_pin> $<TARGET_FILE:pam-raye-pin-probe>)
     # the sign-in service, its PAM module's profile and the answer rules
     add_executable(test-session-guard-env src/guard/session_guard.c)
-    set_target_properties(test-session-guard-env PROPERTIES C_STANDARD 11)
+    set_target_properties(test-session-guard-env PROPERTIES C_STANDARD 11 AUTOMOC OFF LINKER_LANGUAGE C)
     target_compile_definitions(test-session-guard-env PRIVATE GUARD_SCRIPT="${CMAKE_CURRENT_SOURCE_DIR}/tests/guard/show-env.sh")
     add_test(NAME session-guard-env COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/tests/guard/test_session_guard_env.sh
         $<TARGET_FILE:test-session-guard-env> $<TARGET_FILE:session-guard>)
