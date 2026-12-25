@@ -113,7 +113,8 @@ QUrl ShellLook::wallpaper(const QString &look, bool night)
 QUrl ShellLook::picture(const QString &look, bool night)
 {
     const QString id = normalize(look);
-    const QString folder = RayeLook::builtIn(id) ? QString() : wallpaper(id, night).toLocalFile();
+    const bool own = !RayeLook::read(id).value(QLatin1String("wallpaper")).toString().isEmpty();
+    const QString folder = own || !RayeLook::builtIn(id) ? wallpaper(id, night).toLocalFile() : QString();
     if (folder.isEmpty())
         return {};
     for (const QString &images : night ? QStringList{QStringLiteral("images_dark"), QStringLiteral("images")} : QStringList{QStringLiteral("images")}) {

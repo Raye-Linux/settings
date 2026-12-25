@@ -16,7 +16,10 @@ Item {
     property string mode: ""
     readonly property bool night: mode === "" ? Theme.night : mode === "night"
     // the Windows 10 style: taskbar on the left, square corners
-    property bool windows10: false
+    property bool windows10: Theme.windows10
+    // the Windows 7 style: a glass frame and a glass taskbar
+    property bool glass: Theme.look === "windows7"
+    readonly property color glassFill: Qt.tint(night ? "#b3203048" : "#b3a9c4e6", Qt.alpha(accent, night ? 0.12 : 0.18))
     // a flat frame in the accent around the window, and how much of the
     // accent the taskbar takes ("frame" and "barTint" of a look)
     property bool framed: Theme._over.frame !== undefined
@@ -51,15 +54,18 @@ Item {
             y: parent.height * 0.14
             width: parent.width * 0.58
             height: parent.height * 0.56
-            radius: preview.windows10 ? 0 : 4
+            radius: preview.windows10 || preview.glass ? 0 : 4
             color: preview.night ? "#212026" : "#ffffff"
             border.width: 1
             border.color: preview.night ? "#33ffffff" : "#1a17151c"
             Rectangle {
-                visible: preview.framed
+                visible: preview.framed || preview.glass
                 anchors { fill: parent; margins: -4 * parent.unit; topMargin: -16 * parent.unit }
                 z: -1
-                color: preview.accent
+                radius: preview.glass ? 5 * win.unit : 0
+                color: preview.glass ? preview.glassFill : preview.accent
+                border.width: preview.glass ? 1 : 0
+                border.color: preview.night ? "#80000000" : "#80384860"
                 Rectangle {
                     anchors { right: parent.right; rightMargin: 4 * win.unit; top: parent.top }
                     width: 18 * win.unit
@@ -114,15 +120,17 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             height: Math.round(22 * win.unit)
-            color: preview.barTint > 0 ? Qt.tint(preview.night ? "#141318" : "#f5f4f7", Qt.alpha(preview.accent, preview.barTint))
+            color: preview.glass ? preview.glassFill
+                 : preview.barTint > 0 ? Qt.tint(preview.night ? "#141318" : "#f5f4f7", Qt.alpha(preview.accent, preview.barTint))
                                        : preview.night ? "#d9141318" : "#e6f5f4f7"
             Row {
-                x: preview.windows10 ? 6 * win.unit : (parent.width - width) / 2
+                x: preview.windows10 || preview.glass ? 6 * win.unit : (parent.width - width) / 2
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 6 * win.unit
                 // Start, in the accent as on the taskbar
                 Rectangle {
-                    width: 12 * win.unit; height: width; radius: preview.windows10 ? 0 : 3 * win.unit
+                    width: (preview.glass ? 16 : 12) * win.unit; height: width; radius: preview.windows10 ? 0 : preview.glass ? width / 2 : 3 * win.unit
+                    anchors.verticalCenter: parent.verticalCenter
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
                         GradientStop { position: 0; color: preview.accent }

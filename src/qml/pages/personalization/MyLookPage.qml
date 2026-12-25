@@ -132,6 +132,7 @@ PageScaffold {
                         mode: tile.modelData.mode === "light" ? "day" : "night"
                         readonly property var values: shellLook.values(tile.modelData.style, night)
                         windows10: shellLook.base(tile.modelData.style) === "windows10"
+                        glass: tile.modelData.style === "windows7"
                         framed: values.frame !== undefined
                         barTint: values.barTint ?? 0
                         Accessible.ignored: true

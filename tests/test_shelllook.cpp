@@ -283,6 +283,10 @@ private Q_SLOTS:
         QVERIFY(ShellLook::picture(QStringLiteral("test-pictured"), true).path().endsWith(QLatin1String("/images_dark/1920x1080.jpg")));
         QFile::remove(pictures + QStringLiteral("images_dark/1920x1080.jpg"));
         QVERIFY(ShellLook::picture(QStringLiteral("test-pictured"), true).path().endsWith(QLatin1String("/images/1920x1080.jpg")));
+        // Glass and Tiles name one too
+        add(QStringLiteral("windows7"), R"({"wallpaper":"Test-Flat"})");
+        QVERIFY(ShellLook::picture(QStringLiteral("windows7"), false).path().endsWith(QLatin1String("/images/1920x1080.jpg")));
+        QDir(looks + QStringLiteral("windows7")).removeRecursively();
         QDir(pictures + QStringLiteral("..")).removeRecursively();
         QDir(looks + QStringLiteral("test-pictured")).removeRecursively();
         QDir(looks + QStringLiteral("test-flat")).removeRecursively();

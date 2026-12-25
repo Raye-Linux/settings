@@ -49,8 +49,7 @@ Flow {
                     anchors.fill: parent
                     visible: card.modelData.raye || card.modelData.preview.toString() === ""
                     mode: card.modelData.id === "org.raye.day.desktop" ? "day" : "night"
-                    windows10: shellLook.windows10
-                    // a look that is only a file is drawn over its own picture
+                    // another look than Raye's own is drawn over its picture
                     readonly property url ofLook: shellLook.picture(shellLook.look, night)
                     image: ofLook.toString() !== "" ? ofLook : choice.wallpaper
                     accent: Theme.accent

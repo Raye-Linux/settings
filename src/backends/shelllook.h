@@ -42,7 +42,7 @@ public:
 
     // the picture of a look ("wallpaper" in its file), or Raye's own by night or day
     static QUrl wallpaper(const QString &look, bool night);
-    // the file of that picture for a look that is only a file, else nothing
+    // the file of that picture; nothing for a look that brings none
     Q_INVOKABLE static QUrl picture(const QString &look, bool night);
 
     // a value of the key as the shell reads it: its aliases (10, win10, 7,
