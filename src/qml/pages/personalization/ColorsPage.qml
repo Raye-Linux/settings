@@ -14,7 +14,7 @@ PageScaffold {
              { text: i18nc("@title settings page", "Colors") }]
 
     AppearanceSettings { id: appearance }
-    BackgroundSettings { id: background }
+    BackgroundSettings { id: background; night: Theme.night }
     // Automatic: a new background picture brings an accent while the page is open
     Connections {
         target: Theme

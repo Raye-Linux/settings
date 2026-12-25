@@ -51,6 +51,8 @@ class BackgroundSettings : public QObject
     Q_PROPERTY(bool preparing READ preparing NOTIFY changed)
     // a picture of what the desktop shows (a package's best image), for previews
     Q_PROPERTY(QUrl previewImage READ previewImage NOTIFY previewImageChanged)
+    // the page is dark: a package then shows its night picture
+    Q_PROPERTY(bool night READ night WRITE setNight NOTIFY previewImageChanged)
     // the shell did not take the last change
     Q_PROPERTY(bool failed READ failed NOTIFY changed)
 
@@ -74,6 +76,8 @@ public:
     bool pauseOnBattery() const { return m_pauseOnBattery; }
     bool preparing() const { return m_preparing; }
     QUrl previewImage() const;
+    bool night() const { return m_night; }
+    void setNight(bool night);
 
     Q_INVOKABLE void reload();
     Q_INVOKABLE void setPicture(const QUrl &image);
@@ -143,9 +147,6 @@ Q_SIGNALS:
     void changed();
     void wallpapersChanged();
 
-protected:
-    bool eventFilter(QObject *watched, QEvent *event) override;
-
 private:
     void run(const QString &script);
     void remember(const QUrl &image);
@@ -169,6 +170,7 @@ private:
     int m_interval = 1800;
     bool m_shuffle = true;
     bool m_failed = false;
+    bool m_night = false;
     QVariantList m_wallpapers;
     QUrl m_animation;
     QVariantList m_animations;

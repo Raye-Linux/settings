@@ -16,7 +16,7 @@ PageScaffold {
     ShapesSettings { id: shapeSettings }
     MyLook { id: look }
     AppearanceSettings { id: appearance }
-    BackgroundSettings { id: background }
+    BackgroundSettings { id: background; night: Theme.night }
 
     // from slow to off; Plasma's factor is a length, so slow is large
     readonly property var speeds: [

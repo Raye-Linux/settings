@@ -24,6 +24,7 @@
 #include <QQuickItem>
 #include <QQuickView>
 #include <QSet>
+#include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -212,6 +213,33 @@ private Q_SLOTS:
         writeFile(folder + QLatin1String("/contents/images_dark/1920x1080.jpg"), "jpg");
         QCOMPARE(BackgroundSettings::packagePreview(folder, true), folder + QLatin1String("/contents/images_dark/1920x1080.jpg"));
         QCOMPARE(BackgroundSettings::packagePreview(folder), folder + QLatin1String("/contents/images/1920x1080.jpg"));
+    }
+
+    // The page says whether it is dark. The app's own palette can come later,
+    // and the large preview then showed the day picture on a dark page.
+    void previewFollowsThePage()
+    {
+        const QString folder = m_dir.filePath(QStringLiteral("page-pictures"));
+        writeFile(folder + QLatin1String("/contents/images/1920x1080.jpg"), "jpg");
+        writeFile(folder + QLatin1String("/contents/images_dark/1920x1080.jpg"), "jpg");
+        const QString file = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
+            + QLatin1String("/plasma-org.kde.plasma.desktop-appletsrc");
+        writeFile(file, QByteArray("[Containments][1]\nformfactor=0\nlastScreen=0\nwallpaperplugin=org.kde.image\n\n"
+                                   "[Containments][1][Wallpaper][org.kde.image][General]\nImage=file://")
+                      + folder.toUtf8() + '\n');
+        BackgroundSettings background;
+        QFile::remove(file);
+        QSignalSpy changed(&background, &BackgroundSettings::previewImageChanged);
+        QCOMPARE(background.previewImage().toLocalFile(), folder + QLatin1String("/contents/images/1920x1080.jpg"));
+        background.setNight(true);
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(background.previewImage().toLocalFile(), folder + QLatin1String("/contents/images_dark/1920x1080.jpg"));
+
+        for (const char *page : {"Background", "Colors", "Personalization", "Shapes", "Themes"}) {
+            QFile qml(QStringLiteral(SOURCE_DIR "/src/qml/pages/personalization/%1Page.qml").arg(QLatin1String(page)));
+            QVERIFY(qml.open(QIODevice::ReadOnly));
+            QVERIFY2(qml.readAll().contains("night: Theme.night }"), page);
+        }
     }
 
     void animatedScriptOnEveryDesktop()

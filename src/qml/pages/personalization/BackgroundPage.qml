@@ -17,7 +17,7 @@ PageScaffold {
     crumbs: [{ text: i18nc("@title settings category", "Personalization"), target: "personalization" },
              { text: i18nc("@title settings page", "Background") }]
 
-    BackgroundSettings { id: wallpaperSettings }
+    BackgroundSettings { id: wallpaperSettings; night: Theme.night }
 
     // what the combo shows until the shell confirms it
     property string mode: wallpaperSettings.mode
