@@ -1,3 +1,16 @@
+raye-settings (2.1.0~dev17) resolute; urgency=medium
+
+  * Check my PC shows the problem first, then what it could not check, and
+    keeps quiet about the rest.
+  * Arrows and check marks show again at 150 and 200 percent on a PC without a
+    graphics card.
+  * The keyboard frame on Home, in the list at the left, is whole.
+  * There is no light around switches, buttons and chosen cards. The Security
+    and Network cards are plain, and the account pictures to pick from are
+    flat.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 12:38:33 +0000
+
 raye-settings (2.1.0~dev16) resolute; urgency=medium
 
   * The sign-in guard starts with a clean environment.
