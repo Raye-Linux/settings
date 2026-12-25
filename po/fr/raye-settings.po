@@ -14270,3 +14270,123 @@ msgstr "Fonctionne avec les icônes de Raye, pas avec un pack d'icônes"
 msgctxt "@info"
 msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 20 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
 msgstr "La partie qui démarre votre PC est pleine, une mise à jour n'a donc pas pu être installée. Redémarrez votre PC, attendez 20 minutes, puis recherchez à nouveau des mises à jour. Si ce message revient, demandez de l'aide dans Raye Community ou sur Discord."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button icon style"
+msgid "Back to normal"
+msgstr "Revenir à la normale"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button icon style"
+msgid "Use this style"
+msgstr "Utiliser ce style"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A line around each icon"
+msgstr "Un trait autour de chaque icône"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Deeper colors, the signs stay light"
+msgstr "Des couleurs plus profondes, les signes restent clairs"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Every icon in its own colors"
+msgstr "Chaque icône dans ses propres couleurs"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Lines in one color. Icons that cannot be drawn this way stay as they are"
+msgstr "Des traits d'une seule couleur. Les icônes qui ne peuvent pas être dessinées ainsi restent telles quelles"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "White in dark mode, black in light mode"
+msgstr "Blanc en mode sombre, noir en mode clair"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your own pictures and icon packs stay as they are. New icons take a few seconds"
+msgstr "Vos propres images et les packs d'icônes restent tels quels. Les nouvelles icônes prennent quelques secondes"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "Dark"
+msgstr "Sombres"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "Normal"
+msgstr "Normales"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "One color"
+msgstr "Une seule couleur"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Accent color"
+msgstr "Couleur d'accentuation"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Automatic"
+msgstr "Automatique"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Black"
+msgstr "Noir"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "White"
+msgstr "Blanc"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Off"
+msgstr "Désactivé"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Thick"
+msgstr "Épais"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Thin"
+msgstr "Fin"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Use these icons"
+msgstr "Utiliser ces icônes"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Your choices are not used yet"
+msgstr "Vos choix ne sont pas encore appliqués"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Colors"
+msgstr "Couleurs"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Outline"
+msgstr "Contour"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Outline color"
+msgstr "Couleur du contour"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Icon style"
+msgstr "Style des icônes"

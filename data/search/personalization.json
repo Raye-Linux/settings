@@ -1223,27 +1223,91 @@
             ]
         },
         {
-            "id": "personalization/icons#one-color-icons",
-            "label": "App icons in one color",
-            "label_fr": "Icônes des applications en une seule couleur",
-            "label_es": "Iconos de aplicaciones en un solo color",
-            "label_de": "App-Symbole in einer Farbe",
-            "label_pt": "Ícones dos aplicativos em uma só cor",
-            "label_it": "Icone delle app in un solo colore",
-            "label_uk": "Значки програм в одному кольорі",
-            "label_hu": "Alkalmazásikonok egy színben",
-            "label_ru": "Значки приложений в одном цвете",
+            "id": "personalization/icons#icon-colors",
+            "label": "Dark icons or icons in one color",
+            "label_fr": "Icônes sombres ou d'une seule couleur",
+            "label_es": "Iconos oscuros o de un solo color",
+            "label_de": "Dunkle oder einfarbige Symbole",
+            "label_pt": "Ícones escuros ou de uma só cor",
+            "label_it": "Icone scure o di un solo colore",
+            "label_uk": "Темні або одноколірні значки",
+            "label_hu": "Sötét vagy egyszínű ikonok",
+            "label_ru": "Тёмные или одноцветные значки",
             "keywords": [
+                "dark icons",
+                "icon style",
                 "monochrome icons",
                 "tinted icons",
-                "outline icons",
                 "one colour icons",
                 "themed icons"
             ],
             "keywords_fr": [
+                "icônes sombres",
+                "style d'icônes",
                 "icônes monochromes",
-                "icônes teintées",
+                "icônes teintées"
+            ]
+        },
+        {
+            "id": "personalization/icons#icon-outline",
+            "label": "Outline around the icons",
+            "label_fr": "Contour autour des icônes",
+            "label_es": "Contorno alrededor de los iconos",
+            "label_de": "Umriss um die Symbole",
+            "label_pt": "Contorno em volta dos ícones",
+            "label_it": "Contorno intorno alle icone",
+            "label_uk": "Контур навколо значків",
+            "label_hu": "Körvonal az ikonok körül",
+            "label_ru": "Контур вокруг значков",
+            "keywords": [
+                "outline icons",
+                "icon border",
+                "line around icons"
+            ],
+            "keywords_fr": [
+                "bordure des icônes",
                 "icônes au trait"
+            ]
+        },
+        {
+            "id": "personalization/icons#icon-outline-color",
+            "label": "Color of the icon outline",
+            "label_fr": "Couleur du contour des icônes",
+            "label_es": "Color del contorno de los iconos",
+            "label_de": "Farbe des Symbolumrisses",
+            "label_pt": "Cor do contorno dos ícones",
+            "label_it": "Colore del contorno delle icone",
+            "label_uk": "Колір контуру значків",
+            "label_hu": "Az ikonkörvonal színe",
+            "label_ru": "Цвет контура значков",
+            "keywords": [
+                "white outline",
+                "black outline",
+                "icon border color"
+            ],
+            "keywords_fr": [
+                "contour blanc",
+                "contour noir"
+            ]
+        },
+        {
+            "id": "personalization/icons#icon-style-reset",
+            "label": "Give the icons their normal look back",
+            "label_fr": "Rendre aux icônes leur aspect normal",
+            "label_es": "Devolver a los iconos su aspecto normal",
+            "label_de": "Symbole wieder normal anzeigen",
+            "label_pt": "Devolver a aparência normal aos ícones",
+            "label_it": "Ripristina l'aspetto normale delle icone",
+            "label_uk": "Повернути значкам звичайний вигляд",
+            "label_hu": "Az ikonok eredeti megjelenésének visszaállítása",
+            "label_ru": "Вернуть значкам обычный вид",
+            "keywords": [
+                "reset icon style",
+                "normal icons"
+            ],
+            "keywords_fr": [
+                "réinitialiser le style des icônes",
+                "icônes normales"
             ]
         },
         {

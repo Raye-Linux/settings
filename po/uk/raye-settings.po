@@ -14309,3 +14309,123 @@ msgstr "Це працює зі значками Raye, але не з набор�
 msgctxt "@info"
 msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 20 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
 msgstr "Невеликий розділ, з якого запускається ваш ПК, заповнений, тому оновлення не вдалося встановити. Перезавантажте ПК, зачекайте 20 хвилин і знову перевірте наявність оновлень. Якщо це повідомлення з’явиться знову, зверніться по допомогу в Raye Community або в Discord."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button icon style"
+msgid "Back to normal"
+msgstr "Повернути звичайний вигляд"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button icon style"
+msgid "Use this style"
+msgstr "Використати цей стиль"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A line around each icon"
+msgstr "Лінія навколо кожного значка"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Deeper colors, the signs stay light"
+msgstr "Глибші кольори, малюнки лишаються світлими"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Every icon in its own colors"
+msgstr "Кожен значок у своїх кольорах"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Lines in one color. Icons that cannot be drawn this way stay as they are"
+msgstr "Лінії одного кольору. Значки, які так намалювати не можна, лишаються як є"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "White in dark mode, black in light mode"
+msgstr "Білий у темному режимі, чорний у світлому"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your own pictures and icon packs stay as they are. New icons take a few seconds"
+msgstr "Ваші зображення та набори значків лишаються як є. Нові значки з’являться за кілька секунд"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "Dark"
+msgstr "Темні"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "Normal"
+msgstr "Звичайні"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "One color"
+msgstr "Один колір"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Accent color"
+msgstr "Акцентний колір"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Automatic"
+msgstr "Автоматично"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Black"
+msgstr "Чорний"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "White"
+msgstr "Білий"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Off"
+msgstr "Вимкнено"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Thick"
+msgstr "Товстий"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Thin"
+msgstr "Тонкий"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Use these icons"
+msgstr "Використати ці значки"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Your choices are not used yet"
+msgstr "Ваш вибір ще не застосовано"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Colors"
+msgstr "Кольори"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Outline"
+msgstr "Контур"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Outline color"
+msgstr "Колір контуру"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Icon style"
+msgstr "Стиль значків"
