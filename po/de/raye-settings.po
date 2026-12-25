@@ -14238,3 +14238,123 @@ msgstr "Das geht mit den Raye-eigenen Symbolen, nicht mit einem Symbolpaket"
 msgctxt "@info"
 msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 20 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
 msgstr "Der kleine Bereich, der Ihren PC startet, ist voll, daher konnte ein Update nicht installiert werden. Starten Sie den PC neu, warten Sie 20 Minuten und suchen Sie dann erneut nach Updates. Kommt diese Meldung wieder, bitten Sie in Raye Community oder auf Discord um Hilfe."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button icon style"
+msgid "Back to normal"
+msgstr "Zurück zu normal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button icon style"
+msgid "Use this style"
+msgstr "Diesen Stil verwenden"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A line around each icon"
+msgstr "Eine Linie um jedes Symbol"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Deeper colors, the signs stay light"
+msgstr "Kräftigere Farben, die Zeichen bleiben hell"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Every icon in its own colors"
+msgstr "Jedes Symbol in seinen eigenen Farben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Lines in one color. Icons that cannot be drawn this way stay as they are"
+msgstr "Linien in einer Farbe. Symbole, die sich so nicht zeichnen lassen, bleiben, wie sie sind"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "White in dark mode, black in light mode"
+msgstr "Weiß im dunklen Modus, schwarz im hellen Modus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your own pictures and icon packs stay as they are. New icons take a few seconds"
+msgstr "Eigene Bilder und Symbolpakete bleiben, wie sie sind. Neue Symbole brauchen ein paar Sekunden"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "Dark"
+msgstr "Dunkel"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "Normal"
+msgstr "Normal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "One color"
+msgstr "Einfarbig"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Accent color"
+msgstr "Akzentfarbe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Automatic"
+msgstr "Automatisch"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Black"
+msgstr "Schwarz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "White"
+msgstr "Weiß"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Off"
+msgstr "Aus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Thick"
+msgstr "Dick"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Thin"
+msgstr "Dünn"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Use these icons"
+msgstr "Diese Symbole verwenden"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Your choices are not used yet"
+msgstr "Ihre Auswahl wird noch nicht verwendet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Colors"
+msgstr "Farben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Outline"
+msgstr "Umriss"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Outline color"
+msgstr "Umrissfarbe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Icon style"
+msgstr "Symbolstil"

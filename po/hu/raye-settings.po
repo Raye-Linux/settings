@@ -14288,3 +14288,123 @@ msgstr "Ez a Raye saját ikonjaival működik, ikoncsomaggal nem"
 msgctxt "@info"
 msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 20 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
 msgstr "A PC-jét indító kis rész megtelt, ezért egy frissítést nem lehetett telepíteni. Indítsa újra a PC-t, várjon 20 percet, majd keressen újra frissítéseket. Ha ez az üzenet újra megjelenik, kérjen segítséget a Raye Community alkalmazásban vagy a Discordon."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button icon style"
+msgid "Back to normal"
+msgstr "Vissza a normálhoz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button icon style"
+msgid "Use this style"
+msgstr "Ezt a stílust használom"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A line around each icon"
+msgstr "Vonal minden ikon körül"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Deeper colors, the signs stay light"
+msgstr "Mélyebb színek, a jelek világosak maradnak"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Every icon in its own colors"
+msgstr "Minden ikon a saját színeiben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Lines in one color. Icons that cannot be drawn this way stay as they are"
+msgstr "Egyszínű vonalak. Az így meg nem rajzolható ikonok változatlanok maradnak"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "White in dark mode, black in light mode"
+msgstr "Sötét módban fehér, világos módban fekete"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Your own pictures and icon packs stay as they are. New icons take a few seconds"
+msgstr "A saját képek és az ikoncsomagok változatlanok maradnak. Az új ikonok néhány másodpercet vesznek igénybe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "Dark"
+msgstr "Sötét"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "Normal"
+msgstr "Normál"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox icon colors"
+msgid "One color"
+msgstr "Egy szín"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Accent color"
+msgstr "Kiemelőszín"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Automatic"
+msgstr "Automatikus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "Black"
+msgstr "Fekete"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline color"
+msgid "White"
+msgstr "Fehér"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Off"
+msgstr "Ki"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Thick"
+msgstr "Vastag"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox outline of the icons"
+msgid "Thin"
+msgstr "Vékony"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Use these icons"
+msgstr "Ezen ikonok használata"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Your choices are not used yet"
+msgstr "A választásai még nincsenek alkalmazva"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Colors"
+msgstr "Színek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Outline"
+msgstr "Körvonal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox of the icons"
+msgid "Outline color"
+msgstr "Körvonal színe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Icon style"
+msgstr "Ikonstílus"
