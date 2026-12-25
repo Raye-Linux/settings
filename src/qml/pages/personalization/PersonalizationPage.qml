@@ -26,7 +26,6 @@ PageScaffold {
             PersonalizationPreview {
                 id: preview
                 Layout.alignment: Qt.AlignTop
-                windows10: shellLook.windows10
                 image: background.mode === "picture" ? (background.previewImage.toString() !== "" ? background.previewImage : page.rayeWallpaper) : ""
                 color: background.mode === "color" ? background.color : Theme.backdropSolid
             }
@@ -57,7 +56,7 @@ PageScaffold {
         iconName: "org.raye.settings-desktop-style"
         iconFallback: "preferences-desktop"
         title: i18nc("@label:listbox", "Desktop style")
-        description: i18nc("@info", "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7")
+        description: i18nc("@info", "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7, Blocks is like Windows 8")
         searchId: "desktop-style"
         textRole: "text"
         valueRole: "value"
@@ -65,7 +64,7 @@ PageScaffold {
         model: [{ text: "Raye", value: "windows11" },
                 { text: "Tiles", value: "windows10" },
                 { text: "Glass", value: "windows7" },
-                { text: "Retro", value: "retro" }]
+                { text: "Retro", value: "retro" }].concat(shellLook.others())
         currentIndex: Math.max(0, indexOfValue(shellLook.look))
         onActivated: (index) => {
             const before = shellLook.look

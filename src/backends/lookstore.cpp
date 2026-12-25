@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "lookstore.h"
 
+#include "shelllook.h"
+
 #include "performance.h"
 
 #include <KConfigGroup>
@@ -131,7 +133,8 @@ bool passes(const Key &k, const QString &value)
     bool ok = false;
     switch (k.kind) {
     case Kind::Words:
-        return words(k).contains(value);
+        // a look that is only a file, when it is installed here
+        return words(k).contains(value) || (QLatin1String(k.key) == QLatin1String("Look") && ShellLook::normalize(value) == value);
     case Kind::Bool:
         return value == QLatin1String("true") || value == QLatin1String("false");
     case Kind::Int: {

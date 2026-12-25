@@ -2,6 +2,8 @@
 // A look to choose with one click (Raye Night, Raye Day): its preview,
 // its name under it, and an accent ring on the one in use. When the
 // look has no preview picture, a small desktop is drawn in its colours.
+// In another desktop style than Raye's own (Tiles, Glass...) the desktop is
+// drawn in that style.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
@@ -49,7 +51,7 @@ T.AbstractButton {
                     id: image
                     anchors.fill: parent
                     anchors.margins: 1
-                    source: thumb.preview
+                    source: ofStyle.active ? "" : thumb.preview
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
                     sourceSize.width: 320
@@ -58,7 +60,7 @@ T.AbstractButton {
                 // no picture: a window and a taskbar in the look's colours
                 Item {
                     anchors.fill: parent
-                    visible: image.status !== Image.Ready
+                    visible: image.status !== Image.Ready && !ofStyle.active
                     Rectangle {
                         anchors.fill: parent
                         anchors.margins: 1
@@ -88,6 +90,16 @@ T.AbstractButton {
                         radius: height / 2
                         color: thumb.night ? "#cc17151c" : "#ccffffff"
                     }
+                }
+            }
+            Loader {
+                id: ofStyle
+                anchors.fill: parent
+                active: Theme.look !== "windows11"
+                sourceComponent: PersonalizationPreview {
+                    mode: thumb.night ? "night" : "day"
+                    image: Theme._shellLook.picture(Theme.look, night)
+                    Accessible.ignored: true
                 }
             }
             Rectangle {

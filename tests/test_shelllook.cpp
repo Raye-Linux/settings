@@ -245,6 +245,54 @@ private Q_SLOTS:
         QCOMPARE(written("Taskbar", "Alignment"), QStringLiteral("<absent>"));
     }
 
+    void looksThatAreAFile()
+    {
+        const QString looks = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye/looks/");
+        const auto add = [&](const QString &id, const QByteArray &text) {
+            QDir().mkpath(looks + id);
+            QFile file(looks + id + QStringLiteral("/look.json"));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            file.write(text);
+        };
+        add(QStringLiteral("test-flat"), R"({"name":"Flat","like":"windows10","values":{"barTint":0.5}})");
+        add(QStringLiteral("test-nameless"), R"({"like":"windows10"})");
+        const QVariantList others = ShellLook::others();
+        const QVariantMap flat{{QStringLiteral("text"), QStringLiteral("Flat")}, {QStringLiteral("value"), QStringLiteral("test-flat")}};
+        QVERIFY(others.contains(flat));
+        QVERIFY(std::none_of(others.cbegin(), others.cend(), [](const QVariant &v) {
+            return v.toMap().value(QStringLiteral("value")) == QLatin1String("test-nameless");
+        }));
+
+        ShellLook look;
+        look.setLook(QStringLiteral("test-flat"));
+        QCOMPARE(look.look(), QStringLiteral("test-flat"));
+        QVERIFY(look.windows10());
+        QVERIFY(!look.windows7());
+        QCOMPARE(look.values(look.look(), false).value(QStringLiteral("barTint")).toDouble(), 0.5);
+        // the picture of the cards: one of the look for the night when it has one
+        QVERIFY(ShellLook::picture(QStringLiteral("windows11"), true).isEmpty());
+        QVERIFY(ShellLook::picture(QStringLiteral("retro"), false).isEmpty());
+        const QString pictures = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wallpapers/Test-Flat/contents/");
+        for (const char *images : {"images", "images_dark"}) {
+            QDir().mkpath(pictures + QLatin1String(images));
+            QFile file(pictures + QLatin1String(images) + QStringLiteral("/1920x1080.jpg"));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+        }
+        add(QStringLiteral("test-pictured"), R"({"name":"P","like":"windows10","wallpaper":"Test-Flat"})");
+        QVERIFY(ShellLook::picture(QStringLiteral("test-pictured"), false).path().endsWith(QLatin1String("/images/1920x1080.jpg")));
+        QVERIFY(ShellLook::picture(QStringLiteral("test-pictured"), true).path().endsWith(QLatin1String("/images_dark/1920x1080.jpg")));
+        QFile::remove(pictures + QStringLiteral("images_dark/1920x1080.jpg"));
+        QVERIFY(ShellLook::picture(QStringLiteral("test-pictured"), true).path().endsWith(QLatin1String("/images/1920x1080.jpg")));
+        // Glass and Tiles name one too
+        add(QStringLiteral("windows7"), R"({"wallpaper":"Test-Flat"})");
+        QVERIFY(ShellLook::picture(QStringLiteral("windows7"), false).path().endsWith(QLatin1String("/images/1920x1080.jpg")));
+        QDir(looks + QStringLiteral("windows7")).removeRecursively();
+        QDir(pictures + QStringLiteral("..")).removeRecursively();
+        QDir(looks + QStringLiteral("test-pictured")).removeRecursively();
+        QDir(looks + QStringLiteral("test-flat")).removeRecursively();
+        QDir(looks + QStringLiteral("test-nameless")).removeRecursively();
+    }
+
     void writeNotifies()
     {
         if (!m_hasBus)
@@ -354,7 +402,8 @@ private Q_SLOTS:
             QCOMPARE(card->property("currentValue").toString(), QStringLiteral("windows10"));
             auto *combo = card->property("comboBox").value<QObject *>();
             QVERIFY(combo);
-            QCOMPARE(combo->property("count").toInt(), 4);
+            // and the looks that are only a file
+            QCOMPARE(combo->property("count").toInt(), 4 + ShellLook::others().size());
 
             // choosing in the list writes the key
             QVERIFY(QMetaObject::invokeMethod(card, "activated", Q_ARG(int, 0)));
