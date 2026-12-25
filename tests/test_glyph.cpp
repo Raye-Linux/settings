@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The line glyphs on a PC without a graphics card: a row that scrolled
-// away takes its chevron with it, and the chevron is sharp and in the
-// text colour where it is in view.
+// away takes its chevron with it, and the chevron is whole and in the
+// text colour where it is in view, at every screen scale.
 #include <QImage>
 #include <QQmlComponent>
 #include <QQmlEngine>
@@ -46,21 +46,28 @@ private Q_SLOTS:
         auto *window = qobject_cast<QQuickWindow *>(root.get());
         QVERIFY(window);
         QVERIFY(QTest::qWaitForWindowExposed(window));
-        const QRect all(0, 0, 200, 300);
+        const qreal scale = window->effectiveDevicePixelRatio();
+        const auto area = [scale](int x, int y, int width, int height) {
+            return QRectF(x * scale, y * scale, width * scale, height * scale).toRect();
+        };
 
+        // all of it: the upper and the lower half, the left and the right one
+        QTRY_VERIFY(inked(window->grabWindow(), area(20, 110, 32, 32)) > 40);
         QImage shot = window->grabWindow();
-        QCOMPARE(shot.size(), all.size());
-        QVERIFY(inked(shot, QRect(20, 110, 32, 32)) > 40);
+        for (const QRect &half : {area(20, 110, 32, 16), area(20, 126, 32, 16)})
+            QVERIFY(inked(shot, half) > 20 * scale);
+        QCOMPARE(inked(shot, area(20, 100, 32, 14)), 0);
+        QCOMPARE(inked(shot, area(20, 138, 32, 10)), 0);
 
         auto *flick = window->findChild<QQuickItem *>(QStringLiteral("flick"));
         QVERIFY(flick);
         // half of it, then all of it, is above the view
         flick->setProperty("contentY", 26);
         shot = window->grabWindow();
-        QCOMPARE(inked(shot, QRect(0, 0, 200, 100)), 0);
-        QVERIFY(inked(shot, QRect(20, 100, 32, 16)) > 10);
+        QCOMPARE(inked(shot, area(0, 0, 100, 100)), 0);
+        QVERIFY(inked(shot, area(20, 100, 32, 16)) > 10);
         flick->setProperty("contentY", 60);
-        QCOMPARE(inked(window->grabWindow(), all), 0);
+        QCOMPARE(inked(window->grabWindow(), area(0, 0, 100, 150)), 0);
     }
 };
 

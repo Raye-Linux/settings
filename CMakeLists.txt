@@ -361,6 +361,11 @@ if(BUILD_TESTING)
     add_test(NAME signin-condition COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_signin_condition.py)
     add_test(NAME signin-service COMMAND python3 -B -m pytest -q -p no:cacheprovider ${CMAKE_CURRENT_SOURCE_DIR}/tests/signin)
     # the interface itself: every QML file of the module must load
+    foreach(scale 1.5 2)
+        add_test(NAME glyph-at-${scale} COMMAND test-glyph)
+        set_tests_properties(glyph-at-${scale} PROPERTIES ENVIRONMENT
+            "QT_QPA_PLATFORM=offscreen;LANGUAGE=en;QT_SCALE_FACTOR=${scale}")
+    endforeach()
     add_test(NAME qml COMMAND raye-settings --check-qml)
     set_tests_properties(qml PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LANGUAGE=en")
 endif()

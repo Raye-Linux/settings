@@ -50,6 +50,28 @@ Item {
 
     readonly property var _parts: _paths[name] || []
 
+    // Without a graphics card Qt draws a Shape that is wholly out of view,
+    // over whatever stands there: the glyph is a picture then, which is cut
+    // off like the rest and sharp at every screen scale.
+    readonly property bool _software: GraphicsInfo.api === GraphicsInfo.Software
+    function _picture() {
+        const ink = String(Qt.rgba(color.r, color.g, color.b, 1))
+        const paths = _parts.map(part => `<path d="${part.d}" ` + (part.fill
+            ? `fill="${ink}"/>` : `fill="none" stroke="${ink}" stroke-width="${weight}"/>`)).join("")
+        return "data:image/svg+xml," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`)
+    }
+    Loader {
+        active: glyph._software
+        sourceComponent: Image {
+            width: glyph.size
+            height: glyph.size
+            sourceSize: Qt.size(glyph.size, glyph.size)
+            opacity: glyph.color.a
+            source: glyph._picture()
+        }
+    }
+
     Shape {
         id: shape
         width: 16
@@ -57,10 +79,7 @@ Item {
         scale: glyph.size / 16
         transformOrigin: Item.TopLeft
         preferredRendererType: Shape.CurveRenderer
-        // Without a graphics card Qt draws a Shape that is wholly out of view,
-        // over whatever stands there: as a picture it is cut off like the rest.
-        layer.enabled: GraphicsInfo.api === GraphicsInfo.Software
-        layer.textureSize: Qt.size(Math.ceil(glyph.size * Screen.devicePixelRatio), Math.ceil(glyph.size * Screen.devicePixelRatio))
+        visible: !glyph._software
 
         // no glyph has more than three strokes
         GlyphPath { part: glyph._parts[0] }
