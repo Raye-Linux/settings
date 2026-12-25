@@ -5,6 +5,7 @@
 
 #include <KConfigGroup>
 #include <QDir>
+#include <QFileInfo>
 #include <QSet>
 #include <QStandardPaths>
 
@@ -107,6 +108,20 @@ QUrl ShellLook::wallpaper(const QString &look, bool night)
         name = night ? QStringLiteral("Raye") : QStringLiteral("Raye-Lumen");
     const QString folder = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("wallpapers/") + name, QStandardPaths::LocateDirectory);
     return folder.isEmpty() ? QUrl() : QUrl::fromLocalFile(folder);
+}
+
+QUrl ShellLook::picture(const QString &look, bool night)
+{
+    const QString id = normalize(look);
+    const QString folder = RayeLook::builtIn(id) ? QString() : wallpaper(id, night).toLocalFile();
+    if (folder.isEmpty())
+        return {};
+    for (const QString &images : night ? QStringList{QStringLiteral("images_dark"), QStringLiteral("images")} : QStringList{QStringLiteral("images")}) {
+        const QString file = folder + QLatin1String("/contents/") + images + QLatin1String("/1920x1080.jpg");
+        if (QFileInfo::exists(file))
+            return QUrl::fromLocalFile(file);
+    }
+    return {};
 }
 
 void ShellLook::setLook(const QString &look)

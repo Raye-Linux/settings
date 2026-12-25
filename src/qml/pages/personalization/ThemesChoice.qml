@@ -24,6 +24,8 @@ Flow {
 
     spacing: Theme.s4
 
+    ShellLook { id: shellLook }
+
     Repeater {
         model: choice.shown
         delegate: RadioCard {
@@ -46,8 +48,11 @@ Flow {
                 PersonalizationPreview {
                     anchors.fill: parent
                     visible: card.modelData.raye || card.modelData.preview.toString() === ""
-                    image: choice.wallpaper
                     mode: card.modelData.id === "org.raye.day.desktop" ? "day" : "night"
+                    windows10: shellLook.windows10
+                    // a look that is only a file is drawn over its own picture
+                    readonly property url ofLook: shellLook.picture(shellLook.look, night)
+                    image: ofLook.toString() !== "" ? ofLook : choice.wallpaper
                     accent: Theme.accent
                 }
                 Image {

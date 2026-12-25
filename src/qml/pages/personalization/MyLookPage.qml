@@ -13,6 +13,7 @@ PageScaffold {
     crumbs: [{ text: i18nc("@title settings category", "Personalization"), target: "personalization" },
              { text: i18nc("@title settings page", "My look") }]
 
+    ShellLook { id: shellLook }
     MyLook { id: look }
 
     property string message
@@ -129,7 +130,10 @@ PageScaffold {
                         color: tile.modelData.color
                         accent: tile.modelData.accent
                         mode: tile.modelData.mode === "light" ? "day" : "night"
-                        windows10: tile.modelData.style === "windows10"
+                        readonly property var values: shellLook.values(tile.modelData.style, night)
+                        windows10: shellLook.base(tile.modelData.style) === "windows10"
+                        framed: values.frame !== undefined
+                        barTint: values.barTint ?? 0
                         Accessible.ignored: true
                     }
                     Text {

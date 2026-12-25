@@ -269,6 +269,22 @@ private Q_SLOTS:
         QVERIFY(look.windows10());
         QVERIFY(!look.windows7());
         QCOMPARE(look.values(look.look(), false).value(QStringLiteral("barTint")).toDouble(), 0.5);
+        // the picture of the cards: one of the look for the night when it has one
+        QVERIFY(ShellLook::picture(QStringLiteral("windows11"), true).isEmpty());
+        QVERIFY(ShellLook::picture(QStringLiteral("retro"), false).isEmpty());
+        const QString pictures = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wallpapers/Test-Flat/contents/");
+        for (const char *images : {"images", "images_dark"}) {
+            QDir().mkpath(pictures + QLatin1String(images));
+            QFile file(pictures + QLatin1String(images) + QStringLiteral("/1920x1080.jpg"));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+        }
+        add(QStringLiteral("test-pictured"), R"({"name":"P","like":"windows10","wallpaper":"Test-Flat"})");
+        QVERIFY(ShellLook::picture(QStringLiteral("test-pictured"), false).path().endsWith(QLatin1String("/images/1920x1080.jpg")));
+        QVERIFY(ShellLook::picture(QStringLiteral("test-pictured"), true).path().endsWith(QLatin1String("/images_dark/1920x1080.jpg")));
+        QFile::remove(pictures + QStringLiteral("images_dark/1920x1080.jpg"));
+        QVERIFY(ShellLook::picture(QStringLiteral("test-pictured"), true).path().endsWith(QLatin1String("/images/1920x1080.jpg")));
+        QDir(pictures + QStringLiteral("..")).removeRecursively();
+        QDir(looks + QStringLiteral("test-pictured")).removeRecursively();
         QDir(looks + QStringLiteral("test-flat")).removeRecursively();
         QDir(looks + QStringLiteral("test-nameless")).removeRecursively();
     }

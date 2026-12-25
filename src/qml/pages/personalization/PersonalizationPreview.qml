@@ -19,8 +19,8 @@ Item {
     property bool windows10: false
     // a flat frame in the accent around the window, and how much of the
     // accent the taskbar takes ("frame" and "barTint" of a look)
-    property bool framed: false
-    property real barTint: 0
+    property bool framed: Theme._over.frame !== undefined
+    property real barTint: Theme._over.barTint ?? 0
 
     implicitWidth: 320
     implicitHeight: 200
