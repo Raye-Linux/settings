@@ -191,7 +191,12 @@ FocusScope {
                      : button.hovered ? Theme.subtleHover : "transparent"
                 Behavior on color { ColorAnimation { duration: Theme.durationFaster } }
             }
-            FocusRing { shown: button.visualFocus }
+            // inside the row: the list cuts off what stands out of its first and last row
+            FocusRing {
+                anchors.margins: 0
+                radius: Theme.radiusControl - Theme.focusRingOffset
+                shown: button.visualFocus
+            }
         }
         contentItem: Item {
             Kirigami.Icon {
