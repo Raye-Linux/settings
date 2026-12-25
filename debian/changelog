@@ -1,3 +1,11 @@
+raye-settings (2.1.0~dev21) resolute; urgency=medium
+
+  * When the desktop or the sign-in screen cannot open several times, a plain
+    page says so. Enter goes back to the sign-in screen; R and then Enter
+    restarts the PC.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 21:02:32 +0000
+
 raye-settings (2.1.0~dev20) resolute; urgency=medium
 
   * Desktop style lists the Blocks look, and every look that is installed as a
