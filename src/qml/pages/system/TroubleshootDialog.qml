@@ -39,6 +39,15 @@ ContentDialog {
         return "info"
     }
 
+    // what is wrong comes first once the looking is over; while it runs,
+    // the checks stay in the order they are made
+    function ordered(steps, state) {
+        if (state === "checking")
+            return steps
+        const quiet = s => s.status === "ok"
+        return steps.filter(s => !quiet(s)).concat(steps.filter(quiet))
+    }
+
     function headline() {
         switch (runner.state) {
         case "checking": return i18n("Looking for problems…")
@@ -108,13 +117,13 @@ ContentDialog {
             width: parent.width
 
             Repeater {
-                model: runner.steps
+                model: dialog.ordered(runner.steps, runner.state)
                 delegate: Item {
                     id: row
                     required property var modelData
                     required property int index
                     width: stepColumn.width
-                    implicitHeight: Math.max(44, rowText.implicitHeight + 2 * Theme.s3)
+                    implicitHeight: rowText.implicitHeight + 2 * Theme.s3
                     height: implicitHeight
                     Accessible.role: Accessible.StaticText
                     Accessible.name: modelData.title + ". " + modelData.detail
@@ -157,6 +166,8 @@ ContentDialog {
                         }
                         Text {
                             width: parent.width
+                            // the check mark says it for a line that is fine
+                            visible: row.modelData.status !== "ok"
                             text: row.modelData.detail
                             font: Theme.caption
                             color: Theme.textSecondary
