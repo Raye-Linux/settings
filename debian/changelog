@@ -1,3 +1,12 @@
+raye-settings (2.1.0~dev20) resolute; urgency=medium
+
+  * Desktop style lists the Blocks look, and every look that is installed as a
+    file.
+  * The small theme pictures show the frame, taskbar and picture of the chosen
+    style.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 19:06:34 +0000
+
 raye-settings (2.1.0~dev19) resolute; urgency=medium
 
   * Signing in with a PIN keeps working for you when another account uses it a

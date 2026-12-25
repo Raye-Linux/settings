@@ -159,7 +159,7 @@ QtObject {
     // pane with a full-height bar. forceLook pins it (gallery, tests).
     property string forceLook: ""
     readonly property ShellLook _shellLook: ShellLook {}
-    readonly property string look: ["retro", "windows7", "windows10", "windows11"].includes(forceLook) ? forceLook
+    readonly property string look: ["retro", "windows7", "windows10", "windows11"].includes(forceLook) || forceLook === _shellLook.look ? forceLook
                                  : forceLook !== "" ? "windows11" : _shellLook.look
     // what the look's own file changes (looks/README.md in the theme),
     // the values every Raye app reads; nothing for the default look
@@ -175,7 +175,7 @@ QtObject {
     readonly property int menuGutter: _over.menuGutter ?? 0
     readonly property color menuGutterLine: _over.menuGutterLine ?? "transparent"
     readonly property int menuItemPadding: _over.menuItemPadding ?? 12
-    readonly property bool windows10: look === "windows10"
+    readonly property bool windows10: _shellLook.base(look) === "windows10"
     // headings: the title of a page and the name over a group of rows
     readonly property color headingColor: _over.headingColor ?? text
     readonly property font heading: Qt.font({ family: "Inter Display", pointSize: _over.headingSize ?? 20.25, weight: _over.headingWeight ?? Font.DemiBold })
