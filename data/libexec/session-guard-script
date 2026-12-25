@@ -15,9 +15,32 @@
 #
 # A Plasma Wayland session that ends within 10 seconds makes the next
 # sign-in of that account open Plasma on X11 (desktop-session set
-# plasma-x11), once per boot so it can never loop. The failure is kept in
-# /var/lib (the account's /run/user goes away at sign-out); the X11 session
-# says why, once. A Wayland session that lives past 10 seconds clears it.
+# plasma-x11), once per boot so it can never loop. Not when the desktop was up and
+# ended as asked (a quick sign-out) nor when the PC is being restarted. The
+# failure is kept in /var/lib (the account's /run/user goes away at
+# sign-out); the X11 session says why, once. A Wayland session that lives
+# past 10 seconds clears it.
+#
+# X11 that is missing or ends as fast: a plain page on a text screen says
+# so. A sign-in screen that ends within 10 seconds five times in a row, with
+# nobody signed in to a desktop, is stopped and gets that page too.
+#
+# The page waits while the password of a disk is asked, a disk is being
+# unlocked or somebody else's desktop is on the screen, a few minutes at most.
+# It takes whole lines, once the keyboard is quiet: a password typed as it
+# comes up is no answer. With somebody else signed in, also on a text screen
+# or over the network, or during an update, it does not restart the PC. The
+# question of a disk holds the text screen SDDM needs, so what ends meanwhile
+# proves nothing: SDDM is stopped and starts again once the disk is open. An
+# automatic sign-in that SDDM repeats by itself (Relogin) waits for the
+# page's key: no endless loop.
+#
+#   session-guard page WHICH USER SESSION   the page, as a service of its own (tell)
+#   session-guard ended        as that service ends, however it ends
+#   session-guard compositor   from plasma-kwin_wayland.service as it stops:
+#                              KWin that never started leaves a session that
+#                              waits for it for ever, on a black screen
+#
 # Whatever happens, PAM goes on: this always exits 0.
 set -u
 run=${RAYE_GUARD_RUN:-/run/raye-session-guard}
@@ -26,13 +49,37 @@ helper=${RAYE_DESKTOP_SESSION:-/usr/libexec/raye-settings/desktop-session}
 notify=${RAYE_NOTIFY:-notify-send}
 settings=${RAYE_SETTINGS:-raye-settings}
 systemctl=${RAYE_SYSTEMCTL:-systemctl}
+loginctl=${RAYE_LOGINCTL:-loginctl}
+busctl=${RAYE_BUSCTL:-busctl}
 quick=10
+# a slow PC needs longer to fail: this, when KWin says that it failed
+quick_failed=60
 # quick failures in a row of another desktop before going back to Raye's
 strikes=2
 wait=${RAYE_GUARD_WAIT:-15}
 step=${RAYE_GUARD_WAIT_STEP:-0.5}
+# the sign-in screen in a row; SDDM starts it again at once
+greeter_strikes=5
+locale=${RAYE_LOCALE_FILE:-/etc/default/locale}
+# a text screen nobody else uses: SDDM gives each desktop the first free one
+page_tty=12
+# seconds for somebody else's desktop to leave the screen
+page_wait=120
+# seconds a disk may hold the sign-in screen back
+disk_wait=${RAYE_GUARD_DISK_WAIT:-300}
+# seconds without a key before the page takes one, and how long to wait for that
+quiet=${RAYE_GUARD_QUIET:-2}
+quiet_wait=30
+# seconds a restart may take to begin
+restart_wait=60
+stty=${RAYE_STTY:-stty}
+page_unit=raye-screen-page
+sddm_conf=${RAYE_SDDM_CONF:-/usr/lib/sddm/sddm.conf.d /etc/sddm.conf.d /etc/sddm.conf}
+asked=${RAYE_ASK_PASSWORD_DIR:-/run/systemd/ask-password}
 
 now() { echo "${RAYE_GUARD_NOW:-$(date +%s)}"; }
+# seconds since the start: the clock may be set meanwhile
+uptime_now() { cut -d. -f1 /proc/uptime; }
 
 plasma_wayland() {
     [ "${XDG_SESSION_TYPE:-}" = wayland ] || return 1
@@ -51,7 +98,7 @@ settle() {
     ticks=$(awk -v l="$wait" -v s="$step" 'BEGIN { n = (s > 0 ? int(l / s) : int(l)); print (n < 1 ? 1 : n) }')
     i=0
     while [ "$i" -lt "$ticks" ]; do
-        case $("$systemctl" --user -M "$1@" is-active graphical-session.target 2>/dev/null) in
+        case $(timeout 5 "$systemctl" --user -M "$1@" is-active graphical-session.target 2>/dev/null) in
         active|activating|deactivating|reloading|refreshing) ;;
         *) return 0 ;;
         esac
@@ -78,13 +125,91 @@ desktop() {
     esac
 }
 
-# Raye's desktop on Wayland failed: Plasma on X11, once per boot
+# does SDDM sign in by itself again when a session ends? the last value wins
+relogin() {
+    [ "${PAM_SERVICE:-}" = sddm-autologin ] || return 1
+    for f in $sddm_conf; do
+        [ ! -d "$f" ] || f="$f/*.conf"
+        cat $f 2>/dev/null; echo
+    done | awk '
+        { gsub(/[ \t\r]/, "") }
+        /^\[/ { section = $0 }
+        section == "[Autologin]" && /^Relogin=/ { value = tolower(substr($0, 9)) }
+        END { exit value != "true" }'
+}
+
+is_stopping() { [ "$(timeout 5 "$systemctl" is-system-running 2>/dev/null)" = stopping ]; }
+
+# the session this runs in, at its end the one that failed; nothing when unknown
+own_session() { sed -n 's|.*/session-\([^/]*\)\.scope$|\1|p' "${RAYE_CGROUP:-/proc/self/cgroup}" 2>/dev/null; }
+
+# one page at a time on the terminal: as another one ends or comes, the
+# terminal is reset and would show what is typed
+end_other_pages() { # which
+    for other in session again greeter; do
+        [ "$other" = "$1" ] || timeout 20 "$systemctl" stop "$page_unit-$other.service" >/dev/null 2>&1
+    done
+}
+
+# the plain page; it needs neither KWin nor a graphics driver that draws
+tell() { # session|greeter|disk
+    which=$1; hold=--no-block
+    # SDDM goes on when this script ends
+    if [ "$1" = session ] && relogin; then which=again; hold=--wait; fi
+    # one name for each kind: a page that still waits keeps no other away
+    unit=$page_unit-$which
+    set -- "$0" page "$which" "${user:-}" "$(own_session)"
+    # these stop SDDM: it comes back even when the page is killed
+    case $which in greeter|disk) set -- -p "ExecStopPost=$0 ended" "$@" ;; esac
+    # nothing is shown for a disk
+    if [ "$which" != disk ]; then
+        end_other_pages "$which"
+        set -- -p StandardInput=tty-force -p StandardOutput=tty -p StandardError=journal \
+            -p "TTYPath=/dev/tty$page_tty" -p TTYReset=yes -p TTYVTDisallocate=yes -p TimeoutStopSec=5 "$@"
+    fi
+    "${RAYE_SYSTEMD_RUN:-systemd-run}" "$hold" --collect --quiet --unit="$unit" "$@" >/dev/null 2>&1 && return 0
+    [ "$which" = again ] || return 0
+    # the page is there already: its key counts for this try as well
+    while :; do
+        case $(timeout 5 "$systemctl" is-active "$unit.service" 2>/dev/null) in
+        active|activating|deactivating) sleep "$step" ;;
+        *) return 0 ;;
+        esac
+    done
+}
+
+# how the desktop of the session that ended went: bad, good (it was up and
+# ended as asked), or nothing when systemd does not answer. KWin's wrapper
+# ends well even when KWin failed, so KWin alone proves nothing; KSMServer is
+# up once it has drawn through KWin, and dies when it cannot
+desktop_was() { # wayland|x11
+    shown=$(timeout 5 "$systemctl" --user -M "$user@" show --timestamp=unix -p Id -p Result -p ActiveEnterTimestamp \
+        "plasma-kwin_$1.service" plasma-ksmserver.service 2>/dev/null) || return 0
+    echo "$shown" | awk -F= -v opened="$opened" '
+        $1 == "Id" { id = $2 }
+        $1 == "Result" && id ~ /kwin/ { kwin = $2 }
+        $1 == "ActiveEnterTimestamp" && id ~ /ksmserver/ { up = substr($2, 2) + 0 }
+        END { if (kwin != "") print (kwin == "success" && up >= opened ? "good" : "bad") }'
+}
+
+# Raye's desktop on Wayland failed: Plasma on X11, until that fails too
 raye_failed() { # lived
-    [ -e "$run/$user.switched" ] && return 0
+    if [ -e "$run/$user.switched" ]; then
+        tell session
+        return 0
+    fi
     : > "$run/$user.switched"
     echo "$(now) $1" > "$state/$user"
     chmod 644 "$state/$user"
-    PKEXEC_UID=$uid "$helper" set plasma-x11 >/dev/null 2>&1
+    PKEXEC_UID=$uid "$helper" set plasma-x11 >/dev/null 2>&1 || tell session
+    settle "$user"
+}
+
+# X11 failed as well: Wayland stays the choice for the next start
+x11_failed() {
+    rm -f "$state/$user"
+    PKEXEC_UID=$uid "$helper" set plasma >/dev/null 2>&1
+    tell session
     settle "$user"
 }
 
@@ -106,8 +231,71 @@ other_failed() { # desktop
     settle "$user"
 }
 
+# the numbers of the sessions; fails when logind does not answer
+sessions() {
+    listed=$(timeout 5 "$loginctl" list-sessions --no-legend 2>/dev/null) || return 1
+    echo "$listed" | awk '{ print $1 }'
+}
+
+# a desktop that is open, but SESSION, the one that failed; "yes" after Active=: on the screen
+# without an answer there may be one
+other_desktop() { # session [yes]
+    all=$(sessions) || return 0
+    for s in $all; do
+        [ "$s" != "$1" ] || continue
+        info=$(timeout 5 "$loginctl" show-session "$s" -p Class -p Type -p State -p Active 2>/dev/null) || continue
+        echo "$info" | awk -F= -v shown="${2:-}" '
+            { v[$1] = $2 }
+            END { exit !(v["Class"] ~ /^user/ && v["Type"] ~ /^(wayland|x11)$/ && v["State"] != "closing" &&
+                         (shown == "" || v["Active"] == shown)) }' && return 0
+    done
+    return 1
+}
+
+greeter() {
+    fails=$run/greeter.fails
+    case ${PAM_TYPE:-} in
+    open_session)
+        mkdir -p -m 700 "$run" 2>/dev/null && now > "$run/greeter.open"
+        ;;
+    close_session)
+        read -r opened 2>/dev/null < "$run/greeter.open" || return 0
+        rm -f "$run/greeter.open"
+        lived=$(( $(now) - opened ))
+        # the clock was set back: nothing is known
+        [ "$lived" -ge 0 ] || return 0
+        if [ "$lived" -ge "$quick" ]; then
+            rm -f "$fails"
+            return 0
+        fi
+        echo x >> "$fails"
+        [ "$(wc -l < "$fails")" -lt "$greeter_strikes" ] && return 0
+        # SDDM ends with every desktop it opened
+        other_desktop "" && return 0
+        rm -f "$fails"
+        tell greeter
+        ;;
+    esac
+    return 0
+}
+
+# as the account; systemd says in SERVICE_RESULT how KWin ended
+compositor() {
+    [ "${SERVICE_RESULT:-success}" != success ] || return 0
+    # KWin that did start and then died ends the session by itself
+    sleep "${RAYE_GUARD_COMPOSITOR_WAIT:-2}"
+    pkill -TERM -u "$(id -u)" -f "^${RAYE_STARTPLASMA:-/usr/bin/startplasma-wayland}"
+    return 0
+}
+
 pam() {
-    case ${PAM_SERVICE:-} in sddm|sddm-autologin) ;; *) return 0 ;; esac
+    case ${PAM_SERVICE:-} in
+    sddm|sddm-autologin) ;;
+    sddm-greeter) greeter; return 0 ;;
+    *) return 0 ;;
+    esac
+    # somebody got through: the sign-in screen works
+    [ "${PAM_TYPE:-}" != open_session ] || rm -f "$run/greeter.fails"
     user=${PAM_USER:-}
     case $user in ''|*/*|.*) return 0 ;; esac
     uid=$(id -u "$user" 2>/dev/null) || return 0
@@ -116,8 +304,12 @@ pam() {
         # at close SDDM's PAM environment is not relied on: the time file
         # says what the session was
         rm -f "$run/$user.open"
-        [ "${XDG_SESSION_TYPE:-}" = wayland ] || return 0
-        opening=$(desktop) || return 0
+        if [ "${XDG_SESSION_TYPE:-}" = x11 ] && [ -e "$run/$user.switched" ]; then
+            opening=plasma-x11
+        else
+            [ "${XDG_SESSION_TYPE:-}" = wayland ] || return 0
+            opening=$(desktop) || return 0
+        fi
         mkdir -p -m 700 "$run" 2>/dev/null || return 0
         # the notice reads the failure as the account: a time and a duration
         mkdir -p "$state" 2>/dev/null && chmod 755 "$state" 2>/dev/null || return 0
@@ -127,15 +319,35 @@ pam() {
         read -r opened was 2>/dev/null < "$run/$user.open" || return 0
         rm -f "$run/$user.open"
         lived=$(( $(now) - opened ))
+        # the clock was set back: nothing is known
+        [ "$lived" -ge 0 ] || return 0
+        # asked only when it can matter: an ordinary sign-out waits for nothing
+        case $was in
+        plasma) [ "$lived" -ge "$quick_failed" ] || ended=$(desktop_was wayland) ;;
+        plasma-x11) [ "$lived" -ge "$quick" ] || ended=$(desktop_was x11) ;;
+        esac
+        case ${ended:-} in
+        bad) quick=$quick_failed ;;
+        good) [ "$lived" -ge "$quick" ] || return 0 ;;
+        esac
+        # the PC is being restarted or turned off
+        [ "$lived" -ge "$quick" ] || ! is_stopping || return 0
         if [ "$lived" -ge "$quick" ]; then
             case $was in
             plasma) rm -f "$state/$user" ;;
+            plasma-x11) rm -f "$run/$user.switched" ;;
             *) rm -f "$state/$user.$was.fails" ;;
             esac
             return 0
         fi
+        if disk_is_locked; then
+            settle "$user"
+            tell disk
+            return 0
+        fi
         case $was in
         plasma) raye_failed "$lived" ;;
+        plasma-x11) x11_failed ;;
         *) other_failed "$was" ;;
         esac
         ;;
@@ -149,6 +361,12 @@ once() { # file-of-what-happened name
     seen=${XDG_STATE_HOME:-$HOME/.local/state}/raye/$2
     [ "$(cat "$seen" 2>/dev/null)" = "$what" ] && return 1
     mkdir -p "${seen%/*}" && echo "$what" > "$seen"
+}
+
+# a message sent before the taskbar is there is never seen
+taskbar() {
+    "${RAYE_GDBUS:-gdbus}" wait --session --timeout 120 org.kde.plasmashell >/dev/null 2>&1
+    sleep "${RAYE_GUARD_TASKBAR_WAIT:-8}"
 }
 
 french() {
@@ -173,6 +391,7 @@ back_notice() {
     fi
     # one button; it stays until it is closed, and waiting for it must not hold the start of the session
     (
+        taskbar
         [ "$(timeout 600 "$notify" --app-name=Raye --icon=dialog-information \
             --expire-time=0 --action="settings=$button" "$title" "$text" 2>/dev/null)" = settings ] \
             && "$settings" personalization/desktop
@@ -183,10 +402,233 @@ back_notice() {
 x11_notice() {
     [ "${XDG_SESSION_TYPE:-}" = x11 ] || return 0
     once "$state/$user" session-fallback || return 0
-    "$notify" --app-name=Raye --icon=dialog-information \
-        "Raye started Plasma on X11" \
-        "Plasma on Wayland stopped right after sign-in on this PC, so Raye opened the X11 session instead. You can go back to Wayland from Settings > Personalization > Desktop environment." \
-        >/dev/null 2>&1
+    if french; then
+        title="Raye affiche l'écran autrement"
+        text="L'affichage habituel n'a pas démarré sur ce PC. Vos fichiers et applications n'ont pas changé."
+        button="Fermer"
+    else
+        title="Raye is showing the screen in another way"
+        text="The usual way didn't start on this PC. Your files and apps are as before."
+        button="Close"
+    fi
+    # it stays until it is closed; waiting for it must not hold the start of the session
+    (
+        taskbar
+        timeout 600 "$notify" --app-name=Raye --icon=dialog-information --expire-time=0 \
+            --action="close=$button" "$title" "$text"
+    ) >/dev/null 2>&1 &
+    [ -z "${RAYE_GUARD_WAIT_NOTICE:-}" ] || wait
+}
+
+# what keeps a disk closed: a question that waits for an answer, a unit that
+# is unlocking one
+disk_waits_for() {
+    for ask in "$asked"/ask.*; do
+        [ -e "$ask" ] || continue
+        # a question whose program is gone gets no answer
+        asker=$(sed -n 's/^PID=\([0-9][0-9]*\)$/\1/p' "$ask" 2>/dev/null)
+        [ -n "$asker" ] && [ ! -d "/proc/$asker" ] || echo "${ask##*/}"
+    done
+    timeout 5 "$systemctl" list-units --no-legend --plain --state=activating 'systemd-cryptsetup@*' 'cryptdisks*' 2>/dev/null | awk '{ print $1 }'
+}
+
+# what was waited for in vain does not count again until the next start
+disk_is_locked() {
+    waited=$run/disk.waited
+    [ -e "$waited" ] || waited=/dev/null
+    disk_waits_for | grep -vxFf "$waited" | grep -q .
+}
+
+# fails when it is not open after $disk_wait
+disk_opens() {
+    until=$(( $(uptime_now) + disk_wait ))
+    while disk_is_locked; do
+        if [ "$(uptime_now)" -ge "$until" ]; then
+            mkdir -p -m 700 "$run" 2>/dev/null && disk_waits_for >> "$run/disk.waited"
+            return 1
+        fi
+        sleep "${RAYE_GUARD_PAGE_WAIT:-1}"
+    done
+}
+
+# somebody else at work here: a desktop, a text screen or over the network;
+# without an answer there may be somebody
+others_at_work() { # user
+    all=$(sessions) || return 0
+    for s in $all; do
+        info=$(timeout 5 "$loginctl" show-session "$s" -p Name -p Class -p State 2>/dev/null) || return 0
+        echo "$info" | awk -F= -v user="$1" '
+            { v[$1] = $2 }
+            END { exit !(v["Class"] ~ /^user/ && v["State"] != "closing" && (user == "" || v["Name"] != user)) }' && return 0
+    done
+    return 1
+}
+
+# apt and Raye Update hold off a restart while they work, Raye Update not
+# between two installs; without an answer it is held
+restart_is_held() {
+    held=$(timeout 5 "$busctl" get-property org.freedesktop.login1 /org/freedesktop/login1 \
+        org.freedesktop.login1.Manager BlockInhibited 2>/dev/null) || return 0
+    ! echo "$held" | grep -Eq '[":]shutdown[":]' || return 0
+    updating=$(timeout 5 "$systemctl" list-units --no-legend --plain --state=activating,active \
+        'raye-update-live@*' raye-update-kernel-switch.service raye-kernel-switch-install.service 2>/dev/null) || return 0
+    [ -n "$updating" ]
+}
+
+# nor does it end another desktop of the same person
+no_restart() { others_at_work "$1" || other_desktop "$2" || restart_is_held; } # user session
+
+# fails when the PC does not restart
+restart_pc() {
+    timeout 30 "$systemctl" reboot || return 1
+    # it ends this page as well
+    n=0
+    while [ "$n" -lt "$restart_wait" ]; do
+        sleep "${RAYE_GUARD_PAGE_WAIT:-1}"
+        n=$((n + 1))
+    done
+    return 1
+}
+
+# the page stopped SDDM: whatever ends the page, SDDM comes back
+stop_sddm() {
+    trap 'start_sddm' EXIT
+    trap 'exit 1' HUP INT QUIT TERM
+    mkdir -p -m 700 "$run" 2>/dev/null && : > "$run/sddm.stopped"
+    timeout 120 "$systemctl" stop sddm.service
+}
+start_sddm() {
+    trap - EXIT
+    ! is_stopping || return 0
+    # after quick failures systemd would refuse to start it
+    timeout 30 "$systemctl" reset-failed sddm.service 2>/dev/null
+    timeout 30 "$systemctl" --no-block start sddm.service && rm -f "$run/sddm.stopped"
+}
+
+# waits until the page takes the screen from nothing; too late, it says nothing
+screen_is_free() { # session
+    i=0
+    disk_opens || return 1
+    while other_desktop "$1" yes; do
+        [ "$i" -lt "$page_wait" ] || return 1
+        sleep "${RAYE_GUARD_PAGE_WAIT:-1}"
+        i=$((i + 1))
+    done
+    ! disk_is_locked || screen_is_free "$1"
+}
+
+# SDDM does not try again and again behind the question of a disk
+after_disk() { # session that failed and may still be ending
+    # SDDM ends with every desktop it opened
+    other_desktop "$1" && return 0
+    stop_sddm
+    disk_opens
+    start_sddm
+}
+
+show_screen() { timeout 5 "${RAYE_CHVT:-chvt}" "$1" 2>/dev/null; }
+
+# what is typed as the page comes up is meant for something else
+quiet_keyboard() {
+    [ "$quiet" -gt 0 ] || return 0
+    "$stty" min 0 time $((quiet * 10)) 2>/dev/null || return 1
+    end=$(( $(uptime_now) + quiet_wait ))
+    # Enter alone counts too: the shell would drop it
+    while [ -n "$(dd bs=4096 count=1 2>/dev/null | LC_ALL=C tr -c x x)" ]; do
+        [ "$(uptime_now)" -lt "$end" ] || break
+    done
+    "$stty" min 1 time 0 2>/dev/null
+}
+
+# waits for a line: an empty one ends the page, r alone restarts the PC.
+# Fails when the terminal is gone
+answer() { # user session
+    line=
+    while :; do
+        # as a number: the shell drops Enter and Ctrl+Space
+        case $(dd bs=1 count=1 2>/dev/null | od -An -tu1 | tr -d ' \n') in
+        '') return 1 ;;
+        10|13)
+            case $line in
+            '') return 0 ;;
+            r) { ! no_restart "$1" "$2" && restart_pc; } || printf '\r   %s' "$busy" ;;
+            esac
+            line=
+            ;;
+        82|114) if [ -z "$line" ]; then line=r; else line=other; fi ;;
+        *) line=other ;;
+        esac
+    done
+}
+
+# on the text screen, as root: says what happens and waits for a line
+page() { # session|again|greeter|disk user session
+    if [ "$1" = disk ] || { [ "$1" = greeter ] && disk_is_locked; }; then
+        after_disk "${3:-}"
+        return 0
+    fi
+    # nothing typed is shown, and no key ends the page
+    "$stty" -icanon -echo -isig 2>/dev/null || return 0
+    screen_is_free "${3:-}" || return 0
+    if [ "$1" = greeter ]; then
+        # SDDM ends with every desktop it opened
+        other_desktop "" && return 0
+        # stopped first: it would take the screen back at each new try
+        stop_sddm
+    elif [ "$1" = session ]; then
+        # the sign-in screen takes the screen as it comes back: after it
+        i=0
+        while [ "$i" -lt 20 ] && ! "$loginctl" list-sessions --no-legend 2>/dev/null | grep -q " greeter "; do
+            sleep "${RAYE_GUARD_PAGE_WAIT:-1}"
+            i=$((i + 1))
+        done
+        sleep "${RAYE_GUARD_PAGE_WAIT:-1}"
+    fi
+    # SDDM may have gone back to a desktop that was open
+    screen_is_free "${3:-}" || return 0
+    from=$(cat "${RAYE_ACTIVE_TTY:-/sys/class/tty/tty0/active}" 2>/dev/null)
+    from=${from#tty}
+    timeout 5 plymouth quit >/dev/null 2>&1
+    LANG=$(sed -n 's/^LANG=//p' "$locale" 2>/dev/null | tr -d '"' | tail -n 1)
+    LANGUAGE=$(sed -n 's/^LANGUAGE=//p' "$locale" 2>/dev/null | tr -d '"' | tail -n 1)
+    unset LC_ALL LC_MESSAGES
+    show_screen "$page_tty" || { show_screen "${from:-1}"; return 0; }
+    if french; then
+        what="Votre bureau ne peut pas s'ouvrir sur ce PC pour l'instant."
+        again="Appuyez sur Entrée pour revenir à l'écran de connexion."
+        [ "$1" != greeter ] || what="L'écran de connexion ne peut pas s'ouvrir pour l'instant."
+        [ "$1" = session ] || again="Appuyez sur Entrée pour réessayer."
+        safe="Vos fichiers et applications n'ont pas changé."
+        restart="Tapez R, puis Entrée, pour redémarrer le PC."
+        busy="Le PC est occupé (mise à jour ou autre personne). Réessayez plus tard."
+    else
+        what="Your desktop can't open on this PC right now."
+        again="Press Enter to go back to the sign-in screen."
+        [ "$1" != greeter ] || what="The sign-in screen can't open right now."
+        [ "$1" = session ] || again="Press Enter to try again."
+        safe="Your files and apps are as before."
+        restart="Type R, then press Enter, to restart the PC."
+        busy="This PC is busy (an update or another person). Try again later."
+    fi
+    # a restart would end somebody else's work or an update
+    ! no_restart "${2:-}" "${3:-}" || restart=
+    # the kernel draws text screens only after text reached one that is lit
+    # (quiet start): lit first, a word, then the page with letters big enough
+    printf '\033[9;0]\033[13]\nRaye\n'
+    sleep "${RAYE_GUARD_PAGE_WAIT:-1}"
+    read -r width _ 2>/dev/null < "${RAYE_SCREEN_SIZE:-/sys/class/graphics/fb0/virtual_size}" || width=0
+    width=${width%%,*}
+    [ "$width" -lt 1280 ] || "${RAYE_SETFONT:-setfont}" Uni2-TerminusBold32x16 2>/dev/null
+    printf '\033[2J\033[H\n\n   Raye\n\n   %s\n   %s\n\n' "$what" "$safe"
+    quiet_keyboard || return 0
+    printf '   %s\n   %s\n\n   ' "$again" "$restart"
+    answer "${2:-}" "${3:-}" || return 0
+    if [ "$1" = greeter ]; then
+        start_sddm
+    else
+        show_screen "${from:-1}"
+    fi
+    return 0
 }
 
 notice() {
@@ -201,5 +643,8 @@ notice() {
 case ${1:-} in
 pam) pam ;;
 notice) notice ;;
+compositor) compositor ;;
+ended) [ ! -e "$run/sddm.stopped" ] || start_sddm ;;
+page) page "${2:-session}" "${3:-}" "${4:-}" ;;
 esac
 exit 0
