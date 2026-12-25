@@ -2,10 +2,11 @@
 // The navigation pane beside every page: who is signed in, "Find a
 // setting", Home, then the categories. The chosen item has a soft fill
 // and the accent pill, which slides to the next item instead of
-// jumping. In the Windows 10 look the list is flat: the chosen item has
-// no fill, only a full-height accent bar on its edge. "expanded" is 300 px wide; "compact" shows the icons only
-// (56 px) with the name as a tooltip, and its search icon asks the
-// window to open the full pane.
+// jumping. A look may mark it with a full-height accent bar and no fill,
+// or with the fill of a chosen menu row and no mark (Theme.navStyle).
+// "expanded" is 300 px wide; "compact" shows the icons only (56 px)
+// with the name as a tooltip, and its search icon asks the window to
+// open the full pane.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
@@ -140,11 +141,11 @@ FocusScope {
                 objectName: "navPill"
                 parent: list.contentItem
                 z: 2
-                x: Theme.windows10 ? Theme.s3 - 2 : Theme.s3 + 1
-                width: Theme.windows10 ? 4 : implicitWidth
+                x: Theme.navStyle === "bar" ? Theme.s3 - 2 : Theme.s3 + 1
+                width: Theme.navStyle === "bar" ? 4 : implicitWidth
                 readonly property Item target: list.currentItem
-                height: Theme.windows10 && target ? target.height : implicitHeight
-                visible: target !== null
+                height: Theme.navStyle === "bar" && target ? target.height : implicitHeight
+                visible: target !== null && Theme.navStyle !== "plain"
                 y: target ? target.y + (target.height - height) / 2 : 0
                 Behavior on y {
                     enabled: pill.visible
@@ -186,10 +187,18 @@ FocusScope {
             Rectangle {
                 anchors.fill: parent
                 radius: Theme.radiusControl
+                visible: !chosenFace.active
                 color: button.down ? Theme.subtlePressed
-                     : button.selected && !Theme.windows10 ? Theme.subtleHover
+                     : button.selected && Theme.navStyle === "plain" ? Theme.subtleSelected
+                     : button.selected && Theme.navStyle === "pill" ? Theme.subtleHover
                      : button.hovered ? Theme.subtleHover : "transparent"
                 Behavior on color { ColorAnimation { duration: Theme.durationFaster } }
+            }
+            Loader {
+                id: chosenFace
+                active: button.selected && Theme.navStyle === "plain" && Theme.menuFace !== null
+                anchors.fill: parent
+                sourceComponent: GlossFace { face: Theme.menuFace; radius: Theme.menuItemRadius }
             }
             // inside the row: the list cuts off what stands out of its first and last row
             FocusRing {
@@ -224,7 +233,7 @@ FocusScope {
                 anchors.verticalCenter: parent.verticalCenter
                 text: button.label
                 font: Theme.body
-                color: Theme.text
+                color: chosenFace.active ? Theme.menuFace.text : Theme.text
                 elide: Text.ElideRight
                 horizontalAlignment: Text.AlignLeft
                 Accessible.ignored: true
