@@ -19,15 +19,18 @@
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <algorithm>
 #include <memory>
 
 namespace {
 const char lookFile[] = R"({
     "format": 1,
     "wallpaper": "Raye-Aurora",
-    "values": { "radiusControl": 3, "radiusCard": 4, "menuRadius": 2, "menuGutter": 30, "menuItemPadding": 8, "sizeMenuItem": 24, "accent": "#2a78c8" },
+    "values": { "radiusControl": 3, "radiusCard": 4, "menuRadius": 2, "menuGutter": 30, "menuItemPadding": 8, "sizeMenuItem": 24, "accent": "#2a78c8",
+        "headingSize": 14, "headingWeight": 400, "rowStyle": "line", "navStyle": "plain", "switchStyle": "check", "sliderStyle": "key",
+        "progressStyle": "block", "progressHeight": 14, "radioStyle": "ring", "fieldFrame": 1, "scrollStyle": "bar" },
     "day": {
-        "bgBase": "#eef2f8", "strokeCard": "#c3ccd9", "menuFill": "#f4f5f8", "menuBorder": "#969ca6",
+        "bgBase": "#eef2f8", "headingColor": "#1f4f8f", "strokeCard": "#c3ccd9", "menuFill": "#f4f5f8", "menuBorder": "#969ca6",
         "menuFace": { "stops": ["#eff6fd", "#e4eefa", "#dbe8f8", "#d2e2f6"], "border": "#a5c3e4", "light": "#99ffffff", "text": "#17151c" },
         "faceRest": { "stops": ["#f6f7f9", "#eceef1", "#dcdfe4", "#d0d4da"], "border": "#757d8a", "light": "#ccffffff", "text": "#17151c" },
         "faceHover": { "stops": ["#ecf7fe", "#d8effc", "#bbe2fa", "#a9d8f3"], "border": "#3f82b5", "light": "#b3ffffff", "text": "#17151c" },
@@ -157,6 +160,46 @@ private Q_SLOTS:
         QTRY_VERIFY(keys(root).isEmpty());
         QCOMPARE(root->findChild<QQuickItem *>(QStringLiteral("plain"))->height(), height);
         QCOMPARE(root->findChild<QQuickItem *>(QStringLiteral("plain"))->width(), width);
+    }
+
+    // how the parts are drawn is in the file too, and the default look has its own
+    void howThePartsAreDrawn()
+    {
+        QQuickItem *root = show("Item { width: 700; height: 400\n"
+                                " ToggleSwitch { objectName: \"switch\"; x: 40; y: 20; checked: true }\n"
+                                " Slider { objectName: \"slider\"; x: 140; y: 20; value: 0.5 }\n"
+                                " ProgressBar { objectName: \"progress\"; x: 440; y: 20; width: 200; value: 0.5 }\n"
+                                " SearchField { objectName: \"search\"; x: 20; y: 80 }\n"
+                                " Card { objectName: \"card\"; x: 40; y: 180; width: 500; title: \"Sound\" } }");
+        QVERIFY(root);
+        const auto item = [root](const char *name) { return root->findChild<QQuickItem *>(QLatin1String(name)); };
+        const auto drawn = [root](const char *name) {
+            const auto all = under(root);
+            return std::any_of(all.begin(), all.end(), [name](QQuickItem *i) { return i->objectName() == QLatin1String(name) && i->isVisible(); });
+        };
+        const auto searchRadius = [&item] { return item("searchFrame")->property("radius").toReal(); };
+        const auto cardLine = [&item] { return item("cardFill")->property("border").value<QObject *>()->property("width").toReal(); };
+        QVERIFY(item("switch") && item("slider") && item("progress") && item("searchFrame") && item("cardFill"));
+        const QSizeF switchSize = item("switch")->size(), sliderSize = item("slider")->size(), searchSize = item("search")->size();
+        QVERIFY(drawn("checkBox"));
+        QVERIFY(drawn("sliderKey"));
+        QCOMPARE(item("progress")->height(), 14.0);
+        QCOMPARE(searchRadius(), 3.0);
+        QCOMPARE(cardLine(), 0.0);
+        QCOMPARE(m_theme->property("headingColor").value<QColor>(), QColor(0x1f, 0x4f, 0x8f));
+        QCOMPARE(m_theme->property("heading").value<QFont>().pointSizeF(), 14.0);
+
+        // Raye's own: a pill, a round handle, a thin line, cards; everything keeps its place
+        m_theme->setProperty("forceLook", QStringLiteral("windows11"));
+        QTRY_VERIFY(!drawn("checkBox") && !drawn("sliderKey"));
+        QCOMPARE(item("progress")->height(), 3.0);
+        QCOMPARE(searchRadius(), 24.0);
+        QCOMPARE(cardLine(), 1.0);
+        QCOMPARE(m_theme->property("headingColor"), m_theme->property("text"));
+        QCOMPARE(m_theme->property("heading").value<QFont>(), m_theme->property("title").value<QFont>());
+        QCOMPARE(item("switch")->size(), switchSize);
+        QCOMPARE(item("slider")->size(), sliderSize);
+        QCOMPARE(item("search")->size(), searchSize);
     }
 
     // the desktop picture changes with the look, but not one the person chose
