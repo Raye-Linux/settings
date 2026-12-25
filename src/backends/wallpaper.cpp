@@ -15,7 +15,6 @@
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
 #include <QDir>
-#include <QEvent>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QJsonArray>
@@ -23,7 +22,6 @@
 #include <QJsonObject>
 #include <QCryptographicHash>
 #include <QLocale>
-#include <QPalette>
 #include <QProcess>
 #include <QScreen>
 #include <QStandardPaths>
@@ -91,20 +89,12 @@ QString previewOf(const QString &package, bool night)
     return all.isEmpty() ? QString() : images.filePath(all.first());
 }
 
-bool nightInUse()
-{
-    return QGuiApplication::palette().color(QPalette::Window).lightnessF() < 0.5;
-}
-
 } // namespace
 
 BackgroundSettings::BackgroundSettings(QObject *parent)
     : QObject(parent)
     , m_threads(QThread::idealThreadCount())
 {
-    // the desktop shows the night picture of a package in the dark colours
-    if (qGuiApp)
-        qGuiApp->installEventFilter(this);
     connect(this, &BackgroundSettings::changed, this, &BackgroundSettings::previewImageChanged);
     reload();
 }
@@ -387,17 +377,18 @@ QUrl BackgroundSettings::previewImage() const
         return {};
     const QString path = m_image.toLocalFile();
     if (QFileInfo(path).isDir()) {
-        const QString preview = previewOf(path, nightInUse());
+        const QString preview = previewOf(path, m_night);
         return preview.isEmpty() ? QUrl() : QUrl::fromLocalFile(preview);
     }
     return m_image;
 }
 
-bool BackgroundSettings::eventFilter(QObject *watched, QEvent *event)
+void BackgroundSettings::setNight(bool night)
 {
-    if (watched == qGuiApp && event->type() == QEvent::ApplicationPaletteChange)
-        Q_EMIT previewImageChanged();
-    return QObject::eventFilter(watched, event);
+    if (night == m_night)
+        return;
+    m_night = night;
+    Q_EMIT previewImageChanged();
 }
 
 QStringList BackgroundSettings::pushRecent(const QStringList &recent, const QString &path)

@@ -13,7 +13,7 @@ PageScaffold {
     showBack: false
 
     AppearanceSettings { id: looks }
-    BackgroundSettings { id: background }
+    BackgroundSettings { id: background; night: Theme.night }
 
     // the Raye wallpaper, what the themes are drawn over
     readonly property url rayeWallpaper: background.wallpapers.length > 0 ? background.wallpapers[0].preview : ""

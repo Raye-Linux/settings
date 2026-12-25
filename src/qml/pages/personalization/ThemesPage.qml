@@ -14,7 +14,7 @@ PageScaffold {
              { text: i18nc("@title settings page", "Themes") }]
 
     AppearanceSettings { id: looks }
-    BackgroundSettings { id: background }
+    BackgroundSettings { id: background; night: Theme.night }
 
     readonly property url rayeWallpaper: background.wallpapers.length > 0 ? background.wallpapers[0].preview : ""
     readonly property var current: {
