@@ -21,24 +21,16 @@ Rectangle {
     Accessible.role: Accessible.Grouping
     Accessible.name: (network.connected ? network.primaryName + ", " : "") + network.statusText
 
-    // the glow behind the glyph, Raye's mark on every banner
+    // the glyph on the accent, grey when nothing is connected
     Item {
         x: banner.LayoutMirroring.enabled ? banner.width - width - Theme.s6 : Theme.s6
         anchors.verticalCenter: parent.verticalCenter
         width: 80
         height: 80
-        Glow {
-            radius: 40
-            spread: 14
-            visible: banner.network.connected
-        }
         Rectangle {
             anchors.fill: parent
             radius: 40
-            gradient: Gradient {
-                GradientStop { position: 0; color: Qt.alpha(Theme.accent, banner.network.connected ? 1 : 0.25) }
-                GradientStop { position: 1; color: Qt.alpha(Theme.accentGlowEnd, banner.network.connected ? 0.85 : 0.18) }
-            }
+            color: banner.network.connected ? Theme.accent : Theme.control
         }
         NetworkGlyph {
             anchors.centerIn: parent

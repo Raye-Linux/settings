@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The top of Device security: the shield, then "Your device is protected"
 // or "Action recommended" and what it is about, like the banner of
-// Windows Security, on a soft glow of the accent (or of caution).
+// Windows Security.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -26,20 +26,6 @@ Item {
         color: Theme.card
         border.width: 1
         border.color: Theme.cardBorder
-        clip: true
-        // a wash of colour from the shield's side
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop {
-                    position: 0
-                    color: Qt.alpha(banner.protectedNow ? Theme.accent : Theme.statusColor("caution"), Theme.night ? 0.22 : 0.12)
-                }
-                GradientStop { position: 0.7; color: "transparent" }
-            }
-        }
     }
 
     RowLayout {
