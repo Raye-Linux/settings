@@ -1,3 +1,9 @@
+raye-settings (2.1.0~dev16) resolute; urgency=medium
+
+  * The sign-in guard starts with a clean environment.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 10:39:35 +0000
+
 raye-settings (2.1.0~dev15) resolute; urgency=medium
 
   * Icons has an icon style: normal, dark or one color, with a thin or thick
