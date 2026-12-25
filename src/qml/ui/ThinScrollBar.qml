@@ -9,7 +9,7 @@ T.ScrollBar {
     id: bar
 
     readonly property bool wide: hovered || pressed
-    // false where 12 px are too many, beside the narrow list of icons
+    // false where 12 px would cover the chosen row, in the list at the left
     property bool mayStay: true
     readonly property bool stays: mayStay && Theme.scrollStyle === "bar"
 

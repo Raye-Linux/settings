@@ -95,7 +95,7 @@ FocusScope {
                 }
                 return -1
             }
-            T.ScrollBar.vertical: ThinScrollBar { mayStay: !pane.compact }
+            T.ScrollBar.vertical: ThinScrollBar { mayStay: false }
             Accessible.role: Accessible.List
             Accessible.name: i18nc("@title the list of categories", "Categories")
 
