@@ -80,7 +80,12 @@ inline QString base(const QString &id)
     if (const auto known = bases.constFind(id); known != bases.constEnd()) {
         return *known;
     }
-    const QString like = own(id).value(QLatin1String("like")).toString();
+    const QJsonObject data = own(id);
+    if (data.isEmpty()) {
+        // no file, or one that is being written: ask again the next time
+        return QStringLiteral("windows11");
+    }
+    const QString like = data.value(QLatin1String("like")).toString();
     return *bases.insert(id, builtIn(like) ? like : QStringLiteral("windows11"));
 }
 
