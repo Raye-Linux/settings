@@ -1,3 +1,10 @@
+raye-settings (2.1.0~dev22) resolute; urgency=medium
+
+  * The large preview on the Personalization pages shows the night picture
+    when the page is dark, also right after Settings opens.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 22:45:35 +0000
+
 raye-settings (2.1.0~dev21) resolute; urgency=medium
 
   * When the desktop or the sign-in screen cannot open several times, a plain
