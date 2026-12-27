@@ -55,6 +55,6 @@ check "not through a link" test ! -e "$dir/started"
 rm -f "$list"
 XDG_CURRENT_DESKTOP=Hyprland sh "$helper"
 check "no list: nothing, quietly" test $? -eq 0
-check "it starts with both desktops" grep -qx 'OnlyShowIn=KDE;Hyprland;' "$SOURCE_DIR/data/autostart/org.raye.settings.desktop-restore.desktop"
+check "it starts with every desktop it restores on" grep -qx 'OnlyShowIn=KDE;Hyprland;GNOME;' "$SOURCE_DIR/data/autostart/org.raye.settings.desktop-restore.desktop"
 check "the autostart runs the helper" grep -qx 'Exec=/usr/libexec/raye-settings/desktop-restore' "$SOURCE_DIR/data/autostart/org.raye.settings.desktop-restore.desktop"
 exit $failed
