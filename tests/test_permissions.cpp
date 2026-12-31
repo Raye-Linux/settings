@@ -547,6 +547,9 @@ private Q_SLOTS:
         QFile::setPermissions(bin + QStringLiteral("/ufw"), QFileDevice::ReadOwner | QFileDevice::ExeOwner);
         const QByteArray oldPath = qgetenv("PATH");
         qputenv("PATH", QByteArray(QFile::encodeName(bin) + ':' + oldPath));
+        // the helper leaves its mark here, not on this computer
+        qputenv("RAYE_ROOT", QFile::encodeName(m_dir.path()));
+        const QString mark = m_dir.filePath(QStringLiteral("var/lib/raye/firewall-off"));
 
         Firewall firewall;
         firewall.setConfPath(conf);
@@ -566,6 +569,7 @@ private Q_SLOTS:
         QVERIFY(finished.wait(5000));
         QCOMPARE(readFile(m_dir.filePath(QStringLiteral("ufw-args"))), QByteArray("disable\n"));
         QVERIFY(!firewall.enabled());
+        QVERIFY(QFile::exists(mark));
 
         // anything else is refused by the helper, ufw is not run
         QFile::remove(m_dir.filePath(QStringLiteral("ufw-args")));
@@ -575,6 +579,7 @@ private Q_SLOTS:
         QCOMPARE(helper.exitCode(), 2);
         QVERIFY(!QFile::exists(m_dir.filePath(QStringLiteral("ufw-args"))));
         qputenv("PATH", oldPath);
+        qunsetenv("RAYE_ROOT");
     }
 
     void firewallHelperFails()
