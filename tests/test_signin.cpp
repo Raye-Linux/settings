@@ -225,16 +225,32 @@ private Q_SLOTS:
         QCOMPARE(done.last().at(1).toString(), QStringLiteral("open"));
         QVERIFY(signin->hasWallet());
 
+        // a second request while the first one waits is not asked at all
+        std::function<void(std::optional<bool>)> later;
+        int questions = 0;
+        signin->setWallet(dir.path(), [&](std::function<void(std::optional<bool>)> answer) {
+            ++questions;
+            later = answer;
+        });
+        signin->startNewWallet();
+        signin->startNewWallet();
+        QCOMPARE(questions, 1);
+        later(true);
+        QCOMPARE(done.count(), 2);
+        signin->setWallet(dir.path(), [&open](std::function<void(std::optional<bool>)> answer) {
+            answer(open);
+        });
+
         // nor one that may be open
         open.reset();
         signin->startNewWallet();
-        QCOMPARE(done.count(), 2);
+        QCOMPARE(done.count(), 3);
         QCOMPARE(done.last().at(1).toString(), QStringLiteral("failed"));
         QVERIFY(signin->hasWallet());
 
         open = false;
         signin->startNewWallet();
-        QCOMPARE(done.count(), 3);
+        QCOMPARE(done.count(), 4);
         QCOMPARE(done.last().at(1).toString(), QString());
         QVERIFY(!signin->hasWallet());
         QFile kept(dir.filePath(done.last().at(0).toString() + QStringLiteral(".kwl")));

@@ -13,14 +13,26 @@ PageScaffold {
 
     SignInSettings {
         id: signIn
-        onPasswordChanged: page.notice = hasWallet
-                           ? i18nc("@info", "Your password has been changed. Type the same new password in the next window, so your saved passwords open when you sign in.")
-                           : i18nc("@info", "Your password has been changed.")
+        onPasswordChanged: {
+            page.walletError = ""
+            page.passwordNotice = hasWallet
+                ? i18nc("@info", "Your password has been changed. Type the same new password in the next window, so your saved passwords open when you sign in.")
+                : i18nc("@info", "Your password has been changed.")
+            page.notice = page.passwordNotice
+        }
+        onWalletNotAsked: {
+            if (page.notice !== "" && page.notice === page.passwordNotice)
+                page.notice = i18nc("@info", "Your password has been changed.")
+            else
+                page.notice = ""
+            page.walletError = i18nc("@info", "KDE's wallet service didn't answer. Your saved passwords still have the old password.")
+        }
         onNewWalletDone: (keptAs, problem) => {
+            page.notice = ""
             page.walletError = problem === "open" ? i18nc("@info", "Your saved passwords are open. Choose \"Set again\" instead, it doesn't ask for the old password.")
                              : problem !== "" ? i18nc("@info", "Your saved passwords could not be put away. Nothing was changed.") : ""
             if (problem === "")
-                page.notice = i18nc("@info %1 is a file name", "Sign out and in again to start with no saved passwords. The old ones are kept as \"%1\".", keptAs)
+                page.notice = i18nc("@info %1 is a file name", "Sign out, then sign in with your password, to start with no saved passwords. The old ones are kept as \"%1\".", keptAs)
         }
         onPasswordBusyChanged: if (!passwordBusy && passwordError !== "") passwordDialog.open()
     }
@@ -89,6 +101,7 @@ PageScaffold {
 
     property string notice: ""
     property string walletError: ""
+    property string passwordNotice: ""
 
     function fingerList() {
         return fingerprint.fingers.map(f => fingerprint.fingerName(f)).join(", ")
@@ -204,13 +217,16 @@ PageScaffold {
         iconName: "org.raye.settings-sign-in"
         iconFallback: "preferences-desktop-user-password"
         title: i18nc("@title", "Saved passwords")
-        description: i18nc("@info", "Do apps ask for the wallet password after you changed yours? Set it again: first the old password, then the one you sign in with now.")
+        description: i18nc("@info", "If apps ask for the wallet password after you changed yours, set it again. You may need the old password first.")
         Row {
             spacing: Theme.s2
             Button {
                 objectName: "walletAgain"
                 text: i18nc("@action:button", "Set again")
-                onClicked: signIn.setWalletPassword()
+                onClicked: {
+                    page.walletError = ""
+                    signIn.setWalletPassword()
+                }
             }
             Button {
                 objectName: "walletForgotten"

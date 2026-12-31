@@ -48,7 +48,9 @@ SignInSettings::SignInSettings(QObject *parent)
                      {QStringLiteral("pkexec"), QStringLiteral(RAYE_LIBEXECDIR "/autologin")},
                      QStringLiteral("passwd"), QStringLiteral("powerdevilrc"), loginName(), parent)
 {
-    m_walletFollower = &SignInSettings::followWithWallet;
+    m_walletFollower = [this] {
+        followWithWallet();
+    };
     m_walletFolder = WalletHandoff::walletFolder();
     m_walletIsOpen = [this](std::function<void(std::optional<bool>)> answer) {
         // ksecretd keeps the wallets. The older kwalletd6 in front of it also
@@ -85,9 +87,11 @@ void SignInSettings::setWalletPassword()
 
 void SignInSettings::startNewWallet()
 {
-    if (!hasWallet() || !m_walletIsOpen)
+    if (!hasWallet() || !m_walletIsOpen || m_newWalletAsked)
         return;
+    m_newWalletAsked = true;
     m_walletIsOpen([this](std::optional<bool> open) {
+        m_newWalletAsked = false;
         // no answer: it may be open, so nothing is moved
         if (open.value_or(true)) {
             Q_EMIT newWalletDone({}, open ? QStringLiteral("open") : QStringLiteral("failed"));
@@ -112,7 +116,14 @@ void SignInSettings::followWithWallet()
                                                        QStringLiteral("org.kde.KWallet"), QStringLiteral("changePassword"));
     const QString app = QGuiApplication::applicationDisplayName().isEmpty() ? QStringLiteral("Settings") : QGuiApplication::applicationDisplayName();
     call << QStringLiteral("kdewallet") << qlonglong(0) << app;
-    QDBusConnection::sessionBus().asyncCall(call);
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *w) {
+        w->deleteLater();
+        // no answer yet only means that the person is still typing
+        const QDBusError::ErrorType error = w->isError() ? w->error().type() : QDBusError::NoError;
+        if (error != QDBusError::NoError && error != QDBusError::NoReply && error != QDBusError::Timeout && error != QDBusError::TimedOut)
+            Q_EMIT walletNotAsked();
+    });
 }
 
 SignInSettings::SignInSettings(const QStringList &sddmConfigs, const QStringList &autologinHelper, const QString &passwdProgram,

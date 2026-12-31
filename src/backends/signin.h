@@ -70,7 +70,7 @@ public:
     void setWalletFollower(const std::function<void()> &follow) { m_walletFollower = follow; }
     // the real one: when a wallet the sign-in password opens exists, ask
     // the wallet service to take a new password
-    static void followWithWallet();
+    void followWithWallet();
     bool hasWallet() const;
     // For the tests: where the wallet is, and who knows whether it is
     // open (nothing: the wallet service did not say)
@@ -99,6 +99,8 @@ public:
 Q_SIGNALS:
     void changed();
     void passwordChanged();
+    // no window came for the wallet's new password
+    void walletNotAsked();
     // problem: empty, "open" (nothing was changed) or "failed"
     void newWalletDone(const QString &keptAs, const QString &problem);
 
@@ -130,6 +132,7 @@ private:
     int m_newAsked = 0;
     bool m_currentAsked = false;
     std::function<void()> m_walletFollower;
+    bool m_newWalletAsked = false;
     QString m_walletFolder;
     WalletAsker m_walletIsOpen;
 };
