@@ -12924,11 +12924,11 @@ msgstr "Ajout des icônes…"
 
 msgctxt "@info"
 msgid "Automatic follows the desktop style"
-msgstr "Automatiquement suit le style du bureau"
+msgstr "Automatique suit le style du bureau"
 
 msgctxt "@info"
 msgid "Choose your own picture for an app, or drop a picture on it. It shows on the taskbar, in Start and everywhere else."
-msgstr "Image personnalisée pour une application, ou déposez une image dessus. Elle apparaît sur la barre des tâches, dans Démarrer et partout ailleurs."
+msgstr "Choisissez votre propre image pour une application, ou déposez une image dessus. Elle apparaît sur la barre des tâches, dans Démarrer et partout ailleurs."
 
 msgctxt "@info"
 msgid "Corners, transparency, density, animation speed"
@@ -13096,7 +13096,7 @@ msgstr "La couleur d'accentuation suit votre fond d'écran. Choisissez une coule
 
 msgctxt "@info"
 msgid "The background of this look is a picture of your own. Everybody who gets the file can see it if you put it in."
-msgstr "L'arrière-plan de ce look est une image personnelle. Si vous l'incluez, toute personne qui reçoit le fichier pourra la voir."
+msgstr "L'arrière-plan de cette apparence est une image personnelle. Si vous l'incluez, toute personne qui reçoit le fichier pourra la voir."
 
 msgctxt "@info"
 msgid "The chip is there, but the BIOS does not record how the PC starts. A BIOS update from the maker of your PC can add this."
@@ -13156,7 +13156,7 @@ msgstr "L'image n'a pas pu être enregistrée. Vérifiez qu'il reste de l'espace
 
 msgctxt "@info"
 msgid "The screen follows the game's frame rate. A game that asks may also show frames at once, which can tear."
-msgstr "L'écran suit la fréquence d'images du jeu. Un jeu qui le demande peut aussi afficher les images immédiatement, ce qui peut provoquer des saccades visuelles."
+msgstr "L'écran suit la fréquence d'images du jeu. Un jeu qui le demande peut aussi afficher les images immédiatement, ce qui peut provoquer des déchirures d'image."
 
 msgctxt "@info"
 msgid "This controller has no vibration that this PC can use."
@@ -13192,11 +13192,11 @@ msgstr "Cette page vérifie seulement votre PC. Chaque éditeur décide si son j
 
 msgctxt "@info"
 msgid "This screen has no variable refresh rate. A game that asks may still show frames at once, which can tear."
-msgstr "Cet écran n'a pas de taux de rafraîchissement variable. Un jeu qui le demande peut quand même afficher les images immédiatement, ce qui peut provoquer des saccades visuelles."
+msgstr "Cet écran n'a pas de taux de rafraîchissement variable. Un jeu qui le demande peut quand même afficher les images immédiatement, ce qui peut provoquer des déchirures d'image."
 
 msgctxt "@info"
 msgid "Turn a section off, or drag it to its new place. With both off, Start opens on all apps."
-msgstr "Désactivez une section, ou faites-la glisser à sa nouvelle place. Les deux désactivées, le menu démarrer s'ouvre sur toutes les applications."
+msgstr "Désactivez une section, ou faites-la glisser à sa nouvelle place. Les deux désactivées, le menu Démarrer s'ouvre sur toutes les applications."
 
 msgctxt "@info"
 msgid "Turn on Transparency effects in Colors to use this"
@@ -13376,7 +13376,7 @@ msgstr "Normale"
 
 msgctxt "@item density of rows and buttons"
 msgid "Roomy"
-msgstr "Aéré"
+msgstr "Aérée"
 
 msgctxt "@item picture on the Start button"
 msgid "Dots"
@@ -13484,7 +13484,7 @@ msgstr "Automatique"
 
 msgctxt "@item:inlistbox style of the Start menu"
 msgid "Pins and recommendations"
-msgstr "Favoris et recommandations"
+msgstr "Épingles et recommandations"
 
 msgctxt "@item:inlistbox style of the Start menu"
 msgid "Two columns"
@@ -13540,7 +13540,7 @@ msgstr "Protection de la mémoire (IOMMU)"
 
 msgctxt "@label"
 msgid "Order of the sections of Start"
-msgstr "Ordre des sections du menu démarrer"
+msgstr "Ordre des sections du menu Démarrer"
 
 msgctxt "@label"
 msgid "Order of the taskbar items"
@@ -13844,7 +13844,7 @@ msgstr "Partager l'apparence"
 
 msgctxt "@info"
 msgid "Games wait for the screen before showing a frame, so the picture does not tear."
-msgstr "Les jeux synchronisent l'affichage avec l'écran afin d'éviter les saccades visuelles."
+msgstr "Les jeux synchronisent l'affichage avec l'écran afin d'éviter les déchirures d'image."
 
 msgid "Notification bell"
 msgstr "Cloche de notification"
@@ -13882,7 +13882,7 @@ msgstr "Fonctionne avec les icônes de Raye, pas avec un pack d'icônes"
 
 msgctxt "@info"
 msgid "The small part that starts your PC is full, so an update couldn't be installed. Restart your PC, wait 20 minutes, then check for updates again. If this message comes back, ask for help in Raye Community or on Discord."
-msgstr "La partition de démarrage de votre PC est pleine, une mise à jour n'a donc pas pu être installée. Redémarrez votre PC, attendez 20 minutes, puis recherchez à nouveau des mises à jour. Si ce message revient, demandez de l'aide dans la communauté Raye ou sur le serveur Discord."
+msgstr "La partition de démarrage de votre PC est pleine, une mise à jour n'a donc pas pu être installée. Redémarrez votre PC, attendez 20 minutes, puis recherchez à nouveau des mises à jour. Si ce message revient, demandez de l'aide dans Raye Community ou sur le serveur Discord."
 
 msgctxt "@action:button icon style"
 msgid "Back to normal"
@@ -13902,7 +13902,7 @@ msgstr "Des couleurs plus profondes, les signes restent clairs"
 
 msgctxt "@info"
 msgid "Every icon in its own colors"
-msgstr "Chaque icône conserve ses couleurs d'origine."
+msgstr "Chaque icône conserve ses couleurs d'origine"
 
 msgctxt "@info"
 msgid "Lines in one color. Icons that cannot be drawn this way stay as they are"
@@ -13962,7 +13962,7 @@ msgstr "Utiliser ces icônes"
 
 msgctxt "@label"
 msgid "Your choices are not used yet"
-msgstr "Vos choix ne sont pas encore pris en compte."
+msgstr "Vos choix ne sont pas encore pris en compte"
 
 msgctxt "@label:listbox of the icons"
 msgid "Colors"
@@ -13982,4 +13982,4 @@ msgstr "Style des icônes"
 
 msgctxt "@info"
 msgid "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7, Blocks is like Windows 8"
-msgstr "La barre des tâches, Le menu Démarrer et les fenêtres. Tiles ressemble à Windows 10, Glass à Windows 7, Blocks à Windows 8"
+msgstr "La barre des tâches, le menu Démarrer et les fenêtres. Tiles ressemble à Windows 10, Glass à Windows 7, Blocks à Windows 8"
