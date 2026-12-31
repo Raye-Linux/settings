@@ -1,0 +1,48 @@
+# .github/workflows/raye-tests.yml: the tests of a pull request, on GitHub's own machines.
+# No secret, a read-only token, no foreign action. Changing this file always needs the project owner.
+name: raye-tests
+on:
+  pull_request:
+    branches: [dev]
+    types: [opened, synchronize, reopened, edited]     # edited: the base branch was changed
+permissions:
+  contents: read
+concurrency:
+  group: raye-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  raye-tests:
+    name: raye-tests
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:26.04
+      options: --init      # collects ended processes, as a real system does
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      REPOSITORY: ${{ github.repository }}
+      NUMBER: ${{ github.event.pull_request.number }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Fetch the pull request merged into dev
+        run: |
+          set -euo pipefail
+          apt-get update -q
+          apt-get install -qy --no-install-recommends git ca-certificates build-essential devscripts equivs python3-pytest \
+            fonts-noto-core fonts-inter qt6-svg-plugins     # used by the tests of theme and settings, not in every debian/control
+          git init -q source
+          git -C source fetch -q --depth 2 "https://github.com/$REPOSITORY.git" "refs/pull/$NUMBER/merge"
+          git -C source checkout -q FETCH_HEAD
+          test "$(git -C source rev-parse HEAD^2)" = "$HEAD"
+      - name: Build the package, its tests run in the build
+        run: |
+          set -euo pipefail
+          cd source
+          test -f debian/control
+          apt-get -qy build-dep ./
+          useradd -m tester
+          chown -R tester ..
+          runuser -u tester -- env -u DEB_BUILD_OPTIONS dpkg-buildpackage -us -uc -b -j"$(nproc)"
