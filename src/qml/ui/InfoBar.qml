@@ -43,7 +43,9 @@ Item {
     Layout.fillWidth: true
     implicitWidth: 480
     implicitHeight: shown ? content.implicitHeight + 2 * Theme.s4 : 0
-    visible: shown || height > 0
+    // not `height`: a layout keeps the height of a visible item that wants
+    // none, so without animations the bar would stay
+    visible: shown || implicitHeight > 0
     clip: true
     Behavior on implicitHeight { NumberAnimation { duration: Theme.durationNormal; easing.type: Theme.easingEnter } }
 

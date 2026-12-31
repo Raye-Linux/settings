@@ -154,6 +154,39 @@ private Q_SLOTS:
         QCOMPARE(error(), QString());
     }
 
+    // An error that is over takes its whole bar away, also when another
+    // notice comes at the same moment.
+    void theErrorBarGoesWithTheError_data()
+    {
+        QTest::addColumn<double>("motion");
+        QTest::newRow("animations") << 1.0;
+        QTest::newRow("no animations") << 0.0;
+    }
+    void theErrorBarGoesWithTheError()
+    {
+        QFETCH(double, motion);
+        QQuickView view;
+        view.engine()->rootContext()->setContextObject(new KLocalizedContext(view.engine()));
+        view.setResizeMode(QQuickView::SizeRootObjectToView);
+        auto *theme = view.engine()->singletonInstance<QObject *>("org.raye.settings", "Theme");
+        QVERIFY(theme && theme->setProperty("motionFactor", motion));
+        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/accounts/SignInPage.qml")));
+        view.resize(980, 720);
+        view.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&view));
+        auto *page = view.rootObject();
+        auto *signin = page->findChild<SignInSettings *>();
+        auto *bar = page->findChild<QQuickItem *>(QStringLiteral("walletError"));
+        QVERIFY(signin && bar);
+        QTRY_COMPARE(bar->isVisible(), false);
+
+        Q_EMIT signin->newWalletDone(QString(), QStringLiteral("open"));
+        QTRY_VERIFY(bar->isVisible() && bar->height() > 30);
+        QTest::qWait(600);
+        Q_EMIT signin->passwordChanged();
+        QTRY_VERIFY2_WITH_TIMEOUT(!bar->isVisible(), qPrintable(QStringLiteral("height %1, wanted %2").arg(bar->height()).arg(bar->implicitHeight())), 3000);
+    }
+
     void cleanupTestCase()
     {
         QDBusConnection::disconnectFromBus(QStringLiteral("fake"));
