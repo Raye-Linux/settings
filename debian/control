@@ -4,6 +4,7 @@ Priority: optional
 Maintainer: techoraye <190692880+techoraye@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13), cmake, python3-pytest, libargon2-1, libpam0g-dev, extra-cmake-modules, pkgconf,
                qt6-base-dev, qt6-declarative-dev, qt6-multimedia-dev,
+               qt6-svg-plugins <!nocheck>, fonts-inter <!nocheck>,
                libkf6coreaddons-dev, libkf6i18n-dev, libkf6kcmutils-dev,
                libkirigami-dev, libkf6config-dev, libkf6dbusaddons-dev,
                libkf6kio-dev, libkf6solid-dev, libkf6notifications-dev,

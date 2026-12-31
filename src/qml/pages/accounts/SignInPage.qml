@@ -13,7 +13,25 @@ PageScaffold {
 
     SignInSettings {
         id: signIn
-        onPasswordChanged: page.notice = i18nc("@info", "Your password has been changed.")
+        onPasswordChanged: {
+            page.walletError = ""
+            page.passwordNotice = hasWallet
+                ? i18nc("@info", "Your password has been changed. If a window asks for a new wallet password, type the same one, so your saved passwords open when you sign in.")
+                : i18nc("@info", "Your password has been changed.")
+            page.notice = page.passwordNotice
+        }
+        onWalletNotAsked: {
+            if (page.notice !== "" && page.notice === page.passwordNotice)
+                page.notice = i18nc("@info", "Your password has been changed.")
+            page.walletError = i18nc("@info", "KDE's wallet service didn't answer. The password of your saved passwords was not changed.")
+        }
+        onNewWalletDone: (keptAs, problem) => {
+            page.notice = ""
+            page.walletError = problem === "open" ? i18nc("@info", "Your saved passwords are open. Choose \"Set again\" instead, it doesn't ask for the old password.")
+                             : problem !== "" ? i18nc("@info", "Your saved passwords could not be put away. Nothing was changed.") : ""
+            if (problem === "")
+                page.notice = i18nc("@info %1 is a file name", "Sign out, then sign in with your password, to start with no saved passwords. The old ones are kept as \"%1\".", keptAs)
+        }
         onPasswordBusyChanged: if (!passwordBusy && passwordError !== "") passwordDialog.open()
     }
     FingerprintSettings {
@@ -80,6 +98,8 @@ PageScaffold {
     }
 
     property string notice: ""
+    property string walletError: ""
+    property string passwordNotice: ""
 
     function fingerList() {
         return fingerprint.fingers.map(f => fingerprint.fingerName(f)).join(", ")
@@ -100,6 +120,16 @@ PageScaffold {
         closable: false
         title: i18nc("@title", "That didn't work")
         message: i18nc("@info", "Automatic sign-in could not be changed.")
+    }
+
+    InfoBar {
+        objectName: "walletError"
+        Layout.fillWidth: true
+        open: page.walletError !== ""
+        severity: "error"
+        title: i18nc("@title", "That didn't work")
+        message: page.walletError
+        onClosed: page.walletError = ""
     }
 
     SectionHeader { text: i18nc("@title:group", "Ways to sign in") }
@@ -175,6 +205,31 @@ PageScaffold {
                 visible: fingerprint.fingers.length > 0
                 text: i18nc("@action:button", "Remove all")
                 onClicked: fingerprint.removeAll()
+            }
+        }
+    }
+
+    Card {
+        objectName: "walletCard"
+        visible: signIn.hasWallet
+        iconName: "org.raye.settings-sign-in"
+        iconFallback: "preferences-desktop-user-password"
+        title: i18nc("@title", "Saved passwords")
+        description: i18nc("@info", "If apps ask for the wallet password after you changed yours, set it again. You may need the old password first.")
+        Row {
+            spacing: Theme.s2
+            Button {
+                objectName: "walletAgain"
+                text: i18nc("@action:button", "Set again")
+                onClicked: {
+                    page.walletError = ""
+                    signIn.setWalletPassword()
+                }
+            }
+            Button {
+                objectName: "walletForgotten"
+                text: i18nc("@action:button", "I forgot the old one")
+                onClicked: newWalletDialog.open()
             }
         }
     }
@@ -341,6 +396,23 @@ PageScaffold {
             Layout.fillWidth: true
             inputMethodHints: Qt.ImhDigitsOnly | Qt.ImhSensitiveData | Qt.ImhHiddenText | Qt.ImhNoPredictiveText
             placeholderText: i18nc("@label", "Confirm the PIN")
+        }
+    }
+
+    ContentDialog {
+        id: newWalletDialog
+        objectName: "newWalletDialog"
+        title: i18nc("@title:window", "Start with no saved passwords?")
+        primaryText: i18nc("@action:button", "Start new")
+        onOpened: page.walletError = ""
+        onAccepted: signIn.startNewWallet()
+        Text {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+            text: i18nc("@info", "Without the old password, nobody can open your saved passwords. Browsers can forget the passwords and sign-ins they keep, and Wi-Fi can ask for its password again.")
+                  + "\n\n" + i18nc("@info", "The old ones are not deleted. They stay on this PC under another name, in case you remember the password.")
+            font: Theme.body
+            color: Theme.textSecondary
         }
     }
 

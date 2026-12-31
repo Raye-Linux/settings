@@ -14460,3 +14460,55 @@ msgstr "Стиль значків"
 msgctxt "@info"
 msgid "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7, Blocks is like Windows 8"
 msgstr "Панель завдань, «Пуск» і вікна. Tiles схожий на Windows 10, Glass — на Windows 7, Blocks — на Windows 8"
+
+msgctxt "@action:button"
+msgid "I forgot the old one"
+msgstr "Я не пам'ятаю старий"
+
+msgctxt "@action:button"
+msgid "Set again"
+msgstr "Задати знову"
+
+msgctxt "@action:button"
+msgid "Start new"
+msgstr "Почати заново"
+
+msgctxt "@info %1 is a file name"
+msgid "Sign out, then sign in with your password, to start with no saved passwords. The old ones are kept as \"%1\"."
+msgstr "Вийдіть і ввійдіть знову з паролем, щоб почати без збережених паролів. Старі залишаться під назвою «%1»."
+
+msgctxt "@info"
+msgid "KDE's wallet service didn't answer. The password of your saved passwords was not changed."
+msgstr "Служба сховища паролів KDE не відповіла. Пароль до ваших збережених паролів не змінено."
+
+msgctxt "@info"
+msgid "If apps ask for the wallet password after you changed yours, set it again. You may need the old password first."
+msgstr "Якщо після зміни вашого пароля програми запитують пароль сховища, задайте його знову. Спочатку може знадобитися старий пароль."
+
+msgctxt "@info"
+msgid "The old ones are not deleted. They stay on this PC under another name, in case you remember the password."
+msgstr "Старі паролі не видаляються. Вони залишаться на цьому ПК під іншою назвою на випадок, якщо ви згадаєте пароль."
+
+msgctxt "@info"
+msgid "Without the old password, nobody can open your saved passwords. Browsers can forget the passwords and sign-ins they keep, and Wi-Fi can ask for its password again."
+msgstr "Без старого пароля ніхто не зможе відкрити ваші збережені паролі. Браузери можуть забути свої паролі та входи на сайти, а Wi-Fi може знову запитати пароль."
+
+msgctxt "@info"
+msgid "Your password has been changed. If a window asks for a new wallet password, type the same one, so your saved passwords open when you sign in."
+msgstr "Ваш пароль змінено. Якщо з'явиться вікно із запитом нового пароля сховища, введіть той самий пароль, щоб збережені паролі відкривалися під час входу."
+
+msgctxt "@info"
+msgid "Your saved passwords are open. Choose \"Set again\" instead, it doesn't ask for the old password."
+msgstr "Ваші збережені паролі відкриті. Виберіть «Задати знову»: старий пароль не знадобиться."
+
+msgctxt "@info"
+msgid "Your saved passwords could not be put away. Nothing was changed."
+msgstr "Не вдалося прибрати збережені паролі. Нічого не змінено."
+
+msgctxt "@title"
+msgid "Saved passwords"
+msgstr "Збережені паролі"
+
+msgctxt "@title:window"
+msgid "Start with no saved passwords?"
+msgstr "Почати без збережених паролів?"

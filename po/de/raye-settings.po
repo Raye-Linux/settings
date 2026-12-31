@@ -13949,3 +13949,55 @@ msgstr "Symbolstil"
 msgctxt "@info"
 msgid "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7, Blocks is like Windows 8"
 msgstr "Taskleiste, Startmenü und Fenster. Tiles ähnelt Windows 10, Glass Windows 7 und Blocks Windows 8"
+
+msgctxt "@action:button"
+msgid "I forgot the old one"
+msgstr "Ich habe das alte vergessen"
+
+msgctxt "@action:button"
+msgid "Set again"
+msgstr "Erneut festlegen"
+
+msgctxt "@action:button"
+msgid "Start new"
+msgstr "Neu beginnen"
+
+msgctxt "@info %1 is a file name"
+msgid "Sign out, then sign in with your password, to start with no saved passwords. The old ones are kept as \"%1\"."
+msgstr "Melden Sie sich ab und dann mit Ihrem Kennwort wieder an, um ohne gespeicherte Kennwörter zu beginnen. Die alten bleiben unter dem Namen „%1“ erhalten."
+
+msgctxt "@info"
+msgid "KDE's wallet service didn't answer. The password of your saved passwords was not changed."
+msgstr "Der Brieftaschendienst von KDE hat nicht geantwortet. Das Kennwort Ihrer gespeicherten Kennwörter wurde nicht geändert."
+
+msgctxt "@info"
+msgid "If apps ask for the wallet password after you changed yours, set it again. You may need the old password first."
+msgstr "Wenn Apps nach dem Kennwort der Brieftasche fragen, nachdem Sie Ihres geändert haben, legen Sie es erneut fest. Möglicherweise wird zuerst das alte Kennwort benötigt."
+
+msgctxt "@info"
+msgid "The old ones are not deleted. They stay on this PC under another name, in case you remember the password."
+msgstr "Die alten werden nicht gelöscht. Sie bleiben unter einem anderen Namen auf diesem PC, falls Ihnen das Kennwort wieder einfällt."
+
+msgctxt "@info"
+msgid "Without the old password, nobody can open your saved passwords. Browsers can forget the passwords and sign-ins they keep, and Wi-Fi can ask for its password again."
+msgstr "Ohne das alte Kennwort kann niemand Ihre gespeicherten Kennwörter öffnen. Browser können gespeicherte Kennwörter und Anmeldungen vergessen, und das WLAN kann erneut nach dem Kennwort fragen."
+
+msgctxt "@info"
+msgid "Your password has been changed. If a window asks for a new wallet password, type the same one, so your saved passwords open when you sign in."
+msgstr "Ihr Kennwort wurde geändert. Wenn ein Fenster nach einem neuen Kennwort für die Brieftasche fragt, geben Sie dasselbe ein, damit Ihre gespeicherten Kennwörter bei der Anmeldung geöffnet werden."
+
+msgctxt "@info"
+msgid "Your saved passwords are open. Choose \"Set again\" instead, it doesn't ask for the old password."
+msgstr "Ihre gespeicherten Kennwörter sind geöffnet. Wählen Sie stattdessen „Erneut festlegen“, dabei wird das alte Kennwort nicht benötigt."
+
+msgctxt "@info"
+msgid "Your saved passwords could not be put away. Nothing was changed."
+msgstr "Ihre gespeicherten Kennwörter konnten nicht beiseitegelegt werden. Es wurde nichts geändert."
+
+msgctxt "@title"
+msgid "Saved passwords"
+msgstr "Gespeicherte Kennwörter"
+
+msgctxt "@title:window"
+msgid "Start with no saved passwords?"
+msgstr "Ohne gespeicherte Kennwörter beginnen?"

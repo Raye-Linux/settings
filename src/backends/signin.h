@@ -16,6 +16,7 @@
 #include <QObject>
 
 #include <functional>
+#include <optional>
 #include <QStringList>
 #include <QtQml/qqmlregistration.h>
 
@@ -39,6 +40,8 @@ class SignInSettings : public QObject
     Q_PROPERTY(bool passwordBusy READ passwordBusy NOTIFY changed)
     // what passwd said, in words for the page; empty when all went well
     Q_PROPERTY(QString passwordError READ passwordError NOTIFY changed)
+    // saved passwords (KDE wallet) that the sign-in password opens
+    Q_PROPERTY(bool hasWallet READ hasWallet NOTIFY changed)
 
 public:
     // passwd asks something this page has no answer for: give up after this
@@ -67,7 +70,19 @@ public:
     void setWalletFollower(const std::function<void()> &follow) { m_walletFollower = follow; }
     // the real one: when a wallet the sign-in password opens exists, ask
     // the wallet service to take a new password
-    static void followWithWallet();
+    void followWithWallet();
+    bool hasWallet() const;
+    // For the tests: where the wallet is, and who knows whether it is
+    // open (nothing: the wallet service did not say)
+    using WalletAsker = std::function<void(std::function<void(std::optional<bool> open)>)>;
+    void setWallet(const QString &folder, const WalletAsker &isOpen);
+    // KDE's window for a new wallet password, again: it asks the old one
+    // first when the wallet is closed
+    Q_INVOKABLE void setWalletPassword();
+    // For who no longer knows the old password: the wallet is kept under
+    // another name and the next sign-in makes an empty one. An open wallet
+    // stays, its password can be set without the old one.
+    Q_INVOKABLE void startNewWallet();
     bool passwordBusy() const { return m_passwordBusy; }
     QString passwordError() const { return m_passwordError; }
 
@@ -84,6 +99,10 @@ public:
 Q_SIGNALS:
     void changed();
     void passwordChanged();
+    // no window came for the wallet's new password
+    void walletNotAsked();
+    // problem: empty, "open" (nothing was changed) or "failed"
+    void newWalletDone(const QString &keptAs, const QString &problem);
 
 private:
     void passwdOutput();
@@ -113,4 +132,7 @@ private:
     int m_newAsked = 0;
     bool m_currentAsked = false;
     std::function<void()> m_walletFollower;
+    bool m_newWalletAsked = false;
+    QString m_walletFolder;
+    WalletAsker m_walletIsOpen;
 };

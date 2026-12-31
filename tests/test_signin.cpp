@@ -194,6 +194,70 @@ private Q_SLOTS:
         QCOMPARE(followed, 1);
     }
 
+    void theWalletPasswordCanBeSetAgainAndANewWalletStarted()
+    {
+        QTemporaryDir dir;
+        auto signin = settings();
+        int asked = 0;
+        signin->setWalletFollower([&asked] {
+            ++asked;
+        });
+        std::optional<bool> open = true;
+        signin->setWallet(dir.path(), [&open](std::function<void(std::optional<bool>)> answer) {
+            answer(open);
+        });
+        QSignalSpy done(signin.get(), &SignInSettings::newWalletDone);
+        // without a wallet there is nothing to do
+        QVERIFY(!signin->hasWallet());
+        signin->setWalletPassword();
+        signin->startNewWallet();
+        QCOMPARE(asked, 0);
+        QCOMPARE(done.count(), 0);
+
+        write(dir.filePath(QStringLiteral("kdewallet.kwl")), "wallet");
+        write(dir.filePath(QStringLiteral("kdewallet.salt")), "salt");
+        QVERIFY(signin->hasWallet());
+        signin->setWalletPassword();
+        QCOMPARE(asked, 1);
+        // an open wallet is never put away
+        signin->startNewWallet();
+        QCOMPARE(done.count(), 1);
+        QCOMPARE(done.last().at(1).toString(), QStringLiteral("open"));
+        QVERIFY(signin->hasWallet());
+
+        // a second request while the first one waits is not asked at all
+        std::function<void(std::optional<bool>)> later;
+        int questions = 0;
+        signin->setWallet(dir.path(), [&](std::function<void(std::optional<bool>)> answer) {
+            ++questions;
+            later = answer;
+        });
+        signin->startNewWallet();
+        signin->startNewWallet();
+        QCOMPARE(questions, 1);
+        later(true);
+        QCOMPARE(done.count(), 2);
+        signin->setWallet(dir.path(), [&open](std::function<void(std::optional<bool>)> answer) {
+            answer(open);
+        });
+
+        // nor one that may be open
+        open.reset();
+        signin->startNewWallet();
+        QCOMPARE(done.count(), 3);
+        QCOMPARE(done.last().at(1).toString(), QStringLiteral("failed"));
+        QVERIFY(signin->hasWallet());
+
+        open = false;
+        signin->startNewWallet();
+        QCOMPARE(done.count(), 4);
+        QCOMPARE(done.last().at(1).toString(), QString());
+        QVERIFY(!signin->hasWallet());
+        QFile kept(dir.filePath(done.last().at(0).toString() + QStringLiteral(".kwl")));
+        QVERIFY(kept.open(QIODevice::ReadOnly));
+        QCOMPARE(kept.readAll(), QByteArray("wallet"));
+    }
+
     void wrongCurrentPasswordIsSaid()
     {
         qputenv("FAKE_RESULT", m_dir.filePath(QStringLiteral("no")).toLocal8Bit());

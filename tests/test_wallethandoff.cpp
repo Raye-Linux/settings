@@ -5,6 +5,7 @@
 // and the keeper gives the key out once, then is gone.
 #include "wallethandoff.h"
 
+#include <QDir>
 #include <QFile>
 #include <QLocalSocket>
 #include <QProcess>
@@ -12,6 +13,27 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+
+namespace
+{
+void put(const QTemporaryDir &dir, const QString &name, const QByteArray &text)
+{
+    QFile f(dir.filePath(name));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(text);
+}
+QByteArray text(const QTemporaryDir &dir, const QString &name)
+{
+    QFile f(dir.filePath(name));
+    return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray("missing");
+}
+void fill(const QTemporaryDir &dir)
+{
+    put(dir, QStringLiteral("kdewallet.kwl"), "wallet");
+    put(dir, QStringLiteral("kdewallet.salt"), "salt");
+    put(dir, QStringLiteral("kdewallet_attributes.json"), "attributes");
+}
+}
 
 class TestWalletHandoff : public QObject
 {
@@ -49,6 +71,117 @@ private Q_SLOTS:
         salt.write(QByteArray(20, 'x'));
         salt.close();
         QVERIFY(WalletHandoff::readSalt(dir.path()).isEmpty());
+    }
+
+    void putAwayUnderAnotherNameAndNeverOverAFile()
+    {
+        QTemporaryDir dir;
+        QCOMPARE(WalletHandoff::setAside(QStringLiteral("old"), dir.path()), QString());
+        put(dir, QStringLiteral("kdewallet.kwl"), "w1");
+        put(dir, QStringLiteral("kdewallet.salt"), "s1");
+        put(dir, QStringLiteral("kdewallet_attributes.json"), "a1");
+        put(dir, QStringLiteral("other.kwl"), "mine");
+        QCOMPARE(WalletHandoff::setAside(QStringLiteral("old"), dir.path()), QStringLiteral("old"));
+        QVERIFY(!WalletHandoff::loginWalletExists(dir.path()));
+        QCOMPARE(text(dir, QStringLiteral("old.kwl")), QByteArray("w1"));
+        QCOMPARE(text(dir, QStringLiteral("old.salt")), QByteArray("s1"));
+        QCOMPARE(text(dir, QStringLiteral("old_attributes.json")), QByteArray("a1"));
+        QVERIFY(!QFile::exists(dir.filePath(QStringLiteral("kdewallet.salt"))));
+        QVERIFY(!QFile::exists(dir.filePath(QStringLiteral("kdewallet_attributes.json"))));
+        // a second one the same day gets a name of its own
+        put(dir, QStringLiteral("kdewallet.kwl"), "w2");
+        put(dir, QStringLiteral("kdewallet.salt"), "s2");
+        QCOMPARE(WalletHandoff::setAside(QStringLiteral("old"), dir.path()), QStringLiteral("old-2"));
+        QCOMPARE(text(dir, QStringLiteral("old.kwl")), QByteArray("w1"));
+        QCOMPARE(text(dir, QStringLiteral("old-2.kwl")), QByteArray("w2"));
+        QCOMPARE(text(dir, QStringLiteral("other.kwl")), QByteArray("mine"));
+    }
+
+    void anyPartOrDeadLinkHoldsTheName_data()
+    {
+        QTest::addColumn<QString>("name");
+        QTest::addColumn<bool>("link");
+        for (const char *part : {"old.kwl", "old.salt", "old_attributes.json"}) {
+            QTest::newRow(part) << QString::fromLatin1(part) << false;
+            QTest::newRow(qPrintable(QStringLiteral("dead link ") + QLatin1String(part))) << QString::fromLatin1(part) << true;
+        }
+    }
+    void anyPartOrDeadLinkHoldsTheName()
+    {
+        QFETCH(QString, name);
+        QFETCH(bool, link);
+        QTemporaryDir dir, other;
+        fill(dir);
+        const QString target = other.filePath(QStringLiteral("target"));
+        if (link)
+            QVERIFY(QFile::link(target, dir.filePath(name)));
+        else
+            put(dir, name, "mine");
+        QCOMPARE(WalletHandoff::setAside(QStringLiteral("old"), dir.path()), QStringLiteral("old-2"));
+        QCOMPARE(text(dir, QStringLiteral("old-2.kwl")), QByteArray("wallet"));
+        QCOMPARE(text(dir, QStringLiteral("old-2.salt")), QByteArray("salt"));
+        QVERIFY(!QFile::exists(target));
+        if (!link)
+            QCOMPARE(text(dir, name), QByteArray("mine"));
+    }
+
+    void withoutAWalletNothingMoves()
+    {
+        QTemporaryDir dir;
+        put(dir, QStringLiteral("kdewallet.salt"), "salt");
+        QCOMPARE(WalletHandoff::setAside(QStringLiteral("old"), dir.path()), QString());
+        QCOMPARE(QDir(dir.path()).entryList(QDir::Files), QStringList{QStringLiteral("kdewallet.salt")});
+    }
+
+    // When the wallet itself does not move, all is as before. At that
+    // moment its salt is there under both names, so a power cut then
+    // separates nothing.
+    void aMoveThatFailsChangesNothing()
+    {
+        QTemporaryDir dir;
+        fill(dir);
+        const QStringList before = QDir(dir.path()).entryList(QDir::Files);
+        int moves = 0;
+        const QString kept = WalletHandoff::setAside(QStringLiteral("old"), dir.path(), [&](const QString &from, const QString &to) {
+            ++moves;
+            [&] {
+                QCOMPARE(from, dir.filePath(QStringLiteral("kdewallet.kwl")));
+                QCOMPARE(to, dir.filePath(QStringLiteral("old.kwl")));
+                for (const char *name : {"kdewallet.salt", "old.salt"})
+                    QCOMPARE(text(dir, QLatin1String(name)), QByteArray("salt"));
+                QCOMPARE(QFile::permissions(dir.filePath(QStringLiteral("old.salt"))) & (QFile::ReadGroup | QFile::ReadOther), QFile::Permissions());
+            }();
+            return false;
+        });
+        QCOMPARE(moves, 1);
+        QCOMPARE(kept, QString());
+        QCOMPARE(QDir(dir.path()).entryList(QDir::Files), before);
+        QCOMPARE(text(dir, QStringLiteral("kdewallet.kwl")), QByteArray("wallet"));
+        QCOMPARE(text(dir, QStringLiteral("kdewallet.salt")), QByteArray("salt"));
+    }
+
+    // attributes that cannot be read: the copy of the salt goes again
+    void aCopyThatFailsLeavesNothingBehind()
+    {
+        QTemporaryDir dir;
+        put(dir, QStringLiteral("kdewallet.kwl"), "wallet");
+        put(dir, QStringLiteral("kdewallet.salt"), "salt");
+        QVERIFY(QFile::link(dir.filePath(QStringLiteral("nowhere")), dir.filePath(QStringLiteral("kdewallet_attributes.json"))));
+        QCOMPARE(WalletHandoff::setAside(QStringLiteral("old"), dir.path()), QString());
+        QCOMPARE(text(dir, QStringLiteral("kdewallet.kwl")), QByteArray("wallet"));
+        QCOMPARE(text(dir, QStringLiteral("kdewallet.salt")), QByteArray("salt"));
+        QVERIFY(!QFile::exists(dir.filePath(QStringLiteral("old.salt"))));
+    }
+
+    void theMoveNeverReplaces()
+    {
+        QTemporaryDir dir;
+        put(dir, QStringLiteral("a"), "a");
+        put(dir, QStringLiteral("b"), "b");
+        QVERIFY(!WalletHandoff::moveWhole(dir.filePath(QStringLiteral("a")), dir.filePath(QStringLiteral("b"))));
+        QCOMPARE(text(dir, QStringLiteral("b")), QByteArray("b"));
+        QVERIFY(WalletHandoff::moveWhole(dir.filePath(QStringLiteral("a")), dir.filePath(QStringLiteral("c"))));
+        QCOMPARE(text(dir, QStringLiteral("c")), QByteArray("a"));
     }
 
     void passwordGoesOnStandardInputOnly()

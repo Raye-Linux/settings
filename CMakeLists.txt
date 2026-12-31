@@ -338,6 +338,8 @@ if(BUILD_TESTING)
         add_test(NAME ${name} COMMAND test-${name})
         set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LANGUAGE=en")
     endforeach()
+    # both make and delete a wallet in the same test folder: never at the same time
+    set_tests_properties(accountpages walletpage PROPERTIES RESOURCE_LOCK wallet-test-folder)
     # the screens' recovery module is its own library
     target_link_libraries(test-signinrecovery PRIVATE raye-signin-recovery)
     # loads org.raye.signin.recovery from the build tree, as the screens do

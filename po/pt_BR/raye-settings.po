@@ -14426,3 +14426,55 @@ msgstr "Estilo dos ícones"
 msgctxt "@info"
 msgid "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7, Blocks is like Windows 8"
 msgstr "A barra de tarefas, o Iniciar e as janelas. Tiles é como o Windows 10, Glass como o Windows 7, Blocks como o Windows 8"
+
+msgctxt "@action:button"
+msgid "I forgot the old one"
+msgstr "Esqueci a antiga"
+
+msgctxt "@action:button"
+msgid "Set again"
+msgstr "Definir de novo"
+
+msgctxt "@action:button"
+msgid "Start new"
+msgstr "Começar do zero"
+
+msgctxt "@info %1 is a file name"
+msgid "Sign out, then sign in with your password, to start with no saved passwords. The old ones are kept as \"%1\"."
+msgstr "Saia e entre novamente com sua senha para começar sem senhas salvas. As antigas são mantidas como “%1”."
+
+msgctxt "@info"
+msgid "KDE's wallet service didn't answer. The password of your saved passwords was not changed."
+msgstr "O serviço de carteira do KDE não respondeu. A senha das suas senhas salvas não foi alterada."
+
+msgctxt "@info"
+msgid "If apps ask for the wallet password after you changed yours, set it again. You may need the old password first."
+msgstr "Se os aplicativos pedirem a senha da carteira depois que você alterou a sua, defina-a de novo. Talvez você precise antes da senha antiga."
+
+msgctxt "@info"
+msgid "The old ones are not deleted. They stay on this PC under another name, in case you remember the password."
+msgstr "As antigas não são excluídas. Elas ficam neste PC com outro nome, caso você se lembre da senha."
+
+msgctxt "@info"
+msgid "Without the old password, nobody can open your saved passwords. Browsers can forget the passwords and sign-ins they keep, and Wi-Fi can ask for its password again."
+msgstr "Sem a senha antiga, ninguém pode abrir suas senhas salvas. Os navegadores podem esquecer as senhas e os logins que guardam, e o Wi-Fi pode pedir a senha de novo."
+
+msgctxt "@info"
+msgid "Your password has been changed. If a window asks for a new wallet password, type the same one, so your saved passwords open when you sign in."
+msgstr "Sua senha foi alterada. Se uma janela pedir uma nova senha para a carteira, digite a mesma, para que suas senhas salvas sejam abertas quando você entrar."
+
+msgctxt "@info"
+msgid "Your saved passwords are open. Choose \"Set again\" instead, it doesn't ask for the old password."
+msgstr "Suas senhas salvas estão abertas. Escolha “Definir de novo”, que não pede a senha antiga."
+
+msgctxt "@info"
+msgid "Your saved passwords could not be put away. Nothing was changed."
+msgstr "Não foi possível guardar à parte suas senhas salvas. Nada foi alterado."
+
+msgctxt "@title"
+msgid "Saved passwords"
+msgstr "Senhas salvas"
+
+msgctxt "@title:window"
+msgid "Start with no saved passwords?"
+msgstr "Começar sem senhas salvas?"

@@ -17,6 +17,10 @@
 #include <QThread>
 #include <QTimer>
 
+#include <fcntl.h>
+#include <stdio.h>
+#include <unistd.h>
+
 namespace
 {
 constexpr int keySize = 56;
@@ -52,6 +56,83 @@ bool WalletHandoff::loginWalletExists(const QString &folder)
 {
     return QFileInfo(folder + QLatin1Char('/') + walletName + QStringLiteral(".kwl")).isFile()
         && QFileInfo(folder + QLatin1Char('/') + walletName + QStringLiteral(".salt")).isFile();
+}
+
+namespace
+{
+// a file that is all there, or none: never through a link or over a file
+bool copyNew(const QString &from, const QString &to)
+{
+    QFile in(from);
+    QFile out(to);
+    if (!in.open(QIODevice::ReadOnly) || !out.open(QIODevice::WriteOnly | QIODevice::NewOnly))
+        return false;
+    out.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
+    const QByteArray all = in.readAll();
+    if (in.error() == QFileDevice::NoError && out.write(all) == all.size() && out.flush() && ::fsync(out.handle()) == 0)
+        return true;
+    out.close();
+    out.remove();
+    return false;
+}
+
+void syncFolder(const QString &folder)
+{
+    const int fd = ::open(QFile::encodeName(folder).constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (fd >= 0) {
+        ::fsync(fd);
+        ::close(fd);
+    }
+}
+}
+
+bool WalletHandoff::moveWhole(const QString &from, const QString &to)
+{
+    // one step for the file system, and never over another file
+    return ::renameat2(AT_FDCWD, QFile::encodeName(from).constData(), AT_FDCWD, QFile::encodeName(to).constData(), RENAME_NOREPLACE) == 0;
+}
+
+QString WalletHandoff::setAside(const QString &kept, const QString &folder, const std::function<bool(const QString &, const QString &)> &move)
+{
+    if (!loginWalletExists(folder))
+        return {};
+    const QString salt = QStringLiteral(".salt"), attributes = QStringLiteral("_attributes.json"), wallet = QStringLiteral(".kwl");
+    const auto there = [](const QString &path) {
+        const QFileInfo info(path);
+        return info.exists() || info.isSymLink();
+    };
+    const QString from = folder + QLatin1Char('/') + walletName;
+    QString name = kept;
+    const auto to = [&](const QString &part) {
+        return folder + QLatin1Char('/') + name + part;
+    };
+    for (int n = 2; there(to(salt)) || there(to(attributes)) || there(to(wallet)); ++n)
+        name = kept + QLatin1Char('-') + QString::number(n);
+    // Without its salt the wallet no longer opens with its password. So the
+    // salt is there under both names while the wallet moves: whatever stops
+    // this half way, the wallet has its salt beside it.
+    QStringList copied;
+    for (const QString &part : {salt, attributes}) {
+        if (part == attributes && !there(from + part))
+            continue;
+        if (!copyNew(from + part, to(part))) {
+            for (const QString &copy : std::as_const(copied))
+                QFile::remove(copy);
+            return {};
+        }
+        copied << to(part);
+    }
+    syncFolder(folder);
+    if (!move(from + wallet, to(wallet))) {
+        for (const QString &copy : std::as_const(copied))
+            QFile::remove(copy);
+        return {};
+    }
+    syncFolder(folder);
+    // one that stays does no harm: the next wallet is made with it
+    QFile::remove(from + salt);
+    QFile::remove(from + attributes);
+    return name;
 }
 
 QByteArray WalletHandoff::readSalt(const QString &folder)

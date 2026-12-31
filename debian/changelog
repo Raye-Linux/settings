@@ -1,3 +1,13 @@
+raye-settings (2.1.2~dev1) UNRELEASED; urgency=medium
+
+  * After a password change, Settings can set the wallet password again, or
+    start a new empty wallet and keep the old one. This helps when KDE's
+    wallet window shows "Error code -9", for example when Chrome starts.
+  * A message in Settings also goes away when animations are off.
+  * French texts, corrected by Naplon_ and us.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 31 Dec 2026 11:40:00 +0000
+
 raye-settings (2.1.1) resolute; urgency=medium
 
   * Raye 4.0. The same as 2.1.1~dev4, with its final number.

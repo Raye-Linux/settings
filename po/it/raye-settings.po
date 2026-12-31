@@ -14426,3 +14426,55 @@ msgstr "Stile delle icone"
 msgctxt "@info"
 msgid "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7, Blocks is like Windows 8"
 msgstr "La barra delle applicazioni, Start e le finestre. Tiles è come Windows 10, Glass come Windows 7, Blocks come Windows 8"
+
+msgctxt "@action:button"
+msgid "I forgot the old one"
+msgstr "Ho dimenticato quella vecchia"
+
+msgctxt "@action:button"
+msgid "Set again"
+msgstr "Imposta di nuovo"
+
+msgctxt "@action:button"
+msgid "Start new"
+msgstr "Ricomincia da zero"
+
+msgctxt "@info %1 is a file name"
+msgid "Sign out, then sign in with your password, to start with no saved passwords. The old ones are kept as \"%1\"."
+msgstr "Disconnettiti e accedi di nuovo con la password per ricominciare senza password salvate. Quelle vecchie vengono conservate come “%1”."
+
+msgctxt "@info"
+msgid "KDE's wallet service didn't answer. The password of your saved passwords was not changed."
+msgstr "Il servizio del portafoglio di KDE non ha risposto. La password delle password salvate non è stata modificata."
+
+msgctxt "@info"
+msgid "If apps ask for the wallet password after you changed yours, set it again. You may need the old password first."
+msgstr "Se le app chiedono la password del portafoglio dopo che hai cambiato la tua, impostala di nuovo. Prima potrebbe servirti la vecchia password."
+
+msgctxt "@info"
+msgid "The old ones are not deleted. They stay on this PC under another name, in case you remember the password."
+msgstr "Quelle vecchie non vengono eliminate. Restano su questo PC con un altro nome, nel caso ti ricordassi la password."
+
+msgctxt "@info"
+msgid "Without the old password, nobody can open your saved passwords. Browsers can forget the passwords and sign-ins they keep, and Wi-Fi can ask for its password again."
+msgstr "Senza la vecchia password nessuno può aprire le password salvate. I browser possono dimenticare le password e gli accessi che conservano, e il Wi-Fi può chiedere di nuovo la password."
+
+msgctxt "@info"
+msgid "Your password has been changed. If a window asks for a new wallet password, type the same one, so your saved passwords open when you sign in."
+msgstr "La password è stata modificata. Se una finestra chiede una nuova password per il portafoglio, inserisci la stessa, così le password salvate si aprono quando accedi."
+
+msgctxt "@info"
+msgid "Your saved passwords are open. Choose \"Set again\" instead, it doesn't ask for the old password."
+msgstr "Le password salvate sono aperte. Scegli “Imposta di nuovo”, che non chiede la vecchia password."
+
+msgctxt "@info"
+msgid "Your saved passwords could not be put away. Nothing was changed."
+msgstr "Non è stato possibile mettere da parte le password salvate. Non è cambiato nulla."
+
+msgctxt "@title"
+msgid "Saved passwords"
+msgstr "Password salvate"
+
+msgctxt "@title:window"
+msgid "Start with no saved passwords?"
+msgstr "Ricominciare senza password salvate?"

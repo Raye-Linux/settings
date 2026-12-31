@@ -14458,3 +14458,55 @@ msgstr "Стиль значков"
 msgctxt "@info"
 msgid "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7, Blocks is like Windows 8"
 msgstr "Панель задач, «Пуск» и окна. Tiles похож на Windows 10, Glass — на Windows 7, Blocks — на Windows 8"
+
+msgctxt "@action:button"
+msgid "I forgot the old one"
+msgstr "Я не помню старый"
+
+msgctxt "@action:button"
+msgid "Set again"
+msgstr "Задать снова"
+
+msgctxt "@action:button"
+msgid "Start new"
+msgstr "Начать заново"
+
+msgctxt "@info %1 is a file name"
+msgid "Sign out, then sign in with your password, to start with no saved passwords. The old ones are kept as \"%1\"."
+msgstr "Выйдите из системы и войдите снова с паролем, чтобы начать без сохранённых паролей. Старые останутся под именем «%1»."
+
+msgctxt "@info"
+msgid "KDE's wallet service didn't answer. The password of your saved passwords was not changed."
+msgstr "Служба хранилища паролей KDE не ответила. Пароль к вашим сохранённым паролям не изменён."
+
+msgctxt "@info"
+msgid "If apps ask for the wallet password after you changed yours, set it again. You may need the old password first."
+msgstr "Если после смены вашего пароля приложения спрашивают пароль хранилища, задайте его снова. Сначала может понадобиться старый пароль."
+
+msgctxt "@info"
+msgid "The old ones are not deleted. They stay on this PC under another name, in case you remember the password."
+msgstr "Старые пароли не удаляются. Они останутся на этом ПК под другим именем на случай, если вы вспомните пароль."
+
+msgctxt "@info"
+msgid "Without the old password, nobody can open your saved passwords. Browsers can forget the passwords and sign-ins they keep, and Wi-Fi can ask for its password again."
+msgstr "Без старого пароля никто не сможет открыть ваши сохранённые пароли. Браузеры могут забыть свои пароли и входы на сайты, а Wi-Fi может снова запросить пароль."
+
+msgctxt "@info"
+msgid "Your password has been changed. If a window asks for a new wallet password, type the same one, so your saved passwords open when you sign in."
+msgstr "Ваш пароль был изменён. Если появится окно с запросом нового пароля хранилища, введите тот же пароль, чтобы сохранённые пароли открывались при входе."
+
+msgctxt "@info"
+msgid "Your saved passwords are open. Choose \"Set again\" instead, it doesn't ask for the old password."
+msgstr "Ваши сохранённые пароли открыты. Выберите «Задать снова»: старый пароль не понадобится."
+
+msgctxt "@info"
+msgid "Your saved passwords could not be put away. Nothing was changed."
+msgstr "Не удалось убрать сохранённые пароли. Ничего не изменено."
+
+msgctxt "@title"
+msgid "Saved passwords"
+msgstr "Сохранённые пароли"
+
+msgctxt "@title:window"
+msgid "Start with no saved passwords?"
+msgstr "Начать без сохранённых паролей?"
