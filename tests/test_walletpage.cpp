@@ -16,6 +16,7 @@
 #include <QQuickView>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QTemporaryFile>
 #include <QTest>
 
 class FakeWallet : public QObject
@@ -42,6 +43,7 @@ class TestWalletPage : public QObject
 {
     Q_OBJECT
 
+    QTemporaryFile m_busConfig;
     QProcess m_daemon;
     FakeWallet m_ksecretd, m_kwalletd;
     QString m_folder;
@@ -56,7 +58,15 @@ private Q_SLOTS:
         QStandardPaths::setTestModeEnabled(true);
         KLocalizedString::setApplicationDomain("raye-settings");
         m_folder = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/kwalletd");
-        m_daemon.start(QStringLiteral("dbus-daemon"), {QStringLiteral("--session"), QStringLiteral("--nofork"), QStringLiteral("--print-address")});
+        // a bus without service folders: one that starts programs by itself
+        // would bring up the real wallet service where it is installed
+        QVERIFY(m_busConfig.open());
+        m_busConfig.write("<busconfig><type>session</type><listen>unix:tmpdir=/tmp</listen><policy context=\"default\">"
+                          "<allow send_destination=\"*\" eavesdrop=\"true\"/><allow eavesdrop=\"true\"/><allow own=\"*\"/>"
+                          "</policy></busconfig>");
+        m_busConfig.close();
+        m_daemon.start(QStringLiteral("dbus-daemon"),
+                       {QStringLiteral("--config-file=") + m_busConfig.fileName(), QStringLiteral("--nofork"), QStringLiteral("--print-address")});
         QVERIFY(m_daemon.waitForReadyRead(5000));
         const QByteArray address = m_daemon.readLine().trimmed();
         qputenv("DBUS_SESSION_BUS_ADDRESS", address);
