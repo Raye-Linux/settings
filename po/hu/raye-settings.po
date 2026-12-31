@@ -14439,3 +14439,55 @@ msgstr "Ikonstílus"
 msgctxt "@info"
 msgid "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7, Blocks is like Windows 8"
 msgstr "A tálca, a Start menü és az ablakok. A Tiles a Windows 10-re, a Glass a Windows 7-re, a Blocks a Windows 8-ra hasonlít"
+
+msgctxt "@action:button"
+msgid "I forgot the old one"
+msgstr "Elfelejtettem a régit"
+
+msgctxt "@action:button"
+msgid "Set again"
+msgstr "Beállítás újra"
+
+msgctxt "@action:button"
+msgid "Start new"
+msgstr "Újrakezdés"
+
+msgctxt "@info %1 is a file name"
+msgid "Sign out, then sign in with your password, to start with no saved passwords. The old ones are kept as \"%1\"."
+msgstr "Jelentkezzen ki, majd jelentkezzen be a jelszavával, hogy mentett jelszavak nélkül kezdjen. A régiek „%1” néven megmaradnak."
+
+msgctxt "@info"
+msgid "KDE's wallet service didn't answer. The password of your saved passwords was not changed."
+msgstr "A KDE tárcaszolgáltatása nem válaszolt. A mentett jelszavait védő jelszó nem változott."
+
+msgctxt "@info"
+msgid "If apps ask for the wallet password after you changed yours, set it again. You may need the old password first."
+msgstr "Ha az alkalmazások a tárca jelszavát kérik, miután megváltoztatta a sajátját, állítsa be újra. Előbb szükség lehet a régi jelszóra."
+
+msgctxt "@info"
+msgid "The old ones are not deleted. They stay on this PC under another name, in case you remember the password."
+msgstr "A régiek nem törlődnek. Más néven ezen a számítógépen maradnak arra az esetre, ha eszébe jutna a jelszó."
+
+msgctxt "@info"
+msgid "Without the old password, nobody can open your saved passwords. Browsers can forget the passwords and sign-ins they keep, and Wi-Fi can ask for its password again."
+msgstr "A régi jelszó nélkül senki sem tudja megnyitni a mentett jelszavait. A böngészők elfelejthetik a tárolt jelszavakat és bejelentkezéseket, a Wi-Fi pedig újra kérheti a jelszavát."
+
+msgctxt "@info"
+msgid "Your password has been changed. If a window asks for a new wallet password, type the same one, so your saved passwords open when you sign in."
+msgstr "A jelszava módosult. Ha egy ablak új jelszót kér a tárcához, írja be ugyanazt, hogy a mentett jelszavai bejelentkezéskor megnyíljanak."
+
+msgctxt "@info"
+msgid "Your saved passwords are open. Choose \"Set again\" instead, it doesn't ask for the old password."
+msgstr "A mentett jelszavai meg vannak nyitva. Válassza inkább a „Beállítás újra” gombot, az nem kéri a régi jelszót."
+
+msgctxt "@info"
+msgid "Your saved passwords could not be put away. Nothing was changed."
+msgstr "A mentett jelszavait nem sikerült félretenni. Semmi sem változott."
+
+msgctxt "@title"
+msgid "Saved passwords"
+msgstr "Mentett jelszavak"
+
+msgctxt "@title:window"
+msgid "Start with no saved passwords?"
+msgstr "Mentett jelszavak nélkül kezdi?"

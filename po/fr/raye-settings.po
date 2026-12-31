@@ -13983,3 +13983,55 @@ msgstr "Style des icônes"
 msgctxt "@info"
 msgid "The taskbar, Start and windows. Tiles is like Windows 10, Glass is like Windows 7, Blocks is like Windows 8"
 msgstr "La barre des tâches, le menu Démarrer et les fenêtres. Tiles ressemble à Windows 10, Glass à Windows 7, Blocks à Windows 8"
+
+msgctxt "@action:button"
+msgid "I forgot the old one"
+msgstr "J'ai oublié l'ancien"
+
+msgctxt "@action:button"
+msgid "Set again"
+msgstr "Redéfinir"
+
+msgctxt "@action:button"
+msgid "Start new"
+msgstr "Repartir de zéro"
+
+msgctxt "@info %1 is a file name"
+msgid "Sign out, then sign in with your password, to start with no saved passwords. The old ones are kept as \"%1\"."
+msgstr "Déconnectez-vous, puis reconnectez-vous avec votre mot de passe pour repartir sans mots de passe enregistrés. Les anciens sont conservés sous le nom « %1 »."
+
+msgctxt "@info"
+msgid "KDE's wallet service didn't answer. The password of your saved passwords was not changed."
+msgstr "Le service de portefeuille de KDE n'a pas répondu. Le mot de passe de vos mots de passe enregistrés n'a pas été changé."
+
+msgctxt "@info"
+msgid "If apps ask for the wallet password after you changed yours, set it again. You may need the old password first."
+msgstr "Si des applications demandent le mot de passe du portefeuille après que vous avez changé le vôtre, redéfinissez-le. L'ancien mot de passe peut vous être demandé d'abord."
+
+msgctxt "@info"
+msgid "The old ones are not deleted. They stay on this PC under another name, in case you remember the password."
+msgstr "Les anciens ne sont pas supprimés. Ils restent sur ce PC sous un autre nom, au cas où vous retrouveriez le mot de passe."
+
+msgctxt "@info"
+msgid "Without the old password, nobody can open your saved passwords. Browsers can forget the passwords and sign-ins they keep, and Wi-Fi can ask for its password again."
+msgstr "Sans l'ancien mot de passe, personne ne peut ouvrir vos mots de passe enregistrés. Les navigateurs peuvent oublier les mots de passe et les connexions qu'ils gardent, et le Wi-Fi peut redemander son mot de passe."
+
+msgctxt "@info"
+msgid "Your password has been changed. If a window asks for a new wallet password, type the same one, so your saved passwords open when you sign in."
+msgstr "Votre mot de passe a été changé. Si une fenêtre demande un nouveau mot de passe pour le portefeuille, saisissez le même, pour que vos mots de passe enregistrés s'ouvrent à la connexion."
+
+msgctxt "@info"
+msgid "Your saved passwords are open. Choose \"Set again\" instead, it doesn't ask for the old password."
+msgstr "Vos mots de passe enregistrés sont ouverts. Choisissez plutôt « Redéfinir », l'ancien mot de passe n'est pas demandé."
+
+msgctxt "@info"
+msgid "Your saved passwords could not be put away. Nothing was changed."
+msgstr "Vos mots de passe enregistrés n'ont pas pu être mis de côté. Rien n'a été changé."
+
+msgctxt "@title"
+msgid "Saved passwords"
+msgstr "Mots de passe enregistrés"
+
+msgctxt "@title:window"
+msgid "Start with no saved passwords?"
+msgstr "Repartir sans mots de passe enregistrés ?"
