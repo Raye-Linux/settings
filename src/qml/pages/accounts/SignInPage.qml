@@ -16,16 +16,14 @@ PageScaffold {
         onPasswordChanged: {
             page.walletError = ""
             page.passwordNotice = hasWallet
-                ? i18nc("@info", "Your password has been changed. Type the same new password in the next window, so your saved passwords open when you sign in.")
+                ? i18nc("@info", "Your password has been changed. If a window asks for a new wallet password, type the same one, so your saved passwords open when you sign in.")
                 : i18nc("@info", "Your password has been changed.")
             page.notice = page.passwordNotice
         }
         onWalletNotAsked: {
             if (page.notice !== "" && page.notice === page.passwordNotice)
                 page.notice = i18nc("@info", "Your password has been changed.")
-            else
-                page.notice = ""
-            page.walletError = i18nc("@info", "KDE's wallet service didn't answer. Your saved passwords still have the old password.")
+            page.walletError = i18nc("@info", "KDE's wallet service didn't answer. The password of your saved passwords was not changed.")
         }
         onNewWalletDone: (keptAs, problem) => {
             page.notice = ""

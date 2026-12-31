@@ -132,14 +132,19 @@ private Q_SLOTS:
         QCOMPARE(error(), QString());
 
         Q_EMIT signin->passwordChanged();
-        QVERIFY2(notice().contains(QLatin1String("in the next window")), qPrintable(notice()));
+        QVERIFY2(notice().contains(QLatin1String("If a window asks")), qPrintable(notice()));
 
         // no service, no window: the page does not promise one
         service().unregisterService(QStringLiteral("org.kde.kwalletd6"));
         signin->setWalletPassword();
         QTRY_VERIFY_WITH_TIMEOUT(!error().isEmpty(), 5000);
-        QVERIFY2(!notice().contains(QLatin1String("in the next window")), qPrintable(notice()));
+        QVERIFY2(!notice().contains(QLatin1String("If a window asks")), qPrintable(notice()));
         QVERIFY(notice().contains(QLatin1String("has been changed")));
+
+        // an error that comes late leaves the notice of something else alone
+        page->setProperty("notice", QStringLiteral("kept"));
+        Q_EMIT signin->walletNotAsked();
+        QCOMPARE(notice(), QStringLiteral("kept"));
 
         // who has no wallet reads only that the password changed
         for (const QString &name : files())

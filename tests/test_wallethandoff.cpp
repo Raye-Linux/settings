@@ -86,6 +86,8 @@ private Q_SLOTS:
         QCOMPARE(text(dir, QStringLiteral("old.kwl")), QByteArray("w1"));
         QCOMPARE(text(dir, QStringLiteral("old.salt")), QByteArray("s1"));
         QCOMPARE(text(dir, QStringLiteral("old_attributes.json")), QByteArray("a1"));
+        QVERIFY(!QFile::exists(dir.filePath(QStringLiteral("kdewallet.salt"))));
+        QVERIFY(!QFile::exists(dir.filePath(QStringLiteral("kdewallet_attributes.json"))));
         // a second one the same day gets a name of its own
         put(dir, QStringLiteral("kdewallet.kwl"), "w2");
         put(dir, QStringLiteral("kdewallet.salt"), "s2");
@@ -156,6 +158,19 @@ private Q_SLOTS:
         QCOMPARE(QDir(dir.path()).entryList(QDir::Files), before);
         QCOMPARE(text(dir, QStringLiteral("kdewallet.kwl")), QByteArray("wallet"));
         QCOMPARE(text(dir, QStringLiteral("kdewallet.salt")), QByteArray("salt"));
+    }
+
+    // attributes that cannot be read: the copy of the salt goes again
+    void aCopyThatFailsLeavesNothingBehind()
+    {
+        QTemporaryDir dir;
+        put(dir, QStringLiteral("kdewallet.kwl"), "wallet");
+        put(dir, QStringLiteral("kdewallet.salt"), "salt");
+        QVERIFY(QFile::link(dir.filePath(QStringLiteral("nowhere")), dir.filePath(QStringLiteral("kdewallet_attributes.json"))));
+        QCOMPARE(WalletHandoff::setAside(QStringLiteral("old"), dir.path()), QString());
+        QCOMPARE(text(dir, QStringLiteral("kdewallet.kwl")), QByteArray("wallet"));
+        QCOMPARE(text(dir, QStringLiteral("kdewallet.salt")), QByteArray("salt"));
+        QVERIFY(!QFile::exists(dir.filePath(QStringLiteral("old.salt"))));
     }
 
     void theMoveNeverReplaces()
