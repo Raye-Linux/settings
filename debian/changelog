@@ -1,8 +1,8 @@
 raye-settings (2.1.2~dev1) UNRELEASED; urgency=medium
 
   * After a password change, Settings can set the wallet password again, or
-    start a new empty wallet and keep the old one. Before, Chrome showed
-    "Error code -9" and apps asked for the old password.
+    start a new empty wallet and keep the old one. This helps when KDE's
+    wallet window shows "Error code -9", for example when Chrome starts.
   * A message in Settings also goes away when animations are off.
   * French texts, corrected by Naplon_ and us.
 
