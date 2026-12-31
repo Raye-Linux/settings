@@ -8,6 +8,7 @@
 
 #include <KLocalizedContext>
 #include <KLocalizedString>
+#include <QDir>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -113,6 +114,32 @@ private Q_SLOTS:
 
         for (const QString &anchor : anchorsFor(id))
             QVERIFY2(rowWithId(view.rootObject(), anchor), qPrintable(id + QLatin1Char('#') + anchor + QStringLiteral(" is not on the page")));
+    }
+
+    // Accounts > Sign-in options: only who has a wallet sees its row
+    void savedPasswordsAreOnlyThereWithAWallet()
+    {
+        const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/kwalletd");
+        const QStringList files{folder + QStringLiteral("/kdewallet.kwl"), folder + QStringLiteral("/kdewallet.salt")};
+        const auto shown = [] {
+            QQuickView view;
+            view.engine()->rootContext()->setContextObject(new KLocalizedContext(view.engine()));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/accounts/SignInPage.qml")));
+            const auto *card = view.rootObject() ? view.rootObject()->findChild<QQuickItem *>(QStringLiteral("walletCard")) : nullptr;
+            return card ? int(card->property("visible").toBool()) : -1;
+        };
+        for (const QString &file : files)
+            QFile::remove(file);
+        QCOMPARE(shown(), 0);
+        QVERIFY(QDir().mkpath(folder));
+        for (const QString &file : files) {
+            QFile f(file);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+        }
+        const int with = shown();
+        for (const QString &file : files)
+            QFile::remove(file);
+        QCOMPARE(with, 1);
     }
 
     // a page that has no way of acting says so in words

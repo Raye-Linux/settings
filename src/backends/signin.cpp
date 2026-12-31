@@ -7,6 +7,9 @@
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
+#include <QDate>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -46,6 +49,54 @@ SignInSettings::SignInSettings(QObject *parent)
                      QStringLiteral("passwd"), QStringLiteral("powerdevilrc"), loginName(), parent)
 {
     m_walletFollower = &SignInSettings::followWithWallet;
+    m_walletFolder = WalletHandoff::walletFolder();
+    m_walletIsOpen = [this](std::function<void(std::optional<bool>)> answer) {
+        // ksecretd keeps the wallets. The older kwalletd6 in front of it also
+        // says "open" after its window was cancelled (seen 2026-12-31).
+        QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.kde.secretservicecompat"), QStringLiteral("/ksecretd"),
+                                                           QStringLiteral("org.kde.KWallet"), QStringLiteral("isOpen"));
+        call << QStringLiteral("kdewallet");
+        auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call), this);
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [answer](QDBusPendingCallWatcher *w) {
+            const QDBusPendingReply<bool> reply = *w;
+            w->deleteLater();
+            answer(reply.isError() ? std::nullopt : std::optional<bool>(reply.value()));
+        });
+    };
+}
+
+bool SignInSettings::hasWallet() const
+{
+    return !m_walletFolder.isEmpty() && WalletHandoff::loginWalletExists(m_walletFolder);
+}
+
+void SignInSettings::setWallet(const QString &folder, const WalletAsker &isOpen)
+{
+    m_walletFolder = folder;
+    m_walletIsOpen = isOpen;
+    Q_EMIT changed();
+}
+
+void SignInSettings::setWalletPassword()
+{
+    if (hasWallet() && m_walletFollower)
+        m_walletFollower();
+}
+
+void SignInSettings::startNewWallet()
+{
+    if (!hasWallet() || !m_walletIsOpen)
+        return;
+    m_walletIsOpen([this](std::optional<bool> open) {
+        // no answer: it may be open, so nothing is moved
+        if (open.value_or(true)) {
+            Q_EMIT newWalletDone({}, open ? QStringLiteral("open") : QStringLiteral("failed"));
+            return;
+        }
+        const QString kept = WalletHandoff::setAside(QStringLiteral("kdewallet-") + QDate::currentDate().toString(Qt::ISODate), m_walletFolder);
+        Q_EMIT changed();
+        Q_EMIT newWalletDone(kept, kept.isEmpty() ? QStringLiteral("failed") : QString());
+    });
 }
 
 void SignInSettings::followWithWallet()

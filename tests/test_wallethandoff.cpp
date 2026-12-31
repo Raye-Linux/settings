@@ -13,6 +13,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <unistd.h>
+
 class TestWalletHandoff : public QObject
 {
     Q_OBJECT
@@ -49,6 +51,53 @@ private Q_SLOTS:
         salt.write(QByteArray(20, 'x'));
         salt.close();
         QVERIFY(WalletHandoff::readSalt(dir.path()).isEmpty());
+    }
+
+    void putAwayUnderAnotherNameAndNeverOverAFile()
+    {
+        QTemporaryDir dir;
+        const auto put = [&](const QString &name, const QByteArray &text) {
+            QFile f(dir.filePath(name));
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write(text);
+        };
+        const auto text = [&](const QString &name) {
+            QFile f(dir.filePath(name));
+            return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray("missing");
+        };
+        QCOMPARE(WalletHandoff::setAside(QStringLiteral("old"), dir.path()), QString());
+        put(QStringLiteral("kdewallet.kwl"), "w1");
+        put(QStringLiteral("kdewallet.salt"), "s1");
+        put(QStringLiteral("kdewallet_attributes.json"), "a1");
+        put(QStringLiteral("other.kwl"), "mine");
+        QCOMPARE(WalletHandoff::setAside(QStringLiteral("old"), dir.path()), QStringLiteral("old"));
+        QVERIFY(!WalletHandoff::loginWalletExists(dir.path()));
+        QCOMPARE(text(QStringLiteral("old.kwl")), QByteArray("w1"));
+        QCOMPARE(text(QStringLiteral("old.salt")), QByteArray("s1"));
+        QCOMPARE(text(QStringLiteral("old_attributes.json")), QByteArray("a1"));
+        // a second one the same day gets a name of its own
+        put(QStringLiteral("kdewallet.kwl"), "w2");
+        put(QStringLiteral("kdewallet.salt"), "s2");
+        QCOMPARE(WalletHandoff::setAside(QStringLiteral("old"), dir.path()), QStringLiteral("old-2"));
+        QCOMPARE(text(QStringLiteral("old.kwl")), QByteArray("w1"));
+        QCOMPARE(text(QStringLiteral("old-2.kwl")), QByteArray("w2"));
+        QCOMPARE(text(QStringLiteral("other.kwl")), QByteArray("mine"));
+    }
+
+    void whatCannotBeMovedStaysWhole()
+    {
+        if (::geteuid() == 0)
+            QSKIP("root may write everywhere");
+        QTemporaryDir dir;
+        for (const char *name : {"kdewallet.kwl", "kdewallet.salt"}) {
+            QFile f(dir.filePath(QLatin1String(name)));
+            QVERIFY(f.open(QIODevice::WriteOnly));
+        }
+        QFile::setPermissions(dir.path(), QFile::ReadOwner | QFile::ExeOwner);
+        const QString kept = WalletHandoff::setAside(QStringLiteral("old"), dir.path());
+        QFile::setPermissions(dir.path(), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+        QCOMPARE(kept, QString());
+        QVERIFY(WalletHandoff::loginWalletExists(dir.path()));
     }
 
     void passwordGoesOnStandardInputOnly()

@@ -36,6 +36,10 @@ QString walletFolder();
 bool loginWalletExists(const QString &folder = walletFolder());
 // pam_kwallet's key: PBKDF2-SHA512(password, salt, 50000 rounds), 56 bytes
 QByteArray deriveKey(const QByteArray &password, const QByteArray &salt);
+// Puts kdewallet away under another name that begins with `kept`, with
+// everything that belongs to it, and never over another file. The name, or
+// empty when it is still where it was. The next sign-in makes a new one.
+QString setAside(const QString &kept, const QString &folder = walletFolder());
 // the salt of kdewallet, empty when there is none or it is not 56 bytes
 QByteArray readSalt(const QString &folder = walletFolder());
 // the keeper's socket, in the person's private runtime folder

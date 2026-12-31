@@ -17,6 +17,8 @@
 #include <QThread>
 #include <QTimer>
 
+#include <algorithm>
+
 namespace
 {
 constexpr int keySize = 56;
@@ -52,6 +54,35 @@ bool WalletHandoff::loginWalletExists(const QString &folder)
 {
     return QFileInfo(folder + QLatin1Char('/') + walletName + QStringLiteral(".kwl")).isFile()
         && QFileInfo(folder + QLatin1Char('/') + walletName + QStringLiteral(".salt")).isFile();
+}
+
+QString WalletHandoff::setAside(const QString &kept, const QString &folder)
+{
+    // the salt goes with the wallet: without it the old password no longer
+    // opens the old one
+    const QStringList parts{QStringLiteral(".salt"), QStringLiteral("_attributes.json"), QStringLiteral(".kwl")};
+    const QString from = folder + QLatin1Char('/') + walletName;
+    QString name = kept;
+    const auto taken = [&] {
+        return std::any_of(parts.begin(), parts.end(), [&](const QString &part) {
+            return QFileInfo::exists(folder + QLatin1Char('/') + name + part);
+        });
+    };
+    for (int n = 2; taken(); ++n)
+        name = kept + QLatin1Char('-') + QString::number(n);
+    const QString to = folder + QLatin1Char('/') + name;
+    QStringList moved;
+    for (const QString &part : parts) {
+        if (!QFileInfo::exists(from + part))
+            continue;
+        if (!QFile::rename(from + part, to + part)) {
+            for (const QString &back : std::as_const(moved))
+                QFile::rename(to + back, from + back);
+            return {};
+        }
+        moved << part;
+    }
+    return moved.contains(QStringLiteral(".kwl")) ? name : QString();
 }
 
 QByteArray WalletHandoff::readSalt(const QString &folder)
