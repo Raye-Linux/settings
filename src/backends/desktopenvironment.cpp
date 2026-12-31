@@ -41,6 +41,8 @@ const QString plasmaKey = QStringLiteral("plasma");
 const QString hyprlandKey = QStringLiteral("hyprland");
 // KDE Plasma as KDE ships it: the same Plasma, without Raye's look
 const QString standardKey = QStringLiteral("plasma-standard");
+// GNOME as GNOME ships it (raye-gnome)
+const QString gnomeKey = QStringLiteral("gnome");
 
 bool isPlasma(const QString &desktop)
 {
@@ -163,6 +165,8 @@ QString DesktopEnvironment::desktopOf(const QString &xdgCurrentDesktop, const QS
             return profile == QLatin1String("standard") ? standardKey : plasmaKey;
         if (name.compare(QLatin1String("Hyprland"), Qt::CaseInsensitive) == 0)
             return hyprlandKey;
+        if (name.compare(QLatin1String("GNOME"), Qt::CaseInsensitive) == 0)
+            return gnomeKey;
     }
     return {};
 }
@@ -175,6 +179,8 @@ QString DesktopEnvironment::packageOf(const QString &desktop)
         return QStringLiteral("raye-hyprland");
     if (desktop == standardKey)
         return QStringLiteral("raye-plasma-standard");
+    if (desktop == gnomeKey)
+        return QStringLiteral("raye-gnome");
     return {};
 }
 
@@ -186,6 +192,8 @@ QString DesktopEnvironment::sessionFileOf(const QString &desktop)
         return QStringLiteral("raye-hyprland.desktop");
     if (desktop == standardKey)
         return QStringLiteral("raye-plasma-standard.desktop");
+    if (desktop == gnomeKey)
+        return QStringLiteral("gnome.desktop");
     return {};
 }
 
@@ -196,6 +204,8 @@ QStringList DesktopEnvironment::signOutCommand(const QString &desktop, const QSt
                 QStringLiteral("logout")};
     if (desktop == hyprlandKey)
         return {QStringLiteral("hyprctl"), QStringLiteral("dispatch"), QStringLiteral("exit")};
+    if (desktop == gnomeKey)
+        return {QStringLiteral("gnome-session-quit"), QStringLiteral("--logout"), QStringLiteral("--no-prompt")};
     if (!sessionId.isEmpty())
         return {QStringLiteral("loginctl"), QStringLiteral("terminate-session"), sessionId};
     return {};
@@ -267,6 +277,8 @@ bool DesktopEnvironment::installed(const QString &desktop) const
         return m_hyprland;
     if (desktop == standardKey)
         return m_standard;
+    if (desktop == gnomeKey)
+        return m_gnome;
     return false;
 }
 
@@ -291,9 +303,9 @@ bool DesktopEnvironment::signOutNeeded() const
 bool DesktopEnvironment::canRemove(const QString &desktop) const
 {
     // never the desktop in use or opening next, never the last one left
-    if (desktop != hyprlandKey && desktop != standardKey)
+    if (desktop != hyprlandKey && desktop != standardKey && desktop != gnomeKey)
         return false;
-    const bool other = m_plasma || (desktop == standardKey && m_hyprland);
+    const bool other = m_plasma || (desktop != hyprlandKey && m_hyprland);
     return other && installed(desktop) && m_current != desktop && next() != desktop;
 }
 
@@ -302,6 +314,7 @@ void DesktopEnvironment::refresh()
     m_plasma = QFileInfo::exists(m_sessionDir + QLatin1Char('/') + sessionFileOf(plasmaKey));
     m_hyprland = QFileInfo::exists(m_sessionDir + QLatin1Char('/') + sessionFileOf(hyprlandKey));
     m_standard = QFileInfo::exists(m_sessionDir + QLatin1Char('/') + sessionFileOf(standardKey));
+    m_gnome = QFileInfo::exists(m_sessionDir + QLatin1Char('/') + sessionFileOf(gnomeKey));
     Q_EMIT changed();
 }
 
@@ -466,7 +479,7 @@ bool DesktopEnvironment::switchNow(const QString &desktop, const QString &wallet
     QString password = walletPassword.isEmpty() ? m_walletPassword : walletPassword;
     m_walletPassword.fill(QChar(0));
     m_walletPassword.clear();
-    if (!walletAsks()) {
+    if (!walletAsks() || desktop == gnomeKey) {
         setBusy(QStringLiteral("preparing"), desktop);
         armSwitch(desktop);
         return true;

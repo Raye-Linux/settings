@@ -202,7 +202,10 @@ private Q_SLOTS:
     {
         QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("KDE")), QStringLiteral("plasma"));
         QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("Hyprland")), QStringLiteral("hyprland"));
-        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("ubuntu:GNOME")), QString());
+        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("GNOME")), QStringLiteral("gnome"));
+        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("XFCE")), QString());
+        QCOMPARE(DesktopEnvironment::packageOf(QStringLiteral("gnome")), QStringLiteral("raye-gnome"));
+        QCOMPARE(DesktopEnvironment::sessionFileOf(QStringLiteral("gnome")), QStringLiteral("gnome.desktop"));
         QCOMPARE(DesktopEnvironment::desktopOf(QString()), QString());
         // KDE Plasma (standard) is Plasma too: its session says so
         QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("KDE"), QStringLiteral("standard")), QStringLiteral("plasma-standard"));
@@ -442,7 +445,8 @@ private Q_SLOTS:
         for (const QJsonValue &v : entries)
             ids << v.toObject().value(QStringLiteral("id")).toString();
         for (const char *id : {"personalization/desktop#plasma", "personalization/desktop#hyprland", "personalization/desktop#remove-hyprland",
-                               "personalization/desktop#plasma-standard", "personalization/desktop#remove-plasma-standard"})
+                               "personalization/desktop#plasma-standard", "personalization/desktop#remove-plasma-standard",
+                               "personalization/desktop#gnome", "personalization/desktop#remove-gnome"})
             QVERIFY2(ids.contains(QLatin1String(id)), id);
         // the page itself is in the index from the layout; its words are synonyms
         QVERIFY(!ids.contains(QLatin1String("personalization/desktop")));

@@ -16,5 +16,5 @@ Name[uk]=Програми з іншого робочого середовища
 Exec=/usr/libexec/raye-settings/desktop-restore
 Icon=org.raye.settings
 NoDisplay=true
-OnlyShowIn=KDE;Hyprland;
+OnlyShowIn=KDE;Hyprland;GNOME;
 X-KDE-autostart-phase=2

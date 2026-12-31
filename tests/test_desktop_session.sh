@@ -92,6 +92,11 @@ rm -f "$dir/sddm.conf"
 # KDE Plasma (standard), once its package put its session there
 sh "$helper" set plasma-standard 2>/dev/null
 check "plasma-standard not installed is refused" test $? -eq 5
+sh "$helper" set gnome 2>/dev/null
+check "gnome not installed is refused" test $? -eq 5
+touch "$dir/sessions/gnome.desktop"
+check "set gnome" sh "$helper" set gnome
+check "--check says gnome" sh -c "[ \"\$(sh '$helper' --check)\" = gnome ]"
 touch "$dir/sessions/raye-plasma-standard.desktop"
 check "set plasma-standard" sh "$helper" set plasma-standard
 check "the sign-in screen remembers it" sh -c "awk '/^\[sessions\]/{s=1;next} /^\[/{s=0} s' '$memory' | grep -qx '$me=raye-plasma-standard.desktop'"
@@ -101,7 +106,7 @@ sh "$helper" set plasma
 # only the caller, only these desktops, never through a link
 RAYE_TEST_UID=0 sh "$helper" set plasma 2>/dev/null
 check "never the root account" test $? -eq 2
-sh "$helper" set gnome 2>/dev/null
+sh "$helper" set xfce 2>/dev/null
 check "another desktop name is refused" test $? -eq 2
 sh "$helper" set plasma someoneelse 2>/dev/null
 check "an extra word is refused" test $? -eq 2

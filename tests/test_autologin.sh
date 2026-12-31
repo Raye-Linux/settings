@@ -98,4 +98,19 @@ sh "$helper" off
 for file in autologin printing fingerprint-signin desktop-session; do
     check "$file has a policy that runs it" grep -qs "/usr/libexec/raye-settings/$file<" "$SOURCE_DIR"/data/polkit/*.policy
 done
+# what Setup leaves in /etc/sddm.conf follows the desktop of the account
+export RAYE_SDDM_MAIN=$dir/sddm.conf RAYE_SDDM_SYSTEM_DIR=$dir/system.d
+rm -f "$dir/conf.d"/*.conf
+mkdir -p "$RAYE_SDDM_HOME/.config" "$RAYE_SESSION_DIR"
+: > "$RAYE_SESSION_DIR/gnome.desktop"
+printf '[sessions]\n%s=gnome.desktop\n' "$me" > "$RAYE_SDDM_HOME/.config/raye-signin.conf"
+printf '[Autologin]\nSession=plasma\n\n[Users]\nRememberLastUser=true\n' > "$RAYE_SDDM_MAIN"
+check "on with Setup's session line" sh "$helper" on
+check "the line now names GNOME" grep -qx 'Session=gnome.desktop' "$RAYE_SDDM_MAIN"
+check "the rest of the file is kept" grep -qx 'RememberLastUser=true' "$RAYE_SDDM_MAIN"
+sh "$helper" off
+printf '[Autologin]\nUser=%s\nSession=plasma\n' "$me" > "$RAYE_SDDM_MAIN"
+sh "$helper" on >/dev/null 2>&1
+check "a file that names an account is left alone" grep -qx 'Session=plasma' "$RAYE_SDDM_MAIN"
+
 exit $failed

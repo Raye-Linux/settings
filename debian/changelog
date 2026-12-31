@@ -1,3 +1,12 @@
+raye-settings (2.1.4) resolute; urgency=medium
+
+  * Personalization, Desktop environment: GNOME can be installed, chosen and
+    removed.
+  * Automatic sign-in opens the desktop that was chosen, also on a PC where
+    Setup had written one for everybody.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 31 Dec 2026 21:40:00 +0000
+
 raye-settings (2.1.3) resolute; urgency=medium
 
   * After a password change, Settings can set the wallet password again, or

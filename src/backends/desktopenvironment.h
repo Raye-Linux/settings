@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Personalization > Desktop environment: KDE Plasma (the Raye desktop) or
-// Hyprland, the desktop this account signs in to.
+// Personalization > Desktop environment: KDE Plasma (the Raye desktop),
+// Hyprland, KDE Plasma (standard) or GNOME, the desktop this account signs
+// in to. From GNOME the other desktop opens at the next sign-in only.
 //
 // Switching now (switchNow): the open apps are written down, the
 // desktop-session helper (pkexec, no password: it only ever acts for the
@@ -58,18 +59,22 @@ class DesktopEnvironment : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
-    // the desktop of the session Settings runs in: "plasma", "hyprland", "" (another)
+    // the desktop of the session Settings runs in: "plasma", "hyprland",
+    // "plasma-standard", "gnome", "" (another)
     Q_PROPERTY(QString current READ current CONSTANT)
     // the desktop the next sign-in opens
     Q_PROPERTY(QString next READ next NOTIFY changed)
     Q_PROPERTY(bool plasmaInstalled READ plasmaInstalled NOTIFY changed)
     Q_PROPERTY(bool hyprlandInstalled READ hyprlandInstalled NOTIFY changed)
     Q_PROPERTY(bool standardInstalled READ standardInstalled NOTIFY changed)
+    Q_PROPERTY(bool gnomeInstalled READ gnomeInstalled NOTIFY changed)
     // the next sign-in opens another desktop than this one
     Q_PROPERTY(bool signOutNeeded READ signOutNeeded NOTIFY changed)
     Q_PROPERTY(bool canRemoveHyprland READ canRemoveHyprland NOTIFY changed)
     Q_PROPERTY(bool canRemoveStandard READ canRemoveStandard NOTIFY changed)
+    Q_PROPERTY(bool canRemoveGnome READ canRemoveGnome NOTIFY changed)
     // a switch right now can be offered: this session is Plasma or Hyprland
+    // (GNOME's apps cannot be listed, so it gets the next sign-in)
     Q_PROPERTY(bool canSwitchNow READ canSwitchNow NOTIFY changed)
     // "", "installing", "switching" (the next sign-in), "preparing" (a
     // switch now, before leaving), "leaving", "removing"
@@ -106,11 +111,13 @@ public:
     bool plasmaInstalled() const { return m_plasma; }
     bool hyprlandInstalled() const { return m_hyprland; }
     bool standardInstalled() const { return m_standard; }
+    bool gnomeInstalled() const { return m_gnome; }
     bool signOutNeeded() const;
     bool canRemoveHyprland() const { return canRemove(QStringLiteral("hyprland")); }
     bool canRemoveStandard() const { return canRemove(QStringLiteral("plasma-standard")); }
+    bool canRemoveGnome() const { return canRemove(QStringLiteral("gnome")); }
     bool canRemove(const QString &desktop) const;
-    bool canSwitchNow() const { return !m_current.isEmpty(); }
+    bool canSwitchNow() const { return !m_current.isEmpty() && m_current != QLatin1String("gnome"); }
     QString busy() const { return m_busy; }
     QString busyDesktop() const { return m_busyDesktop; }
     int busyPercent() const { return m_busyPercent; }
@@ -140,7 +147,7 @@ public:
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void refreshOpenApps();
 
-    // XDG_CURRENT_DESKTOP -> "plasma", "hyprland" or ""
+    // XDG_CURRENT_DESKTOP -> "plasma", "plasma-standard", "hyprland", "gnome" or ""
     static QString desktopOf(const QString &xdgCurrentDesktop, const QString &profile = {});
     static QString packageOf(const QString &desktop);
     static QString sessionFileOf(const QString &desktop);
@@ -194,6 +201,7 @@ private:
     bool m_plasma = false;
     bool m_hyprland = false;
     bool m_standard = false;
+    bool m_gnome = false;
     QString m_busy;
     QString m_busyDesktop;
     int m_busyPercent = -1;

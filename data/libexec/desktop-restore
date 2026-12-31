@@ -1,5 +1,5 @@
 #!/bin/sh
-# Started with every Plasma and Hyprland session (autostart). After a
+# Started with every Plasma, Hyprland and GNOME session (autostart). After a
 # switch from Settings > Personalization > Desktop environment, it opens
 # again the apps that were open on the other desktop, then forgets them:
 # the list is read once, only by the desktop it was written for, and only
@@ -24,6 +24,7 @@ at=$(value at)
 case ${XDG_CURRENT_DESKTOP:-} in
 *KDE*) here=plasma ;;
 *Hyprland*) here=hyprland ;;
+*GNOME*) here=gnome ;;
 *) here= ;;
 esac
 [ -n "$here" ] && [ "$to" = "$here" ] || exit 0

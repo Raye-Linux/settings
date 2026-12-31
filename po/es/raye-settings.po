@@ -14478,3 +14478,38 @@ msgstr "Contraseñas guardadas"
 msgctxt "@title:window"
 msgid "Start with no saved passwords?"
 msgstr "¿Empezar sin contraseñas guardadas?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title desktop environment"
+msgid "GNOME"
+msgstr "GNOME"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "GNOME as GNOME makes it: its own look, top bar and overview, on the same Raye system. Updates stay in Raye Update, and your Raye desktop is kept as it is."
+msgstr "GNOME tal como lo hace GNOME: su propio aspecto, barra superior y vista de actividades, sobre el mismo sistema Raye. Las actualizaciones siguen en Raye Update, y tu escritorio Raye se conserva como está."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Remove GNOME"
+msgstr "Quitar GNOME"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The Raye desktop isn't touched, and you can install GNOME again here."
+msgstr "El escritorio Raye no se toca, y puedes volver a instalar GNOME aquí."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Switch to the Raye desktop first: GNOME is in use or opens at your next sign-in."
+msgstr "Cambia primero al escritorio Raye: GNOME está en uso o se abrirá en el próximo inicio de sesión."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Remove GNOME?"
+msgstr "¿Quitar GNOME?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "GNOME and what it brought are removed from this PC. The Raye desktop stays as it is, with your settings."
+msgstr "GNOME y lo que trajo se quitan de este PC. El escritorio Raye se queda como está, con tus ajustes."
