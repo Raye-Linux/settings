@@ -57,7 +57,7 @@ settings_list() {
             kactivitymanagerd-pluginsrc systemsettingsrc powerdevilrc \
             powermanagementprofilesrc baloofilerc trashrc breezerc rayerc gtkrc gtkrc-2.0 \
             gtk-3.0/settings.ini gtk-4.0/settings.ini xsettingsd menus \
-            dolphinrc konsolerc spectaclerc rayeshellrc; do
+            dolphinrc konsolerc spectaclerc rayeshellrc raye-taskbarrc session; do
             case $name in plasma-localerc) continue ;; esac
             # a pattern that matched nothing stays as it is
             [ -e "$name" ] || [ -L "$name" ] || continue
@@ -146,6 +146,7 @@ do_reset() { # [keep-wallpaper]
     saved=$state/reset-$(echo "$now" | sed 's/^\(........\)\(......\)$/\1-\2/')
     [ -e "$saved" ] && { echo "reset-settings: $saved exists" >&2; return 1; }
     mkdir -p -- "$saved/config" || return 1
+    : > "$saved/covers-taskbar" || return 1
     if [ "${1:-}" = keep-wallpaper ]; then
         picture=$(wallpaper_of "$config/plasma-org.kde.plasma.desktop-appletsrc")
         lock=$(lockscreen_picture "$config/kscreenlockerrc")
@@ -153,6 +154,15 @@ do_reset() { # [keep-wallpaper]
         picture= lock=
     fi
     move_settings "$config" "$saved/config" || return 1
+    # The panel was rebuilt from the desktop defaults. Let the tray
+    # defaults run again at the next login so its overflow matches a fresh
+    # install. Keep its old marker with the undo copy so an undo does not
+    # rerun defaults on the restored panel.
+    tray_done=${XDG_STATE_HOME:-$HOME/.local/state}/raye/tray-defaults-done
+    if [ -e "$tray_done" ]; then
+        mkdir -p -- "$saved/state/raye" || return 1
+        mv -- "$tray_done" "$saved/state/raye/tray-defaults-done" || return 1
+    fi
     if [ -n "$lock" ]; then
         printf '%s\n' "$lock" > "$config/kscreenlockerrc"
     fi
@@ -179,6 +189,24 @@ do_undo() {
     mkdir -p -- "$undone/config" || return 1
     # what Plasma wrote since the reset steps aside (kept 30 days too)
     move_settings "$config" "$undone/config" || return 1
+    # Older resets did not save taskbar settings or session positions.
+    # Keep the current copies instead of moving them away with nothing to restore.
+    if [ ! -e "$saved/covers-taskbar" ]; then
+        for rel in raye-taskbarrc session; do
+            if [ -e "$undone/config/$rel" ]; then
+                mv -- "$undone/config/$rel" "$config/$rel" || return 1
+            fi
+        done
+    fi
+    tray_done=${XDG_STATE_HOME:-$HOME/.local/state}/raye/tray-defaults-done
+    if [ -e "$saved/covers-taskbar" ] && [ -e "$tray_done" ]; then
+        mkdir -p -- "$undone/state/raye" || return 1
+        mv -- "$tray_done" "$undone/state/raye/tray-defaults-done" || return 1
+    fi
+    if [ -e "$saved/state/raye/tray-defaults-done" ]; then
+        mkdir -p -- "$(dirname -- "$tray_done")" || return 1
+        mv -- "$saved/state/raye/tray-defaults-done" "$tray_done" || return 1
+    fi
     config_saved=$saved/config
     (
         cd "$config_saved" || exit 1

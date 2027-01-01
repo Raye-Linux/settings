@@ -17,6 +17,7 @@ check() { # description, command...
 export HOME="$work/home"
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_STATE_HOME="$HOME/.local/state"
 export RAYE_RESET_AS_ROOT=yes
 cfg=$XDG_CONFIG_HOME
 state=$XDG_DATA_HOME/raye-settings
@@ -25,7 +26,7 @@ run() { RAYE_RESET_NOW=$now sh "$helper" "$@"; }
 make_home() {
     rm -rf "$HOME"
     mkdir -p "$cfg/gtk-3.0" "$cfg/kdedefaults" "$cfg/autostart" "$cfg/plasma-workspace/env" \
-        "$cfg/mozilla/firefox" "$HOME/Documents" "$HOME/Pictures"
+        "$cfg/mozilla/firefox" "$cfg/session" "$HOME/Documents" "$HOME/Pictures"
     echo "desktop picture" > "$HOME/Pictures/sea.png"
     cat > "$cfg/plasma-org.kde.plasma.desktop-appletsrc" <<EOF
 [Containments][1]
@@ -45,7 +46,7 @@ WallpaperPlugin=org.kde.image
 Image=file:///usr/share/wallpapers/Raye/lock.png
 EOF
     for f in kwinrc kwinrulesrc plasmashellrc plasmarc kdeglobals kglobalshortcutsrc \
-        dolphinrc konsolerc rayeshellrc plasma-localerc kxkbrc ktimezonedrc kwalletrc \
+        dolphinrc konsolerc rayeshellrc raye-taskbarrc plasma-localerc kxkbrc ktimezonedrc kwalletrc \
         mimeapps.list katerc; do
         echo "[General]" > "$cfg/$f"
         echo "mine=$f" >> "$cfg/$f"
@@ -56,6 +57,7 @@ EOF
     echo "[Desktop Entry]" > "$cfg/autostart/myapp.desktop"
     echo "export MINE=1" > "$cfg/plasma-workspace/env/mine.sh"
     echo "profile" > "$cfg/mozilla/firefox/profiles.ini"
+    echo "saved window geometry" > "$cfg/session/kwin_123"
     echo "letter" > "$HOME/Documents/letter.txt"
 }
 
@@ -92,11 +94,13 @@ run schedule --everything 2>/dev/null
 check "schedule: unknown option refused" [ $? -eq 2 ]
 
 # the reset itself, as the sign-in script runs it
+mkdir -p "$XDG_STATE_HOME/raye"
+touch "$XDG_STATE_HOME/raye/tray-defaults-done"
 run schedule
 (RAYE_RESET_NOW=$now; export RAYE_RESET_NOW; . "$cfg/plasma-workspace/env/raye-reset-settings.sh")
 saved=$state/reset-20261031-142200/config
 for f in kwinrc kwinrulesrc plasmashellrc plasmarc kdeglobals kglobalshortcutsrc dolphinrc \
-    konsolerc rayeshellrc kscreenlockerrc plasma-org.kde.plasma.desktop-appletsrc \
+    konsolerc rayeshellrc raye-taskbarrc kscreenlockerrc plasma-org.kde.plasma.desktop-appletsrc \
     gtk-3.0/settings.ini kdedefaults/package; do
     check "reset: $f moved aside" sh -c "[ ! -e '$cfg/$f' ] && [ -e '$saved/$f' ]"
 done
@@ -109,6 +113,9 @@ check "reset: content kept intact" grep -qx "mine=kwinrc" "$saved/kwinrc"
 check "reset: plan done" [ ! -e "$state/reset-pending" ]
 check "reset: sign-in script gone" [ ! -e "$cfg/plasma-workspace/env/raye-reset-settings.sh" ]
 check "reset: no wallpaper kept unless asked" [ ! -e "$cfg/autostart/raye-keep-wallpaper.desktop" ]
+check "reset: tray defaults will run on the new panel" [ ! -e "$XDG_STATE_HOME/raye/tray-defaults-done" ]
+check "reset: old tray marker is kept for undo" [ -e "$state/reset-20261031-142200/state/raye/tray-defaults-done" ]
+check "reset: saved window positions are cleared" sh -c "[ ! -d '$cfg/session' ] && [ -f '$saved/session/kwin_123' ]"
 out=$(run status)
 check "reset: undo offered for 30 days" sh -c "echo '$out' | grep -qx 'undo 20261031142200 30'"
 
@@ -125,6 +132,8 @@ check "undo: 20 days left after 10" sh -c "echo '$out' | grep -qx 'undo 20261031
 run schedule-undo
 check "undo: planned" [ "$(cat "$state/reset-pending")" = undo ]
 run apply-pending
+check "undo: old tray marker is restored" [ -e "$XDG_STATE_HOME/raye/tray-defaults-done" ]
+check "undo: saved window positions are restored" [ -f "$cfg/session/kwin_123" ]
 check "undo: kwinrc back" grep -qx "mine=kwinrc" "$cfg/kwinrc"
 check "undo: nested file back" grep -qx "gtk-theme-name=Mine" "$cfg/gtk-3.0/settings.ini"
 check "undo: folder back" grep -qx "LookAndFeelPackage=mine" "$cfg/kdedefaults/package"
@@ -133,6 +142,18 @@ check "undo: what Plasma wrote is kept aside" grep -qx fresh "$state/undone-2026
 check "undo: saved reset gone" [ ! -e "$state/reset-20261031-142200" ]
 check "undo: nothing more to undo" [ "$(run status)" = "pending none" ]
 
+# undo of a reset made before taskbar and session settings were saved
+now=20261120142200
+make_home
+mkdir -p "$state/reset-20261110-142200/config"
+echo "old reset" > "$state/reset-20261110-142200/config/kwinrc"
+mkdir -p "$XDG_STATE_HOME/raye"
+touch "$XDG_STATE_HOME/raye/tray-defaults-done"
+run schedule-undo
+run apply-pending
+check "legacy undo: taskbar settings stay in place" [ -f "$cfg/raye-taskbarrc" ]
+check "legacy undo: saved window positions stay in place" [ -f "$cfg/session/kwin_123" ]
+check "legacy undo: current tray marker stays in place" [ -f "$XDG_STATE_HOME/raye/tray-defaults-done" ]
 # keep the wallpaper
 now=20261201080000
 make_home
