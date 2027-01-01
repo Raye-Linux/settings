@@ -1,3 +1,10 @@
+raye-settings (2.1.3~dev1) resolute; urgency=medium
+
+  * Resetting the desktop clears saved window positions and taskbar settings,
+    and reapplies the tray defaults at the next sign-in.
+
+ -- Navefox <341632521+Navefox@users.noreply.github.com>  Fri, 01 Jan 2027 02:48:46 +0000
+
 raye-settings (2.1.3) resolute; urgency=medium
 
   * After a password change, Settings can set the wallet password again, or
