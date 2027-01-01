@@ -19,6 +19,7 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_STATE_HOME="$HOME/.local/state"
 export RAYE_RESET_AS_ROOT=yes
+export RAYE_SETUP_MARKS="$work/no-list" # the built-in list, whatever is installed
 cfg=$XDG_CONFIG_HOME
 state=$XDG_DATA_HOME/raye-settings
 run() { RAYE_RESET_NOW=$now sh "$helper" "$@"; }
@@ -154,6 +155,120 @@ run apply-pending
 check "legacy undo: taskbar settings stay in place" [ -f "$cfg/raye-taskbarrc" ]
 check "legacy undo: saved window positions stay in place" [ -f "$cfg/session/kwin_123" ]
 check "legacy undo: current tray marker stays in place" [ -f "$XDG_STATE_HOME/raye/tray-defaults-done" ]
+
+# A reset account gets what a new one gets. sign_in does what the first
+# sign-in does: with the theme's own scripts and list when they are there
+# (RAYE_THEME_SOURCE, or installed), else with stand-ins that work once.
+theme=${RAYE_THEME_SOURCE:-}
+if [ -n "$theme" ]; then
+    shortcuts=$theme/config/raye-shortcut-defaults keys=$theme/config/kglobalshortcutsrc
+    tray=$theme/session/raye-tray-defaults list=$theme/config/setup-marks
+else
+    shortcuts=/usr/libexec/raye-shortcut-defaults keys=/usr/share/raye/kglobalshortcutsrc
+    tray=/usr/libexec/raye-tray-defaults list=/usr/share/raye/setup-marks
+fi
+appletsrc=plasma-org.kde.plasma.desktop-appletsrc
+# plasmashell's side: what the tray was told is kept with the taskbar
+mkdir -p "$work/session"
+cat > "$work/session/gdbus" <<'EOF'
+#!/bin/sh
+for last; do :; done
+printf '%s\n' "$last" >> "$XDG_CONFIG_HOME/plasma-org.kde.plasma.desktop-appletsrc"
+EOF
+chmod +x "$work/session/gdbus"
+once() { # mark file: a stand-in
+    [ -e "$XDG_STATE_HOME/$1" ] && return
+    mkdir -p "$XDG_STATE_HOME/raye"
+    echo "set up" >> "$cfg/$2"
+    echo done > "$XDG_STATE_HOME/$1"
+}
+sign_in() {
+    if [ -f "$cfg/plasma-workspace/env/raye-reset-settings.sh" ]; then
+        (RAYE_RESET_NOW=$now; export RAYE_RESET_NOW; . "$cfg/plasma-workspace/env/raye-reset-settings.sh")
+    fi
+    mkdir -p "$cfg"
+    [ -e "$cfg/$appletsrc" ] || echo "the first taskbar" > "$cfg/$appletsrc"
+    if [ "$real" = yes ]; then
+        sh "$shortcuts" "$keys"
+        PATH="$work/session:$PATH" sh "$tray"
+    else
+        once raye/shortcut-defaults kglobalshortcutsrc
+        once raye/tray-defaults-done "$appletsrc"
+    fi
+}
+everything() { # what the account has, file by file, without the saved copies
+    (cd "$HOME" && find . -type f ! -path './.local/share/raye-settings/*' ! -name '*.lock' | LC_ALL=C sort |
+        while IFS= read -r f; do echo "== $f"; cat "$f"; done)
+}
+use_home() { # folder
+    HOME=$1
+    XDG_CONFIG_HOME=$HOME/.config XDG_DATA_HOME=$HOME/.local/share XDG_STATE_HOME=$HOME/.local/state
+    cfg=$XDG_CONFIG_HOME
+    state=$XDG_DATA_HOME/raye-settings
+}
+compare_accounts() { # name
+    now=20261202080000
+    use_home "$work/$1"
+    sign_in
+    everything > "$work/new"
+    # used: other shortcuts, another taskbar, Files with its toolbars moved
+    echo mine > "$cfg/kglobalshortcutsrc"
+    echo mine > "$cfg/$appletsrc"
+    printf '[Taskbar]\nPinned=firefox.desktop\nAppsOrder=org.kde.dolphin,firefox\n' > "$cfg/rayeshellrc"
+    echo mine > "$cfg/raye-taskbarrc"
+    mkdir -p "$cfg/session" && echo mine > "$cfg/session/kwin_1"
+    echo mine > "$XDG_STATE_HOME/dolphinstaterc"
+    everything > "$work/used"
+    sign_in
+    everything > "$work/again"
+    check "$1: a sign-in without a reset changes nothing" cmp "$work/used" "$work/again"
+    run schedule
+    sign_in
+    everything > "$work/reset"
+    if diff -u "$work/new" "$work/reset" > "$work/diff"; then
+        ok "$1: a reset account is the same as a new one"
+    else
+        fail "$1: a reset account is the same as a new one"
+        cut -c1-160 "$work/diff" | head -40
+    fi
+    now=20261202090000
+    run schedule-undo
+    sign_in
+    everything > "$work/back"
+    check "$1: the undo brings all of it back" cmp "$work/used" "$work/back"
+}
+real=no
+compare_accounts "built-in list"
+if [ -r "$shortcuts" ] && [ -r "$tray" ] && [ -r "$list" ] && command -v kwriteconfig6 >/dev/null; then
+    real=yes
+    RAYE_SETUP_MARKS=$list
+    compare_accounts "scripts of the theme"
+    RAYE_SETUP_MARKS=$work/no-list
+else
+    echo "skip - the scripts of the theme are not here"
+fi
+use_home "$work/home"
+
+# a name that leads out of ~/.local/state is never followed
+now=20261203080000
+make_home
+mkdir -p "$XDG_STATE_HOME/raye"
+echo done > "$XDG_STATE_HOME/raye/tray-defaults-done"
+printf '%s\n' "../../Documents" "$HOME/Pictures" "# a note" "" "raye/tray-defaults-done" > "$work/list"
+RAYE_SETUP_MARKS=$work/list
+run schedule
+RAYE_PROFILE=standard
+export RAYE_PROFILE
+run apply-pending
+check "KDE's own desktop: Raye's marks stay" [ -e "$XDG_STATE_HOME/raye/tray-defaults-done" ]
+unset RAYE_PROFILE
+now=20261203090000
+run schedule
+run apply-pending
+check "list: the mark is taken" [ ! -e "$XDG_STATE_HOME/raye/tray-defaults-done" ]
+check "list: files outside stay" sh -c "[ -e '$HOME/Documents/letter.txt' ] && [ -e '$HOME/Pictures/sea.png' ]"
+RAYE_SETUP_MARKS=$work/no-list
+
 # keep the wallpaper
 now=20261201080000
 make_home

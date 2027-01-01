@@ -34,6 +34,8 @@ pending=$state/reset-pending
 hook=$config/plasma-workspace/env/raye-reset-settings.sh
 autostart=$config/autostart/raye-keep-wallpaper.desktop
 keep_days=30
+marks_home=${XDG_STATE_HOME:-$HOME/.local/state}
+marks_file=${RAYE_SETUP_MARKS:-/usr/share/raye/setup-marks}
 
 self=$(readlink -f "$0")
 now=${RAYE_RESET_NOW:-$(date +%Y%m%d%H%M%S)}
@@ -64,6 +66,33 @@ settings_list() {
             printf '%s\n' "$name"
         done
     )
+}
+
+# What says under ~/.local/state that the account was already set up. The
+# reset takes these marks away, so the next sign-in does what the first one
+# of a new account did: shortcuts, tray. Raye's theme has the list, beside
+# the scripts that leave the marks; the one here is for an older theme.
+setup_marks() {
+    if [ -r "$marks_file" ]; then
+        cat -- "$marks_file"
+    else
+        printf '%s\n' raye/shortcut-defaults raye/tray-defaults-done raye/tray-phone dolphinstaterc
+    fi | while IFS= read -r rel; do
+        case $rel in
+        ''|'#'*|/*|..|../*|*/..|*/../*) continue ;;
+        # KDE's own desktop is not set up by Raye: its reset leaves Raye's be
+        raye/*) [ "${RAYE_PROFILE:-}" = standard ] && continue ;;
+        esac
+        printf '%s\n' "$rel"
+    done
+}
+
+# Move the marks named on stdin from one tree to another.
+move_marks() { # from to
+    while IFS= read -r rel; do
+        [ -e "$1/$rel" ] || continue
+        mkdir -p -- "$(dirname -- "$2/$rel")" && mv -- "$1/$rel" "$2/$rel" || return 1
+    done
 }
 
 # The age of a saved folder from its name: reset-20261031-142200.
@@ -154,15 +183,10 @@ do_reset() { # [keep-wallpaper]
         picture= lock=
     fi
     move_settings "$config" "$saved/config" || return 1
-    # The panel was rebuilt from the desktop defaults. Let the tray
-    # defaults run again at the next login so its overflow matches a fresh
-    # install. Keep its old marker with the undo copy so an undo does not
-    # rerun defaults on the restored panel.
-    tray_done=${XDG_STATE_HOME:-$HOME/.local/state}/raye/tray-defaults-done
-    if [ -e "$tray_done" ]; then
-        mkdir -p -- "$saved/state/raye" || return 1
-        mv -- "$tray_done" "$saved/state/raye/tray-defaults-done" || return 1
-    fi
+    # The old marks stay with the undo copy, and the list with them: an undo
+    # does not set up again what it brings back.
+    setup_marks > "$saved/marks" || return 1
+    move_marks "$marks_home" "$saved/state" < "$saved/marks" || return 1
     if [ -n "$lock" ]; then
         printf '%s\n' "$lock" > "$config/kscreenlockerrc"
     fi
@@ -198,14 +222,9 @@ do_undo() {
             fi
         done
     fi
-    tray_done=${XDG_STATE_HOME:-$HOME/.local/state}/raye/tray-defaults-done
-    if [ -e "$saved/covers-taskbar" ] && [ -e "$tray_done" ]; then
-        mkdir -p -- "$undone/state/raye" || return 1
-        mv -- "$tray_done" "$undone/state/raye/tray-defaults-done" || return 1
-    fi
-    if [ -e "$saved/state/raye/tray-defaults-done" ]; then
-        mkdir -p -- "$(dirname -- "$tray_done")" || return 1
-        mv -- "$saved/state/raye/tray-defaults-done" "$tray_done" || return 1
+    if [ -e "$saved/marks" ]; then
+        move_marks "$marks_home" "$undone/state" < "$saved/marks" || return 1
+        move_marks "$saved/state" "$marks_home" < "$saved/marks" || return 1
     fi
     config_saved=$saved/config
     (
