@@ -1,3 +1,13 @@
+raye-settings (2.1.7) resolute; urgency=medium
+
+  * "Reset your settings" also resets the taskbar and where windows open, and
+    the next sign-in sets up the shortcuts and the icons beside the clock as
+    for a new account. The undo brings all of it back.
+  * The undo of a reset also brings the desktop icons back.
+  * The names in the time zone list sit in the middle of their row.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 01 Jan 2027 10:50:35 +0000
+
 raye-settings (2.1.6) resolute; urgency=medium
 
   * Remove GNOME also takes GNOME's Settings and Help apps, and says that a
