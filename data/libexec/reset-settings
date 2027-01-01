@@ -77,7 +77,7 @@ setup_marks() {
         cat -- "$marks_file"
     else
         printf '%s\n' raye/shortcut-defaults raye/snap-arrow-keys raye/tray-defaults-done raye/tray-phone \
-            raye/light-mode dolphinstaterc
+            raye/light-mode dolphinstaterc kactivitymanagerdstaterc
     fi | while IFS= read -r rel; do
         case $rel in
         ''|'#'*|/*|..|../*|*/..|*/../*) continue ;;
@@ -223,10 +223,12 @@ do_undo() {
             fi
         done
     fi
-    if [ -e "$saved/marks" ]; then
-        move_marks "$marks_home" "$undone/state" < "$saved/marks" || return 1
-        move_marks "$saved/state" "$marks_home" < "$saved/marks" || return 1
-    fi
+    # An older reset kept no marks. The activity in use since then goes with
+    # the undo (Plasma takes the one that is back): a desktop whose activity
+    # is gone shows no icons.
+    [ -e "$saved/marks" ] || echo kactivitymanagerdstaterc > "$saved/marks" || return 1
+    move_marks "$marks_home" "$undone/state" < "$saved/marks" || return 1
+    move_marks "$saved/state" "$marks_home" < "$saved/marks" || return 1
     config_saved=$saved/config
     (
         cd "$config_saved" || exit 1

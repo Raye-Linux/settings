@@ -150,8 +150,11 @@ mkdir -p "$state/reset-20261110-142200/config"
 echo "old reset" > "$state/reset-20261110-142200/config/kwinrc"
 mkdir -p "$XDG_STATE_HOME/raye"
 touch "$XDG_STATE_HOME/raye/tray-defaults-done"
+printf '[activities]\nold=Default\n' > "$state/reset-20261110-142200/config/kactivitymanagerdrc"
+printf '[main]\ncurrentActivity=new\n' > "$XDG_STATE_HOME/kactivitymanagerdstaterc"
 run schedule-undo
 run apply-pending
+check "legacy undo: no current activity that is gone" [ ! -e "$XDG_STATE_HOME/kactivitymanagerdstaterc" ]
 check "legacy undo: taskbar settings stay in place" [ -f "$cfg/raye-taskbarrc" ]
 check "legacy undo: saved window positions stay in place" [ -f "$cfg/session/kwin_123" ]
 check "legacy undo: current tray marker stays in place" [ -f "$XDG_STATE_HOME/raye/tray-defaults-done" ]
@@ -189,6 +192,12 @@ sign_in() {
     fi
     mkdir -p "$cfg"
     [ -e "$cfg/$appletsrc" ] || echo "the first taskbar" > "$cfg/$appletsrc"
+    # Plasma's: an activity is made once, the current one is in the state
+    grep -qs activities "$cfg/kactivitymanagerdrc" ||
+        printf '[activities]\n%s=Default\n' "${activity:=first}" > "$cfg/kactivitymanagerdrc"
+    mkdir -p "$XDG_STATE_HOME"
+    [ -e "$XDG_STATE_HOME/kactivitymanagerdstaterc" ] ||
+        sed -n 's/=Default//p' "$cfg/kactivitymanagerdrc" > "$XDG_STATE_HOME/kactivitymanagerdstaterc"
     if [ "$real" = yes ]; then
         sh "$shortcuts" "$keys"
         PATH="$work/session:$PATH" sh "$tray"
@@ -220,6 +229,8 @@ compare_accounts() { # name
     printf '[Taskbar]\nPinned=firefox.desktop\nAppsOrder=org.kde.dolphin,firefox\n' > "$cfg/rayeshellrc"
     echo mine > "$cfg/raye-taskbarrc"
     mkdir -p "$cfg/session" && echo mine > "$cfg/session/kwin_1"
+    printf '[activities]\nmine=Default\n' > "$cfg/kactivitymanagerdrc"
+    echo mine > "$XDG_STATE_HOME/kactivitymanagerdstaterc"
     echo mine > "$XDG_STATE_HOME/dolphinstaterc"
     everything > "$work/used"
     sign_in
