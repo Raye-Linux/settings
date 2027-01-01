@@ -58,7 +58,7 @@ session_of() {
         END { print v }
     ' "$sddm_home/.config/raye-signin.conf" 2>/dev/null)
     case $chosen in
-    raye-hyprland.desktop|raye-plasma-standard.desktop)
+    raye-hyprland.desktop|raye-plasma-standard.desktop|gnome.desktop)
         if [ -f "$sessions/$chosen" ]; then echo "$chosen"; return; fi ;;
     esac
     echo plasma
@@ -77,6 +77,26 @@ write() { # the file we own, with this User= (empty: nobody)
         fi
     } > "$tmp" || exit 1
     mv -f "$tmp" "$file" || exit 1
+}
+
+# Setup leaves "[Autologin] Session=" without a User= in /etc/sddm.conf, read
+# after our file: it would open that desktop, not the account's. With a User=
+# there, the file is the administrator's and stays as it is.
+session_in_main() { # the Session= our account needs
+    [ -f "$main" ] || return 0
+    new=$(awk -v s="$1" '
+        { line = $0; sub(/\r$/, "", line); gsub(/^[ \t]+|[ \t]+$/, "", line) }
+        NR == FNR {
+            if (line ~ /^\[/) section = line
+            else if (section == "[Autologin]" && line ~ /^User[ \t]*=[ \t]*[^ \t]/) named = 1
+            next
+        }
+        line ~ /^\[/ { inside = (line == "[Autologin]") }
+        inside && !named && line ~ /^Session[ \t]*=/ { print "Session=" s; next }
+        { print }
+    ' "$main" "$main") || return 0
+    [ "$new" = "$(cat "$main")" ] && return 0
+    printf '%s\n' "$new" > "$main.new" && chmod 644 "$main.new" && mv -f "$main.new" "$main"
 }
 
 # what was asked has to be what SDDM now reads, or it failed
@@ -101,6 +121,7 @@ on)
         rm -f "$file"
         verify "$login"
     fi
+    session_in_main "$(session_of "$login")"
     ;;
 off)
     rm -f "$file" || exit 1

@@ -107,12 +107,24 @@ class TestDesktopEnvironment : public QObject
         return QString::fromUtf8(f.readAll()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
     }
 
+    QString m_preview;
+
     DesktopEnvironment::PackageRunner fakePackages()
     {
         return [this](const QString &operation, const QStringList &names, std::function<void(int)> progress,
                       std::function<void(bool, const QString &)> done) {
             m_packageCalls << operation + QLatin1Char(' ') + names.join(QLatin1Char(' '));
             progress(40);
+            if (operation == QLatin1String("preview")) {
+                QTimer::singleShot(0, [done, this] { done(m_packagesWork, m_preview); });
+                return;
+            }
+            if (operation == QLatin1String("remove-exact")) {
+                if (m_packagesWork && names.contains(QLatin1String("raye-gnome")))
+                    QFile::remove(sessions() + QLatin1Char('/') + QStringLiteral("gnome.desktop"));
+                QTimer::singleShot(0, [done, this] { done(m_packagesWork, QString()); });
+                return;
+            }
             if (m_packagesWork) {
                 for (const QString &name : names) {
                     const QString file = name == QLatin1String("raye-hyprland") ? QStringLiteral("raye-hyprland.desktop")
@@ -202,7 +214,10 @@ private Q_SLOTS:
     {
         QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("KDE")), QStringLiteral("plasma"));
         QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("Hyprland")), QStringLiteral("hyprland"));
-        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("ubuntu:GNOME")), QString());
+        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("GNOME")), QStringLiteral("gnome"));
+        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("XFCE")), QString());
+        QCOMPARE(DesktopEnvironment::packageOf(QStringLiteral("gnome")), QStringLiteral("raye-gnome"));
+        QCOMPARE(DesktopEnvironment::sessionFileOf(QStringLiteral("gnome")), QStringLiteral("gnome.desktop"));
         QCOMPARE(DesktopEnvironment::desktopOf(QString()), QString());
         // KDE Plasma (standard) is Plasma too: its session says so
         QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("KDE"), QStringLiteral("standard")), QStringLiteral("plasma-standard"));
@@ -386,6 +401,58 @@ private Q_SLOTS:
         QVERIFY(d->plasmaInstalled());
     }
 
+    void gnomesSettingsAppGoesWithGnome()
+    {
+        // a suggestion of accountsservice alone would keep it in the Start menu
+        const QStringList core = DesktopEnvironment::gnomeCore();
+        QVERIFY(core.contains(QStringLiteral("gnome-control-center")));
+        QVERIFY(core.contains(QStringLiteral("yelp")));
+        for (const QString &name : core)
+            QVERIFY2(!name.startsWith(QLatin1String("raye-")), qPrintable(name));
+    }
+
+    void gnomesRemovalTakesOnlyWhatIsShown()
+    {
+        // gone with GNOME, but not: what was unused before, what the person
+        // added, anything else of Raye's
+        QStringList blockers;
+        QCOMPARE(DesktopEnvironment::readPreview(QStringLiteral("S raye-gnome\nS gnome-shell\nS gdm3\nS old-library\n"
+                                                                "B old-library\nM vim\nM raye-gnome\n"),
+                                                 &blockers),
+                 QStringList({QStringLiteral("gdm3"), QStringLiteral("gnome-shell"), QStringLiteral("raye-gnome")}));
+        QVERIFY(blockers.isEmpty());
+        DesktopEnvironment::readPreview(
+            QStringLiteral("S raye-gnome\nS gnome-shell\nS my-extension\nS raye-shell\nM my-extension\n"), &blockers);
+        QCOMPARE(blockers, QStringList({QStringLiteral("my-extension"), QStringLiteral("raye-shell")}));
+    }
+
+    void gnomeIsRemovedOnlyAfterItsListWasShown()
+    {
+        touch(QStringLiteral("plasma.desktop"));
+        touch(QStringLiteral("gnome.desktop"));
+        auto d = make(QStringLiteral("KDE"));
+        m_packageCalls.clear();
+        QVERIFY(!d->remove(QStringLiteral("gnome"))); // nothing was shown yet
+        // something the person added needs GNOME: nothing to remove
+        m_preview = QStringLiteral("S raye-gnome\nS my-extension\nM my-extension\n");
+        QSignalSpy shown(d.get(), &DesktopEnvironment::removalChanged);
+        d->previewRemoval();
+        QVERIFY(shown.wait());
+        QCOMPARE(d->removalBlockers(), QStringList{QStringLiteral("my-extension")});
+        QVERIFY(d->removalList().isEmpty());
+        QVERIFY(!d->remove(QStringLiteral("gnome")));
+        m_preview = QStringLiteral("S raye-gnome\nS gnome-shell\n");
+        d->previewRemoval();
+        QVERIFY(shown.wait());
+        QCOMPARE(d->removalList(), QStringList({QStringLiteral("gnome-shell"), QStringLiteral("raye-gnome")}));
+        QSignalSpy done(d.get(), &DesktopEnvironment::finished);
+        QVERIFY(d->remove(QStringLiteral("gnome")));
+        QVERIFY(done.wait());
+        QCOMPARE(m_packageCalls.last(), QStringLiteral("remove-exact gnome-shell raye-gnome"));
+        QVERIFY(done.first().at(2).toBool());
+        QVERIFY(!d->gnomeInstalled());
+    }
+
     void myHyprlandSettingsOpenThroughTheConfigTool()
     {
         // the button runs raye-hyprland-config open, which makes the file
@@ -442,7 +509,8 @@ private Q_SLOTS:
         for (const QJsonValue &v : entries)
             ids << v.toObject().value(QStringLiteral("id")).toString();
         for (const char *id : {"personalization/desktop#plasma", "personalization/desktop#hyprland", "personalization/desktop#remove-hyprland",
-                               "personalization/desktop#plasma-standard", "personalization/desktop#remove-plasma-standard"})
+                               "personalization/desktop#plasma-standard", "personalization/desktop#remove-plasma-standard",
+                               "personalization/desktop#gnome", "personalization/desktop#remove-gnome"})
             QVERIFY2(ids.contains(QLatin1String(id)), id);
         // the page itself is in the index from the layout; its words are synonyms
         QVERIFY(!ids.contains(QLatin1String("personalization/desktop")));

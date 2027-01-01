@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Personalization > Desktop environment: KDE Plasma (the Raye desktop) or
-// Hyprland, the one this account uses. A card per desktop with a small
+// Personalization > Desktop environment: KDE Plasma (the Raye desktop),
+// Hyprland, KDE Plasma (standard) or GNOME, the one this account uses. A card per desktop with a small
 // picture of it; the one in use says so. Picking the other card shows,
 // right on the page, what a switch does (the open apps close and open
 // again there, the apps open now) and two buttons: switch now (no
@@ -40,7 +40,7 @@ PageScaffold {
     property bool waitingForApps: false
     // what the password line under the switch says, "" for nothing
     property string walletError: ""
-    readonly property bool walletShown: desktops.walletAsks && desktops.canSwitchNow && !keeping
+    readonly property bool walletShown: desktops.walletAsks && desktops.canSwitchNow && !keeping && target !== "gnome"
 
     // the other desktop picked, or this one again while the next sign-in
     // would open the other
@@ -50,11 +50,13 @@ PageScaffold {
     function nameOf(desktop) {
         return desktop === "hyprland" ? i18nc("@title desktop environment", "Hyprland")
              : desktop === "plasma-standard" ? i18nc("@title desktop environment", "KDE Plasma (standard)")
+             : desktop === "gnome" ? i18nc("@title desktop environment", "GNOME")
              : i18nc("@title desktop environment", "KDE Plasma")
     }
     function installed(desktop) {
         return desktop === "hyprland" ? desktops.hyprlandInstalled
              : desktop === "plasma-standard" ? desktops.standardInstalled
+             : desktop === "gnome" ? desktops.gnomeInstalled
              : desktop === "plasma" && desktops.plasmaInstalled
     }
 
@@ -227,14 +229,16 @@ PageScaffold {
                : i18nc("@info", "Try again. If it keeps failing, restart the PC.")
     }
 
-    RowLayout {
+    GridLayout {
         id: cards
         objectName: "desktopCards"
         Layout.fillWidth: true
-        spacing: Theme.s4
+        columns: 2
+        columnSpacing: Theme.s4
+        rowSpacing: Theme.s4
 
         Repeater {
-            model: ["plasma", "hyprland", "plasma-standard"]
+            model: ["plasma", "hyprland", "plasma-standard", "gnome"]
             delegate: RadioCard {
                 id: card
                 required property string modelData
@@ -251,6 +255,8 @@ PageScaffold {
                              ? i18nc("@info", "A tiling desktop: windows line up side by side on their own, and you do most things with the keyboard. For people who already know Hyprland.")
                              : modelData === "plasma-standard"
                              ? i18nc("@info", "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system. Your Raye desktop is kept as it is for when you come back.")
+                             : modelData === "gnome"
+                             ? i18nc("@info", "GNOME as GNOME makes it: its own look, top bar and overview, on the same Raye system. Updates stay in Raye Update, and your Raye desktop is kept as it is.")
                              : i18nc("@info", "The full Raye desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap.")
                 checked: page.target === modelData
                 enabled: page.desktops.busy === ""
@@ -437,7 +443,7 @@ PageScaffold {
     }
 
     SectionHeader {
-        visible: removeCard.visible || removeStandardCard.visible
+        visible: removeCard.visible || removeStandardCard.visible || removeGnomeCard.visible
         text: i18nc("@title:group", "Related")
     }
 
@@ -525,6 +531,26 @@ PageScaffold {
         onButtonClicked: removeStandardDialog.open()
     }
 
+    ButtonCard {
+        id: removeGnomeCard
+        objectName: "removeGnome"
+        Layout.fillWidth: true
+        visible: page.desktops.gnomeInstalled && (page.desktops.plasmaInstalled || page.desktops.hyprlandInstalled)
+        enabled: page.desktops.busy === "" && page.desktops.canRemoveGnome
+        iconName: "org.raye.settings-trash"
+        iconFallback: "edit-delete"
+        title: i18nc("@title", "Remove GNOME")
+        description: page.desktops.canRemoveGnome
+                     ? i18nc("@info", "The Raye desktop isn't touched, and you can install GNOME again here.")
+                     : i18nc("@info", "Switch to the Raye desktop first: GNOME is in use or opens at your next sign-in.")
+        searchId: "remove-gnome"
+        buttonText: i18nc("@action:button", "Remove")
+        onButtonClicked: {
+            page.desktops.previewRemoval()
+            removeGnomeDialog.open()
+        }
+    }
+
     ContentDialog {
         id: removeDialog
         objectName: "removeDialog"
@@ -541,5 +567,40 @@ PageScaffold {
         text: i18nc("@info", "Its sign-in choice is removed from this PC. The Raye desktop stays as it is, with your settings.")
         primaryText: i18nc("@action:button", "Remove")
         onAccepted: page.desktops.remove("plasma-standard")
+    }
+
+    ContentDialog {
+        id: removeGnomeDialog
+        objectName: "removeGnomeDialog"
+        title: i18nc("@title:window", "Remove GNOME?")
+        readonly property var goes: page.desktops.removalList
+        readonly property var blockers: page.desktops.removalBlockers
+        text: blockers.length > 0
+              ? i18nc("@info", "GNOME stays for now: these programs you added need it. Remove them first: %1", blockers.join(", "))
+              : goes.length > 0
+                ? i18nc("@info", "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay, and so do a few shared parts that other programs can use.")
+                : i18nc("@info", "Looking at what GNOME brought…")
+        primaryText: i18nc("@action:button", "Remove")
+        primaryEnabled: goes.length > 0
+        onAccepted: page.desktops.remove("gnome")
+
+        Flickable {
+            objectName: "removeGnomeList"
+            visible: removeGnomeDialog.goes.length > 0
+            Layout.fillWidth: true
+            Layout.preferredHeight: Math.min(160, names.implicitHeight)
+            contentHeight: names.implicitHeight
+            contentWidth: width
+            clip: true
+            Text {
+                id: names
+                width: parent.width
+                text: removeGnomeDialog.goes.join(", ")
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                font: Theme.body
+                color: Theme.text
+            }
+        }
     }
 }

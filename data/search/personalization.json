@@ -114,6 +114,43 @@
             ]
         },
         {
+            "id": "personalization/desktop#gnome",
+            "label": "GNOME",
+            "label_fr": "GNOME",
+            "label_es": "GNOME",
+            "label_de": "GNOME",
+            "label_pt": "GNOME",
+            "label_it": "GNOME",
+            "label_uk": "GNOME",
+            "label_hu": "GNOME",
+            "label_ru": "GNOME",
+            "keywords": [
+                "gnome shell",
+                "overview desktop"
+            ],
+            "keywords_fr": [
+                "bureau gnome"
+            ]
+        },
+        {
+            "id": "personalization/desktop#remove-gnome",
+            "label": "Remove GNOME",
+            "label_fr": "Supprimer GNOME",
+            "label_es": "Quitar GNOME",
+            "label_de": "GNOME entfernen",
+            "label_pt": "Remover o GNOME",
+            "label_it": "Rimuovi GNOME",
+            "label_uk": "Видалити GNOME",
+            "label_hu": "GNOME eltávolítása",
+            "label_ru": "Удалить GNOME",
+            "keywords": [
+                "uninstall gnome"
+            ],
+            "keywords_fr": [
+                "désinstaller gnome"
+            ]
+        },
+        {
             "id": "personalization/desktop#remove-hyprland",
             "label": "Remove Hyprland",
             "label_fr": "Supprimer Hyprland",

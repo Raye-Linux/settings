@@ -9,7 +9,7 @@ import org.raye.settings
 Rectangle {
     id: preview
 
-    // "plasma", "hyprland" or "plasma-standard"
+    // "plasma", "hyprland", "plasma-standard" or "gnome"
     property string desktop: "plasma"
 
     implicitWidth: 240
@@ -43,11 +43,37 @@ Rectangle {
         }
     }
 
+    // GNOME: a thin top bar with the clock in the middle, two windows
+    Item {
+        objectName: "gnomePicture"
+        anchors.fill: parent
+        visible: preview.desktop === "gnome"
+        Rectangle {
+            width: parent.width; height: parent.height * 0.08
+            color: Theme.layerSolid
+            Rectangle {
+                anchors.centerIn: parent
+                width: parent.width * 0.14; height: Math.max(2, parent.height * 0.34)
+                radius: height / 2
+                color: Theme.textSecondary
+            }
+        }
+        MiniWindow {
+            x: parent.width * 0.08; y: parent.height * 0.18
+            width: parent.width * 0.48; height: parent.height * 0.56
+        }
+        MiniWindow {
+            active: true
+            x: parent.width * 0.40; y: parent.height * 0.30
+            width: parent.width * 0.50; height: parent.height * 0.56
+        }
+    }
+
     // KDE Plasma
     Item {
         objectName: "plasmaPicture"
         anchors.fill: parent
-        visible: preview.desktop !== "hyprland"
+        visible: preview.desktop !== "hyprland" && preview.desktop !== "gnome"
         MiniWindow {
             x: parent.width * 0.10; y: parent.height * 0.12
             width: parent.width * 0.52; height: parent.height * 0.52

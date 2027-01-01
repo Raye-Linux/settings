@@ -1,3 +1,26 @@
+raye-settings (2.1.6) resolute; urgency=medium
+
+  * Remove GNOME also takes GNOME's Settings and Help apps, and says that a
+    few shared parts stay.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 01 Jan 2027 03:05:00 +0000
+
+raye-settings (2.1.5) resolute; urgency=medium
+
+  * Remove GNOME shows the packages first and removes exactly those: GNOME's
+    shell and sign-in programs go too, programs you added stay.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 01 Jan 2027 01:30:00 +0000
+
+raye-settings (2.1.4) resolute; urgency=medium
+
+  * Personalization, Desktop environment: GNOME can be installed, chosen and
+    removed.
+  * Automatic sign-in opens the desktop that was chosen, also on a PC where
+    Setup had written one for everybody.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 31 Dec 2026 21:40:00 +0000
+
 raye-settings (2.1.3) resolute; urgency=medium
 
   * After a password change, Settings can set the wallet password again, or

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Personalization > Desktop environment: KDE Plasma (the Raye desktop) or
-// Hyprland, the desktop this account signs in to.
+// Personalization > Desktop environment: KDE Plasma (the Raye desktop),
+// Hyprland, KDE Plasma (standard) or GNOME, the desktop this account signs
+// in to. From GNOME the other desktop opens at the next sign-in only.
 //
 // Switching now (switchNow): the open apps are written down, the
 // desktop-session helper (pkexec, no password: it only ever acts for the
@@ -58,18 +59,22 @@ class DesktopEnvironment : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
-    // the desktop of the session Settings runs in: "plasma", "hyprland", "" (another)
+    // the desktop of the session Settings runs in: "plasma", "hyprland",
+    // "plasma-standard", "gnome", "" (another)
     Q_PROPERTY(QString current READ current CONSTANT)
     // the desktop the next sign-in opens
     Q_PROPERTY(QString next READ next NOTIFY changed)
     Q_PROPERTY(bool plasmaInstalled READ plasmaInstalled NOTIFY changed)
     Q_PROPERTY(bool hyprlandInstalled READ hyprlandInstalled NOTIFY changed)
     Q_PROPERTY(bool standardInstalled READ standardInstalled NOTIFY changed)
+    Q_PROPERTY(bool gnomeInstalled READ gnomeInstalled NOTIFY changed)
     // the next sign-in opens another desktop than this one
     Q_PROPERTY(bool signOutNeeded READ signOutNeeded NOTIFY changed)
     Q_PROPERTY(bool canRemoveHyprland READ canRemoveHyprland NOTIFY changed)
     Q_PROPERTY(bool canRemoveStandard READ canRemoveStandard NOTIFY changed)
+    Q_PROPERTY(bool canRemoveGnome READ canRemoveGnome NOTIFY changed)
     // a switch right now can be offered: this session is Plasma or Hyprland
+    // (GNOME's apps cannot be listed, so it gets the next sign-in)
     Q_PROPERTY(bool canSwitchNow READ canSwitchNow NOTIFY changed)
     // "", "installing", "switching" (the next sign-in), "preparing" (a
     // switch now, before leaving), "leaving", "removing"
@@ -83,9 +88,15 @@ class DesktopEnvironment : public QObject
     // saved passwords (KDE wallet) open with it on the other desktop, as
     // they do at a normal sign-in (wallethandoff.h)
     Q_PROPERTY(bool walletAsks READ walletAsks NOTIFY changed)
+    // removing GNOME: the packages that would go (previewRemoval), and the
+    // programs the person added that need GNOME, so it has to stay
+    Q_PROPERTY(QStringList removalList READ removalList NOTIFY removalChanged)
+    Q_PROPERTY(QStringList removalBlockers READ removalBlockers NOTIFY removalChanged)
 
 public:
-    // (operation "install" or "remove", package names, progress 0-100, done(ok, error text))
+    // (operation "install", "remove", "preview" or "remove-exact", package names,
+    // progress 0-100, done(ok, error text)); "preview" answers with what would be
+    // removed, in the text, as readPreview() reads it
     using PackageRunner = std::function<void(const QString &, const QStringList &, std::function<void(int)>,
                                              std::function<void(bool, const QString &)>)>;
     // the desktop ids of the open apps, given to done (asynchronous)
@@ -106,16 +117,29 @@ public:
     bool plasmaInstalled() const { return m_plasma; }
     bool hyprlandInstalled() const { return m_hyprland; }
     bool standardInstalled() const { return m_standard; }
+    bool gnomeInstalled() const { return m_gnome; }
     bool signOutNeeded() const;
     bool canRemoveHyprland() const { return canRemove(QStringLiteral("hyprland")); }
     bool canRemoveStandard() const { return canRemove(QStringLiteral("plasma-standard")); }
+    bool canRemoveGnome() const { return canRemove(QStringLiteral("gnome")); }
     bool canRemove(const QString &desktop) const;
-    bool canSwitchNow() const { return !m_current.isEmpty(); }
+    bool canSwitchNow() const { return !m_current.isEmpty() && m_current != QLatin1String("gnome"); }
     QString busy() const { return m_busy; }
     QString busyDesktop() const { return m_busyDesktop; }
     int busyPercent() const { return m_busyPercent; }
     QStringList openApps() const { return m_openAppNames; }
     bool walletAsks() const;
+    QStringList removalList() const { return m_removalList; }
+    QStringList removalBlockers() const { return m_removalBlockers; }
+    // what removing GNOME would take away; the answer is in removalList
+    Q_INVOKABLE void previewRemoval();
+    // the packages GNOME's sign-in needs beside raye-gnome: named for removal,
+    // because something of Raye's only suggests one of them, which keeps them
+    static QStringList gnomeCore();
+    // the preview's lines ("S name" goes with GNOME, "B name" was unused
+    // before, "M name" was added by hand): what goes; blockers gets the hand
+    // added programs and the Raye packages that would go too
+    static QStringList readPreview(const QString &output, QStringList *blockers);
     // the tests: where the wallets are, what checks the password, and what
     // keeps the key for the new desktop
     using KeyKeeper = std::function<void(const QByteArray &key, std::function<void(bool)> done)>;
@@ -140,7 +164,7 @@ public:
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void refreshOpenApps();
 
-    // XDG_CURRENT_DESKTOP -> "plasma", "hyprland" or ""
+    // XDG_CURRENT_DESKTOP -> "plasma", "plasma-standard", "hyprland", "gnome" or ""
     static QString desktopOf(const QString &xdgCurrentDesktop, const QString &profile = {});
     static QString packageOf(const QString &desktop);
     static QString sessionFileOf(const QString &desktop);
@@ -164,6 +188,7 @@ Q_SIGNALS:
     void changed();
     void busyChanged();
     void openAppsChanged();
+    void removalChanged();
     // action "install", "switch" (next sign-in), "switch-now" or "remove";
     // dismissed: the password box was closed
     void finished(const QString &action, const QString &desktop, bool ok, bool dismissed, const QString &message);
@@ -194,6 +219,7 @@ private:
     bool m_plasma = false;
     bool m_hyprland = false;
     bool m_standard = false;
+    bool m_gnome = false;
     QString m_busy;
     QString m_busyDesktop;
     int m_busyPercent = -1;
@@ -205,5 +231,7 @@ private:
     KeyKeeper m_keyKeeper;
     // typed on the page for an "Install and switch now": used once
     QString m_walletPassword;
+    QStringList m_removalList;
+    QStringList m_removalBlockers;
     void armSwitch(const QString &desktop);
 };

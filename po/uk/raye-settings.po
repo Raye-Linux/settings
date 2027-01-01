@@ -14512,3 +14512,45 @@ msgstr "Збережені паролі"
 msgctxt "@title:window"
 msgid "Start with no saved passwords?"
 msgstr "Почати без збережених паролів?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title desktop environment"
+msgid "GNOME"
+msgstr "GNOME"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "GNOME as GNOME makes it: its own look, top bar and overview, on the same Raye system. Updates stay in Raye Update, and your Raye desktop is kept as it is."
+msgstr "GNOME таким, яким його робить GNOME: власний вигляд, верхня панель і режим огляду, на тій самій системі Raye. Оновлення залишаються в Raye Update, а ваша стільниця Raye зберігається як є."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Remove GNOME"
+msgstr "Видалити GNOME"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The Raye desktop isn't touched, and you can install GNOME again here."
+msgstr "Стільниця Raye не змінюється, і GNOME можна знову встановити тут."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Switch to the Raye desktop first: GNOME is in use or opens at your next sign-in."
+msgstr "Спершу перейдіть на стільницю Raye: GNOME зараз використовується або відкриється під час наступного входу."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Remove GNOME?"
+msgstr "Видалити GNOME?"
+
+msgctxt "@info"
+msgid "GNOME stays for now: these programs you added need it. Remove them first: %1"
+msgstr "GNOME поки залишається: він потрібен цим доданим вами програмам. Спочатку видаліть їх: %1"
+
+msgctxt "@info"
+msgid "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay, and so do a few shared parts that other programs can use."
+msgstr "Ці пакунки буде видалено з цього комп'ютера. Стільниця Raye, ваші файли, налаштування, паролі, збережені в GNOME, і додані вами програми залишаться. Залишаються й деякі спільні компоненти, якими можуть користуватися інші програми."
+
+msgctxt "@info"
+msgid "Looking at what GNOME brought…"
+msgstr "Перевіряємо, що приніс GNOME…"

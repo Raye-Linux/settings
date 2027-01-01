@@ -14035,3 +14035,39 @@ msgstr "Mots de passe enregistrés"
 msgctxt "@title:window"
 msgid "Start with no saved passwords?"
 msgstr "Repartir sans mots de passe enregistrés ?"
+
+msgctxt "@title desktop environment"
+msgid "GNOME"
+msgstr "GNOME"
+
+msgctxt "@info"
+msgid "GNOME as GNOME makes it: its own look, top bar and overview, on the same Raye system. Updates stay in Raye Update, and your Raye desktop is kept as it is."
+msgstr "GNOME tel que GNOME le fait : son apparence, sa barre du haut et sa vue d'ensemble, sur le même système Raye. Les mises à jour restent dans Raye Update, et votre bureau Raye est gardé tel quel."
+
+msgctxt "@title"
+msgid "Remove GNOME"
+msgstr "Supprimer GNOME"
+
+msgctxt "@info"
+msgid "The Raye desktop isn't touched, and you can install GNOME again here."
+msgstr "Le bureau Raye n'est pas touché, et vous pouvez réinstaller GNOME ici."
+
+msgctxt "@info"
+msgid "Switch to the Raye desktop first: GNOME is in use or opens at your next sign-in."
+msgstr "Passez d'abord au bureau Raye : GNOME est utilisé ou s'ouvre à votre prochaine connexion."
+
+msgctxt "@title:window"
+msgid "Remove GNOME?"
+msgstr "Supprimer GNOME ?"
+
+msgctxt "@info"
+msgid "GNOME stays for now: these programs you added need it. Remove them first: %1"
+msgstr "GNOME reste pour l'instant : ces programmes que vous avez ajoutés en ont besoin. Retirez-les d'abord : %1"
+
+msgctxt "@info"
+msgid "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay, and so do a few shared parts that other programs can use."
+msgstr "Ces paquets sont retirés de ce PC. Le bureau Raye, vos fichiers, vos réglages, les mots de passe enregistrés dans GNOME et les programmes que vous avez ajoutés restent, tout comme quelques éléments partagés que d’autres programmes peuvent utiliser."
+
+msgctxt "@info"
+msgid "Looking at what GNOME brought…"
+msgstr "Recherche de ce que GNOME a apporté…"

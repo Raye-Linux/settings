@@ -14491,3 +14491,45 @@ msgstr "Mentett jelszavak"
 msgctxt "@title:window"
 msgid "Start with no saved passwords?"
 msgstr "Mentett jelszavak nélkül kezdi?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title desktop environment"
+msgid "GNOME"
+msgstr "GNOME"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "GNOME as GNOME makes it: its own look, top bar and overview, on the same Raye system. Updates stay in Raye Update, and your Raye desktop is kept as it is."
+msgstr "A GNOME úgy, ahogy a GNOME készíti: saját megjelenés, felső sáv és áttekintő nézet, ugyanazon a Raye rendszeren. A frissítések a Raye Update-ben maradnak, a Raye asztal pedig változatlan marad."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Remove GNOME"
+msgstr "GNOME eltávolítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The Raye desktop isn't touched, and you can install GNOME again here."
+msgstr "A Raye asztal nem változik, és a GNOME itt újra telepíthető."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Switch to the Raye desktop first: GNOME is in use or opens at your next sign-in."
+msgstr "Előbb váltson a Raye asztalra: a GNOME használatban van, vagy a következő bejelentkezéskor nyílik meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Remove GNOME?"
+msgstr "Eltávolítja a GNOME-ot?"
+
+msgctxt "@info"
+msgid "GNOME stays for now: these programs you added need it. Remove them first: %1"
+msgstr "A GNOME egyelőre marad: ezeknek az Ön által telepített programoknak szükségük van rá. Először ezeket távolítsa el: %1"
+
+msgctxt "@info"
+msgid "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay, and so do a few shared parts that other programs can use."
+msgstr "Ezek a csomagok eltávolításra kerülnek erről a gépről. A Raye asztal, a fájljai, a beállításai, a GNOME-ban mentett jelszavak és az Ön által telepített programok megmaradnak. Néhány közös összetevő is megmarad, amelyet más programok is használhatnak."
+
+msgctxt "@info"
+msgid "Looking at what GNOME brought…"
+msgstr "A GNOME-mal érkezett csomagok keresése…"

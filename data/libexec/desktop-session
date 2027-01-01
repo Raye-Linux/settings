@@ -1,10 +1,10 @@
 #!/bin/sh
-# Personalization > Desktop environment: makes KDE Plasma, Hyprland or KDE
-# Plasma (standard) the desktop this account signs in to next. Run through pkexec
+# Personalization > Desktop environment: makes KDE Plasma, Hyprland, KDE
+# Plasma (standard) or GNOME the desktop this account signs in to next. Run through pkexec
 # (org.raye.settings.desktop), and only ever for the person who asked:
 # the account comes from PKEXEC_UID, never from the command line.
 #
-#   desktop-session set plasma|hyprland|plasma-standard
+#   desktop-session set plasma|hyprland|plasma-standard|gnome
 #                                         the next sign-in opens this desktop
 #   desktop-session switch DESKTOP SESSION  the same, and when SESSION (the
 #                                         caller's own, on the screen now)
@@ -76,6 +76,7 @@ file_of() { # desktop key -> session file name
     plasma) echo plasma.desktop ;;
     hyprland) echo raye-hyprland.desktop ;;
     plasma-standard) echo raye-plasma-standard.desktop ;;
+    gnome) echo gnome.desktop ;;
     plasma-x11) echo plasmax11.desktop ;;
     *) return 1 ;;
     esac
@@ -88,6 +89,7 @@ key_of() { # session file name or path -> desktop key, "" for any other
     plasma.desktop) echo plasma ;;
     raye-hyprland.desktop) echo hyprland ;;
     raye-plasma-standard.desktop) echo plasma-standard ;;
+    gnome.desktop) echo gnome ;;
     plasmax11.desktop) echo plasma-x11 ;;
     esac
 }
@@ -253,7 +255,7 @@ caller() {
 
 case ${1:-} in
 set)
-    [ $# -eq 2 ] || die 2 "usage: desktop-session set plasma|hyprland|plasma-standard"
+    [ $# -eq 2 ] || die 2 "usage: desktop-session set plasma|hyprland|plasma-standard|gnome"
     file=$(file_of "$2") || die 2 "no desktop called $2"
     sdir=$(dir_of "$2")
     login=$(caller) || exit $?
@@ -319,7 +321,7 @@ set)
     [ "$(next_of "$login")" = "$2" ] || die 4 "the sign-in screen would still open another desktop"
     ;;
 switch)
-    [ $# -eq 3 ] || die 2 "usage: desktop-session switch plasma|hyprland|plasma-standard SESSION"
+    [ $# -eq 3 ] || die 2 "usage: desktop-session switch plasma|hyprland|plasma-standard|gnome SESSION"
     file=$(file_of "$2") || die 2 "no desktop called $2"
     login=$(caller) || exit $?
     uid=${PKEXEC_UID:-$RAYE_TEST_UID}
@@ -374,6 +376,7 @@ watch)
     trap 'exit 0' TERM INT
     case $(ini_get "$switchfile" Autologin Session) in
     raye-hyprland*) colour=0e0a17 ;;   # Hyprland's background_color
+    gnome*) colour=000000 ;;           # GNOME starts on black
     *) colour=100f13 ;;                # Raye's Plasma start screen
     esac
     paint_vt "$old" "$colour"

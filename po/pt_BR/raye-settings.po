@@ -14478,3 +14478,45 @@ msgstr "Senhas salvas"
 msgctxt "@title:window"
 msgid "Start with no saved passwords?"
 msgstr "Começar sem senhas salvas?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title desktop environment"
+msgid "GNOME"
+msgstr "GNOME"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "GNOME as GNOME makes it: its own look, top bar and overview, on the same Raye system. Updates stay in Raye Update, and your Raye desktop is kept as it is."
+msgstr "O GNOME como o GNOME o faz: visual próprio, barra superior e visão geral de atividades, no mesmo sistema Raye. As atualizações continuam no Raye Update, e sua área de trabalho Raye fica como está."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Remove GNOME"
+msgstr "Remover o GNOME"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The Raye desktop isn't touched, and you can install GNOME again here."
+msgstr "A área de trabalho Raye não é alterada, e você pode instalar o GNOME de novo aqui."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Switch to the Raye desktop first: GNOME is in use or opens at your next sign-in."
+msgstr "Mude primeiro para a área de trabalho Raye: o GNOME está em uso ou abrirá no próximo início de sessão."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Remove GNOME?"
+msgstr "Remover o GNOME?"
+
+msgctxt "@info"
+msgid "GNOME stays for now: these programs you added need it. Remove them first: %1"
+msgstr "O GNOME fica por enquanto: estes programas que você adicionou precisam dele. Remova-os primeiro: %1"
+
+msgctxt "@info"
+msgid "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay, and so do a few shared parts that other programs can use."
+msgstr "Estes pacotes são removidos deste PC. A área de trabalho Raye, seus arquivos, suas configurações, as senhas salvas no GNOME e os programas que você adicionou ficam, assim como algumas partes compartilhadas que outros programas podem usar."
+
+msgctxt "@info"
+msgid "Looking at what GNOME brought…"
+msgstr "Verificando o que o GNOME trouxe…"
