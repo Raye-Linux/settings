@@ -14061,5 +14061,13 @@ msgid "Remove GNOME?"
 msgstr "Supprimer GNOME ?"
 
 msgctxt "@info"
-msgid "GNOME and what it brought are removed from this PC. The Raye desktop stays as it is, with your settings."
-msgstr "GNOME et ce qu'il a apporté sont retirés de ce PC. Le bureau Raye reste tel quel, avec vos réglages."
+msgid "GNOME stays for now: these programs you added need it. Remove them first: %1"
+msgstr "GNOME reste pour l'instant : ces programmes que vous avez ajoutés en ont besoin. Retirez-les d'abord : %1"
+
+msgctxt "@info"
+msgid "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay."
+msgstr "Ces paquets sont retirés de ce PC. Le bureau Raye, vos fichiers, vos réglages, les mots de passe enregistrés dans GNOME et les programmes que vous avez ajoutés restent."
+
+msgctxt "@info"
+msgid "Looking at what GNOME brought…"
+msgstr "Recherche de ce que GNOME a apporté…"

@@ -1,3 +1,10 @@
+raye-settings (2.1.5) resolute; urgency=medium
+
+  * Remove GNOME shows the packages first and removes exactly those: GNOME's
+    shell and sign-in programs go too, programs you added stay.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 01 Jan 2027 01:30:00 +0000
+
 raye-settings (2.1.4) resolute; urgency=medium
 
   * Personalization, Desktop environment: GNOME can be installed, chosen and

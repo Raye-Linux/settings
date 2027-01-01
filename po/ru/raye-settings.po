@@ -14541,7 +14541,14 @@ msgctxt "@title:window"
 msgid "Remove GNOME?"
 msgstr "Удалить GNOME?"
 
-# Machine translation (2026-12), please review.
 msgctxt "@info"
-msgid "GNOME and what it brought are removed from this PC. The Raye desktop stays as it is, with your settings."
-msgstr "GNOME и всё, что было установлено вместе с ним, будет удалено с этого ПК. Рабочий стол Raye останется как есть, с вашими настройками."
+msgid "GNOME stays for now: these programs you added need it. Remove them first: %1"
+msgstr "GNOME пока остаётся: он нужен этим добавленным вами программам. Сначала удалите их: %1"
+
+msgctxt "@info"
+msgid "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay."
+msgstr "Эти пакеты будут удалены с этого компьютера. Рабочий стол Raye, ваши файлы, настройки, пароли, сохранённые в GNOME, и добавленные вами программы останутся."
+
+msgctxt "@info"
+msgid "Looking at what GNOME brought…"
+msgstr "Проверяем, что принёс GNOME…"

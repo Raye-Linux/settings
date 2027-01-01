@@ -545,7 +545,10 @@ PageScaffold {
                      : i18nc("@info", "Switch to the Raye desktop first: GNOME is in use or opens at your next sign-in.")
         searchId: "remove-gnome"
         buttonText: i18nc("@action:button", "Remove")
-        onButtonClicked: removeGnomeDialog.open()
+        onButtonClicked: {
+            page.desktops.previewRemoval()
+            removeGnomeDialog.open()
+        }
     }
 
     ContentDialog {
@@ -570,8 +573,34 @@ PageScaffold {
         id: removeGnomeDialog
         objectName: "removeGnomeDialog"
         title: i18nc("@title:window", "Remove GNOME?")
-        text: i18nc("@info", "GNOME and what it brought are removed from this PC. The Raye desktop stays as it is, with your settings.")
+        readonly property var goes: page.desktops.removalList
+        readonly property var blockers: page.desktops.removalBlockers
+        text: blockers.length > 0
+              ? i18nc("@info", "GNOME stays for now: these programs you added need it. Remove them first: %1", blockers.join(", "))
+              : goes.length > 0
+                ? i18nc("@info", "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay.")
+                : i18nc("@info", "Looking at what GNOME brought…")
         primaryText: i18nc("@action:button", "Remove")
+        primaryEnabled: goes.length > 0
         onAccepted: page.desktops.remove("gnome")
+
+        Flickable {
+            objectName: "removeGnomeList"
+            visible: removeGnomeDialog.goes.length > 0
+            Layout.fillWidth: true
+            Layout.preferredHeight: Math.min(160, names.implicitHeight)
+            contentHeight: names.implicitHeight
+            contentWidth: width
+            clip: true
+            Text {
+                id: names
+                width: parent.width
+                text: removeGnomeDialog.goes.join(", ")
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                font: Theme.body
+                color: Theme.text
+            }
+        }
     }
 }

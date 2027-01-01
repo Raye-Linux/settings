@@ -107,12 +107,24 @@ class TestDesktopEnvironment : public QObject
         return QString::fromUtf8(f.readAll()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
     }
 
+    QString m_preview;
+
     DesktopEnvironment::PackageRunner fakePackages()
     {
         return [this](const QString &operation, const QStringList &names, std::function<void(int)> progress,
                       std::function<void(bool, const QString &)> done) {
             m_packageCalls << operation + QLatin1Char(' ') + names.join(QLatin1Char(' '));
             progress(40);
+            if (operation == QLatin1String("preview")) {
+                QTimer::singleShot(0, [done, this] { done(m_packagesWork, m_preview); });
+                return;
+            }
+            if (operation == QLatin1String("remove-exact")) {
+                if (m_packagesWork && names.contains(QLatin1String("raye-gnome")))
+                    QFile::remove(sessions() + QLatin1Char('/') + QStringLiteral("gnome.desktop"));
+                QTimer::singleShot(0, [done, this] { done(m_packagesWork, QString()); });
+                return;
+            }
             if (m_packagesWork) {
                 for (const QString &name : names) {
                     const QString file = name == QLatin1String("raye-hyprland") ? QStringLiteral("raye-hyprland.desktop")
@@ -387,6 +399,48 @@ private Q_SLOTS:
         QVERIFY(done.first().at(2).toBool());
         QVERIFY(!d->standardInstalled());
         QVERIFY(d->plasmaInstalled());
+    }
+
+    void gnomesRemovalTakesOnlyWhatIsShown()
+    {
+        // gone with GNOME, but not: what was unused before, what the person
+        // added, anything else of Raye's
+        QStringList blockers;
+        QCOMPARE(DesktopEnvironment::readPreview(QStringLiteral("S raye-gnome\nS gnome-shell\nS gdm3\nS old-library\n"
+                                                                "B old-library\nM vim\nM raye-gnome\n"),
+                                                 &blockers),
+                 QStringList({QStringLiteral("gdm3"), QStringLiteral("gnome-shell"), QStringLiteral("raye-gnome")}));
+        QVERIFY(blockers.isEmpty());
+        DesktopEnvironment::readPreview(
+            QStringLiteral("S raye-gnome\nS gnome-shell\nS my-extension\nS raye-shell\nM my-extension\n"), &blockers);
+        QCOMPARE(blockers, QStringList({QStringLiteral("my-extension"), QStringLiteral("raye-shell")}));
+    }
+
+    void gnomeIsRemovedOnlyAfterItsListWasShown()
+    {
+        touch(QStringLiteral("plasma.desktop"));
+        touch(QStringLiteral("gnome.desktop"));
+        auto d = make(QStringLiteral("KDE"));
+        m_packageCalls.clear();
+        QVERIFY(!d->remove(QStringLiteral("gnome"))); // nothing was shown yet
+        // something the person added needs GNOME: nothing to remove
+        m_preview = QStringLiteral("S raye-gnome\nS my-extension\nM my-extension\n");
+        QSignalSpy shown(d.get(), &DesktopEnvironment::removalChanged);
+        d->previewRemoval();
+        QVERIFY(shown.wait());
+        QCOMPARE(d->removalBlockers(), QStringList{QStringLiteral("my-extension")});
+        QVERIFY(d->removalList().isEmpty());
+        QVERIFY(!d->remove(QStringLiteral("gnome")));
+        m_preview = QStringLiteral("S raye-gnome\nS gnome-shell\n");
+        d->previewRemoval();
+        QVERIFY(shown.wait());
+        QCOMPARE(d->removalList(), QStringList({QStringLiteral("gnome-shell"), QStringLiteral("raye-gnome")}));
+        QSignalSpy done(d.get(), &DesktopEnvironment::finished);
+        QVERIFY(d->remove(QStringLiteral("gnome")));
+        QVERIFY(done.wait());
+        QCOMPARE(m_packageCalls.last(), QStringLiteral("remove-exact gnome-shell raye-gnome"));
+        QVERIFY(done.first().at(2).toBool());
+        QVERIFY(!d->gnomeInstalled());
     }
 
     void myHyprlandSettingsOpenThroughTheConfigTool()

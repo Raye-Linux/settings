@@ -88,9 +88,15 @@ class DesktopEnvironment : public QObject
     // saved passwords (KDE wallet) open with it on the other desktop, as
     // they do at a normal sign-in (wallethandoff.h)
     Q_PROPERTY(bool walletAsks READ walletAsks NOTIFY changed)
+    // removing GNOME: the packages that would go (previewRemoval), and the
+    // programs the person added that need GNOME, so it has to stay
+    Q_PROPERTY(QStringList removalList READ removalList NOTIFY removalChanged)
+    Q_PROPERTY(QStringList removalBlockers READ removalBlockers NOTIFY removalChanged)
 
 public:
-    // (operation "install" or "remove", package names, progress 0-100, done(ok, error text))
+    // (operation "install", "remove", "preview" or "remove-exact", package names,
+    // progress 0-100, done(ok, error text)); "preview" answers with what would be
+    // removed, in the text, as readPreview() reads it
     using PackageRunner = std::function<void(const QString &, const QStringList &, std::function<void(int)>,
                                              std::function<void(bool, const QString &)>)>;
     // the desktop ids of the open apps, given to done (asynchronous)
@@ -123,6 +129,17 @@ public:
     int busyPercent() const { return m_busyPercent; }
     QStringList openApps() const { return m_openAppNames; }
     bool walletAsks() const;
+    QStringList removalList() const { return m_removalList; }
+    QStringList removalBlockers() const { return m_removalBlockers; }
+    // what removing GNOME would take away; the answer is in removalList
+    Q_INVOKABLE void previewRemoval();
+    // the packages GNOME's sign-in needs beside raye-gnome: named for removal,
+    // because something of Raye's only suggests one of them, which keeps them
+    static QStringList gnomeCore();
+    // the preview's lines ("S name" goes with GNOME, "B name" was unused
+    // before, "M name" was added by hand): what goes; blockers gets the hand
+    // added programs and the Raye packages that would go too
+    static QStringList readPreview(const QString &output, QStringList *blockers);
     // the tests: where the wallets are, what checks the password, and what
     // keeps the key for the new desktop
     using KeyKeeper = std::function<void(const QByteArray &key, std::function<void(bool)> done)>;
@@ -171,6 +188,7 @@ Q_SIGNALS:
     void changed();
     void busyChanged();
     void openAppsChanged();
+    void removalChanged();
     // action "install", "switch" (next sign-in), "switch-now" or "remove";
     // dismissed: the password box was closed
     void finished(const QString &action, const QString &desktop, bool ok, bool dismissed, const QString &message);
@@ -213,5 +231,7 @@ private:
     KeyKeeper m_keyKeeper;
     // typed on the page for an "Install and switch now": used once
     QString m_walletPassword;
+    QStringList m_removalList;
+    QStringList m_removalBlockers;
     void armSwitch(const QString &desktop);
 };

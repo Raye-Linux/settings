@@ -588,14 +588,77 @@ void DesktopEnvironment::leave()
     m_stillHere.start(leaveGiveUpMs);
 }
 
+QStringList DesktopEnvironment::gnomeCore()
+{
+    return {QStringLiteral("gnome-shell"), QStringLiteral("gnome-session"), QStringLiteral("gdm3"),
+            QStringLiteral("libpam-gnome-keyring"), QStringLiteral("xdg-desktop-portal-gnome")};
+}
+
+QStringList DesktopEnvironment::readPreview(const QString &output, QStringList *blockers)
+{
+    QStringList goes, unused, added;
+    const QStringList lines = output.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    for (const QString &line : lines) {
+        const QString name = line.mid(2).trimmed();
+        if (line.startsWith(QLatin1String("S ")))
+            goes.append(name);
+        else if (line.startsWith(QLatin1String("B ")))
+            unused.append(name);
+        else if (line.startsWith(QLatin1String("M ")))
+            added.append(name);
+    }
+    QStringList result;
+    for (const QString &name : std::as_const(goes)) {
+        // raye-gnome is GNOME's own; anything else of Raye's never goes
+        const bool ours = name == QLatin1String("raye-gnome");
+        if (unused.contains(name) && !ours)
+            continue;
+        if (!ours && (added.contains(name) || name.startsWith(QLatin1String("raye-")))) {
+            if (blockers)
+                blockers->append(name);
+            continue;
+        }
+        result.append(name);
+    }
+    result.sort();
+    return result;
+}
+
+void DesktopEnvironment::previewRemoval()
+{
+    m_removalList.clear();
+    m_removalBlockers.clear();
+    Q_EMIT removalChanged();
+    if (!m_packages)
+        return;
+    QPointer<DesktopEnvironment> self(this);
+    m_packages(
+        QStringLiteral("preview"), QStringList{QStringLiteral("raye-gnome")} + gnomeCore(), [](int) {},
+        [self](bool ok, const QString &output) {
+            if (!self)
+                return;
+            QStringList blockers;
+            const QStringList goes = ok ? readPreview(output, &blockers) : QStringList();
+            self->m_removalBlockers = blockers;
+            // with something in the way nothing is removed
+            self->m_removalList = blockers.isEmpty() ? goes : QStringList();
+            Q_EMIT self->removalChanged();
+        });
+}
+
 bool DesktopEnvironment::remove(const QString &desktop)
 {
     if (!m_busy.isEmpty() || !canRemove(desktop) || !m_packages)
         return false;
+    // GNOME: exactly what the person was shown, nothing more
+    const bool gnome = desktop == gnomeKey;
+    if (gnome && m_removalList.isEmpty())
+        return false;
     setBusy(QStringLiteral("removing"), desktop, 0);
     QPointer<DesktopEnvironment> self(this);
     m_packages(
-        QStringLiteral("remove"), {packageOf(desktop)},
+        gnome ? QStringLiteral("remove-exact") : QStringLiteral("remove"),
+        gnome ? m_removalList : QStringList{packageOf(desktop)},
         [self, desktop](int percent) {
             if (self && self->m_busy == QLatin1String("removing") && percent != self->m_busyPercent)
                 self->setBusy(QStringLiteral("removing"), desktop, percent);
@@ -761,6 +824,36 @@ DesktopEnvironment::PackageRunner DesktopEnvironment::packageKit()
 {
     return [](const QString &operation, const QStringList &names, std::function<void(int)> progress,
               std::function<void(bool, const QString &)> done) {
+        if (operation == QLatin1String("preview")) {
+            // apt's own simulation: names[0] is raye-gnome, the others go
+            // only if they came by themselves (a hand installed one stays)
+            static const char script[] =
+                "set -e\n"
+                "first=$1; shift\n"
+                "auto=$(apt-mark showauto \"$@\")\n"
+                "goes=$(apt-get -s --autoremove remove $first $auto)\n"
+                "unused=$(apt-get -s autoremove)\n"
+                "echo \"$goes\" | sed -n 's/^Remv \\([^ ]*\\).*/S \\1/p'\n"
+                "echo \"$unused\" | sed -n 's/^Remv \\([^ ]*\\).*/B \\1/p'\n"
+                "apt-mark showmanual | sed 's/^/M /'\n";
+            auto *p = new QProcess(QCoreApplication::instance());
+            QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+            env.insert(QStringLiteral("LC_ALL"), QStringLiteral("C"));
+            p->setProcessEnvironment(env);
+            QObject::connect(p, &QProcess::finished, p, [p, done](int code, QProcess::ExitStatus status) {
+                p->deleteLater();
+                done(status == QProcess::NormalExit && code == 0, QString::fromUtf8(p->readAllStandardOutput()));
+            });
+            QObject::connect(p, &QProcess::errorOccurred, p, [p, done](QProcess::ProcessError e) {
+                if (e != QProcess::FailedToStart)
+                    return;
+                p->deleteLater();
+                done(false, {});
+            });
+            p->start(QStringLiteral("sh"), QStringList{QStringLiteral("-c"), QString::fromLatin1(script), QStringLiteral("preview")} + names);
+            return;
+        }
+        const bool exact = operation == QLatin1String("remove-exact");
         const QString service = QStringLiteral("org.freedesktop.PackageKit");
         QDBusConnectionInterface *bus = QDBusConnection::systemBus().interface();
         if (!bus || (!bus->isServiceRegistered(service) && !bus->activatableServiceNames().value().contains(service))) {
@@ -777,14 +870,14 @@ DesktopEnvironment::PackageRunner DesktopEnvironment::packageKit()
                                  ids->append(id);
                          });
         QObject::connect(resolve, &PackageKit::Transaction::finished, resolve,
-                         [ids, installing, progress, done](PackageKit::Transaction::Exit exit) {
+                         [ids, installing, exact, progress, done](PackageKit::Transaction::Exit exit) {
                              if (exit != PackageKit::Transaction::ExitSuccess || ids->isEmpty()) {
                                  done(false, {});
                                  return;
                              }
                              PackageKit::Transaction *t = installing ? PackageKit::Daemon::installPackages(*ids)
                                                                      // what it brought and nothing else needs goes too
-                                                                     : PackageKit::Daemon::removePackages(*ids, false, true);
+                                                                     : PackageKit::Daemon::removePackages(*ids, false, !exact);
                              auto error = std::make_shared<QString>();
                              QObject::connect(t, &PackageKit::Transaction::percentageChanged, t, [t, progress] {
                                  const uint p = t->percentage();
