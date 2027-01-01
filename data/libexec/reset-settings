@@ -146,6 +146,7 @@ do_reset() { # [keep-wallpaper]
     saved=$state/reset-$(echo "$now" | sed 's/^\(........\)\(......\)$/\1-\2/')
     [ -e "$saved" ] && { echo "reset-settings: $saved exists" >&2; return 1; }
     mkdir -p -- "$saved/config" || return 1
+    : > "$saved/covers-taskbar" || return 1
     if [ "${1:-}" = keep-wallpaper ]; then
         picture=$(wallpaper_of "$config/plasma-org.kde.plasma.desktop-appletsrc")
         lock=$(lockscreen_picture "$config/kscreenlockerrc")
@@ -188,8 +189,17 @@ do_undo() {
     mkdir -p -- "$undone/config" || return 1
     # what Plasma wrote since the reset steps aside (kept 30 days too)
     move_settings "$config" "$undone/config" || return 1
+    # Older resets did not save taskbar settings or session positions.
+    # Keep the current copies instead of moving them away with nothing to restore.
+    if [ ! -e "$saved/covers-taskbar" ]; then
+        for rel in raye-taskbarrc session; do
+            if [ -e "$undone/config/$rel" ]; then
+                mv -- "$undone/config/$rel" "$config/$rel" || return 1
+            fi
+        done
+    fi
     tray_done=${XDG_STATE_HOME:-$HOME/.local/state}/raye/tray-defaults-done
-    if [ -e "$tray_done" ]; then
+    if [ -e "$saved/covers-taskbar" ] && [ -e "$tray_done" ]; then
         mkdir -p -- "$undone/state/raye" || return 1
         mv -- "$tray_done" "$undone/state/raye/tray-defaults-done" || return 1
     fi

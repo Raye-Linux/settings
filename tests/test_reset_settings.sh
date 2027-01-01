@@ -142,6 +142,17 @@ check "undo: what Plasma wrote is kept aside" grep -qx fresh "$state/undone-2026
 check "undo: saved reset gone" [ ! -e "$state/reset-20261031-142200" ]
 check "undo: nothing more to undo" [ "$(run status)" = "pending none" ]
 
+# undo of a reset made before taskbar and session settings were saved
+now=20261120142200
+make_home
+mkdir -p "$state/reset-20261110-142200/config"
+echo "old reset" > "$state/reset-20261110-142200/config/kwinrc"
+touch "$XDG_STATE_HOME/raye/tray-defaults-done"
+run schedule-undo
+run apply-pending
+check "legacy undo: taskbar settings stay in place" [ -f "$cfg/raye-taskbarrc" ]
+check "legacy undo: saved window positions stay in place" [ -f "$cfg/session/kwin_123" ]
+check "legacy undo: current tray marker stays in place" [ -f "$XDG_STATE_HOME/raye/tray-defaults-done" ]
 # keep the wallpaper
 now=20261201080000
 make_home
