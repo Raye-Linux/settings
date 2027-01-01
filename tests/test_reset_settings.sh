@@ -147,6 +147,7 @@ now=20261120142200
 make_home
 mkdir -p "$state/reset-20261110-142200/config"
 echo "old reset" > "$state/reset-20261110-142200/config/kwinrc"
+mkdir -p "$XDG_STATE_HOME/raye"
 touch "$XDG_STATE_HOME/raye/tray-defaults-done"
 run schedule-undo
 run apply-pending
