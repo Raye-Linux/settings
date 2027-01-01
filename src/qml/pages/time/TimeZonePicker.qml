@@ -113,6 +113,8 @@ Flyout {
                     implicitHeight: description !== "" ? 52 : Theme.popupItemHeight
                     leftPadding: Theme.s4
                     rightPadding: Theme.s3
+                    // the one or two lines sit in the middle of the row
+                    verticalPadding: Math.max(0, (implicitHeight - lines.implicitHeight) / 2)
                     hoverEnabled: true
                     highlighted: ListView.isCurrentItem
                     Accessible.role: Accessible.ListItem
@@ -121,6 +123,7 @@ Flyout {
                     onClicked: picker.choose(index)
 
                     contentItem: Column {
+                        id: lines
                         spacing: 2
                         Text {
                             width: parent.width

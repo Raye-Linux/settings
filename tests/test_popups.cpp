@@ -116,6 +116,47 @@ private Q_SLOTS:
                                                 .arg(qRound(through * 100))));
     }
 
+    // the text of a time zone sits in the middle of its row, with one line or two
+    void timeZoneRowsCentred_data()
+    {
+        QTest::addColumn<QString>("zone");
+        QTest::newRow("two lines") << QStringLiteral("Europe/Kyiv");
+        QTest::newRow("UTC") << QStringLiteral("UTC");
+    }
+
+    void timeZoneRowsCentred()
+    {
+        QFETCH(QString, zone);
+        Stage stage;
+        QVERIFY(stage.build("TimeZonePicker { objectName: 'popup'; current: '" + zone.toUtf8() + "' }"));
+        QMetaObject::invokeMethod(stage.popup, "open");
+        QTRY_VERIFY(stage.popup->property("opened").toBool());
+        int rows = 0;
+        QList<QQuickItem *> left{stage.popup->property("contentItem").value<QQuickItem *>()};
+        while (!left.isEmpty()) {
+            QQuickItem *item = left.takeFirst();
+            left += item->childItems();
+            if (!item->property("zoneId").isValid())
+                continue;
+            ++rows;
+            qreal top = item->height(), bottom = 0;
+            QList<QQuickItem *> inside = item->childItems();
+            while (!inside.isEmpty()) {
+                QQuickItem *child = inside.takeFirst();
+                inside += child->childItems();
+                if (!child->isVisible() || child->property("text").toString().isEmpty())
+                    continue;
+                const QRectF r = child->mapRectToItem(item, QRectF(0, 0, child->width(), child->height()));
+                top = qMin(top, r.top());
+                bottom = qMax(bottom, r.bottom());
+            }
+            const qreal below = item->height() - bottom;
+            QVERIFY2(qAbs(top - below) <= 1.0, qPrintable(QStringLiteral("%1: %2 px above the text, %3 px below")
+                                                             .arg(item->property("zoneId").toString()).arg(top).arg(below)));
+        }
+        QVERIFY(rows > 3);
+    }
+
     // Down picks the first row, Enter with nothing picked does nothing
     void menuKeyboard()
     {
