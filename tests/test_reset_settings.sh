@@ -174,6 +174,7 @@ cat > "$work/session/gdbus" <<'EOF'
 #!/bin/sh
 for last; do :; done
 printf '%s\n' "$last" >> "$XDG_CONFIG_HOME/plasma-org.kde.plasma.desktop-appletsrc"
+echo "('trays: 1\n',)"
 EOF
 chmod +x "$work/session/gdbus"
 once() { # mark file: a stand-in
@@ -194,6 +195,8 @@ sign_in() {
     else
         once raye/shortcut-defaults kglobalshortcutsrc
         once raye/tray-defaults-done "$appletsrc"
+        once raye/snap-arrow-keys kglobalshortcutsrc
+        once raye/light-mode kwinrc
     fi
 }
 everything() { # what the account has, file by file, without the saved copies

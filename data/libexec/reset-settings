@@ -76,7 +76,8 @@ setup_marks() {
     if [ -r "$marks_file" ]; then
         cat -- "$marks_file"
     else
-        printf '%s\n' raye/shortcut-defaults raye/tray-defaults-done raye/tray-phone dolphinstaterc
+        printf '%s\n' raye/shortcut-defaults raye/snap-arrow-keys raye/tray-defaults-done raye/tray-phone \
+            raye/light-mode dolphinstaterc
     fi | while IFS= read -r rel; do
         case $rel in
         ''|'#'*|/*|..|../*|*/..|*/../*) continue ;;
