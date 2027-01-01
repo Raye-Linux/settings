@@ -401,6 +401,16 @@ private Q_SLOTS:
         QVERIFY(d->plasmaInstalled());
     }
 
+    void gnomesSettingsAppGoesWithGnome()
+    {
+        // a suggestion of accountsservice alone would keep it in the Start menu
+        const QStringList core = DesktopEnvironment::gnomeCore();
+        QVERIFY(core.contains(QStringLiteral("gnome-control-center")));
+        QVERIFY(core.contains(QStringLiteral("yelp")));
+        for (const QString &name : core)
+            QVERIFY2(!name.startsWith(QLatin1String("raye-")), qPrintable(name));
+    }
+
     void gnomesRemovalTakesOnlyWhatIsShown()
     {
         // gone with GNOME, but not: what was unused before, what the person

@@ -578,7 +578,7 @@ PageScaffold {
         text: blockers.length > 0
               ? i18nc("@info", "GNOME stays for now: these programs you added need it. Remove them first: %1", blockers.join(", "))
               : goes.length > 0
-                ? i18nc("@info", "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay.")
+                ? i18nc("@info", "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay, and so do a few shared parts that other programs can use.")
                 : i18nc("@info", "Looking at what GNOME brought…")
         primaryText: i18nc("@action:button", "Remove")
         primaryEnabled: goes.length > 0

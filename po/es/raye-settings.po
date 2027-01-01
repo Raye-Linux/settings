@@ -14514,8 +14514,8 @@ msgid "GNOME stays for now: these programs you added need it. Remove them first:
 msgstr "GNOME se queda por ahora: estos programas que añadiste lo necesitan. Quítalos primero: %1"
 
 msgctxt "@info"
-msgid "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay."
-msgstr "Estos paquetes se quitan de este PC. El escritorio Raye, tus archivos, tu configuración, las contraseñas guardadas en GNOME y los programas que añadiste se quedan."
+msgid "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay, and so do a few shared parts that other programs can use."
+msgstr "Estos paquetes se quitan de este PC. El escritorio Raye, tus archivos, tu configuración, las contraseñas guardadas en GNOME y los programas que añadiste se quedan, igual que algunas partes compartidas que otros programas pueden usar."
 
 msgctxt "@info"
 msgid "Looking at what GNOME brought…"

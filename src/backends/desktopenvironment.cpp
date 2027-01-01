@@ -591,7 +591,11 @@ void DesktopEnvironment::leave()
 QStringList DesktopEnvironment::gnomeCore()
 {
     return {QStringLiteral("gnome-shell"), QStringLiteral("gnome-session"), QStringLiteral("gdm3"),
-            QStringLiteral("libpam-gnome-keyring"), QStringLiteral("xdg-desktop-portal-gnome")};
+            QStringLiteral("libpam-gnome-keyring"), QStringLiteral("xdg-desktop-portal-gnome"),
+            // these are held by a mere suggestion of a package already on the PC, and
+            // would leave GNOME's Settings and Help apps behind in the Start menu
+            QStringLiteral("gnome-control-center"), QStringLiteral("evolution-data-server"), QStringLiteral("yelp"),
+            QStringLiteral("gnome-user-docs"), QStringLiteral("ubuntu-docs"), QStringLiteral("language-selector-gnome")};
 }
 
 QStringList DesktopEnvironment::readPreview(const QString &output, QStringList *blockers)

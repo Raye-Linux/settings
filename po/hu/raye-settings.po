@@ -14527,8 +14527,8 @@ msgid "GNOME stays for now: these programs you added need it. Remove them first:
 msgstr "A GNOME egyelőre marad: ezeknek az Ön által telepített programoknak szükségük van rá. Először ezeket távolítsa el: %1"
 
 msgctxt "@info"
-msgid "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay."
-msgstr "Ezek a csomagok eltávolításra kerülnek erről a gépről. A Raye asztal, a fájljai, a beállításai, a GNOME-ban mentett jelszavak és az Ön által telepített programok megmaradnak."
+msgid "These packages are removed from this PC. The Raye desktop, your files, your settings, the passwords saved in GNOME and the programs you added yourself stay, and so do a few shared parts that other programs can use."
+msgstr "Ezek a csomagok eltávolításra kerülnek erről a gépről. A Raye asztal, a fájljai, a beállításai, a GNOME-ban mentett jelszavak és az Ön által telepített programok megmaradnak. Néhány közös összetevő is megmarad, amelyet más programok is használhatnak."
 
 msgctxt "@info"
 msgid "Looking at what GNOME brought…"
